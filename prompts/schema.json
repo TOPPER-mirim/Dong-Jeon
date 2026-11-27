@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dongjeon/extract-schema/1.0",
+  "title": "동전 추출 결과 (T01)",
+  "description": "약관·개인정보 처리방침·동의 화면에서 뽑아낸 10개 항목. Dify 추출 노드(T06)의 출력이며, 판정(T08)·정답 데이터(T11)·평가(T15)가 같은 구조를 쓴다. 항목 정의는 prompts/fields.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "app_name", "category", "source_type", "fields", "consent_items"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "app_name": {
+      "type": ["string", "null"],
+      "description": "서비스 이름. 입력값이 없으면 원문에서 추정, 못 찾으면 null"
+    },
+    "category": {
+      "enum": ["sns", "shopping", "game", "study", "etc"],
+      "description": "디자인의 카테고리 칩(SNS/쇼핑/게임/학습). 어디에도 안 맞으면 etc"
+    },
+    "source_type": { "enum": ["image", "video", "url", "text"] },
+    "fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "collected_items", "purposes", "retention", "third_party", "outsourcing",
+        "overseas_transfer", "ads_marketing", "location", "children_under_14", "withdrawal"
+      ],
+      "properties": {
+        "collected_items": {
+          "allOf": [{ "$ref": "#/$defs/base" }],
+          "properties": {
+            "found": true, "evidence": true,
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["name", "data_type", "required"],
+                "properties": {
+                  "name": { "type": "string", "description": "원문에 적힌 항목 이름 (예: 휴대전화번호)" },
+                  "data_type": { "$ref": "#/$defs/data_type" },
+                  "required": { "$ref": "#/$defs/tri" }
+                }
+              }
+            }
+          },
+          "required": ["items"],
+          "unevaluatedProperties": false
+        },
+        "purposes": {
+          "allOf": [{ "$ref": "#/$defs/base" }],
+          "properties": {
+            "found": true, "evidence": true,
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["purpose", "purpose_type", "required"],
+                "properties": {
+                  "purpose": { "type": "string" },
+                  "purpose_type": { "$ref": "#/$defs/purpose_type" },
+                  "required": { "$ref": "#/$defs/tri", "description": "이 목적의 처리가 필수 동의(또는 동의 없이 처리)인지" }
+                }
+              }
+            }
+          },
+          "required": ["items"],
+          "unevaluatedProperties": false
+        },
+        "retention": {
+          "allOf": [{ "$ref": "#/$defs/base" }],
+          "properties": {
+            "found": true, "evidence": true,
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["data", "period_text", "period_months", "after_withdrawal", "legal_basis"],
+                "properties": {
+                  "data": { "type": "string", "description": "보관하는 정보 (예: 결제 및 재화 공급 기록)" },
+                  "period_text": { "type": "string", "description": "원문 표현 (예: 5년간, 탈퇴 시까지)" },
+                  "period_months": { "type": ["integer", "null"], "description": "개월 수로 환산. 탈퇴 시까지/불명확하면 null" },
+                  "after_withdrawal": { "type": "boolean", "description": "탈퇴(동의 철회) 뒤에도 보관하는지" },
+                  "legal_basis": { "type": ["string", "null"], "description": "원문이 든 법령 근거. '관계 법령'처럼 이름이 없으면 그 표현 그대로, 없으면 null" }
+                }
+              }
+            }
+          },
+          "required": ["items"],
+          "unevaluatedProperties": false
+        },
+        "third_party": {
+          "allOf": [{ "$ref": "#/$defs/base" }],
+          "properties": {
+            "found": true, "evidence": true,
+            "provides": { "$ref": "#/$defs/tri", "description": "true 제공함 / false 제공하지 않는다고 명시 / null 불명" },
+            "has_legal_exception": { "type": "boolean", "description": "'법령에 따라 요구되는 경우' 같은 예외 문구가 있는지" },
+            "recipients": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["name", "purpose", "purpose_type", "data_items", "data_types", "required"],
+                "properties": {
+                  "name": { "type": "string", "description": "받는 자. 업체명이 없으면 '제휴 광고 업체 3곳'처럼 원문 표현" },
+                  "count": { "type": "integer", "minimum": 1, "description": "name이 여러 곳을 묶은 표현이면 그 수. 기본 1" },
+                  "purpose": { "type": "string" },
+                  "purpose_type": { "$ref": "#/$defs/purpose_type" },
+                  "data_items": { "type": "array", "items": { "type": "string" } },
+                  "data_types": { "type": "array", "items": { "$ref": "#/$defs/data_type" } },
+                  "required": { "$ref": "#/$defs/tri" },
+                  "period_text": { "type": ["string", "null"] }
+                }
+              }
+            }
+          },
+          "required": ["provides", "has_legal_exception", "recipients"],
+          "unevaluatedProperties": false
+        },
+        "outsourcing": {
+          "allOf": [{ "$ref": "#/$defs/base" }],
+          "properties": {
+            "found": true, "evidence": true,
+            "contractors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["name", "task"],
+                "properties": {
+                  "name": { "type": "string" },
+                  "task": { "type": "string" },
+                  "task_type": { "enum": ["delivery", "payment", "messaging", "customer_service", "infrastructure", "marketing", "analytics", "other"] }
+                }
+              }
+            }
+          },
+          "required": ["contractors"],
+          "unevaluatedProperties": false
+        },
+        "overseas_transfer": {
+          "allOf": [{ "$ref": "#/$defs/base" }],
+          "properties": {
+            "found": true, "evidence": true,
+            "transfers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["recipient", "country", "data_items", "data_types", "purpose", "required"],
+                "properties": {
+                  "recipient": { "type": "string" },
+                  "country": { "type": ["string", "null"] },
+                  "data_items": { "type": "array", "items": { "type": "string" } },
+                  "data_types": { "type": "array", "items": { "$ref": "#/$defs/data_type" } },
+                  "purpose": { "type": "string" },
+                  "purpose_type": { "$ref": "#/$defs/purpose_type" },
+                  "required": { "$ref": "#/$defs/tri" }
+                }
+              }
+            }
+          },
+          "required": ["transfers"],
+          "unevaluatedProperties": false
+        },
+        "ads_marketing": {
+          "allOf": [{ "$ref": "#/$defs/base" }],
+          "properties": {
+            "found": true, "evidence": true,
+            "personalized_ads": { "$ref": "#/$defs/consentable" },
+            "marketing_messages": {
+              "allOf": [{ "$ref": "#/$defs/consentable" }],
+              "properties": {
+                "provided": true, "required": true,
+                "channels": { "type": "array", "items": { "enum": ["sms", "email", "push", "call", "other"] } }
+              },
+              "unevaluatedProperties": false
+            }
+          },
+          "required": ["personalized_ads", "marketing_messages"],
+          "unevaluatedProperties": false
+        },
+        "location": {
+          "allOf": [{ "$ref": "#/$defs/base" }],
+          "properties": {
+            "found": true, "evidence": true,
+            "collected": { "$ref": "#/$defs/tri" },
+            "purpose": { "type": ["string", "null"] },
+            "required": { "$ref": "#/$defs/tri" }
+          },
+          "required": ["collected", "purpose", "required"],
+          "unevaluatedProperties": false
+        },
+        "children_under_14": {
+          "allOf": [{ "$ref": "#/$defs/base" }],
+          "properties": {
+            "found": true, "evidence": true,
+            "accepts_children": { "$ref": "#/$defs/tri", "description": "만 14세 미만 가입을 받는지" },
+            "guardian_consent": { "$ref": "#/$defs/tri", "description": "법정대리인 동의를 받는다고 적혀 있는지" },
+            "method": { "type": ["string", "null"], "description": "법정대리인 동의 방법" }
+          },
+          "required": ["accepts_children", "guardian_consent", "method"],
+          "unevaluatedProperties": false
+        },
+        "withdrawal": {
+          "allOf": [{ "$ref": "#/$defs/base" }],
+          "properties": {
+            "found": true, "evidence": true,
+            "methods": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["channel", "detail"],
+                "properties": {
+                  "channel": { "enum": ["in_app", "web", "customer_center", "email", "other"] },
+                  "detail": { "type": "string", "description": "메뉴 경로나 연락처 (예: 설정 > 개인정보 > 동의 관리)" }
+                }
+              }
+            }
+          },
+          "required": ["methods"],
+          "unevaluatedProperties": false
+        }
+      }
+    },
+    "consent_items": {
+      "type": "array",
+      "description": "동의 화면(또는 처리방침)에 있는 동의 체크박스 단위 목록. '이건 꺼도 돼요' 탭의 원천. 10개 항목과 1:1이 아님",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "required", "related_fields"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^c[0-9]+$" },
+          "label": { "type": "string", "description": "화면/원문의 동의 항목 이름 그대로 (예: 마케팅 정보 수신 동의)" },
+          "required": { "type": "boolean" },
+          "checked_by_default": { "type": ["boolean", "null"], "description": "이미지 입력에서 기본 체크 상태가 보이면 기록" },
+          "related_fields": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/field_key" },
+            "description": "이 동의가 관련된 추출 항목. 약관·이용약관 동의처럼 관련 없으면 빈 배열"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "tri": { "type": ["boolean", "null"], "description": "true/false/알 수 없음(null)" },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "article"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1, "description": "원문 문장을 한 글자도 바꾸지 않고 그대로" },
+        "article": { "type": ["string", "null"], "description": "조항 번호 (예: 제5조 ②). 원문에 없으면 null" },
+        "verified": { "type": "boolean", "description": "근거 검증(T07)이 붙이는 값. 추출 단계에서는 생략" }
+      }
+    },
+    "base": {
+      "type": "object",
+      "required": ["found", "evidence"],
+      "properties": {
+        "found": { "type": "boolean", "description": "원문에서 이 항목에 대한 내용을 찾았는지" },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } }
+      },
+      "if": { "properties": { "found": { "const": true } } },
+      "then": { "properties": { "evidence": { "minItems": 1 } } }
+    },
+    "consentable": {
+      "type": "object",
+      "required": ["provided", "required"],
+      "properties": {
+        "provided": { "$ref": "#/$defs/tri", "description": "이 서비스를 하는지" },
+        "required": { "$ref": "#/$defs/tri", "description": "필수 동의인지 (false면 선택 동의)" }
+      }
+    },
+    "data_type": {
+      "enum": ["identity", "contact", "location", "payment", "account", "device", "behavior", "media", "sensitive", "other"],
+      "description": "identity 이름·생년월일·성별·아이디 / contact 전화번호·이메일·주소 / location 위치정보 / payment 결제·계좌 / account 비밀번호 / device 기기·IP·쿠키·접속 기록 / behavior 구매·이용 기록·관심사 / media 사진·음성 / sensitive 민감정보·고유식별정보(주민등록번호 등)"
+    },
+    "purpose_type": {
+      "enum": ["service", "marketing", "ads", "analytics", "legal", "other"],
+      "description": "service 서비스 제공·주문·배송·상담 / marketing 광고성 정보 전송(문자·이메일·알림) / ads 맞춤형·타깃 광고 / analytics 통계·서비스 개선 / legal 법령 준수"
+    },
+    "field_key": {
+      "enum": [
+        "collected_items", "purposes", "retention", "third_party", "outsourcing",
+        "overseas_transfer", "ads_marketing", "location", "children_under_14", "withdrawal"
+      ]
+    }
+  }
+}

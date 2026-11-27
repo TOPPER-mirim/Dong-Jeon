@@ -43,12 +43,28 @@
 ## 폴더 구조
 
 ```
-app/       Flutter 앱
-dify/      Dify 워크플로우 DSL(.yml) 내보내기 백업
-prompts/   추출 스키마, 용어 정의, few-shot 예시, 판정 규칙
-data/      앱 목록·정답·정확도 결과(CSV), 사전 분석 JSON, 스크립트
-docs/      API 계약, 디자인 매핑, 연동 설정 문서
+CLAUDE.md              이 파일 (에이전트 공통 맥락)
+README.md              사람용 소개 + 진행 상황
+requirements.txt       data/scripts 실행용 Python 패키지
+.github/ISSUE_TEMPLATE 이슈 템플릿
+issues/                T01~T33 이슈 원본(.md, milestone 포함) + create_issues.sh (GitHub 등록)
+app/                   Flutter 앱 (E~J 묶음)
+dify/                  Dify 워크플로우 DSL(.yml) 내보내기 백업 (B 묶음)
+prompts/               [A] 추출 스키마·항목 정의·용어·few-shot·판정 규칙
+  schema.json            T01 추출 스키마        fields.md   T01 항목 정의·홈 문구
+  terms.md, fewshot.md   T03 용어 구분·예시
+  rules.md, rules_cases.json  T04 판정 규칙·테스트 케이스
+  examples/              OO마켓 예시 약관 원문 + 손으로 채운 추출 결과
+data/                  앱 목록·정답·정확도 결과(CSV), 사전 분석 JSON (C·D 묶음)
+  scripts/               judge.py(규칙 판정), test_judge.py, build_mocks.py(목업 생성), check_contract.py(계약 검사)
+docs/                  [A] API 계약, 디자인 매핑, 묶음 안내
+  api.md, result.schema.json  T02 결과 계약
+  mock/                  T02 목업 (ok / unknown / error / 스트리밍 이벤트)
+  bundles.md, design-map.md
 ```
+
+계약 파일(`prompts/`, `docs/api.md`, `docs/mock/`)을 고친 뒤에는 `python data/scripts/check_contract.py`를 실행해 통과를 확인한다.
+판정 규칙을 고쳤으면 `python data/scripts/build_mocks.py`로 목업도 다시 만든다.
 
 ## 핵심 계약 파일 (작업 전 반드시 확인)
 

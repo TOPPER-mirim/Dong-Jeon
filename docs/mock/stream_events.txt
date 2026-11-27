@@ -1,0 +1,30 @@
+// Dify 워크플로우 streaming 응답 예시 (SSE). 앱 로딩 화면 개발용 목업.
+// 형식은 Dify 문서 기준으로 작성했고, 실제 응답과 필드가 조금 다를 수 있다.
+// T05에서 워크플로우를 만든 뒤 실제 응답으로 이 파일을 교체할 것.
+// 앱은 event가 node_started인 줄의 data.title 앞머리 [1]~[4]만 보고 단계를 켠다.
+
+data: {"event": "workflow_started", "task_id": "t-1", "workflow_run_id": "r-1", "data": {"id": "r-1", "created_at": 1795740000}}
+
+data: {"event": "node_started", "task_id": "t-1", "workflow_run_id": "r-1", "data": {"id": "n-1", "node_id": "start", "node_type": "start", "title": "시작", "index": 1}}
+
+data: {"event": "node_started", "task_id": "t-1", "workflow_run_id": "r-1", "data": {"id": "n-2", "node_id": "classify", "node_type": "if-else", "title": "[1] 입력 판별", "index": 2}}
+
+data: {"event": "node_started", "task_id": "t-1", "workflow_run_id": "r-1", "data": {"id": "n-3", "node_id": "read_image", "node_type": "llm", "title": "[1] 원문 확보 - 이미지", "index": 3}}
+
+data: {"event": "node_finished", "task_id": "t-1", "workflow_run_id": "r-1", "data": {"id": "n-3", "node_id": "read_image", "node_type": "llm", "title": "[1] 원문 확보 - 이미지", "status": "succeeded", "elapsed_time": 4.1}}
+
+data: {"event": "node_started", "task_id": "t-1", "workflow_run_id": "r-1", "data": {"id": "n-4", "node_id": "extract", "node_type": "llm", "title": "[2] 항목 추출", "index": 4}}
+
+event: ping
+
+data: {"event": "node_finished", "task_id": "t-1", "workflow_run_id": "r-1", "data": {"id": "n-4", "node_id": "extract", "node_type": "llm", "title": "[2] 항목 추출", "status": "succeeded", "elapsed_time": 7.8}}
+
+data: {"event": "node_started", "task_id": "t-1", "workflow_run_id": "r-1", "data": {"id": "n-5", "node_id": "verify", "node_type": "code", "title": "[3] 근거 검증", "index": 5}}
+
+data: {"event": "node_started", "task_id": "t-1", "workflow_run_id": "r-1", "data": {"id": "n-6", "node_id": "judge", "node_type": "code", "title": "[3] 신호등 판정", "index": 6}}
+
+data: {"event": "node_started", "task_id": "t-1", "workflow_run_id": "r-1", "data": {"id": "n-7", "node_id": "summarize", "node_type": "llm", "title": "[4] 요약 생성", "index": 7}}
+
+data: {"event": "node_started", "task_id": "t-1", "workflow_run_id": "r-1", "data": {"id": "n-8", "node_id": "assemble", "node_type": "code", "title": "[4] 결과 조립", "index": 8}}
+
+data: {"event": "workflow_finished", "task_id": "t-1", "workflow_run_id": "r-1", "data": {"id": "r-1", "status": "succeeded", "outputs": {"result": "{ ... docs/mock/result_ok.json 내용 ... }"}, "elapsed_time": 18.4}}

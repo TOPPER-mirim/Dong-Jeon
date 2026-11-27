@@ -1,0 +1,31 @@
+# 비밀 정보 (CLAUDE.md "비밀 정보" 참고) — 절대 커밋하지 않기
+.env
+.env.*
+*.keystore
+*.jks
+key.properties
+dart_defines*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Flutter / Dart (app/)
+app/.dart_tool/
+app/build/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/**/local.properties
+app/**/GeneratedPluginRegistrant.*
+
+# 에디터·OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Claude Code 개인 설정
+.claude/settings.local.json

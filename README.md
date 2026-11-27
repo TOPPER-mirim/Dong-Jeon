@@ -1,0 +1,41 @@
+# 동전 — 동의하기 전에, 동전!
+
+청소년이 앱 가입 전 약관·개인정보 동의 화면을 캡처하거나 링크·텍스트로 넣으면, AI가 개인정보보호위원회
+「개인정보 처리방침 작성지침」 기준으로 분석해 **3줄 요약 + 신호등 카드 + "이건 꺼도 돼요" + 동종 앱 비교**를 보여주는 서비스입니다.
+
+2026 전국 청소년 AI 경진대회 · Topper 팀
+
+> 작업 규칙, 시스템 구성, 서비스 원칙은 [CLAUDE.md](CLAUDE.md)에 있어요. 사람도 에이전트도 작업 전에 먼저 읽어 주세요.
+
+## 진행 상황
+
+| 묶음 | 이슈 | 상태 |
+|---|---|---|
+| A. 분석 기준 | T01–T04 | 산출물 반영 완료 (계약 검사 통과) |
+| B. Dify 워크플로우 | T05–T09 | 대기 |
+| C. 데이터 파이프라인 | T10, T12–T14 | 대기 |
+| D. 정확도 평가 | T11, T15, T16 | 대기 |
+| E–K | T17–T33 | 대기 |
+
+묶음 설명과 완료 기준은 [docs/bundles.md](docs/bundles.md).
+
+## 폴더 구조
+
+```
+issues/    이슈 원본(.md)과 GitHub 등록 스크립트
+app/       Flutter 앱
+dify/      Dify 워크플로우 DSL 백업
+prompts/   추출 스키마, 항목 정의, 용어·few-shot, 판정 규칙
+data/      사전 분석·정답 데이터와 스크립트
+docs/      API 계약, 목업, 디자인 매핑, 묶음 안내
+```
+
+## 자주 쓰는 명령
+
+```bash
+pip install -r requirements.txt
+python data/scripts/check_contract.py   # 계약 파일끼리 맞는지 검사 (스키마·목업·규칙)
+python data/scripts/test_judge.py       # 신호등 판정 규칙 테스트
+python data/scripts/build_mocks.py      # docs/mock/ 목업 다시 만들기
+./issues/create_issues.sh OWNER/REPO    # issues/*.md 를 GitHub 이슈로 등록 (gh CLI 필요)
+```

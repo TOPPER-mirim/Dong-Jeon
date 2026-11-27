@@ -1,0 +1,167 @@
+# 동전 분석 API 계약 (T02) — v1.0
+
+앱(Flutter, 웹 빌드 포함)은 **이 문서와 `docs/mock/`만 보고** 개발한다. Dify 워크플로우(B 묶음)는 이 형식대로 결과를 내야 한다.
+
+| 파일 | 내용 |
+|---|---|
+| `docs/result.schema.json` | 결과 JSON 스키마 (앱 모델·목업 검증용) |
+| `prompts/schema.json` | 결과 안 `extracted`의 스키마 (T01) |
+| `prompts/rules.md` | 등급·이유·안내 문구가 정해지는 규칙 (T04) |
+| `docs/mock/result_ok.json` | 정상 결과. **Figma 결과 화면 3탭과 같은 값** |
+| `docs/mock/result_unknown.json` | 확인 불가가 많은 결과 (짧은 처리방침) |
+| `docs/mock/result_error.json` | 에러 결과 |
+| `docs/mock/stream_events.txt` | 로딩 화면용 스트리밍 이벤트 예시 |
+
+목업을 다시 만들려면 `python data/scripts/build_mocks.py`.
+
+---
+
+## 1. 호출 방법
+
+### 1-1. 공통
+- 기본 주소: Dify Cloud면 `https://api.dify.ai/v1` (직접 설치했으면 그 주소)
+- 헤더: `Authorization: Bearer $DIFY_API_KEY` — 키는 워크플로우 앱의 "API 접근"에서 발급. **코드·레포에 넣지 않고** 빌드 시 `--dart-define`으로 주입
+- `user`: 기기마다 한 번 만든 무작위 문자열 (예: `device-3f9a…`). 이름·전화번호 등 개인정보를 넣지 않는다.
+
+### 1-2. 파일 올리기 (이미지·영상일 때만)
+```bash
+curl -X POST "$DIFY_BASE/files/upload" \
+  -H "Authorization: Bearer $DIFY_API_KEY" \
+  -F "file=@capture.png;type=image/png" \
+  -F "user=device-3f9a"
+# 응답 예: {"id": "72fa9618-...", "name": "capture.png", "size": 123456, "extension": "png", "mime_type": "image/png", ...}
+```
+
+### 1-3. 워크플로우 실행
+```bash
+curl -N -X POST "$DIFY_BASE/workflows/run" \
+  -H "Authorization: Bearer $DIFY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "inputs": {
+      "file": { "type": "image", "transfer_method": "local_file", "upload_file_id": "72fa9618-..." },
+      "url": "",
+      "text": "",
+      "app_name": ""
+    },
+    "response_mode": "streaming",
+    "user": "device-3f9a"
+  }'
+```
+
+**Start 노드 입력 변수** (B 묶음 T05가 이 이름으로 만든다)
+| 변수 | 타입 | 내용 |
+|---|---|---|
+| `file` | 파일 (선택) | 캡처 이미지(`type: image`) 또는 녹화 영상(`type: video`) |
+| `url` | 텍스트 (선택) | 처리방침 링크 |
+| `text` | 긴 텍스트 (선택) | 붙여넣은 약관. Dify 변수의 최대 길이를 충분히 크게 설정할 것 |
+| `app_name` | 텍스트 (선택) | 사용자가 아는 앱 이름 |
+
+`file`, `url`, `text` 중 **하나만** 채운다. 셋 다 비면 `EMPTY_INPUT` 에러.
+
+- 앱은 `response_mode: "streaming"`을 쓴다 (로딩 4단계 표시 + 오래 걸려도 연결이 덜 끊김).
+- 일괄 분석 스크립트·Zapier(C 묶음)는 `"blocking"`을 써도 된다. 단, 응답이 오래 걸리면 중간에 끊길 수 있으니 실패 시 재시도.
+- 이 문서의 요청·응답 모양은 Dify 공개 문서 기준이다. T05에서 실제로 호출해 보고 다른 점이 있으면 이 문서를 고친다.
+
+### 1-4. 결과 받기
+- streaming: 마지막 `workflow_finished` 이벤트의 `data.outputs.result`
+- blocking: 응답의 `data.outputs.result`
+- `result`는 JSON **문자열**로 올 수 있다. 문자열이면 한 번 더 파싱한다.
+- `workflow_finished.data.status`가 `failed`면 `INTERNAL` 에러로 처리한다.
+
+---
+
+## 2. 로딩 4단계 (Figma `20:202`)
+Dify 노드 **제목 앞에 `[1]`~`[4]`를 붙이는 것이 약속**이다. 앱은 `node_started` 이벤트의 `data.title` 앞머리만 본다. 앞머리가 없는 노드(시작, 끝 등)는 무시한다.
+
+| 단계 | 화면 문구 | Dify 노드 (제목) |
+|---|---|---|
+| 1 | 이용약관을 읽고 있어요 | `[1] 입력 판별`, `[1] 원문 확보 - 이미지/영상/URL/텍스트` |
+| 2 | 개인정보 수집 항목을 확인하고 있어요. | `[2] 항목 추출` |
+| 3 | 제3자 제공 여부를 살펴보고 있어요. | `[3] 근거 검증`, `[3] 신호등 판정` |
+| 4 | 분석 결과를 정리하고 있어요. | `[4] 요약 생성`, `[4] 결과 조립` |
+
+- 단계 k의 노드가 시작되면: 1~(k-1)단계는 완료(체크), k단계는 진행 중.
+- `workflow_finished`가 오면 4단계까지 모두 완료 → 결과 화면으로.
+- 예시: `docs/mock/stream_events.txt`
+
+---
+
+## 3. 결과 JSON (`status: "ok"`)
+전체 예시는 `docs/mock/result_ok.json`, 검증은 `docs/result.schema.json`.
+
+| 필드 | 타입 | 화면 | 설명 |
+|---|---|---|---|
+| `schema_version` | `"1.0"` | | 형식 버전. 앱은 모르는 버전이면 "앱을 업데이트해 주세요" |
+| `status` | `"ok"` | | |
+| `analyzed_at` | `"YYYY-MM-DD"` | 요약 헤더, 근거 시트 "분석일" | 한국 날짜. 화면엔 `2026.11.27`로 표시 |
+| `app_name` | string \| null | 기록, 둘러보기 | null이면 앱이 "이름 모를 앱"으로 표시 |
+| `category` | `sns` `shopping` `game` `study` `etc` | 요약 헤더 "쇼핑 · 날짜", 비교 탭 | 표시명: SNS/쇼핑/게임/학습/기타. `etc`면 비교 탭에 "비교할 앱이 없어요" |
+| `source_type` | `image` `video` `url` `text` | | |
+| `overall` | `danger` `caution` `normal` | 요약 헤더 캐릭터·"종합 위험도" | 확인 불가는 종합 등급이 될 수 없음 |
+| `overall_rule_id` | string | | 디버깅용 |
+| `summary` | string[3] | "3줄 요약" | 3번째 줄은 선택 항목이 있으면 규칙 문구 |
+| `level_counts` | {danger, caution, normal, unknown} | "6개 항목 중 위험 2 · 주의 2 · 보통 1 · 확인 불가 1" | 보여주는 카드 기준. 0인 등급도 화면엔 표시 (디자인 기준) |
+| `shown_count` | int | 위 문구의 "6개" | = `cards.length` |
+| `cards[]` | 아래 표 | "항목별 신호등" 목록 + 근거 시트 | **이미 정렬됨** (위험→주의→보통→확인 불가). 앱은 순서를 바꾸지 않는다 |
+| `optional_items[]` | 아래 표 | "이건 꺼도 돼요" 탭 | |
+| `optional_count` | int | "선택 항목 4개는 꺼도…", "0/4개" | |
+| `withdraw_guide` | string \| null | (디자인에 자리 없음) 꺼도 돼요 탭 하단 제안 | null이면 "동의를 취소하는 방법은 약관에서 찾을 수 없어요" |
+| `metrics` | {collected_item_count, third_party_count} | 동종 앱 비교 탭 "이 앱" 막대 | 평균은 catalog(T14)에서 |
+| `extracted` | object | | 추출 원본 (`prompts/schema.json`). 화면에 직접 쓰지 않음 |
+| `disclaimer` | string | (디자인에 자리 없음) 결과 화면 하단 제안 | 법률 자문 아님 안내. 항상 표시 |
+
+### `cards[]` — 항목별 신호등 행 + 근거 시트 (Figma `49:3306`, `43:2869`)
+| 필드 | 화면 | 예시 |
+|---|---|---|
+| `field` | | `third_party` |
+| `field_label` | 행의 등급 옆 회색 글씨, 시트 제목 아래 | 제3자 제공 |
+| `level` | 점 색·등급 라벨, 시트 캐릭터 | `danger` |
+| `rule_id` | | `R-TP-01` |
+| `title` | 행의 굵은 글씨 | 연락처·위치 정보가 광고 업체 3곳에 제공돼요 |
+| `reason` | 시트 "왜 '위험'인가요?" 아래, `title` 뒤에 이어서 | 광고·마케팅 목적으로 정보를 다른 회사에 제공하면 '위험'으로 분류돼요. |
+| `note` | 시트 맨 아래 한 줄. null이면 숨김 | 이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요. |
+| `evidence[]` | 시트 "약관 원문" 상자 = `evidence[0].text`, 그 아래 조항 = `evidence[0].article` | 회사는 맞춤형 광고 및 … / 제5조 ② |
+
+- 근거 시트 "왜 'OO'인가요?" 본문 = `title` + `". "` + `reason` (디자인: "연락처·위치 정보가 광고 업체 3곳에 제공돼요. 광고·마케팅 목적으로 …")
+- 조항 표시는 "개인정보 처리방침 " + `article` (null이면 조항 줄 숨김)
+- `level: unknown`이면 `evidence`가 빈 배열. 시트를 열지 않거나, 원문 상자 없이 `reason`만 보여준다 (디자인 확인 필요)
+
+### `optional_items[]` — 이건 꺼도 돼요 행 (Figma `53:4493`)
+| 필드 | 화면 | 예시 |
+|---|---|---|
+| `id` | 토글 상태 키 (저장 안 함) | `c4` |
+| `label` | | 마케팅 정보 수신 동의 (원문 그대로) |
+| `level` | 점 색·등급 라벨, 옆에 항상 "선택" | `caution` |
+| `related_fields` | | `["ads_marketing"]` |
+| `title` | 굵은 제목 | 마케팅 정보 수신 |
+| `desc` | 설명 | 할인·이벤트 소식을 문자나 알림으로 받아요. |
+
+---
+
+## 4. 에러 JSON (`status: "error"`)
+```json
+{ "schema_version": "1.0", "status": "error", "error": { "code": "NOT_A_POLICY", "message": "…" } }
+```
+`message`는 그대로 화면에 보여줄 수 있는 문장이다.
+
+| code | 언제 | message 예 |
+|---|---|---|
+| `EMPTY_INPUT` | file·url·text가 모두 비어 있음 | 분석할 약관을 넣어 주세요. |
+| `NOT_A_POLICY` | 약관·동의 화면이 아님 | 약관이나 동의 화면을 찾지 못했어요. 가입 동의 화면이 보이게 다시 캡처해 주세요. |
+| `INSUFFICIENT_POLICY` | 보여줄 카드가 모두 확인 불가 | 약관 내용이 너무 짧아서 판단하기 어려워요. 처리방침 전체 링크를 넣어 주세요. |
+| `FETCH_FAILED` | URL을 열 수 없음 | 링크를 열 수 없어요. 처리방침 내용을 복사해서 텍스트로 넣어 주세요. |
+| `UNREADABLE` | 이미지·영상의 글자를 읽을 수 없음 | 글자가 잘 보이지 않아요. 화면을 확대해서 다시 캡처해 주세요. |
+| `TOO_LONG` | 입력이 처리 한도를 넘음 | 약관이 너무 길어요. 개인정보 처리방침 부분만 넣어 주세요. |
+| `INTERNAL` | 그 밖의 실패, Dify 실행 실패 | 잠시 문제가 생겼어요. 조금 뒤에 다시 시도해 주세요. |
+
+네트워크 끊김·타임아웃·HTTP 에러는 Dify까지 가지 못한 경우라 앱이 직접 `INTERNAL`과 같은 화면을 보여준다.
+
+---
+
+## 5. 앱이 기기에 저장하는 것 (기록 화면, G 묶음 참고)
+`app_name`, `category`, `overall`, `analyzed_at`(+ 분석한 시각), 그리고 기록을 눌러 결과를 다시 보려면 결과 JSON에서 `extracted`의 `evidence`를 뺀 나머지. **캡처 이미지·영상·URL·붙여넣은 원문은 저장하지 않는다.** (최종 범위는 디자인 확인 후 T24에서 확정)
+
+## 6. 바꿀 때
+- 필드를 추가·변경하면 `schema_version`을 올리고, `docs/result.schema.json`, `data/scripts/build_mocks.py`를 고쳐 목업을 다시 만든다.
+- 함께 고칠 곳은 `docs/bundles.md`의 "묶음 사이에 같이 고쳐야 하는 연결" 표.
