@@ -1,0 +1,93 @@
+# 동전 앱 (Flutter)
+
+Android가 우선이고, 같은 코드를 웹으로도 빌드해요 (T31).
+작업 전에 루트의 [CLAUDE.md](../CLAUDE.md)와 [docs/design-map.md](../docs/design-map.md)를 먼저 읽어 주세요.
+
+- 확인한 환경: Flutter 3.41.4 (stable), Dart 3.11.1
+- Android 패키지 이름: `com.topper.dongjeon`
+
+## 실행
+
+`app/` 폴더에서 실행해요.
+
+```bash
+flutter pub get
+flutter run --dart-define=USE_MOCK=true            # 연결된 기기·에뮬레이터
+flutter run -d chrome --dart-define=USE_MOCK=true  # 웹
+flutter analyze
+flutter test
+```
+
+- `USE_MOCK=true`: 실제 Dify 호출 없이 `assets/mock/`의 목업을 써요. 지금은 설정값과 JSON 읽기까지만 있고, 분석 흐름은 T18에서 연결해요.
+- API 키와 엔드포인트는 코드에 적지 않고 `--dart-define`으로만 넣어요.
+- 디버그 빌드의 홈에는 **공통 위젯 미리보기** 버튼이 있어요. 릴리스 빌드에는 `--dart-define=SHOW_PREVIEW=true`를 넣었을 때만 나와요.
+
+## 폴더 구조
+
+```
+lib/
+  main.dart, app.dart   앱 시작, 이름 있는 경로(AppRoutes), 스플래시 → 메인 전환
+  config.dart           --dart-define 설정
+  theme/                색, 간격·모서리, 글자 스타일, 신호등 등급(RiskLevel)
+  widgets/              공통 위젯
+  screens/              화면 (main_shell: GNB + 탭 3개, dev/: 개발용)
+  data/                 목업 읽기
+assets/
+  icons/ characters/ splash/   Figma에서 내보낸 이미지
+  fonts/                       글꼴과 라이선스
+  mock/                        docs/mock/ 복사본
+test/
+```
+
+`docs/mock/`이 바뀌면 `assets/mock/`에도 복사해요. 두 폴더가 다르면 `flutter test`가 실패해요.
+
+## 공통 위젯
+
+화면 이슈(T19~T25)는 아래 위젯을 가져다 조립해요.
+색·간격·글자는 `theme/`의 토큰을 쓰고, 등급의 색·라벨·캐릭터는 `RiskLevel`에서만 가져와요.
+
+| 위젯 | 파일 | Figma | 쓰는 곳 |
+|---|---|---|---|
+| `AppGnb` | app_gnb.dart | `14:1877` | 탭 이동 |
+| `DongjeonCharacter` | dongjeon_character.dart | `14:269` | 결과, 시트, 로딩 |
+| `AppFilterChip` | app_filter_chip.dart | `28:566` | 기록, 둘러보기 |
+| `AppFilterButton` | app_filter_button.dart | `43:1829` | 기록 (필터가 적용되면 `selected: true`) |
+| `AppSegmentedTabs` | app_segmented_tabs.dart | `53:4152` | 결과 탭 |
+| `AppToggle` | app_toggle.dart | `47:1405` | 이건 꺼도 돼요 |
+| `AppPrimaryButton` | app_primary_button.dart | `43:3133` | 시트, 폼 |
+| `showAppBottomSheet` | app_bottom_sheet.dart | `43:2871` | 근거 상세, 필터 |
+| `AppSearchField` | app_search_field.dart | `30:838` | 둘러보기 |
+| `AppListRow` | app_list_row.dart | `30:763`, `43:704` | 둘러보기, 기록(`showArrow: true`) |
+| `SignalRow` | signal_row.dart | `53:4257` | 결과 요약 |
+| `LevelDot`, `ArrowRightIcon` | level_dot.dart, app_icons.dart | - | 위 위젯 내부 |
+
+홈의 입력 탭(`37:356`)과 아코디언(`47:1527`), 끄기 항목 행(`53:4857`), 로딩 단계(`21:316`),
+플로팅 버튼은 아직 없어요. 각 화면 이슈에서 만들어요.
+
+## 디자인과 다른 점·남은 것
+
+- **탭 위치:** 이슈 제목은 "하단 탭"이지만 Figma의 GNB는 화면 위에 있어서 Figma를 따랐어요.
+- **터치 영역:** GNB 아이콘의 터치 영역을 48로 넓혔어요. 아이콘 위치와 간격은 디자인과 같아요.
+- **"확인 불가" 캐릭터:** 디자인에 없어서 회색 원으로 표시해요.
+- **앱 아이콘:** 런처 아이콘과 웹 파비콘은 Flutter 기본값이에요.
+
+## 글꼴
+
+`assets/fonts/`에 있고 pubspec.yaml에 등록했어요. 코드에서는 `AppText.of`(본문)와 `AppText.title`(등급 이름)을 써요.
+
+| 글꼴 | 버전·굵기 | 라이선스 |
+|---|---|---|
+| Pretendard | 1.3.9, 400·500·600·700 (OTF) | SIL OFL 1.1 (`LICENSE-Pretendard.txt`) |
+| Jalnan Gothic (여기어때 잘난체 고딕) | 한 가지 (OTF) | 무료, 수정·재배포 가능 (`LICENSE-JalnanGothic.txt`) |
+
+## 이미지 에셋을 다시 만들 때
+
+`flutter_svg`는 SVG의 흐림·그림자 필터를 그리지 못해서 `characters/*.png`와 `splash/face.png`는 PNG(3배)로 넣었어요.
+Figma의 PNG 내보내기에는 캔버스 배경색이 함께 찍혀서 이렇게 만들었어요.
+
+1. Figma에서 해당 노드를 SVG로 내보내요 (`14:2`, `14:19`, `14:43`, `49:3287`).
+2. 노드 바깥의 배경 도형(캔버스·섹션·프레임 배경)만 지워요.
+3. Chrome의 canvas에 3배 크기로 그려 투명 PNG로 저장해요.
+
+주의 캐릭터(`14:43`)는 눈에 걸린 그림자 필터(`Group 21`) 하나를 Chrome이 흰 얼룩으로 그려서 그 필터만 뺐어요.
+뺀 결과는 Figma 화면과 눈으로 비교해 확인했어요.

@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0",
+  "status": "ok",
+  "analyzed_at": "2026-11-27",
+  "app_name": "△△스터디",
+  "category": "study",
+  "source_type": "text",
+  "overall": "caution",
+  "overall_rule_id": "R-OV-04",
+  "summary": [
+    "이름·이메일·학년만 받아요",
+    "탈퇴하면 정보를 바로 지워요",
+    "다른 회사에 주는지는 약관에 적혀 있지 않아요"
+  ],
+  "level_counts": {
+    "danger": 0,
+    "caution": 0,
+    "normal": 2,
+    "unknown": 4
+  },
+  "shown_count": 6,
+  "cards": [
+    {
+      "field": "purposes",
+      "field_label": "수집 목적",
+      "level": "normal",
+      "rule_id": "R-PU-90",
+      "title": "학습 기록 관리에만 정보를 써요",
+      "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
+      "note": null,
+      "evidence": [
+        {
+          "text": "수집한 정보는 학습 기록 관리에만 사용합니다.",
+          "article": null
+        }
+      ]
+    },
+    {
+      "field": "retention",
+      "field_label": "보유 기간",
+      "level": "normal",
+      "rule_id": "R-RE-90",
+      "title": "탈퇴하면 정보를 바로 지워요",
+      "reason": "탈퇴하면 정보를 바로 파기한다고 적혀 있으면 '보통'으로 분류돼요.",
+      "note": null,
+      "evidence": [
+        {
+          "text": "회원 탈퇴 시 개인정보를 즉시 파기합니다.",
+          "article": null
+        }
+      ]
+    },
+    {
+      "field": "third_party",
+      "field_label": "제3자 제공",
+      "level": "unknown",
+      "rule_id": "R-XX-00",
+      "title": "다른 회사에 주는지 약관에서 찾을 수 없어요",
+      "reason": "약관에서 이 내용을 찾을 수 없어서 판단하지 않았어요. 가입 화면에서 직접 확인해 보세요.",
+      "note": null,
+      "evidence": []
+    },
+    {
+      "field": "outsourcing",
+      "field_label": "처리 위탁",
+      "level": "unknown",
+      "rule_id": "R-XX-00",
+      "title": "외부 업체에 맡기는지 약관에서 찾을 수 없어요",
+      "reason": "약관에서 이 내용을 찾을 수 없어서 판단하지 않았어요. 가입 화면에서 직접 확인해 보세요.",
+      "note": null,
+      "evidence": []
+    },
+    {
+      "field": "overseas_transfer",
+      "field_label": "국외 이전",
+      "level": "unknown",
+      "rule_id": "R-XX-00",
+      "title": "해외로 옮기는지 약관에서 찾을 수 없어요",
+      "reason": "약관에서 이 내용을 찾을 수 없어서 판단하지 않았어요. 가입 화면에서 직접 확인해 보세요.",
+      "note": null,
+      "evidence": []
+    },
+    {
+      "field": "children_under_14",
+      "field_label": "만 14세 미만 아동",
+      "level": "unknown",
+      "rule_id": "R-XX-00",
+      "title": "만 14세 미만 가입 방법은 약관에서 찾을 수 없어요",
+      "reason": "약관에서 이 내용을 찾을 수 없어서 판단하지 않았어요. 가입 화면에서 직접 확인해 보세요.",
+      "note": null,
+      "evidence": []
+    }
+  ],
+  "optional_items": [],
+  "optional_count": 0,
+  "withdraw_guide": null,
+  "metrics": {
+    "collected_item_count": 3,
+    "third_party_count": 0
+  },
+  "extracted": {
+    "schema_version": "1.0",
+    "app_name": "△△스터디",
+    "category": "study",
+    "source_type": "text",
+    "fields": {
+      "collected_items": {
+        "found": true,
+        "evidence": [
+          {
+            "text": "회사는 이름, 이메일, 학년을 수집합니다.",
+            "article": null
+          }
+        ],
+        "items": [
+          {
+            "name": "이름",
+            "data_type": "identity",
+            "required": true
+          },
+          {
+            "name": "이메일",
+            "data_type": "contact",
+            "required": true
+          },
+          {
+            "name": "학년",
+            "data_type": "identity",
+            "required": true
+          }
+        ]
+      },
+      "purposes": {
+        "found": true,
+        "evidence": [
+          {
+            "text": "수집한 정보는 학습 기록 관리에만 사용합니다.",
+            "article": null
+          }
+        ],
+        "items": [
+          {
+            "purpose": "학습 기록 관리",
+            "purpose_type": "service",
+            "required": true
+          }
+        ]
+      },
+      "retention": {
+        "found": true,
+        "evidence": [
+          {
+            "text": "회원 탈퇴 시 개인정보를 즉시 파기합니다.",
+            "article": null
+          }
+        ],
+        "items": [
+          {
+            "data": "개인정보",
+            "period_text": "탈퇴 시 즉시 파기",
+            "period_months": 0,
+            "after_withdrawal": false,
+            "legal_basis": null
+          }
+        ]
+      },
+      "third_party": {
+        "found": false,
+        "evidence": [],
+        "provides": null,
+        "has_legal_exception": false,
+        "recipients": []
+      },
+      "outsourcing": {
+        "found": false,
+        "evidence": [],
+        "contractors": []
+      },
+      "overseas_transfer": {
+        "found": false,
+        "evidence": [],
+        "transfers": []
+      },
+      "ads_marketing": {
+        "found": false,
+        "evidence": [],
+        "personalized_ads": {
+          "provided": null,
+          "required": null
+        },
+        "marketing_messages": {
+          "provided": null,
+          "required": null
+        }
+      },
+      "location": {
+        "found": false,
+        "evidence": [],
+        "collected": null,
+        "purpose": null,
+        "required": null
+      },
+      "children_under_14": {
+        "found": false,
+        "evidence": [],
+        "accepts_children": null,
+        "guardian_consent": null,
+        "method": null
+      },
+      "withdrawal": {
+        "found": false,
+        "evidence": [],
+        "methods": []
+      }
+    },
+    "consent_items": [
+      {
+        "id": "c1",
+        "label": "개인정보 수집·이용 동의",
+        "required": true,
+        "checked_by_default": null,
+        "related_fields": [
+          "collected_items",
+          "purposes",
+          "retention"
+        ]
+      }
+    ]
+  },
+  "disclaimer": "이 결과는 법률 자문이 아니에요. 약관은 바뀔 수 있으니 분석 날짜를 함께 확인해 주세요."
+}
