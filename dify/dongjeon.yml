@@ -257,19 +257,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        sourceType: if-else
-        targetType: end
-      id: 1795874991225-true-1795875173447-target
-      selected: false
-      source: '1795874991225'
-      sourceHandle: 'true'
-      target: '1795875173447'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: false
-        isInLoop: false
         sourceType: code
         targetType: end
       id: 1795875072463-source-1795875785601-target
@@ -300,6 +287,7 @@ workflow:
         sourceType: iteration-start
         targetType: llm
       id: 1795878641435start-source-17958786626820-target
+      selected: false
       source: 1795878641435start
       sourceHandle: source
       target: '17958786626820'
@@ -312,6 +300,7 @@ workflow:
         sourceType: if-else
         targetType: iteration
       id: 1795867514620-true-1795878641435-target
+      selected: false
       source: '1795867514620'
       sourceHandle: 'true'
       target: '1795878641435'
@@ -324,6 +313,7 @@ workflow:
         sourceType: iteration
         targetType: code
       id: 1795878641435-source-1795873630554-target
+      selected: false
       source: '1795878641435'
       sourceHandle: source
       target: '1795873630554'
@@ -337,12 +327,156 @@ workflow:
         sourceType: llm
         targetType: loop-end
       id: 17958786626820-source-1795878916282-target
+      selected: false
       source: '17958786626820'
       sourceHandle: source
       target: '1795878916282'
       targetHandle: target
       type: custom
       zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1795874991225-true-1795883693305-target
+      selected: false
+      source: '1795874991225'
+      sourceHandle: 'true'
+      target: '1795883693305'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1795883693305-source-1795884067358-target
+      selected: false
+      source: '1795883693305'
+      sourceHandle: source
+      target: '1795884067358'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1795884067358-source-1795884488375-target
+      selected: false
+      source: '1795884067358'
+      sourceHandle: source
+      target: '1795884488375'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: variable-aggregator
+      id: 1795884488375-true-1795884526889-target
+      selected: false
+      source: '1795884488375'
+      sourceHandle: 'true'
+      target: '1795884526889'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1795884488375-false-17958848747770-target
+      selected: false
+      source: '1795884488375'
+      sourceHandle: 'false'
+      target: '17958848747770'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 17958848747770-source-17958849923890-target
+      selected: false
+      source: '17958848747770'
+      sourceHandle: source
+      target: '17958849923890'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 17958849923890-source-17958850780840-target
+      selected: false
+      source: '17958849923890'
+      sourceHandle: source
+      target: '17958850780840'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: variable-aggregator
+      id: 17958850780840-true-1795884526889-target
+      selected: false
+      source: '17958850780840'
+      sourceHandle: 'true'
+      target: '1795884526889'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: variable-aggregator
+      id: 17958850780840-false-1795885136779-target
+      selected: false
+      source: '17958850780840'
+      sourceHandle: 'false'
+      target: '1795885136779'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: end
+      id: 1795885136779-source-1795885265201-target
+      selected: false
+      source: '1795885136779'
+      sourceHandle: source
+      target: '1795885265201'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: end
+      id: 1795884526889-source-1795885334181-target
+      selected: false
+      source: '1795884526889'
+      sourceHandle: source
+      target: '1795885334181'
+      targetHandle: target
+      type: custom
+      zIndex: 0
     nodes:
     - data:
         selected: false
@@ -467,10 +601,10 @@ workflow:
       height: 268
       id: '1795867514620'
       position:
-        x: -128.9043448509483
+        x: -130.08278555953746
         y: 309.79109905561404
       positionAbsolute:
-        x: -128.9043448509483
+        x: -130.08278555953746
         y: 309.79109905561404
       selected: false
       sourcePosition: right
@@ -499,61 +633,66 @@ workflow:
           }\")\n    if i != -1 and j > i:\n        try:\n            return json.loads(s[i:j\
           \ + 1])\n        except ValueError:\n            return None\n    return\
           \ None\n\n\ndef _tri(v):\n    return v if isinstance(v, bool) else None\n\
-          \n\ndef _key(line):\n    return \" \".join(line.split())\n\n\ndef _join(a,\
-          \ b, allow_partial):\n    \"\"\"앞 장의 줄 a와 다음 장의 줄 b가 같은 줄(문단)이면 합친 줄을, 아니면\
-          \ None을 돌려준다.\n    allow_partial=False면 글자 그대로 같을 때만 같은 줄로 본다.\"\"\"\n \
-          \   ka, kb = _key(a), _key(b)\n    if ka == kb:\n        return a\n    if\
-          \ not allow_partial:\n        return None\n    # 잘린 줄: 한쪽이 다른 쪽에 통째로 들어\
-          \ 있으면 온전한(긴) 쪽\n    short, long_ = (ka, kb) if len(ka) <= len(kb) else (kb,\
-          \ ka)\n    if len(short) >= MIN_PARTIAL_LEN and short in long_:\n      \
-          \  return a if long_ == ka else b\n    # 문단 중간에서 장이 나뉨: a의 끝부분 = b의 앞부분\
-          \ → 겹친 글자를 한 번만 남기고 잇는다\n    for s in range(min(len(ka), len(kb)), MIN_JOIN_CHARS\
-          \ - 1, -1):\n        if ka.endswith(kb[:s]):\n            return ka + kb[s:]\n\
-          \    return None\n\n\ndef _strip_repeated_edges(pages):\n    \"\"\"모든 장(2장\
-          \ 이상)의 첫 줄이 같으면 2번째 장부터, 마지막 줄이 같으면 마지막 장 전까지 지운다.\"\"\"\n    if len(pages)\
-          \ < 2 or any(not p for p in pages):\n        return pages\n    pages = [list(p)\
-          \ for p in pages]\n    if len({_key(p[0]) for p in pages}) == 1:\n     \
-          \   for p in pages[1:]:\n            p.pop(0)\n    if all(pages) and len({_key(p[-1])\
-          \ for p in pages}) == 1:\n        for p in pages[:-1]:\n            p.pop()\n\
-          \    return pages\n\n\ndef merge_pages(pages):\n    \"\"\"pages: 장별 줄 목록의\
-          \ 목록 → 이어 붙인 줄 목록\"\"\"\n    pages = _strip_repeated_edges([p for p in pages\
-          \ if p])\n    merged = []\n    for page in pages:\n        if not merged:\n\
-          \            merged = list(page)\n            continue\n        overlap,\
-          \ joined = 0, None\n        for k in range(min(len(merged), len(page), MAX_OVERLAP_LINES),\
-          \ 0, -1):\n            tail, head = merged[-k:], page[:k]\n            #\
-          \ 경계의 두 줄(겹침 첫 줄 = 다음 장 맨 위, 겹침 끝 줄 = 앞 장 맨 아래)만 잘린 줄을 허용한다\n          \
-          \  res = [_join(tail[i], head[i], allow_partial=(i == 0 or i == k - 1))\
-          \ for i in range(k)]\n            if all(x is not None for x in res):\n\
-          \                overlap, joined = k, res\n                break\n     \
-          \   if overlap:\n            merged[len(merged) - overlap:] = joined\n \
-          \       merged.extend(page[overlap:])\n    return merged\n\n\ndef _lines(text):\n\
-          \    return [line.rstrip() for line in (text or \"\").replace(\"\\r\\n\"\
-          , \"\\n\").split(\"\\n\") if line.strip()]\n\n\ndef main(pages: list) ->\
-          \ dict:\n    out = {\"source_text\": \"\", \"consent_ui\": \"\", \"error_code\"\
-          : \"\", \"source_type\": \"image\"}\n    parsed = []\n    for raw in pages\
-          \ or []:\n        d = _parse_json(raw)\n        if not isinstance(d, dict):\n\
-          \            # 한 장이라도 결과가 깨지면(출력이 중간에 끊긴 경우 등) 원문이 빠질 수 있으니 실패로 본다\n   \
-          \         out[\"error_code\"] = \"INTERNAL\"\n            return out\n \
-          \       parsed.append(d)\n    if not parsed:\n        out[\"error_code\"\
-          ] = \"UNREADABLE\"\n        return out\n\n    readable = [d for d in parsed\
-          \ if d.get(\"readable\") is not False and (d.get(\"text\") or \"\").strip()]\n\
-          \    if not readable:\n        out[\"error_code\"] = \"UNREADABLE\"\n  \
-          \      return out\n    # 여러 장 중 하나라도 약관·동의 화면이면 약관으로 본다\n    if not any(d.get(\"\
-          is_policy\") is not False for d in readable):\n        out[\"error_code\"\
-          ] = \"NOT_A_POLICY\"\n        return out\n\n    items, seen = [], set()\n\
-          \    for d in readable:\n        ui = d.get(\"consent_ui\") or []\n    \
-          \    if isinstance(ui, str):\n            # LLM이 배열을 JSON 글자로 한 번 더 감싸 보낸\
-          \ 경우\n            ui = _parse_json('{\"ui\": ' + ui + \"}\") or {}\n   \
-          \         ui = ui.get(\"ui\") or []\n        if not isinstance(ui, list):\n\
-          \            continue\n        for it in ui:\n            if not isinstance(it,\
-          \ dict) or not str(it.get(\"label\") or \"\").strip():\n               \
-          \ continue\n            label = str(it[\"label\"]).strip()\n           \
-          \ required = _tri(it.get(\"required\"))\n            # 여러 장에 같은 체크박스가 겹쳐\
-          \ 찍힌 경우 처음 것만 남긴다.\n            # 이름이 같아도 필수·선택이 다르면 다른 체크박스다 (예: 필수/선택\
-          \ \"개인정보 수집 및 이용 동의\")\n            if (_key(label), required) in seen:\n\
-          \                continue\n            seen.add((_key(label), required))\n\
-          \            items.append({\n                \"label\": label,\n       \
-          \         \"required\": required,\n                \"checked_by_default\"\
+          \n\ndef _key(line):\n    \"\"\"비교용 열쇠: 공백을 모두 뺀다. 같은 줄도 장마다 띄어쓰기가 다르게 옮겨\
+          \ 적히기 때문\n    (2026-11-29 CapCut: \"자격 증명\" / \"자격증명\")\"\"\"\n    return\
+          \ \"\".join(line.split())\n\n\ndef _join(a, b, allow_partial):\n    \"\"\
+          \"앞 장의 줄 a와 다음 장의 줄 b가 같은 줄(문단)이면 합친 줄을, 아니면 None을 돌려준다.\n    비교는 공백을 무시한다.\
+          \ allow_partial=False면 (공백 말고) 글자가 모두 같을 때만 같은 줄로 본다.\"\"\"\n    ka, kb\
+          \ = _key(a), _key(b)\n    if ka == kb:\n        return a\n    if not allow_partial:\n\
+          \        return None\n    # 잘린 줄: 한쪽이 다른 쪽에 통째로 들어 있으면 온전한(긴) 쪽\n    short,\
+          \ long_ = (ka, kb) if len(ka) <= len(kb) else (kb, ka)\n    if len(short)\
+          \ >= MIN_PARTIAL_LEN and short in long_:\n        return a if long_ == ka\
+          \ else b\n    # 문단 중간에서 장이 나뉨: a의 끝부분 = b의 앞부분 → 겹친 글자를 한 번만 남기고 잇는다\n \
+          \   for s in range(min(len(ka), len(kb)), MIN_JOIN_CHARS - 1, -1):\n   \
+          \     if ka.endswith(kb[:s]):\n            # b에서 공백이 아닌 글자 s개가 끝나는 위치를 찾아,\
+          \ 그 뒤(원래 띄어쓰기 그대로)를 a에 붙인다\n            seen = 0\n            for cut, ch\
+          \ in enumerate(b):\n                if not ch.isspace():\n             \
+          \       seen += 1\n                    if seen == s:\n                 \
+          \       return a.rstrip() + b[cut + 1:]\n    return None\n\n\ndef _strip_repeated_edges(pages):\n\
+          \    \"\"\"모든 장(2장 이상)의 첫 줄이 같으면 2번째 장부터, 마지막 줄이 같으면 마지막 장 전까지 지운다.\"\"\"\
+          \n    if len(pages) < 2 or any(not p for p in pages):\n        return pages\n\
+          \    pages = [list(p) for p in pages]\n    if len({_key(p[0]) for p in pages})\
+          \ == 1:\n        for p in pages[1:]:\n            p.pop(0)\n    if all(pages)\
+          \ and len({_key(p[-1]) for p in pages}) == 1:\n        for p in pages[:-1]:\n\
+          \            p.pop()\n    return pages\n\n\ndef merge_pages(pages):\n  \
+          \  \"\"\"pages: 장별 줄 목록의 목록 → 이어 붙인 줄 목록\"\"\"\n    pages = _strip_repeated_edges([p\
+          \ for p in pages if p])\n    merged = []\n    for page in pages:\n     \
+          \   if not merged:\n            merged = list(page)\n            continue\n\
+          \        overlap, joined = 0, None\n        for k in range(min(len(merged),\
+          \ len(page), MAX_OVERLAP_LINES), 0, -1):\n            tail, head = merged[-k:],\
+          \ page[:k]\n            # 경계의 두 줄(겹침 첫 줄 = 다음 장 맨 위, 겹침 끝 줄 = 앞 장 맨 아래)만\
+          \ 잘린 줄을 허용한다\n            res = [_join(tail[i], head[i], allow_partial=(i\
+          \ == 0 or i == k - 1)) for i in range(k)]\n            if all(x is not None\
+          \ for x in res):\n                overlap, joined = k, res\n           \
+          \     break\n        if overlap:\n            merged[len(merged) - overlap:]\
+          \ = joined\n        merged.extend(page[overlap:])\n    return merged\n\n\
+          \ndef _lines(text):\n    return [line.rstrip() for line in (text or \"\"\
+          ).replace(\"\\r\\n\", \"\\n\").split(\"\\n\") if line.strip()]\n\n\ndef\
+          \ main(pages: list) -> dict:\n    out = {\"source_text\": \"\", \"consent_ui\"\
+          : \"\", \"error_code\": \"\", \"source_type\": \"image\"}\n    parsed =\
+          \ []\n    for raw in pages or []:\n        d = _parse_json(raw)\n      \
+          \  if not isinstance(d, dict):\n            # 한 장이라도 결과가 깨지면(출력이 중간에 끊긴\
+          \ 경우 등) 원문이 빠질 수 있으니 실패로 본다\n            out[\"error_code\"] = \"INTERNAL\"\
+          \n            return out\n        parsed.append(d)\n    if not parsed:\n\
+          \        out[\"error_code\"] = \"UNREADABLE\"\n        return out\n\n  \
+          \  readable = [d for d in parsed if d.get(\"readable\") is not False and\
+          \ (d.get(\"text\") or \"\").strip()]\n    if not readable:\n        out[\"\
+          error_code\"] = \"UNREADABLE\"\n        return out\n    # 여러 장 중 하나라도 약관·동의\
+          \ 화면이면 약관으로 본다\n    if not any(d.get(\"is_policy\") is not False for d in\
+          \ readable):\n        out[\"error_code\"] = \"NOT_A_POLICY\"\n        return\
+          \ out\n\n    items, seen = [], set()\n    for d in readable:\n        ui\
+          \ = d.get(\"consent_ui\") or []\n        if isinstance(ui, str):\n     \
+          \       # LLM이 배열을 JSON 글자로 한 번 더 감싸 보낸 경우\n            ui = _parse_json('{\"\
+          ui\": ' + ui + \"}\") or {}\n            ui = ui.get(\"ui\") or []\n   \
+          \     if not isinstance(ui, list):\n            continue\n        for it\
+          \ in ui:\n            if not isinstance(it, dict) or not str(it.get(\"label\"\
+          ) or \"\").strip():\n                continue\n            label = str(it[\"\
+          label\"]).strip()\n            required = _tri(it.get(\"required\"))\n \
+          \           # 여러 장에 같은 체크박스가 겹쳐 찍힌 경우 처음 것만 남긴다.\n            # 이름이 같아도\
+          \ 필수·선택이 다르면 다른 체크박스다 (예: 필수/선택 \"개인정보 수집 및 이용 동의\")\n            if (_key(label),\
+          \ required) in seen:\n                continue\n            seen.add((_key(label),\
+          \ required))\n            items.append({\n                \"label\": label,\n\
+          \                \"required\": required,\n                \"checked_by_default\"\
           : _tri(it.get(\"checked_by_default\")),\n            })\n\n    out[\"source_text\"\
           ] = \"\\n\".join(merge_pages([_lines(d.get(\"text\")) for d in readable]))\n\
           \    out[\"consent_ui\"] = json.dumps(items, ensure_ascii=False) if items\
@@ -585,11 +724,11 @@ workflow:
       height: 80
       id: '1795873630554'
       position:
-        x: 981.3622620027382
-        y: 194.8911701161957
+        x: 891.1744754358461
+        y: 74.23216403754694
       positionAbsolute:
-        x: 981.3622620027382
-        y: 194.8911701161957
+        x: 891.1744754358461
+        y: 74.23216403754694
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -625,11 +764,11 @@ workflow:
       height: 80
       id: '1795873755910'
       position:
-        x: 532.6596741604458
-        y: 355.0206312295626
+        x: 138.09292376762227
+        y: 330.2733763491903
       positionAbsolute:
-        x: 532.6596741604458
-        y: 355.0206312295626
+        x: 138.09292376762227
+        y: 330.2733763491903
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -655,8 +794,10 @@ workflow:
           value: '{}'
         desc: 원문 확보 - URL
         error_strategy: default-value
-        headers: User-Agent:Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML,
+        headers: 'User-Agent:Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML,
           like Gecko) Chrome/120 Mobile Safari/537.36
+
+          Accept-Language:ko-KR,ko;q=0.9'
         method: get
         params: ''
         retry_config:
@@ -678,11 +819,11 @@ workflow:
       height: 187
       id: '1795873804568'
       position:
-        x: 532.6596741604458
-        y: 446.0206312295626
+        x: 138.09292376762227
+        y: 428.34402060072523
       positionAbsolute:
-        x: 532.6596741604458
-        y: 446.0206312295626
+        x: 138.09292376762227
+        y: 428.34402060072523
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -757,11 +898,11 @@ workflow:
       height: 112
       id: '1795874047176'
       position:
-        x: 849.5500760980428
-        y: 455.4963415534879
+        x: 407.9409142877437
+        y: 428.34402060072523
       positionAbsolute:
-        x: 849.5500760980428
-        y: 455.4963415534879
+        x: 407.9409142877437
+        y: 428.34402060072523
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -801,11 +942,11 @@ workflow:
       height: 52
       id: '1795874180539'
       position:
-        x: 532.6596741604458
-        y: 672.0206312295626
+        x: 138.09292376762227
+        y: 632.7330157561172
       positionAbsolute:
-        x: 532.6596741604458
-        y: 672.0206312295626
+        x: 138.09292376762227
+        y: 632.7330157561172
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -839,11 +980,11 @@ workflow:
       height: 52
       id: '1795874272104'
       position:
-        x: 532.6596741604458
-        y: 763.0206312295626
+        x: 138.09292376762227
+        y: 698.206392257159
       positionAbsolute:
-        x: 532.6596741604458
-        y: 763.0206312295626
+        x: 138.09292376762227
+        y: 698.206392257159
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -860,13 +1001,13 @@ workflow:
             variables:
             - - '1795874047176'
               - source_text
+            - - '1795873630554'
+              - source_text
             - - '1795874272104'
               - source_text
             - - '1795874180539'
               - source_text
             - - '1795873755910'
-              - source_text
-            - - '1795873630554'
               - source_text
           - groupId: ef7af7b6-de14-44e5-911e-60340fe4f537
             group_name: consent_ui
@@ -874,18 +1015,20 @@ workflow:
             variables:
             - - '1795874047176'
               - consent_ui
+            - - '1795873630554'
+              - consent_ui
             - - '1795874272104'
               - consent_ui
             - - '1795874180539'
               - consent_ui
             - - '1795873755910'
               - consent_ui
-            - - '1795873630554'
-              - consent_ui
           - groupId: a8b13013-f6da-43f6-9fb2-3c8aa1ca9ae8
             group_name: error_code
             output_type: string
             variables:
+            - - '1795873630554'
+              - error_code
             - - '1795874047176'
               - error_code
             - - '1795874272104'
@@ -893,8 +1036,6 @@ workflow:
             - - '1795873755910'
               - error_code
             - - '1795874180539'
-              - error_code
-            - - '1795873630554'
               - error_code
           - groupId: bcc911eb-0b3b-469e-99d4-452b690c11cd
             group_name: source_type
@@ -902,13 +1043,13 @@ workflow:
             variables:
             - - '1795874047176'
               - source_type
+            - - '1795873630554'
+              - source_type
             - - '1795874272104'
               - source_type
             - - '1795874180539'
               - source_type
             - - '1795873755910'
-              - source_type
-            - - '1795873630554'
               - source_type
         output_type: string
         selected: false
@@ -958,11 +1099,11 @@ workflow:
       height: 700
       id: '1795874453115'
       position:
-        x: 1234.4519038872797
-        y: 446.0206312295626
+        x: 891.1744754358461
+        y: 232.34402060072523
       positionAbsolute:
-        x: 1234.4519038872797
-        y: 446.0206312295626
+        x: 891.1744754358461
+        y: 232.34402060072523
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -978,14 +1119,18 @@ workflow:
           \ 조정한다.\nMAX_CHARS = 60000\n\n# 이 단어들 중 서로 다른 것이 MIN_KEYWORDS개 이상 있어야 약관·처리방침으로\
           \ 본다 (URL·텍스트 입력만)\nPOLICY_KEYWORDS = [\n    \"개인정보\", \"수집\", \"이용\", \"\
           동의\", \"약관\", \"처리방침\", \"제3자\", \"보유\", \"파기\",\n    \"위탁\", \"철회\", \"\
-          목적\", \"회원\", \"탈퇴\",\n]\nMIN_KEYWORDS = 4\n\n_ZERO_WIDTH = dict.fromkeys(map(ord,\
+          목적\", \"회원\", \"탈퇴\",\n]\n# 영어 처리방침용 (한국어 요청 정보 없이 받으면 해외 앱은 영어판을 주는 경우가\
+          \ 있음, 2026-11-29 CapCut)\nPOLICY_KEYWORDS_EN = [\n    \"privacy\", \"personal\
+          \ information\", \"personal data\", \"collect\", \"share\", \"third part\"\
+          ,\n    \"retain\", \"retention\", \"consent\", \"opt out\", \"cookie\",\
+          \ \"delete\",\n]\nMIN_KEYWORDS = 4\n\n_ZERO_WIDTH = dict.fromkeys(map(ord,\
           \ \"​‌‍\uFEFF\"), None)\n\n\ndef normalize(text: str) -> str:\n    t = (text\
           \ or \"\").replace(\"\\r\\n\", \"\\n\").replace(\"\\r\", \"\\n\")\n    t\
           \ = t.replace(\" \", \" \").replace(\"　\", \" \").translate(_ZERO_WIDTH)\n\
           \    t = \"\\n\".join(line.rstrip() for line in t.split(\"\\n\"))\n    t\
           \ = re.sub(r\"\\n{3,}\", \"\\n\\n\", t)\n    return t.strip()\n\n\ndef main(source_text:\
-          \ dict, consent_ui: dict, error_code: dict, source_type: dict) -> dict:\n\
-          \    out = {\"source_text\": \"\", \"consent_ui\": consent_ui or \"\", \"\
+          \ str, consent_ui: str, error_code: str, source_type: str) -> dict:\n  \
+          \  out = {\"source_text\": \"\", \"consent_ui\": consent_ui or \"\", \"\
           source_type\": source_type or \"text\",\n           \"error_code\": error_code\
           \ or \"\"}\n    if out[\"error_code\"]:\n        return out\n\n    text\
           \ = normalize(source_text)\n    if not text:\n        out[\"error_code\"\
@@ -993,10 +1138,11 @@ workflow:
           \     return out\n    if len(text) > MAX_CHARS:\n        out[\"error_code\"\
           ] = \"TOO_LONG\"\n        return out\n    # 이미지는 LLM이 이미 약관 화면인지 판단했다 (동의\
           \ 화면은 글이 짧아 키워드 기준이 맞지 않음)\n    if source_type in (\"url\", \"text\"):\n\
-          \        hits = sum(1 for k in POLICY_KEYWORDS if k in text)\n        if\
-          \ hits < MIN_KEYWORDS:\n            out[\"error_code\"] = \"NOT_A_POLICY\"\
-          \n            return out\n\n    out[\"source_text\"] = text\n    return\
-          \ out\n"
+          \        lower = text.lower()\n        hits = max(sum(1 for k in POLICY_KEYWORDS\
+          \ if k in text),\n                   sum(1 for k in POLICY_KEYWORDS_EN if\
+          \ k in lower))\n        if hits < MIN_KEYWORDS:\n            out[\"error_code\"\
+          ] = \"NOT_A_POLICY\"\n            return out\n\n    out[\"source_text\"\
+          ] = text\n    return out\n"
         code_language: python3
         outputs:
           consent_ui:
@@ -1023,7 +1169,7 @@ workflow:
           variable: source_text
         - value_selector:
           - '1795874453115'
-          - consent_ui
+          - error_code
           - output
           value_type: object
           variable: consent_ui
@@ -1042,11 +1188,11 @@ workflow:
       height: 52
       id: '1795874699801'
       position:
-        x: 1536.4519038872797
-        y: 446.0206312295626
+        x: 1160.1511392461096
+        y: 428.34402060072523
       positionAbsolute:
-        x: 1536.4519038872797
-        y: 446.0206312295626
+        x: 1160.1511392461096
+        y: 428.34402060072523
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1071,11 +1217,11 @@ workflow:
       height: 140
       id: '1795874991225'
       position:
-        x: 1838.4519038872797
-        y: 446.0206312295626
+        x: 1440.3816735230662
+        y: 428.34402060072523
       positionAbsolute:
-        x: 1838.4519038872797
-        y: 446.0206312295626
+        x: 1440.3816735230662
+        y: 428.34402060072523
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1118,45 +1264,11 @@ workflow:
       height: 52
       id: '1795875072463'
       position:
-        x: 2129.167089437872
-        y: 632.7330157561172
+        x: -434.91007518525083
+        y: 1271.4309956365614
       positionAbsolute:
-        x: 2129.167089437872
-        y: 632.7330157561172
-      selected: false
-      sourcePosition: right
-      targetPosition: left
-      type: custom
-      width: 242
-      zIndex: 0
-    - data:
-        outputs:
-        - value_selector:
-          - '1795874699801'
-          - source_text
-          value_type: string
-          variable: source_text
-        - value_selector:
-          - '1795874699801'
-          - consent_ui
-          value_type: string
-          variable: consent_ui
-        - value_selector:
-          - '1795874699801'
-          - source_type
-          value_type: string
-          variable: source_type
-        selected: false
-        title: 끝(임시)
-        type: end
-      height: 142
-      id: '1795875173447'
-      position:
-        x: 2129.167089437872
-        y: 466.93217940702834
-      positionAbsolute:
-        x: 2129.167089437872
-        y: 466.93217940702834
+        x: -434.91007518525083
+        y: 1271.4309956365614
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1176,11 +1288,11 @@ workflow:
       height: 89
       id: '1795875785601'
       position:
-        x: 2431.167089437872
-        y: 632.7330157561172
+        x: -168.60970343113573
+        y: 1271.4309956365614
       positionAbsolute:
-        x: 2431.167089437872
-        y: 632.7330157561172
+        x: -168.60970343113573
+        y: 1271.4309956365614
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1209,11 +1321,11 @@ workflow:
       height: 222
       id: '1795878641435'
       position:
-        x: 169.91082289952953
-        y: 100.1578596265084
+        x: 138.09292376762227
+        y: 74.23216403754694
       positionAbsolute:
-        x: 169.91082289952953
-        y: 100.1578596265084
+        x: 138.09292376762227
+        y: 74.23216403754694
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1234,8 +1346,8 @@ workflow:
         x: 24
         y: 68
       positionAbsolute:
-        x: 193.91082289952953
-        y: 168.1578596265084
+        x: 162.09292376762227
+        y: 142.23216403754694
       selectable: false
       selected: false
       sourcePosition: right
@@ -1289,78 +1401,20 @@ workflow:
 
                - 화면 위·아래에 고정된 제목 줄이나 버튼("동의하고 가입하기" 등)도 보이는 대로 적는다.
 
-            3. 동의 항목을 하나씩 찾아 consent_ui에 넣는다.
+            3. 동의 체크박스를 하나씩 찾는다.
 
-               - 동의 항목이란 사용자가 하나씩 켜고 끌 수 있는 동의 줄이다. 체크 표시는 네모, 동그라미, ✓ 아이콘, 토글 스위치
-            등 모양이 다양하다.
+               - label: 체크박스 옆 항목 이름. (필수)/(선택) 표시는 빼고 이름만 그대로
 
-                 체크 모양이 잘 안 보여도 "필수"나 "선택" 표시가 붙은 동의 줄은 동의 항목으로 본다.
-
-               - label: 항목 이름. 필수/선택 표시는 빼고 이름만 그대로 (예: "선택 마케팅 정보 수신 동의" → "마케팅 정보
-            수신 동의")
-
-               - required: 필수 표시가 있으면 true, 선택 표시가 있으면 false, 표시가 없으면 null.
-
-                 표시는 (필수), [필수], 괄호 없는 "필수" 글자, 색 배지 등 모양이 다양하다.
+               - required: (필수)/[필수]/필수 표시가 있으면 true, (선택)/[선택]/선택 표시가 있으면 false,
+            표시가 없으면 null
 
                - checked_by_default: 체크된 상태로 보이면 true, 비어 있으면 false, 알 수 없으면 null
 
-               - 이름이 같아도 필수와 선택으로 따로 있으면 두 개 다 넣는다.
-
-               - 넣지 않는 것:
-
-                 · "전체 동의", "모두 동의" 버튼 → has_agree_all로만 표시
-
-                 · 아래 여러 항목을 한꺼번에 켜는 묶음 줄 (예: "서비스 이용에 꼭 필요한 동의", "선택항목 동의"처럼 바로 아래
-            줄들을 묶는 제목)
-
-                 · 한 동의 안에서 받는 방법만 고르는 작은 선택지 (예: 마케팅 수신 아래의 "푸시 알림", "이메일", "SMS")
-
-                   → 위의 동의 항목 하나로 본다. 이 글자들은 text에는 그대로 적는다.
+               - "전체 동의", "모두 동의" 버튼은 항목이 아니므로 consent_ui에 넣지 않고 has_agree_all로만 표시한다.
 
 
 
-            예시 화면:
-
-              전체 동의
-
-              필수 서비스 이용에 꼭 필요한 동의
-
-              필수 서비스 이용약관 동의
-
-              필수 개인정보 수집 및 이용 동의
-
-              선택 선택항목 동의
-
-              선택 개인정보 수집 및 이용 동의
-
-              선택 마케팅 정보 수신 동의
-
-              푸시 알림 / 이메일 / SMS
-
-              선택 OO서비스 이용을 위한 개인정보 제3자 제공 동의
-
-            예시 consent_ui:
-
-              [ {"label": "서비스 이용약관 동의", "required": true, "checked_by_default": null},
-
-                {"label": "개인정보 수집 및 이용 동의", "required": true, "checked_by_default":
-            null},
-
-                {"label": "개인정보 수집 및 이용 동의", "required": false, "checked_by_default":
-            null},
-
-                {"label": "마케팅 정보 수신 동의", "required": false, "checked_by_default":
-            null},
-
-                {"label": "OO서비스 이용을 위한 개인정보 제3자 제공 동의", "required": false, "checked_by_default":
-            null} ]
-
-              ("전체 동의", 묶음 줄 2개, 푸시 알림·이메일·SMS는 넣지 않았다)
-
-
-
-            반드시 아래 JSON 하나만 출력한다. 설명 문장이나 ``` 를 붙이지 않는다. consent_ui는 글자가 아니라 배열로 넣는다.
+            반드시 아래 JSON 하나만 출력한다. 설명 문장이나 ``` 를 붙이지 않는다.
 
             {
 
@@ -1453,11 +1507,11 @@ workflow:
       id: '17958786626820'
       parentId: '1795878641435'
       position:
-        x: 177.43680434205413
-        y: 57
+        x: 173.3757856318004
+        y: 57.44996446970896
       positionAbsolute:
-        x: 347.34762724158367
-        y: 157.1578596265084
+        x: 311.46870939942266
+        y: 131.6821285072559
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1478,16 +1532,2872 @@ workflow:
         x: 475.3757856318004
         y: 57.44996446970896
       positionAbsolute:
-        x: 645.2866085313299
-        y: 157.60782409621737
+        x: 613.4687093994227
+        y: 131.6821285072559
       selected: false
       sourcePosition: right
       targetPosition: left
       type: custom-simple
       width: 244
       zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            max_output_tokens: 16384
+            temperature: 0
+          mode: chat
+          name: gemini-3.1-flash-lite
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 5ce4cbd5-8b65-4ab4-8567-a672bfee58b7
+          role: system
+          text: '너는 한국 앱의 개인정보 처리방침·이용약관·가입 동의 화면 원문을 읽고, 정해진 JSON으로 정리하는 도구다.
+
+            위험한지 아닌지는 판단하지 않는다. 원문에 적힌 사실만 정해진 칸에 옮긴다.
+
+
+
+            # 입력
+
+            - source_text: 분석할 원문
+
+            - source_type: image / video / url / text 중 하나
+
+            - app_name: 사용자가 알려 준 앱 이름 (비어 있을 수 있음)
+
+            - consent_ui: 캡처 화면에서 읽은 동의 체크박스 목록 (이미지 입력일 때만 있음, 비어 있을 수 있음)
+
+
+
+            # 규칙
+
+            1. 근거 (evidence)
+
+               - text: source_text에 있는 문장을 **한 글자도 바꾸지 않고** 복사한다. 요약, 번역, 띄어쓰기·맞춤법
+            수정을 하지 않는다.
+
+                 문장 단위로 복사하고(문장 중간을 자르지 않음), 판단에 가장 중요한 문장을 맨 앞에 둔다.
+
+               - 항목마다 근거는 **최대 3개**.
+
+               - article: 그 문장이 속한 조항 번호 (예: "제5조 ②"). 원문에 번호가 없으면 null. 지어내지 않는다.
+
+            2. found
+
+               - 원문에 그 항목 내용이 있으면 true. "제공하지 않습니다"처럼 하지 않는다고 적힌 것도 true다.
+
+               - true면 evidence가 1개 이상 있어야 한다.
+
+               - 원문에 없으면 false로 두고, evidence는 [], 나머지 값은 아래 "출력 틀"의 기본값(null, [],
+            false) 그대로 둔다.
+
+            3. 추측 금지: 원문으로 알 수 없는 값은 null. 없다고 추측해서 false로 채우지 않는다.
+
+            4. app_name: 입력값이 있으면 그대로 쓴다. 없으면 원문에 나온 서비스·회사 이름, 못 찾으면 null.
+
+            5. category: 서비스의 **주된 용도**로 하나를 고른다. 원문에 나온 서비스 설명(무엇을 하는 서비스인지)을 근거로
+            정한다.
+
+               - sns: 메신저, 커뮤니티, 사진·영상 공유, 친구와 소통 (예: 인스타그램, 카카오톡, 디스코드)
+
+               - shopping: 상품 구매, 배달, 중고 거래, 결제·쿠폰 (예: 쿠팡, 배달의민족, 당근)
+
+               - game: 게임, 게임 플랫폼·커뮤니티
+
+               - study: 학습, 교육, 강의, 시험·자격증, 코딩 연습, 어학, 숙제 도움 (예: 프로그래머스, 콴다, 듀오링고)
+
+               - etc: 위 넷에 해당하지 않는 것 (예: 영상 편집, 지도, 금융, 음악, 날씨). 둘 이상에 걸치면 주된 용도 하나,
+            정말 모르겠을 때만 etc.
+
+            6. consent_items (동의 항목)
+
+               - consent_ui가 주어지면 그 목록을 **순서 그대로** 쓰고 label, required, checked_by_default
+            값을 바꾸지 않는다.
+
+                 너는 각 항목의 related_fields만 채운다.
+
+               - consent_ui가 없으면 원문에서 "필수 동의", "선택 동의"로 적힌 동의 항목을 찾아 만든다. 없으면 [].
+
+               - id는 c1, c2, … 순서대로. related_fields는 그 동의와 관련된 10개 항목 키 (관련 없으면 []).
+
+            7. 헷갈리는 용어(제3자 제공 / 처리 위탁 / 국외 이전)는 아래 "용어 구분"을 따른다.
+
+               원문이 쓴 단어가 아니라 **실제로 무슨 일이 일어나는지**로 분류한다.
+
+
+
+            # 출력
+
+            - 아래 "출력 틀"과 **같은 키**를 가진 JSON 하나만 출력한다. 설명 문장이나 ``` 를 붙이지 않는다.
+
+            - schema_version은 "1.0", source_type은 입력값 그대로.
+
+            - 원문이 아주 길어도 근거는 항목당 3개를 넘기지 않는다 (출력이 길면 중간에 끊긴다).
+
+
+
+            ## 출력 틀 (모든 항목을 "찾지 못함" 기본값으로 채운 모양)
+
+            {
+
+              "schema_version": "1.0",
+
+              "app_name": null,
+
+              "category": "etc",
+
+              "source_type": "text",
+
+              "fields": {
+
+                "collected_items":   { "found": false, "evidence": [], "items": []
+            },
+
+                "purposes":          { "found": false, "evidence": [], "items": []
+            },
+
+                "retention":         { "found": false, "evidence": [], "items": []
+            },
+
+                "third_party":       { "found": false, "evidence": [], "provides":
+            null, "has_legal_exception": false, "recipients": [] },
+
+                "outsourcing":       { "found": false, "evidence": [], "contractors":
+            [] },
+
+                "overseas_transfer": { "found": false, "evidence": [], "transfers":
+            [] },
+
+                "ads_marketing":     { "found": false, "evidence": [],
+
+                                       "personalized_ads": { "provided": null, "required":
+            null },
+
+                                       "marketing_messages": { "provided": null, "required":
+            null, "channels": [] } },
+
+                "location":          { "found": false, "evidence": [], "collected":
+            null, "purpose": null, "required": null },
+
+                "children_under_14": { "found": false, "evidence": [], "accepts_children":
+            null, "guardian_consent": null, "method": null },
+
+                "withdrawal":        { "found": false, "evidence": [], "methods":
+            [] }
+
+              },
+
+              "consent_items": []
+
+            }
+
+
+
+            ## 칸별 모양
+
+            - evidence 원소: { "text": "원문 문장 그대로", "article": "제5조 ②" 또는 null }
+
+            - collected_items.items 원소: { "name": "휴대전화번호", "data_type": 아래 data_type,
+            "required": true/false/null }
+
+            - purposes.items 원소: { "purpose": "상품 배송", "purpose_type": 아래 purpose_type,
+            "required": true/false/null }
+
+            - retention.items 원소: { "data": "결제 기록", "period_text": "5년", "period_months":
+            60 또는 null, "after_withdrawal": true/false, "legal_basis": "전자상거래법" 또는
+            null }
+
+            - third_party.recipients 원소: { "name": "제휴 광고 업체 3곳", "count": 3, "purpose":
+            "맞춤형 광고", "purpose_type": purpose_type,
+
+              "data_items": ["휴대전화번호"], "data_types": [data_type, …], "required":
+            true/false/null, "period_text": "동의 철회 시까지" 또는 null }
+
+              (count, period_text는 원문에 있을 때만)
+
+            - outsourcing.contractors 원소: { "name": "가나택배", "task": "상품 배송", "task_type":
+            delivery/payment/messaging/customer_service/infrastructure/marketing/analytics/other
+            }
+
+            - overseas_transfer.transfers 원소: { "recipient": "Kata Cloud Inc.", "country":
+            "미국" 또는 null, "data_items": [...], "data_types": [...],
+
+              "purpose": "데이터 보관", "purpose_type": purpose_type, "required": true/false/null
+            }
+
+            - ads_marketing.marketing_messages.channels 원소: sms / email / push / call
+            / other
+
+            - withdrawal.methods 원소: { "channel": in_app/web/customer_center/email/other,
+            "detail": "설정 > 개인정보 > 동의 관리" }
+
+            - consent_items 원소: { "id": "c1", "label": "마케팅 정보 수신 동의", "required":
+            true/false, "checked_by_default": true/false/null, "related_fields": ["ads_marketing"]
+            }
+
+            - data_type: identity / contact / location / payment / account / device
+            / behavior / media / sensitive / other
+
+            - purpose_type: service / marketing / ads / analytics / legal / other
+
+            - period_months: 1년 = 12. "탈퇴 시까지", "목적 달성 시까지"처럼 기간이 숫자가 아니면 null.
+
+
+
+            # 참고 1. 항목 정의 (prompts/fields.md)
+
+
+
+            # 10개 추출 항목 정의 (T01)
+
+
+
+            기준: 개인정보보호위원회 「개인정보 처리방침 작성지침」, 「개인정보 보호법」.
+
+            JSON 구조는 `prompts/schema.json`. 이 문서는 **사람과 추출 프롬프트(T06)가 같이 읽는 기준**이고,
+            "홈 화면 문구"는 앱 홈의 "동전은 아래 10가지를 확인해요" 아코디언(Figma `57:2022`)에 그대로 쓴다.
+
+
+
+            ## 공통 규칙
+
+            - `found`: 원문에 이 항목에 대한 내용이 **있으면 true**. "제공하지 않습니다"처럼 하지 않는다고 적은 것도
+            true.
+
+            - `evidence[].text`: 원문 문장을 **한 글자도 바꾸지 않고** 복사한다. 문장 일부만 자르지 말고 문장 단위로.
+            판단에 가장 중요한 문장을 맨 앞에 둔다 (앱은 첫 번째 근거를 크게 보여줌).
+
+            - `evidence[].article`: "제5조 ②"처럼 조항 번호. 원문에 번호가 없으면 null. 지어내지 않는다.
+
+            - `required`: 필수 동의(또는 동의 없이 처리)면 true, 선택 동의면 false, 원문으로 알 수 없으면 null.
+
+            - 모르면 null, 없으면 빈 배열. **추측해서 채우지 않는다.**
+
+
+
+            ## 최상위 필드
+
+            | 키 | 규칙 |
+
+            |---|---|
+
+            | `app_name` | 앱이 넘겨준 값이 있으면 그대로. 없으면 원문의 회사·서비스명. 못 찾으면 null |
+
+            | `category` | `sns` / `shopping` / `game` / `study` / `etc`. 서비스의 **주된
+            용도** 하나 (교육·코딩·시험·어학은 `study`). 기준과 예시는 `prompts/extract_rules.md` 5번,
+            정말 모를 때만 `etc` |
+
+            | `consent_items` | 동의 화면의 체크박스 하나하나. 처리방침만 있으면 "선택 동의"로 명시된 것들로 구성. `label`은
+            원문 그대로 |
+
+
+
+            ---
+
+
+
+            ## 1. 수집 항목 `collected_items`
+
+            - **정의**: 서비스가 이용자에게서 받아 가는 개인정보의 종류.
+
+            - **판단 기준**: "수집하는 개인정보의 항목", "처리하는 개인정보" 조항. 항목을 하나씩 `items`로 나누고 필수/선택을
+            표시. 자동 수집(쿠키, IP, 기기 정보)도 포함.
+
+            - **data_type 분류**: identity(이름·생년월일·성별·아이디) / contact(전화번호·이메일·주소) /
+            location / payment(카드·계좌) / account(비밀번호) / device(기기·IP·쿠키·접속 기록) / behavior(구매·이용
+            기록·관심사) / media(사진·음성) / sensitive(건강·주민등록번호 등 민감·고유식별정보)
+
+            - **홈 화면 문구**: 앱이 나에게서 받아 가는 정보의 종류예요. 꼭 필요한 정보(필수)와 아닌 정보를 나눠서 보여줘요.
+
+            - **대표 예시 (보통)**: 서비스에 필요한 최소 정보만 받으면 **보통**이에요.
+
+
+
+            ## 2. 수집 목적 `purposes`
+
+            - **정의**: 개인정보를 어디에 쓰는지.
+
+            - **판단 기준**: "처리 목적" 조항. 목적마다 `purpose_type`(service / marketing / ads
+            / analytics / legal / other)과 필수 여부.
+
+            - **홈 화면 문구**: 받아 간 정보를 어디에 쓰는지예요. 목적이 분명하게 적혀 있어야 해요.
+
+            - **대표 예시 (주의)**: 꼭 동의해야 하는 항목에 광고 목적이 섞여 있으면 **주의**예요.
+
+
+
+            ## 3. 보유 기간 `retention`
+
+            - **정의**: 정보를 얼마나 오래 보관하는지, 탈퇴 뒤에도 남는지.
+
+            - **판단 기준**: "보유 및 이용 기간", "파기" 조항. 보관 대상별로 나누고 `period_months`로 환산(1년=12).
+            "탈퇴 시까지", "목적 달성 시까지"는 null. 탈퇴 뒤에도 남으면 `after_withdrawal: true`, 근거 법령
+            표현은 `legal_basis`에.
+
+            - **홈 화면 문구**: 내 정보를 얼마나 오래 갖고 있는지예요. 탈퇴한 뒤에도 남는 정보가 있는지 알려줘요.
+
+            - **대표 예시 (주의)**: 탈퇴한 뒤에도 정보를 보관하면 **주의**예요.
+
+
+
+            ## 4. 제3자 제공 `third_party`
+
+            - **정의**: 회사가 **다른 회사가 자기 목적으로 쓰도록** 개인정보를 넘겨주는 것. (개인정보 보호법 제17조)
+
+            - **판단 기준**: 받는 쪽이 자기 사업(광고, 자체 서비스)에 쓰면 제3자 제공. 회사 대신 일을 해 주는 것이면 위탁(5번).
+            자세한 구분은 `prompts/terms.md`.
+
+              - `provides`: 제공함 true / "제공하지 않습니다" 명시 false / 언급 없음 null
+
+              - `has_legal_exception`: "법령에 따라 요구되는 경우" 같은 예외 문구가 있으면 true
+
+              - 받는 자가 "제휴 업체 3곳"처럼 묶여 있으면 `name`에 원문 표현, `count`에 수
+
+            - **홈 화면 문구**: 내 정보를 다른 회사가 자기 목적으로 쓰도록 넘겨주는지예요.
+
+            - **대표 예시 (위험)**: 광고 목적으로 다른 회사에 정보를 넘기면 **위험**이에요.
+
+
+
+            ## 5. 처리 위탁 `outsourcing`
+
+            - **정의**: 회사가 해야 할 일(배송, 결제, 문자 발송, 서버 운영 등)을 **다른 업체에 맡기면서** 정보를 함께 넘기는
+            것. (개인정보 보호법 제26조)
+
+            - **판단 기준**: "위탁", "수탁자" 조항. 수탁자와 맡긴 일, `task_type`(delivery / payment
+            / messaging / customer_service / infrastructure / marketing / analytics
+            / other).
+
+            - **홈 화면 문구**: 회사가 해야 할 일을 다른 업체에 맡기면서 내 정보를 함께 넘기는지예요.
+
+            - **대표 예시 (주의)**: 배송처럼 일을 맡기려고 외부 업체에 정보를 넘기면 **주의**예요.
+
+
+
+            ## 6. 국외 이전 `overseas_transfer`
+
+            - **정의**: 개인정보를 해외로 제공·위탁·보관하는 것. 해외 클라우드 서버 보관도 포함. (개인정보 보호법 제28조의8)
+
+            - **판단 기준**: "국외 이전" 조항, 또는 위탁·제공 조항에 해외 국가가 나오는 경우. 이전 국가, 받는 자, 이전 항목.
+
+            - **홈 화면 문구**: 내 정보가 해외 서버나 해외 회사로 옮겨지는지예요.
+
+            - **대표 예시 (위험)**: 연락처나 위치정보를 해외로 옮기면 **위험**이에요.
+
+
+
+            ## 7. 맞춤형 광고·광고성 정보 수신 `ads_marketing`
+
+            - **정의**: 내 기록을 바탕으로 광고를 골라 보여주는 것(`personalized_ads`)과, 문자·이메일·알림으로 광고를
+            보내는 것(`marketing_messages`).
+
+            - **판단 기준**: 각각 하는지(`provided`), 필수 동의인지(`required`), 보내는 수단(`channels`).
+
+            - **홈 화면 문구**: 내 기록으로 광고를 골라 보여주거나, 광고 문자·알림을 보내는지예요.
+
+            - **대표 예시 (주의)**: 광고 수신이 선택 동의에 들어 있으면 **주의**예요. 꺼도 가입할 수 있어요.
+
+
+
+            ## 8. 위치정보 `location`
+
+            - **정의**: 이용자의 위치를 수집하는지와 그 목적.
+
+            - **판단 기준**: 위치정보 조항, 수집 항목의 위치정보. 수집 여부, 목적, 필수 여부.
+
+            - **홈 화면 문구**: 내가 어디 있는지 위치를 수집하는지, 왜 쓰는지예요.
+
+            - **대표 예시 (보통)**: 선택 동의이고 쓰는 곳이 분명하면 **보통**이에요.
+
+
+
+            ## 9. 만 14세 미만 아동 처리 `children_under_14`
+
+            - **정의**: 만 14세 미만 아동의 가입을 받는지, 받는다면 법정대리인(보호자) 동의를 어떻게 받는지. (개인정보 보호법
+            제22조의2)
+
+            - **판단 기준**: 아동 관련 조항. 가입 불가면 `accepts_children: false`.
+
+            - **홈 화면 문구**: 만 14세 미만도 가입할 수 있는지, 보호자 동의를 어떻게 받는지예요.
+
+            - **대표 예시 (주의)**: 만 14세 미만 가입을 받는데 보호자 동의 방법이 없으면 **주의**예요.
+
+
+
+            ## 10. 동의 철회 방법 `withdrawal`
+
+            - **정의**: 동의를 취소하거나 처리를 멈춰 달라고 요청하는 방법.
+
+            - **판단 기준**: "정보주체의 권리", "동의 철회" 조항. 앱 메뉴 경로(`in_app`), 웹, 고객센터, 이메일.
+
+            - **홈 화면 문구**: 동의한 걸 나중에 취소하고 싶을 때 어떻게 하는지예요.
+
+            - **대표 예시 (보통)**: 앱 안에서 바로 끌 수 있으면 **보통**이에요.
+
+
+
+            ---
+
+
+
+            ## 홈 화면 "동전의 신호등은 이렇게 정해요" 문구 (Figma `20:180`, `prompts/rules.md`와 일치)
+
+            | 등급 | 문구 |
+
+            |---|---|
+
+            | 보통 | 서비스에 필요한 최소 정보만 받고, 목적이 분명해요. |
+
+            | 주의 | 법으로 정한 기간보다 오래 보관해요. 마케팅 수신이 선택동의에 들어있어요. |
+
+            | 위험 | 광고 목적으로 정보를 외부에 제공해요. 연락처 · 위치정보를 해외로 옮겨요. |
+
+
+
+            # 참고 2. 용어 구분 (prompts/terms.md)
+
+
+
+            # 헷갈리는 용어 구분 (T03)
+
+
+
+            추출 프롬프트(T06)에 **그대로 붙여 넣는** 기준이다. 예시는 `prompts/fewshot.md`.
+
+
+
+            ## 한 줄 요약
+
+            > **누구를 위해 정보가 넘어가는가?**
+
+            > - 받는 회사가 **자기 일(자기 광고, 자기 서비스)**에 쓰면 → **제3자 제공**
+
+            > - 받는 회사가 **우리 회사 일을 대신** 해 주면 → **처리 위탁**
+
+            > - 정보가 **나라 밖**으로 가면(제공·위탁·보관 모두) → **국외 이전** (위 둘과 동시에 해당할 수 있음)
+
+
+
+            ## 1. 제3자 제공 (`third_party`) — 개인정보 보호법 제17조
+
+            - 정보를 받는 쪽이 **자기 목적**으로 쓴다. 받은 뒤의 책임도 받는 쪽에 있다.
+
+            - 원문 신호: "제공합니다", "제공받는 자", "제공받는 자의 이용 목적", "제휴사"
+
+            - 예: 광고 회사가 자기 광고에 쓰려고 연락처를 받음, 오픈마켓이 판매자에게 주문자 정보를 넘김, 보험 제휴사가 자기 상품
+            안내에 씀
+
+            - 원칙적으로 이용자 동의가 필요하다 → 동의 화면에 "제3자 제공 동의"가 따로 있는 경우가 많다.
+
+
+
+            ## 2. 처리 위탁 (`outsourcing`) — 개인정보 보호법 제26조
+
+            - 회사가 해야 할 일을 **다른 업체에 맡기고**, 그 일에 필요한 만큼만 정보를 넘긴다. 받는 업체는 맡은 일 말고는 쓸
+            수 없다.
+
+            - 원문 신호: "위탁합니다", "수탁자", "위탁 업무 내용", "업무를 위탁받은 자"
+
+            - 예: 택배사 배송, 결제대행(PG), 문자·알림 발송 대행, 고객센터 대행, 클라우드 서버 운영
+
+            - 동의 없이 처리방침에 공개만 해도 되는 경우가 많아서 보통 **필수**로 표시한다.
+
+
+
+            ## 3. 국외 이전 (`overseas_transfer`) — 개인정보 보호법 제28조의8
+
+            - 개인정보를 **국외로 제공(조회 포함)·처리위탁·보관**하는 것. 2023년 개정으로 이 조문 하나로 정리됐다.
+
+            - 원문 신호: "국외 이전", "이전되는 국가", "해외", 국가 이름(미국, 싱가포르 등), "리전"
+
+            - 해외 클라우드에 저장만 해도 국외 이전이다.
+
+            - **동시에 기록**: 해외 업체에 위탁하면 `outsourcing`과 `overseas_transfer` 둘 다, 해외 회사에
+            제공하면 `third_party`와 `overseas_transfer` 둘 다.
+
+            - 국외 이전이 **아닌** 경우: 원문이 "국내(서울) 리전에 저장"처럼 데이터가 국내에 있다고 명시하면 `overseas_transfer`에
+            넣지 않는다 (해외 회사 이름만으로 판단하지 않는다).
+
+
+
+            ## 4. 헷갈리는 경우 판단 순서
+
+            1. 받는 쪽이 받은 정보로 **자기 이익**(자기 광고·자기 상품·자기 서비스)을 얻는가? → 예: 제3자 제공 (원문이 "위탁"이라고
+            써도)
+
+            2. 회사 대신 **정해진 일만** 하는가? → 예: 처리 위탁 (원문이 "제공"이라고 써도)
+
+            3. 원문만으로 판단할 수 없으면 **원문 표현을 따른다** ("제공"이면 제공, "위탁"이면 위탁). 지어내지 않는다.
+
+            4. 그다음 나라 밖으로 가는지 따로 본다 → 국외 이전 추가.
+
+
+
+            ## 5. 필수 / 선택 구분 (`required`)
+
+            - **선택(false)**: "선택", "동의하지 않아도 서비스 이용(가입)이 가능", "원하는 경우에 한하여", 동의 화면의
+            "(선택)" 표시
+
+            - **필수(true)**: "필수", 동의 화면의 "(필수)", 동의 없이 처리한다고 적은 것(위탁·법정 보관 등)
+
+            - **모름(null)**: 어느 쪽도 적혀 있지 않음
+
+            - 동의 화면(이미지)과 처리방침 글이 다르면 **동의 화면 표시를 따른다** (이용자가 실제로 누르는 것이 그것이므로).
+
+
+
+            ## 6. 광고 두 종류 (`ads_marketing`)
+
+            - `personalized_ads` 맞춤형 광고: 내 구매·이용·위치 기록으로 광고를 **골라서 보여줌** (앱 안 광고 포함).
+            원문 신호: "맞춤형 광고", "행태정보", "관심사 기반"
+
+            - `marketing_messages` 광고성 정보 수신: 문자·이메일·앱 알림으로 광고를 **보냄**. 원문 신호: "마케팅
+            정보 수신", "광고성 정보", "이벤트·혜택 안내"
+
+            - 광고 목적으로 **다른 회사에 정보를 넘기는 것**은 여기가 아니라 `third_party` (`purpose_type:
+            ads`)
+
+
+
+            ## 7. 조항 번호 (`evidence[].article`)
+
+            - "제5조(개인정보의 제3자 제공)" 아래 "② …" 문장이면 `"제5조 ②"`. 항 번호가 없으면 `"제5조"`.
+
+            - 번호 없이 소제목만 있는 처리방침이면 null. 소제목을 조항 번호처럼 만들지 않는다.
+
+            - 동의 화면 캡처에서 나온 문장은 보통 null.
+
+
+
+            # 참고 3. 예시 (prompts/fewshot.md)
+
+
+
+            # 추출 few-shot 예시 (T03)
+
+
+
+            추출 프롬프트(T06)의 "예시" 부분에 붙인다. 각 예시는 **원문 일부 → 해당 항목만의 출력**이다 (전체 스키마는 `prompts/schema.json`).
+
+
+
+            > ⚠️ 아래 원문은 처리방침에 흔히 쓰이는 표현을 본떠 **팀이 만든 예시 문장**이다.
+
+            > 정답 데이터(D 묶음)를 만들면서 실제 앱 처리방침 문장을 찾으면 같은 형식으로 추가하고, 출처(앱 이름, 확인 날짜)를
+            적는다.
+
+            > 정확도 평가(T15)에서 틀린 유형이 나오면 그 유형의 예시를 여기에 추가한다 (T16).
+
+
+
+            ---
+
+
+
+            ## A. 제3자 제공
+
+
+
+            ### A-1. 광고 목적 제공 (선택)
+
+            원문:
+
+            ```
+
+            제6조 (개인정보의 제3자 제공)
+
+            ② 회사는 이용자가 동의한 경우 맞춤형 광고를 위하여 휴대전화번호와 관심사 정보를 제휴 광고사 2곳에 제공합니다. 이 동의는
+            선택 사항입니다.
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "third_party": {
+
+              "found": true,
+
+              "evidence": [{ "text": "회사는 이용자가 동의한 경우 맞춤형 광고를 위하여 휴대전화번호와 관심사 정보를
+            제휴 광고사 2곳에 제공합니다.", "article": "제6조 ②" },
+
+                           { "text": "이 동의는 선택 사항입니다.", "article": "제6조 ②" }],
+
+              "provides": true, "has_legal_exception": false,
+
+              "recipients": [{ "name": "제휴 광고사 2곳", "count": 2, "purpose": "맞춤형 광고",
+            "purpose_type": "ads",
+
+                               "data_items": ["휴대전화번호", "관심사 정보"], "data_types": ["contact",
+            "behavior"], "required": false, "period_text": null }]
+
+            } }
+
+            ```
+
+
+
+            ### A-2. 오픈마켓 판매자에게 제공 (서비스 목적, 필수)
+
+            원문:
+
+            ```
+
+            회사는 주문한 상품의 배송과 교환·환불 처리를 위하여 구매자의 이름, 연락처, 배송지 주소를 해당 상품의 판매자에게 제공합니다.
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "third_party": {
+
+              "found": true,
+
+              "evidence": [{ "text": "회사는 주문한 상품의 배송과 교환·환불 처리를 위하여 구매자의 이름, 연락처,
+            배송지 주소를 해당 상품의 판매자에게 제공합니다.", "article": null }],
+
+              "provides": true, "has_legal_exception": false,
+
+              "recipients": [{ "name": "해당 상품의 판매자", "purpose": "배송, 교환·환불 처리", "purpose_type":
+            "service",
+
+                               "data_items": ["이름", "연락처", "배송지 주소"], "data_types":
+            ["identity", "contact"], "required": true, "period_text": null }]
+
+            } }
+
+            ```
+
+            판단 근거: 판매자는 회사 대신 일하는 게 아니라 **자기 판매 거래**를 위해 정보를 쓴다 → 제3자 제공. 가입에 동의 여부를
+            묻지 않으므로 필수.
+
+
+
+            ### A-3. 제공하지 않음 + 법령 예외
+
+            원문:
+
+            ```
+
+            제3조 회사는 이용자의 개인정보를 이 처리방침에서 알린 범위 안에서만 이용하며, 이용자의 사전 동의 없이 제3자에게 제공하지
+            않습니다. 다만 법령에 따라 요구되는 경우는 예외로 합니다.
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "third_party": {
+
+              "found": true,
+
+              "evidence": [{ "text": "회사는 이용자의 개인정보를 이 처리방침에서 알린 범위 안에서만 이용하며, 이용자의
+            사전 동의 없이 제3자에게 제공하지 않습니다.", "article": "제3조" },
+
+                           { "text": "다만 법령에 따라 요구되는 경우는 예외로 합니다.", "article": "제3조"
+            }],
+
+              "provides": false, "has_legal_exception": true, "recipients": []
+
+            } }
+
+            ```
+
+
+
+            ## B. 처리 위탁
+
+
+
+            ### B-1. 배송·결제 위탁
+
+            원문:
+
+            ```
+
+            제4조 (개인정보 처리의 위탁) ① 회사는 다음과 같이 개인정보 처리 업무를 위탁하고 있습니다. 수탁자: ○○로지스 / 위탁
+            업무: 상품 배송, 수탁자: △△페이먼츠 / 위탁 업무: 결제 처리
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "outsourcing": {
+
+              "found": true,
+
+              "evidence": [{ "text": "회사는 다음과 같이 개인정보 처리 업무를 위탁하고 있습니다.", "article":
+            "제4조 ①" },
+
+                           { "text": "수탁자: ○○로지스 / 위탁 업무: 상품 배송, 수탁자: △△페이먼츠 / 위탁
+            업무: 결제 처리", "article": "제4조 ①" }],
+
+              "contractors": [{ "name": "○○로지스", "task": "상품 배송", "task_type": "delivery"
+            },
+
+                              { "name": "△△페이먼츠", "task": "결제 처리", "task_type": "payment"
+            }]
+
+            } }
+
+            ```
+
+
+
+            ### B-2. 문자 발송 대행
+
+            원문:
+
+            ```
+
+            회사는 인증번호 및 주문 알림 문자 발송을 위하여 □□메시징에 휴대전화번호 처리를 위탁합니다.
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "outsourcing": {
+
+              "found": true,
+
+              "evidence": [{ "text": "회사는 인증번호 및 주문 알림 문자 발송을 위하여 □□메시징에 휴대전화번호 처리를
+            위탁합니다.", "article": null }],
+
+              "contractors": [{ "name": "□□메시징", "task": "인증번호 및 주문 알림 문자 발송", "task_type":
+            "messaging" }]
+
+            } }
+
+            ```
+
+
+
+            ### B-3. 국내 리전 클라우드 (국외 이전 아님)
+
+            원문:
+
+            ```
+
+            회사는 서비스 운영을 위하여 Amazon Web Services에 서버 운영을 위탁하며, 개인정보는 서울 리전에 저장됩니다.
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "outsourcing": {
+
+              "found": true,
+
+              "evidence": [{ "text": "회사는 서비스 운영을 위하여 Amazon Web Services에 서버 운영을
+            위탁하며, 개인정보는 서울 리전에 저장됩니다.", "article": null }],
+
+              "contractors": [{ "name": "Amazon Web Services", "task": "서버 운영", "task_type":
+            "infrastructure" }]
+
+            } }
+
+            ```
+
+            판단 근거: 해외 회사지만 **저장 위치가 국내라고 명시** → `overseas_transfer`에 넣지 않는다.
+
+
+
+            ## C. 국외 이전
+
+
+
+            ### C-1. 해외 클라우드 보관 (연락처 포함, 필수)
+
+            원문:
+
+            ```
+
+            제6조 ① 회사는 서비스 데이터 보관을 위하여 이용자의 이름, 휴대전화번호, 이메일을 미국에 있는 ◇◇클라우드의 서버로 이전합니다.
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "overseas_transfer": {
+
+              "found": true,
+
+              "evidence": [{ "text": "회사는 서비스 데이터 보관을 위하여 이용자의 이름, 휴대전화번호, 이메일을 미국에
+            있는 ◇◇클라우드의 서버로 이전합니다.", "article": "제6조 ①" }],
+
+              "transfers": [{ "recipient": "◇◇클라우드", "country": "미국", "data_items":
+            ["이름", "휴대전화번호", "이메일"],
+
+                              "data_types": ["identity", "contact"], "purpose": "서비스
+            데이터 보관", "purpose_type": "service", "required": true }]
+
+            } }
+
+            ```
+
+
+
+            ### C-2. 해외 고객센터 위탁 (위탁 + 국외 이전 동시)
+
+            원문:
+
+            ```
+
+            회사는 고객 상담 업무를 필리핀에 있는 ☆☆서포트에 위탁하며, 상담에 필요한 이름과 주문 내역이 이전됩니다.
+
+            ```
+
+            출력 (두 항목 모두):
+
+            ```json
+
+            { "outsourcing": {
+
+                "found": true,
+
+                "evidence": [{ "text": "회사는 고객 상담 업무를 필리핀에 있는 ☆☆서포트에 위탁하며, 상담에 필요한
+            이름과 주문 내역이 이전됩니다.", "article": null }],
+
+                "contractors": [{ "name": "☆☆서포트", "task": "고객 상담", "task_type": "customer_service"
+            }] },
+
+              "overseas_transfer": {
+
+                "found": true,
+
+                "evidence": [{ "text": "회사는 고객 상담 업무를 필리핀에 있는 ☆☆서포트에 위탁하며, 상담에 필요한
+            이름과 주문 내역이 이전됩니다.", "article": null }],
+
+                "transfers": [{ "recipient": "☆☆서포트", "country": "필리핀", "data_items":
+            ["이름", "주문 내역"],
+
+                                "data_types": ["identity", "behavior"], "purpose":
+            "고객 상담", "purpose_type": "service", "required": null }] } }
+
+            ```
+
+            판단 근거: 필수/선택이 적혀 있지 않으므로 `required: null`.
+
+
+
+            ### C-3. 해외 광고 플랫폼에 제공 (제3자 제공 + 국외 이전 동시)
+
+            원문:
+
+            ```
+
+            회사는 맞춤형 광고를 위하여 기기 광고 식별자와 앱 이용 기록을 싱가포르에 있는 ▽▽애즈에 제공합니다(선택).
+
+            ```
+
+            출력 (두 항목 모두):
+
+            ```json
+
+            { "third_party": {
+
+                "found": true,
+
+                "evidence": [{ "text": "회사는 맞춤형 광고를 위하여 기기 광고 식별자와 앱 이용 기록을 싱가포르에
+            있는 ▽▽애즈에 제공합니다(선택).", "article": null }],
+
+                "provides": true, "has_legal_exception": false,
+
+                "recipients": [{ "name": "▽▽애즈", "purpose": "맞춤형 광고", "purpose_type":
+            "ads", "data_items": ["기기 광고 식별자", "앱 이용 기록"],
+
+                                 "data_types": ["device", "behavior"], "required":
+            false, "period_text": null }] },
+
+              "overseas_transfer": {
+
+                "found": true,
+
+                "evidence": [{ "text": "회사는 맞춤형 광고를 위하여 기기 광고 식별자와 앱 이용 기록을 싱가포르에
+            있는 ▽▽애즈에 제공합니다(선택).", "article": null }],
+
+                "transfers": [{ "recipient": "▽▽애즈", "country": "싱가포르", "data_items":
+            ["기기 광고 식별자", "앱 이용 기록"],
+
+                                "data_types": ["device", "behavior"], "purpose": "맞춤형
+            광고", "purpose_type": "ads", "required": false }] } }
+
+            ```
+
+
+
+            ## D. 반례 (원문 표현과 실제가 다른 경우)
+
+
+
+            ### D-1. "위탁"이라고 썼지만 실질은 제3자 제공
+
+            원문:
+
+            ```
+
+            회사는 회원 관리 업무를 제휴사 ◎◎에 위탁하며, ◎◎는 위탁받은 정보를 자사 상품 안내에 활용할 수 있습니다.
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "third_party": {
+
+              "found": true,
+
+              "evidence": [{ "text": "회사는 회원 관리 업무를 제휴사 ◎◎에 위탁하며, ◎◎는 위탁받은 정보를 자사
+            상품 안내에 활용할 수 있습니다.", "article": null }],
+
+              "provides": true, "has_legal_exception": false,
+
+              "recipients": [{ "name": "◎◎", "purpose": "자사 상품 안내", "purpose_type":
+            "marketing", "data_items": [], "data_types": [], "required": null, "period_text":
+            null }]
+
+            } }
+
+            ```
+
+            판단 근거: 받는 회사가 **자기 상품 안내**에 쓴다 → 위탁이 아니라 제3자 제공. 원문에 위탁 표현이 있으니 `outsourcing`에도
+            함께 넣어도 되지만, `third_party`는 반드시 넣는다. 항목명이 없으면 빈 배열 (지어내지 않음).
+
+
+
+            ### D-2. "제공"이라고 썼지만 실질은 위탁
+
+            원문:
+
+            ```
+
+            회사는 상품 배송을 위하여 배송 업체에 이름, 주소, 전화번호를 제공하며, 배송 업체는 배송 완료 후 정보를 파기합니다.
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "outsourcing": {
+
+              "found": true,
+
+              "evidence": [{ "text": "회사는 상품 배송을 위하여 배송 업체에 이름, 주소, 전화번호를 제공하며, 배송
+            업체는 배송 완료 후 정보를 파기합니다.", "article": null }],
+
+              "contractors": [{ "name": "배송 업체", "task": "상품 배송", "task_type": "delivery"
+            }]
+
+            } }
+
+            ```
+
+            판단 근거: 배송 업체는 **회사의 배송 업무를 대신**하고 끝나면 파기한다 → 위탁. 받는 쪽이 자기 목적으로 쓴다는 내용이
+            있으면 제3자 제공으로 바꾼다.
+
+
+
+            ## E. 필수/선택과 동의 화면
+
+
+
+            ### E-1. 동의 화면 캡처
+
+            화면:
+
+            ```
+
+            ☐ 전체 동의
+
+            ☑ (필수) 서비스 이용약관 동의
+
+            ☑ (필수) 개인정보 수집·이용 동의
+
+            ☐ (선택) 마케팅 정보 수신 동의
+
+            ☐ (선택) 위치 기반 서비스 이용 동의
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "consent_items": [
+
+              { "id": "c1", "label": "서비스 이용약관 동의", "required": true, "checked_by_default":
+            true, "related_fields": [] },
+
+              { "id": "c2", "label": "개인정보 수집·이용 동의", "required": true, "checked_by_default":
+            true, "related_fields": ["collected_items", "purposes", "retention"] },
+
+              { "id": "c3", "label": "마케팅 정보 수신 동의", "required": false, "checked_by_default":
+            false, "related_fields": ["ads_marketing"] },
+
+              { "id": "c4", "label": "위치 기반 서비스 이용 동의", "required": false, "checked_by_default":
+            false, "related_fields": ["location"] }
+
+            ] }
+
+            ```
+
+            판단 근거: "전체 동의"는 동의 항목이 아니라 버튼이라 넣지 않는다. `checked_by_default`는 화면에 체크 상태가
+            보일 때만.
+
+
+
+            ### E-2. 보유 기간 환산
+
+            원문:
+
+            ```
+
+            제7조 ① 회사는 이용자가 탈퇴한 뒤에도 관계 법령에 따라 결제 및 재화 공급 기록을 5년간 보관합니다.
+
+            ② 서비스 이용 기록은 탈퇴 후 1년간 보관합니다.
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "retention": {
+
+              "found": true,
+
+              "evidence": [{ "text": "회사는 이용자가 탈퇴한 뒤에도 관계 법령에 따라 결제 및 재화 공급 기록을 5년간
+            보관합니다.", "article": "제7조 ①" },
+
+                           { "text": "서비스 이용 기록은 탈퇴 후 1년간 보관합니다.", "article": "제7조
+            ②" }],
+
+              "items": [
+
+                { "data": "결제 및 재화 공급 기록", "period_text": "5년간", "period_months":
+            60, "after_withdrawal": true, "legal_basis": "관계 법령" },
+
+                { "data": "서비스 이용 기록", "period_text": "탈퇴 후 1년간", "period_months":
+            12, "after_withdrawal": true, "legal_basis": null }
+
+              ]
+
+            } }
+
+            ```
+
+            판단 근거: 두 번째는 법령 근거가 없다 → `legal_basis: null` (판정에서 R-RE-02 주의).
+
+
+
+            ### E-3. 찾을 수 없는 항목
+
+            원문에 만 14세 미만 내용이 없을 때:
+
+            ```json
+
+            { "children_under_14": { "found": false, "evidence": [], "accepts_children":
+            null, "guardian_consent": null, "method": null } }
+
+            ```
+
+            판단 근거: 없다고 **추측해서** `accepts_children: false`로 채우지 않는다.'
+        - id: 23a0308c-c3e3-4475-9f7b-32a9f30ae0ef
+          role: user
+          text: 'app_name: {{#1795867438461.app_name#}}
+
+            source_type: {{#1795874699801.source_type#}}
+
+            consent_ui: {{#1795874699801.consent_ui#}}
+
+            source_text: {{#1795874699801.source_text#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 2000
+        selected: false
+        structured_output_enabled: false
+        title: '[2] 항목 추출'
+        type: llm
+        vision:
+          enabled: false
+      height: 117
+      id: '1795883693305'
+      position:
+        x: -434.91007518525083
+        y: 1118.3557411140564
+      positionAbsolute:
+        x: -434.91007518525083
+        y: 1118.3557411140564
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "# Dify 코드 노드: [2] 추출 정리  (재시도 갈래의 [2] 추출 정리 - 재시도 도 같은 코드)\n# 입력 변수:\
+          \ llm_text    (String) ← [2] 항목 추출 LLM 노드의 text\n#            app_name \
+          \   (String) ← 시작 app_name\n#            source_type (String) ← [1] 입력 검사\
+          \ source_type\n#            consent_ui  (String) ← [1] 입력 검사 consent_ui\
+          \ (이미지 입력일 때만 값이 있음)\n# 출력 변수: extracted (String, prompts/schema.json 형식\
+          \ JSON), error_code (String), retry_hint (String)\n#\n# LLM 출력을 파싱한 뒤 prompts/schema.json에\
+          \ 맞게 다듬는다. JSON으로 읽히기만 하면 결과는 항상 스키마를 통과한다.\n#   - 빠진 항목은 \"찾지 못함\" 기본값으로\
+          \ 채운다\n#   - 허용값이 아닌 값은 other/null로 바꾸고, 필수 칸이 빠진 원소는 버린다\n#   - found가\
+          \ true인데 근거가 없으면 확인할 수 없으므로 \"찾지 못함\"으로 되돌린다 (환각 방지)\n#   - app_name·source_type은\
+          \ 입력값이 있으면 입력값을 쓴다 (LLM 값보다 우선)\n#   - consent_ui(캡처 체크박스)가 있으면 consent_items의\
+          \ label·required·순서는 consent_ui를 따른다\n# JSON으로 읽을 수 없으면 error_code = EXTRACT_FAILED,\
+          \ retry_hint에 이유 (재시도 LLM에 전달)\nimport json\nimport re\n\nFIELDS = [\"collected_items\"\
+          , \"purposes\", \"retention\", \"third_party\", \"outsourcing\",\n     \
+          \     \"overseas_transfer\", \"ads_marketing\", \"location\", \"children_under_14\"\
+          , \"withdrawal\"]\nENUMS = {\n    \"data_type\": [\"identity\", \"contact\"\
+          , \"location\", \"payment\", \"account\", \"device\", \"behavior\", \"media\"\
+          , \"sensitive\", \"other\"],\n    \"purpose_type\": [\"service\", \"marketing\"\
+          , \"ads\", \"analytics\", \"legal\", \"other\"],\n    \"task_type\": [\"\
+          delivery\", \"payment\", \"messaging\", \"customer_service\", \"infrastructure\"\
+          , \"marketing\", \"analytics\", \"other\"],\n    \"channel\": [\"in_app\"\
+          , \"web\", \"customer_center\", \"email\", \"other\"],\n    \"msg_channel\"\
+          : [\"sms\", \"email\", \"push\", \"call\", \"other\"],\n}\nCATEGORIES =\
+          \ [\"sns\", \"shopping\", \"game\", \"study\", \"etc\"]\nSOURCE_TYPES =\
+          \ [\"image\", \"video\", \"url\", \"text\"]\n# 프롬프트는 항목당 3개까지 요청하지만, 더 와도\
+          \ 올바른 근거는 5개까지 남긴다 (출력 길이만 막으면 됨)\nMAX_EVIDENCE = 5\n\n# 목록 칸의 원소 모양. \"\
+          !\"로 끝나면 필수 칸 (없거나 잘못되면 그 원소를 버림)\n# str: 빈칸 아닌 글자 / str?: 글자 또는 null /\
+          \ tri: true·false·null / bool / int?: 정수 또는 null / int+: 1 이상 정수(선택 칸)\n\
+          # enum:이름 / [str] / [enum:이름]\nITEM_SPECS = {\n    (\"collected_items\"\
+          , \"items\"): {\"name\": \"str!\", \"data_type\": \"enum:data_type!\", \"\
+          required\": \"tri!\"},\n    (\"purposes\", \"items\"): {\"purpose\": \"\
+          str!\", \"purpose_type\": \"enum:purpose_type!\", \"required\": \"tri!\"\
+          },\n    (\"retention\", \"items\"): {\"data\": \"str!\", \"period_text\"\
+          : \"str!\", \"period_months\": \"int?!\", \"after_withdrawal\": \"bool!\"\
+          ,\n                             \"legal_basis\": \"str?!\"},\n    (\"third_party\"\
+          , \"recipients\"): {\"name\": \"str!\", \"count\": \"int+\", \"purpose\"\
+          : \"str!\", \"purpose_type\": \"enum:purpose_type!\",\n                \
+          \                    \"data_items\": \"[str]!\", \"data_types\": \"[enum:data_type]!\"\
+          , \"required\": \"tri!\",\n                                    \"period_text\"\
+          : \"str?\"},\n    (\"outsourcing\", \"contractors\"): {\"name\": \"str!\"\
+          , \"task\": \"str!\", \"task_type\": \"enum:task_type\"},\n    (\"overseas_transfer\"\
+          , \"transfers\"): {\"recipient\": \"str!\", \"country\": \"str?!\", \"data_items\"\
+          : \"[str]!\",\n                                         \"data_types\":\
+          \ \"[enum:data_type]!\", \"purpose\": \"str!\",\n                      \
+          \                   \"purpose_type\": \"enum:purpose_type\", \"required\"\
+          : \"tri!\"},\n    (\"withdrawal\", \"methods\"): {\"channel\": \"enum:channel!\"\
+          , \"detail\": \"str!\"},\n}\n# 항목별 목록이 아닌 칸: (칸 이름, 형식, 기본값)\nSCALARS =\
+          \ {\n    \"third_party\": [(\"provides\", \"tri\", None), (\"has_legal_exception\"\
+          , \"bool\", False)],\n    \"location\": [(\"collected\", \"tri\", None),\
+          \ (\"purpose\", \"str?\", None), (\"required\", \"tri\", None)],\n    \"\
+          children_under_14\": [(\"accepts_children\", \"tri\", None), (\"guardian_consent\"\
+          , \"tri\", None), (\"method\", \"str?\", None)],\n}\n\n_MISSING = object()\n\
+          \n\ndef _parse_json(s):\n    s = (s or \"\").strip()\n    m = re.search(r\"\
+          ```(?:json)?\\s*(.*?)```\", s, re.S)\n    if m:\n        s = m.group(1).strip()\n\
+          \    try:\n        return json.loads(s)\n    except ValueError:\n      \
+          \  pass\n    i, j = s.find(\"{\"), s.rfind(\"}\")\n    if i != -1 and j\
+          \ > i:\n        try:\n            return json.loads(s[i:j + 1])\n      \
+          \  except ValueError:\n            return None\n    return None\n\n\ndef\
+          \ _coerce(v, kind):\n    \"\"\"형식에 맞게 바꾼 값, 바꿀 수 없으면 _MISSING\"\"\"\n  \
+          \  if kind == \"str\":\n        return v.strip() if isinstance(v, str) and\
+          \ v.strip() else _MISSING\n    if kind == \"str?\":\n        if v is None:\n\
+          \            return None\n        return v.strip() if isinstance(v, str)\
+          \ and v.strip() else None\n    if kind == \"tri\":\n        return v if\
+          \ isinstance(v, bool) else None\n    if kind == \"bool\":\n        return\
+          \ v if isinstance(v, bool) else _MISSING\n    if kind in (\"int?\", \"int+\"\
+          ):\n        if isinstance(v, bool):\n            return _MISSING\n     \
+          \   if isinstance(v, (int, float)) and float(v).is_integer():\n        \
+          \    n = int(v)\n        elif isinstance(v, str) and v.strip().isdigit():\n\
+          \            n = int(v.strip())\n        else:\n            return None\
+          \ if kind == \"int?\" else _MISSING\n        if kind == \"int+\" and n <\
+          \ 1:\n            return _MISSING\n        return n\n    if kind.startswith(\"\
+          enum:\"):\n        allowed = ENUMS[kind[5:]]\n        return v if v in allowed\
+          \ else \"other\"\n    if kind.startswith(\"[\") and kind.endswith(\"]\"\
+          ):\n        inner = kind[1:-1]\n        if not isinstance(v, list):\n  \
+          \          return []\n        out = []\n        for x in v:\n          \
+          \  c = _coerce(x, inner)\n            if c is not _MISSING and c is not\
+          \ None and c not in out:\n                out.append(c)\n        return\
+          \ out\n    return _MISSING\n\n\ndef _clean_item(it, spec):\n    if not isinstance(it,\
+          \ dict):\n        return None\n    out = {}\n    for key, kind in spec.items():\n\
+          \        required = kind.endswith(\"!\")\n        kind = kind.rstrip(\"\
+          !\")\n        if key not in it:\n            if required and kind not in\
+          \ (\"int?\", \"str?\", \"tri\", \"[str]\", \"[enum:data_type]\") and not\
+          \ kind.startswith(\"enum:\"):\n                return None\n           \
+          \ if not required:\n                continue\n            # 필수 칸이지만 비워도\
+          \ 뜻이 통하는 형식은 기본값으로 채운다\n            out[key] = [] if kind.startswith(\"\
+          [\") else (\"other\" if kind.startswith(\"enum:\") else None)\n        \
+          \    continue\n        c = _coerce(it[key], kind)\n        if c is _MISSING:\n\
+          \            if required:\n                return None\n            continue\n\
+          \        out[key] = c\n    return out\n\n\ndef _clean_evidence(ev):\n  \
+          \  out = []\n    for e in ev if isinstance(ev, list) else []:\n        if\
+          \ isinstance(e, str):\n            e = {\"text\": e, \"article\": None}\n\
+          \        if not isinstance(e, dict) or not isinstance(e.get(\"text\"), str)\
+          \ or not e[\"text\"].strip():\n            continue\n        art = e.get(\"\
+          article\")\n        item = {\"text\": e[\"text\"], \"article\": art.strip()\
+          \ if isinstance(art, str) and art.strip() else None}\n        if item not\
+          \ in out:\n            out.append(item)\n    return out[:MAX_EVIDENCE]\n\
+          \n\ndef _default_field(name):\n    f = {\"found\": False, \"evidence\":\
+          \ []}\n    for (fname, key) in ITEM_SPECS:\n        if fname == name:\n\
+          \            f[key] = []\n    for key, _, default in SCALARS.get(name, []):\n\
+          \        f[key] = default\n    if name == \"ads_marketing\":\n        f[\"\
+          personalized_ads\"] = {\"provided\": None, \"required\": None}\n       \
+          \ f[\"marketing_messages\"] = {\"provided\": None, \"required\": None, \"\
+          channels\": []}\n    return f\n\n\ndef _clean_field(name, raw):\n    f =\
+          \ _default_field(name)\n    if not isinstance(raw, dict):\n        return\
+          \ f\n    for (fname, key), spec in ITEM_SPECS.items():\n        if fname\
+          \ == name and isinstance(raw.get(key), list):\n            f[key] = [c for\
+          \ c in (_clean_item(x, spec) for x in raw[key]) if c is not None]\n    for\
+          \ key, kind, default in SCALARS.get(name, []):\n        if key in raw:\n\
+          \            c = _coerce(raw[key], kind)\n            f[key] = default if\
+          \ c is _MISSING else c\n    if name == \"ads_marketing\":\n        for key\
+          \ in (\"personalized_ads\", \"marketing_messages\"):\n            sub =\
+          \ raw.get(key) if isinstance(raw.get(key), dict) else {}\n            f[key][\"\
+          provided\"] = _coerce(sub.get(\"provided\"), \"tri\")\n            f[key][\"\
+          required\"] = _coerce(sub.get(\"required\"), \"tri\")\n        msgs = raw.get(\"\
+          marketing_messages\") if isinstance(raw.get(\"marketing_messages\"), dict)\
+          \ else {}\n        f[\"marketing_messages\"][\"channels\"] = _coerce(msgs.get(\"\
+          channels\"), \"[enum:msg_channel]\")\n    evidence = _clean_evidence(raw.get(\"\
+          evidence\"))\n    if raw.get(\"found\") is True and evidence:\n        f[\"\
+          found\"] = True\n        f[\"evidence\"] = evidence\n    elif raw.get(\"\
+          found\") is True:\n        # 근거 없이 \"찾았다\"고 한 항목은 확인할 수 없으므로 찾지 못함으로 되돌린다\n\
+          \        return _default_field(name)\n    else:\n        # found false면\
+          \ 근거·값을 비운다 (LLM이 값만 채워 둔 경우 판정이 엇갈리지 않게)\n        return _default_field(name)\n\
+          \    return f\n\n\ndef _key(s):\n    return \" \".join(str(s).split())\n\
+          \n\ndef _consent_items(llm_items, consent_ui):\n    llm_items = [x for x\
+          \ in (llm_items if isinstance(llm_items, list) else []) if isinstance(x,\
+          \ dict)]\n\n    def related(x):\n        rf = x.get(\"related_fields\")\n\
+          \        if not isinstance(rf, list):\n            return []\n        out\
+          \ = []\n        for k in rf:\n            if isinstance(k, str) and k in\
+          \ FIELDS and k not in out:\n                out.append(k)\n        return\
+          \ out\n\n    out = []\n    if consent_ui:\n        # 캡처에서 읽은 체크박스가 기준. LLM\
+          \ 결과에서는 related_fields만 이름(+필수 여부)으로 찾아 쓴다\n        for ui in consent_ui:\n\
+          \            label = _key(ui.get(\"label\", \"\"))\n            req = ui.get(\"\
+          required\")\n            match = next((x for x in llm_items if _key(x.get(\"\
+          label\", \"\")) == label and x.get(\"required\") == req), None) \\\n   \
+          \             or next((x for x in llm_items if _key(x.get(\"label\", \"\"\
+          )) == label), None)\n            out.append({\n                \"label\"\
+          : ui[\"label\"],\n                # 필수/선택 표시를 못 읽었으면 \"필수\"로 둔다 (꺼도 된다고\
+          \ 잘못 안내하지 않도록)\n                \"required\": req if isinstance(req, bool)\
+          \ else True,\n                \"checked_by_default\": ui.get(\"checked_by_default\"\
+          ) if isinstance(ui.get(\"checked_by_default\"), bool) else None,\n     \
+          \           \"related_fields\": related(match) if match else [],\n     \
+          \       })\n    else:\n        for x in llm_items:\n            if not isinstance(x.get(\"\
+          label\"), str) or not x[\"label\"].strip():\n                continue\n\
+          \            out.append({\n                \"label\": x[\"label\"].strip(),\n\
+          \                \"required\": x[\"required\"] if isinstance(x.get(\"required\"\
+          ), bool) else True,\n                \"checked_by_default\": x[\"checked_by_default\"\
+          ] if isinstance(x.get(\"checked_by_default\"), bool) else None,\n      \
+          \          \"related_fields\": related(x),\n            })\n    for i, x\
+          \ in enumerate(out, 1):\n        x[\"id\"] = f\"c{i}\"\n    return [{\"\
+          id\": x[\"id\"], **{k: x[k] for k in (\"label\", \"required\", \"checked_by_default\"\
+          , \"related_fields\")}} for x in out]\n\n\ndef clean(d, app_name=\"\", source_type=\"\
+          \", consent_ui=None):\n    fields = d.get(\"fields\") if isinstance(d.get(\"\
+          fields\"), dict) else {}\n    name = (app_name or \"\").strip() or (d[\"\
+          app_name\"].strip() if isinstance(d.get(\"app_name\"), str) and d[\"app_name\"\
+          ].strip() else None)\n    st = source_type if source_type in SOURCE_TYPES\
+          \ else (d.get(\"source_type\") if d.get(\"source_type\") in SOURCE_TYPES\
+          \ else \"text\")\n    return {\n        \"schema_version\": \"1.0\",\n \
+          \       \"app_name\": name,\n        \"category\": d.get(\"category\") if\
+          \ d.get(\"category\") in CATEGORIES else \"etc\",\n        \"source_type\"\
+          : st,\n        \"fields\": {k: _clean_field(k, fields.get(k)) for k in FIELDS},\n\
+          \        \"consent_items\": _consent_items(d.get(\"consent_items\"), consent_ui),\n\
+          \    }\n\n\ndef main(llm_text: str, app_name: str, source_type: str, consent_ui:\
+          \ str) -> dict:\n    out = {\"extracted\": \"\", \"error_code\": \"\", \"\
+          retry_hint\": \"\"}\n    d = _parse_json(llm_text)\n    if not isinstance(d,\
+          \ dict):\n        out[\"error_code\"] = \"EXTRACT_FAILED\"\n        tail\
+          \ = (llm_text or \"\").strip()[-40:]\n        out[\"retry_hint\"] = (\"\
+          출력이 JSON이 아니거나 중간에 끊겼다 (마지막 부분: \" + tail + \")\") if tail else \"출력이 비어\
+          \ 있었다\"\n        return out\n    if not isinstance(d.get(\"fields\"), dict):\n\
+          \        out[\"error_code\"] = \"EXTRACT_FAILED\"\n        out[\"retry_hint\"\
+          ] = \"JSON에 fields 칸이 없었다. 출력 틀의 키를 그대로 써야 한다\"\n        return out\n  \
+          \  ui = _parse_json('{\"ui\": ' + consent_ui + \"}\") if (consent_ui or\
+          \ \"\").strip() else None\n    ui = [x for x in (ui or {}).get(\"ui\") or\
+          \ [] if isinstance(x, dict) and str(x.get(\"label\") or \"\").strip()]\n\
+          \    out[\"extracted\"] = json.dumps(clean(d, app_name, source_type, ui),\
+          \ ensure_ascii=False)\n    return out\n"
+        code_language: python3
+        outputs:
+          error_code:
+            children: null
+            type: string
+          extracted:
+            children: null
+            type: string
+          retry_hint:
+            children: null
+            type: string
+        selected: false
+        title: '[2] 추출 정리'
+        type: code
+        variables:
+        - value_selector:
+          - '1795883693305'
+          - text
+          value_type: string
+          variable: llm_text
+        - value_selector:
+          - '1795867438461'
+          - app_name
+          value_type: string
+          variable: app_name
+        - value_selector:
+          - '1795874699801'
+          - source_type
+          value_type: string
+          variable: source_type
+        - value_selector:
+          - '1795874699801'
+          - consent_ui
+          value_type: string
+          variable: consent_ui
+      height: 52
+      id: '1795884067358'
+      position:
+        x: -168.60970343113573
+        y: 1118.3557411140564
+      positionAbsolute:
+        x: -168.60970343113573
+        y: 1118.3557411140564
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: empty
+            id: 47e58372-ef0b-469e-ba8a-ff741ccbf01c
+            value: ''
+            varType: string
+            variable_selector:
+            - '1795884067358'
+            - error_code
+          logical_operator: and
+        selected: false
+        title: '[2] 추출 확인'
+        type: if-else
+      height: 140
+      id: '1795884488375'
+      position:
+        x: 101.5723974369574
+        y: 1118.3557411140564
+      positionAbsolute:
+        x: 101.5723974369574
+        y: 1118.3557411140564
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        advanced_settings:
+          group_enabled: true
+          groups:
+          - groupId: 34186187-940f-40da-9e56-f294b97323b3
+            group_name: extracted
+            output_type: string
+            variables:
+            - - '17958849923890'
+              - extracted
+            - - '1795884067358'
+              - extracted
+        output_type: any
+        selected: false
+        title: '[2] 추출 합치기'
+        type: variable-aggregator
+        variables: []
+      height: 136
+      id: '1795884526889'
+      position:
+        x: 918.1804826383859
+        y: 1118.3557411140564
+      positionAbsolute:
+        x: 918.1804826383859
+        y: 1118.3557411140564
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        model:
+          completion_params:
+            max_output_tokens: 16384
+            temperature: 0
+          mode: chat
+          name: gemini-3.1-flash-lite
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 5ce4cbd5-8b65-4ab4-8567-a672bfee58b7
+          role: system
+          text: '너는 한국 앱의 개인정보 처리방침·이용약관·가입 동의 화면 원문을 읽고, 정해진 JSON으로 정리하는 도구다.
+
+            위험한지 아닌지는 판단하지 않는다. 원문에 적힌 사실만 정해진 칸에 옮긴다.
+
+
+
+            # 입력
+
+            - source_text: 분석할 원문
+
+            - source_type: image / video / url / text 중 하나
+
+            - app_name: 사용자가 알려 준 앱 이름 (비어 있을 수 있음)
+
+            - consent_ui: 캡처 화면에서 읽은 동의 체크박스 목록 (이미지 입력일 때만 있음, 비어 있을 수 있음)
+
+
+
+            # 규칙
+
+            1. 근거 (evidence)
+
+               - text: source_text에 있는 문장을 **한 글자도 바꾸지 않고** 복사한다. 요약, 번역, 띄어쓰기·맞춤법
+            수정을 하지 않는다.
+
+                 문장 단위로 복사하고(문장 중간을 자르지 않음), 판단에 가장 중요한 문장을 맨 앞에 둔다.
+
+               - 항목마다 근거는 **최대 3개**.
+
+               - article: 그 문장이 속한 조항 번호 (예: "제5조 ②"). 원문에 번호가 없으면 null. 지어내지 않는다.
+
+            2. found
+
+               - 원문에 그 항목 내용이 있으면 true. "제공하지 않습니다"처럼 하지 않는다고 적힌 것도 true다.
+
+               - true면 evidence가 1개 이상 있어야 한다.
+
+               - 원문에 없으면 false로 두고, evidence는 [], 나머지 값은 아래 "출력 틀"의 기본값(null, [],
+            false) 그대로 둔다.
+
+            3. 추측 금지: 원문으로 알 수 없는 값은 null. 없다고 추측해서 false로 채우지 않는다.
+
+            4. app_name: 입력값이 있으면 그대로 쓴다. 없으면 원문에 나온 서비스·회사 이름, 못 찾으면 null.
+
+            5. category: 서비스의 **주된 용도**로 하나를 고른다. 원문에 나온 서비스 설명(무엇을 하는 서비스인지)을 근거로
+            정한다.
+
+               - sns: 메신저, 커뮤니티, 사진·영상 공유, 친구와 소통 (예: 인스타그램, 카카오톡, 디스코드)
+
+               - shopping: 상품 구매, 배달, 중고 거래, 결제·쿠폰 (예: 쿠팡, 배달의민족, 당근)
+
+               - game: 게임, 게임 플랫폼·커뮤니티
+
+               - study: 학습, 교육, 강의, 시험·자격증, 코딩 연습, 어학, 숙제 도움 (예: 프로그래머스, 콴다, 듀오링고)
+
+               - etc: 위 넷에 해당하지 않는 것 (예: 영상 편집, 지도, 금융, 음악, 날씨). 둘 이상에 걸치면 주된 용도 하나,
+            정말 모르겠을 때만 etc.
+
+            6. consent_items (동의 항목)
+
+               - consent_ui가 주어지면 그 목록을 **순서 그대로** 쓰고 label, required, checked_by_default
+            값을 바꾸지 않는다.
+
+                 너는 각 항목의 related_fields만 채운다.
+
+               - consent_ui가 없으면 원문에서 "필수 동의", "선택 동의"로 적힌 동의 항목을 찾아 만든다. 없으면 [].
+
+               - id는 c1, c2, … 순서대로. related_fields는 그 동의와 관련된 10개 항목 키 (관련 없으면 []).
+
+            7. 헷갈리는 용어(제3자 제공 / 처리 위탁 / 국외 이전)는 아래 "용어 구분"을 따른다.
+
+               원문이 쓴 단어가 아니라 **실제로 무슨 일이 일어나는지**로 분류한다.
+
+
+
+            # 출력
+
+            - 아래 "출력 틀"과 **같은 키**를 가진 JSON 하나만 출력한다. 설명 문장이나 ``` 를 붙이지 않는다.
+
+            - schema_version은 "1.0", source_type은 입력값 그대로.
+
+            - 원문이 아주 길어도 근거는 항목당 3개를 넘기지 않는다 (출력이 길면 중간에 끊긴다).
+
+
+
+            ## 출력 틀 (모든 항목을 "찾지 못함" 기본값으로 채운 모양)
+
+            {
+
+              "schema_version": "1.0",
+
+              "app_name": null,
+
+              "category": "etc",
+
+              "source_type": "text",
+
+              "fields": {
+
+                "collected_items":   { "found": false, "evidence": [], "items": []
+            },
+
+                "purposes":          { "found": false, "evidence": [], "items": []
+            },
+
+                "retention":         { "found": false, "evidence": [], "items": []
+            },
+
+                "third_party":       { "found": false, "evidence": [], "provides":
+            null, "has_legal_exception": false, "recipients": [] },
+
+                "outsourcing":       { "found": false, "evidence": [], "contractors":
+            [] },
+
+                "overseas_transfer": { "found": false, "evidence": [], "transfers":
+            [] },
+
+                "ads_marketing":     { "found": false, "evidence": [],
+
+                                       "personalized_ads": { "provided": null, "required":
+            null },
+
+                                       "marketing_messages": { "provided": null, "required":
+            null, "channels": [] } },
+
+                "location":          { "found": false, "evidence": [], "collected":
+            null, "purpose": null, "required": null },
+
+                "children_under_14": { "found": false, "evidence": [], "accepts_children":
+            null, "guardian_consent": null, "method": null },
+
+                "withdrawal":        { "found": false, "evidence": [], "methods":
+            [] }
+
+              },
+
+              "consent_items": []
+
+            }
+
+
+
+            ## 칸별 모양
+
+            - evidence 원소: { "text": "원문 문장 그대로", "article": "제5조 ②" 또는 null }
+
+            - collected_items.items 원소: { "name": "휴대전화번호", "data_type": 아래 data_type,
+            "required": true/false/null }
+
+            - purposes.items 원소: { "purpose": "상품 배송", "purpose_type": 아래 purpose_type,
+            "required": true/false/null }
+
+            - retention.items 원소: { "data": "결제 기록", "period_text": "5년", "period_months":
+            60 또는 null, "after_withdrawal": true/false, "legal_basis": "전자상거래법" 또는
+            null }
+
+            - third_party.recipients 원소: { "name": "제휴 광고 업체 3곳", "count": 3, "purpose":
+            "맞춤형 광고", "purpose_type": purpose_type,
+
+              "data_items": ["휴대전화번호"], "data_types": [data_type, …], "required":
+            true/false/null, "period_text": "동의 철회 시까지" 또는 null }
+
+              (count, period_text는 원문에 있을 때만)
+
+            - outsourcing.contractors 원소: { "name": "가나택배", "task": "상품 배송", "task_type":
+            delivery/payment/messaging/customer_service/infrastructure/marketing/analytics/other
+            }
+
+            - overseas_transfer.transfers 원소: { "recipient": "Kata Cloud Inc.", "country":
+            "미국" 또는 null, "data_items": [...], "data_types": [...],
+
+              "purpose": "데이터 보관", "purpose_type": purpose_type, "required": true/false/null
+            }
+
+            - ads_marketing.marketing_messages.channels 원소: sms / email / push / call
+            / other
+
+            - withdrawal.methods 원소: { "channel": in_app/web/customer_center/email/other,
+            "detail": "설정 > 개인정보 > 동의 관리" }
+
+            - consent_items 원소: { "id": "c1", "label": "마케팅 정보 수신 동의", "required":
+            true/false, "checked_by_default": true/false/null, "related_fields": ["ads_marketing"]
+            }
+
+            - data_type: identity / contact / location / payment / account / device
+            / behavior / media / sensitive / other
+
+            - purpose_type: service / marketing / ads / analytics / legal / other
+
+            - period_months: 1년 = 12. "탈퇴 시까지", "목적 달성 시까지"처럼 기간이 숫자가 아니면 null.
+
+
+
+            # 참고 1. 항목 정의 (prompts/fields.md)
+
+
+
+            # 10개 추출 항목 정의 (T01)
+
+
+
+            기준: 개인정보보호위원회 「개인정보 처리방침 작성지침」, 「개인정보 보호법」.
+
+            JSON 구조는 `prompts/schema.json`. 이 문서는 **사람과 추출 프롬프트(T06)가 같이 읽는 기준**이고,
+            "홈 화면 문구"는 앱 홈의 "동전은 아래 10가지를 확인해요" 아코디언(Figma `57:2022`)에 그대로 쓴다.
+
+
+
+            ## 공통 규칙
+
+            - `found`: 원문에 이 항목에 대한 내용이 **있으면 true**. "제공하지 않습니다"처럼 하지 않는다고 적은 것도
+            true.
+
+            - `evidence[].text`: 원문 문장을 **한 글자도 바꾸지 않고** 복사한다. 문장 일부만 자르지 말고 문장 단위로.
+            판단에 가장 중요한 문장을 맨 앞에 둔다 (앱은 첫 번째 근거를 크게 보여줌).
+
+            - `evidence[].article`: "제5조 ②"처럼 조항 번호. 원문에 번호가 없으면 null. 지어내지 않는다.
+
+            - `required`: 필수 동의(또는 동의 없이 처리)면 true, 선택 동의면 false, 원문으로 알 수 없으면 null.
+
+            - 모르면 null, 없으면 빈 배열. **추측해서 채우지 않는다.**
+
+
+
+            ## 최상위 필드
+
+            | 키 | 규칙 |
+
+            |---|---|
+
+            | `app_name` | 앱이 넘겨준 값이 있으면 그대로. 없으면 원문의 회사·서비스명. 못 찾으면 null |
+
+            | `category` | `sns` / `shopping` / `game` / `study` / `etc`. 서비스의 **주된
+            용도** 하나 (교육·코딩·시험·어학은 `study`). 기준과 예시는 `prompts/extract_rules.md` 5번,
+            정말 모를 때만 `etc` |
+
+            | `consent_items` | 동의 화면의 체크박스 하나하나. 처리방침만 있으면 "선택 동의"로 명시된 것들로 구성. `label`은
+            원문 그대로 |
+
+
+
+            ---
+
+
+
+            ## 1. 수집 항목 `collected_items`
+
+            - **정의**: 서비스가 이용자에게서 받아 가는 개인정보의 종류.
+
+            - **판단 기준**: "수집하는 개인정보의 항목", "처리하는 개인정보" 조항. 항목을 하나씩 `items`로 나누고 필수/선택을
+            표시. 자동 수집(쿠키, IP, 기기 정보)도 포함.
+
+            - **data_type 분류**: identity(이름·생년월일·성별·아이디) / contact(전화번호·이메일·주소) /
+            location / payment(카드·계좌) / account(비밀번호) / device(기기·IP·쿠키·접속 기록) / behavior(구매·이용
+            기록·관심사) / media(사진·음성) / sensitive(건강·주민등록번호 등 민감·고유식별정보)
+
+            - **홈 화면 문구**: 앱이 나에게서 받아 가는 정보의 종류예요. 꼭 필요한 정보(필수)와 아닌 정보를 나눠서 보여줘요.
+
+            - **대표 예시 (보통)**: 서비스에 필요한 최소 정보만 받으면 **보통**이에요.
+
+
+
+            ## 2. 수집 목적 `purposes`
+
+            - **정의**: 개인정보를 어디에 쓰는지.
+
+            - **판단 기준**: "처리 목적" 조항. 목적마다 `purpose_type`(service / marketing / ads
+            / analytics / legal / other)과 필수 여부.
+
+            - **홈 화면 문구**: 받아 간 정보를 어디에 쓰는지예요. 목적이 분명하게 적혀 있어야 해요.
+
+            - **대표 예시 (주의)**: 꼭 동의해야 하는 항목에 광고 목적이 섞여 있으면 **주의**예요.
+
+
+
+            ## 3. 보유 기간 `retention`
+
+            - **정의**: 정보를 얼마나 오래 보관하는지, 탈퇴 뒤에도 남는지.
+
+            - **판단 기준**: "보유 및 이용 기간", "파기" 조항. 보관 대상별로 나누고 `period_months`로 환산(1년=12).
+            "탈퇴 시까지", "목적 달성 시까지"는 null. 탈퇴 뒤에도 남으면 `after_withdrawal: true`, 근거 법령
+            표현은 `legal_basis`에.
+
+            - **홈 화면 문구**: 내 정보를 얼마나 오래 갖고 있는지예요. 탈퇴한 뒤에도 남는 정보가 있는지 알려줘요.
+
+            - **대표 예시 (주의)**: 탈퇴한 뒤에도 정보를 보관하면 **주의**예요.
+
+
+
+            ## 4. 제3자 제공 `third_party`
+
+            - **정의**: 회사가 **다른 회사가 자기 목적으로 쓰도록** 개인정보를 넘겨주는 것. (개인정보 보호법 제17조)
+
+            - **판단 기준**: 받는 쪽이 자기 사업(광고, 자체 서비스)에 쓰면 제3자 제공. 회사 대신 일을 해 주는 것이면 위탁(5번).
+            자세한 구분은 `prompts/terms.md`.
+
+              - `provides`: 제공함 true / "제공하지 않습니다" 명시 false / 언급 없음 null
+
+              - `has_legal_exception`: "법령에 따라 요구되는 경우" 같은 예외 문구가 있으면 true
+
+              - 받는 자가 "제휴 업체 3곳"처럼 묶여 있으면 `name`에 원문 표현, `count`에 수
+
+            - **홈 화면 문구**: 내 정보를 다른 회사가 자기 목적으로 쓰도록 넘겨주는지예요.
+
+            - **대표 예시 (위험)**: 광고 목적으로 다른 회사에 정보를 넘기면 **위험**이에요.
+
+
+
+            ## 5. 처리 위탁 `outsourcing`
+
+            - **정의**: 회사가 해야 할 일(배송, 결제, 문자 발송, 서버 운영 등)을 **다른 업체에 맡기면서** 정보를 함께 넘기는
+            것. (개인정보 보호법 제26조)
+
+            - **판단 기준**: "위탁", "수탁자" 조항. 수탁자와 맡긴 일, `task_type`(delivery / payment
+            / messaging / customer_service / infrastructure / marketing / analytics
+            / other).
+
+            - **홈 화면 문구**: 회사가 해야 할 일을 다른 업체에 맡기면서 내 정보를 함께 넘기는지예요.
+
+            - **대표 예시 (주의)**: 배송처럼 일을 맡기려고 외부 업체에 정보를 넘기면 **주의**예요.
+
+
+
+            ## 6. 국외 이전 `overseas_transfer`
+
+            - **정의**: 개인정보를 해외로 제공·위탁·보관하는 것. 해외 클라우드 서버 보관도 포함. (개인정보 보호법 제28조의8)
+
+            - **판단 기준**: "국외 이전" 조항, 또는 위탁·제공 조항에 해외 국가가 나오는 경우. 이전 국가, 받는 자, 이전 항목.
+
+            - **홈 화면 문구**: 내 정보가 해외 서버나 해외 회사로 옮겨지는지예요.
+
+            - **대표 예시 (위험)**: 연락처나 위치정보를 해외로 옮기면 **위험**이에요.
+
+
+
+            ## 7. 맞춤형 광고·광고성 정보 수신 `ads_marketing`
+
+            - **정의**: 내 기록을 바탕으로 광고를 골라 보여주는 것(`personalized_ads`)과, 문자·이메일·알림으로 광고를
+            보내는 것(`marketing_messages`).
+
+            - **판단 기준**: 각각 하는지(`provided`), 필수 동의인지(`required`), 보내는 수단(`channels`).
+
+            - **홈 화면 문구**: 내 기록으로 광고를 골라 보여주거나, 광고 문자·알림을 보내는지예요.
+
+            - **대표 예시 (주의)**: 광고 수신이 선택 동의에 들어 있으면 **주의**예요. 꺼도 가입할 수 있어요.
+
+
+
+            ## 8. 위치정보 `location`
+
+            - **정의**: 이용자의 위치를 수집하는지와 그 목적.
+
+            - **판단 기준**: 위치정보 조항, 수집 항목의 위치정보. 수집 여부, 목적, 필수 여부.
+
+            - **홈 화면 문구**: 내가 어디 있는지 위치를 수집하는지, 왜 쓰는지예요.
+
+            - **대표 예시 (보통)**: 선택 동의이고 쓰는 곳이 분명하면 **보통**이에요.
+
+
+
+            ## 9. 만 14세 미만 아동 처리 `children_under_14`
+
+            - **정의**: 만 14세 미만 아동의 가입을 받는지, 받는다면 법정대리인(보호자) 동의를 어떻게 받는지. (개인정보 보호법
+            제22조의2)
+
+            - **판단 기준**: 아동 관련 조항. 가입 불가면 `accepts_children: false`.
+
+            - **홈 화면 문구**: 만 14세 미만도 가입할 수 있는지, 보호자 동의를 어떻게 받는지예요.
+
+            - **대표 예시 (주의)**: 만 14세 미만 가입을 받는데 보호자 동의 방법이 없으면 **주의**예요.
+
+
+
+            ## 10. 동의 철회 방법 `withdrawal`
+
+            - **정의**: 동의를 취소하거나 처리를 멈춰 달라고 요청하는 방법.
+
+            - **판단 기준**: "정보주체의 권리", "동의 철회" 조항. 앱 메뉴 경로(`in_app`), 웹, 고객센터, 이메일.
+
+            - **홈 화면 문구**: 동의한 걸 나중에 취소하고 싶을 때 어떻게 하는지예요.
+
+            - **대표 예시 (보통)**: 앱 안에서 바로 끌 수 있으면 **보통**이에요.
+
+
+
+            ---
+
+
+
+            ## 홈 화면 "동전의 신호등은 이렇게 정해요" 문구 (Figma `20:180`, `prompts/rules.md`와 일치)
+
+            | 등급 | 문구 |
+
+            |---|---|
+
+            | 보통 | 서비스에 필요한 최소 정보만 받고, 목적이 분명해요. |
+
+            | 주의 | 법으로 정한 기간보다 오래 보관해요. 마케팅 수신이 선택동의에 들어있어요. |
+
+            | 위험 | 광고 목적으로 정보를 외부에 제공해요. 연락처 · 위치정보를 해외로 옮겨요. |
+
+
+
+            # 참고 2. 용어 구분 (prompts/terms.md)
+
+
+
+            # 헷갈리는 용어 구분 (T03)
+
+
+
+            추출 프롬프트(T06)에 **그대로 붙여 넣는** 기준이다. 예시는 `prompts/fewshot.md`.
+
+
+
+            ## 한 줄 요약
+
+            > **누구를 위해 정보가 넘어가는가?**
+
+            > - 받는 회사가 **자기 일(자기 광고, 자기 서비스)**에 쓰면 → **제3자 제공**
+
+            > - 받는 회사가 **우리 회사 일을 대신** 해 주면 → **처리 위탁**
+
+            > - 정보가 **나라 밖**으로 가면(제공·위탁·보관 모두) → **국외 이전** (위 둘과 동시에 해당할 수 있음)
+
+
+
+            ## 1. 제3자 제공 (`third_party`) — 개인정보 보호법 제17조
+
+            - 정보를 받는 쪽이 **자기 목적**으로 쓴다. 받은 뒤의 책임도 받는 쪽에 있다.
+
+            - 원문 신호: "제공합니다", "제공받는 자", "제공받는 자의 이용 목적", "제휴사"
+
+            - 예: 광고 회사가 자기 광고에 쓰려고 연락처를 받음, 오픈마켓이 판매자에게 주문자 정보를 넘김, 보험 제휴사가 자기 상품
+            안내에 씀
+
+            - 원칙적으로 이용자 동의가 필요하다 → 동의 화면에 "제3자 제공 동의"가 따로 있는 경우가 많다.
+
+
+
+            ## 2. 처리 위탁 (`outsourcing`) — 개인정보 보호법 제26조
+
+            - 회사가 해야 할 일을 **다른 업체에 맡기고**, 그 일에 필요한 만큼만 정보를 넘긴다. 받는 업체는 맡은 일 말고는 쓸
+            수 없다.
+
+            - 원문 신호: "위탁합니다", "수탁자", "위탁 업무 내용", "업무를 위탁받은 자"
+
+            - 예: 택배사 배송, 결제대행(PG), 문자·알림 발송 대행, 고객센터 대행, 클라우드 서버 운영
+
+            - 동의 없이 처리방침에 공개만 해도 되는 경우가 많아서 보통 **필수**로 표시한다.
+
+
+
+            ## 3. 국외 이전 (`overseas_transfer`) — 개인정보 보호법 제28조의8
+
+            - 개인정보를 **국외로 제공(조회 포함)·처리위탁·보관**하는 것. 2023년 개정으로 이 조문 하나로 정리됐다.
+
+            - 원문 신호: "국외 이전", "이전되는 국가", "해외", 국가 이름(미국, 싱가포르 등), "리전"
+
+            - 해외 클라우드에 저장만 해도 국외 이전이다.
+
+            - **동시에 기록**: 해외 업체에 위탁하면 `outsourcing`과 `overseas_transfer` 둘 다, 해외 회사에
+            제공하면 `third_party`와 `overseas_transfer` 둘 다.
+
+            - 국외 이전이 **아닌** 경우: 원문이 "국내(서울) 리전에 저장"처럼 데이터가 국내에 있다고 명시하면 `overseas_transfer`에
+            넣지 않는다 (해외 회사 이름만으로 판단하지 않는다).
+
+
+
+            ## 4. 헷갈리는 경우 판단 순서
+
+            1. 받는 쪽이 받은 정보로 **자기 이익**(자기 광고·자기 상품·자기 서비스)을 얻는가? → 예: 제3자 제공 (원문이 "위탁"이라고
+            써도)
+
+            2. 회사 대신 **정해진 일만** 하는가? → 예: 처리 위탁 (원문이 "제공"이라고 써도)
+
+            3. 원문만으로 판단할 수 없으면 **원문 표현을 따른다** ("제공"이면 제공, "위탁"이면 위탁). 지어내지 않는다.
+
+            4. 그다음 나라 밖으로 가는지 따로 본다 → 국외 이전 추가.
+
+
+
+            ## 5. 필수 / 선택 구분 (`required`)
+
+            - **선택(false)**: "선택", "동의하지 않아도 서비스 이용(가입)이 가능", "원하는 경우에 한하여", 동의 화면의
+            "(선택)" 표시
+
+            - **필수(true)**: "필수", 동의 화면의 "(필수)", 동의 없이 처리한다고 적은 것(위탁·법정 보관 등)
+
+            - **모름(null)**: 어느 쪽도 적혀 있지 않음
+
+            - 동의 화면(이미지)과 처리방침 글이 다르면 **동의 화면 표시를 따른다** (이용자가 실제로 누르는 것이 그것이므로).
+
+
+
+            ## 6. 광고 두 종류 (`ads_marketing`)
+
+            - `personalized_ads` 맞춤형 광고: 내 구매·이용·위치 기록으로 광고를 **골라서 보여줌** (앱 안 광고 포함).
+            원문 신호: "맞춤형 광고", "행태정보", "관심사 기반"
+
+            - `marketing_messages` 광고성 정보 수신: 문자·이메일·앱 알림으로 광고를 **보냄**. 원문 신호: "마케팅
+            정보 수신", "광고성 정보", "이벤트·혜택 안내"
+
+            - 광고 목적으로 **다른 회사에 정보를 넘기는 것**은 여기가 아니라 `third_party` (`purpose_type:
+            ads`)
+
+
+
+            ## 7. 조항 번호 (`evidence[].article`)
+
+            - "제5조(개인정보의 제3자 제공)" 아래 "② …" 문장이면 `"제5조 ②"`. 항 번호가 없으면 `"제5조"`.
+
+            - 번호 없이 소제목만 있는 처리방침이면 null. 소제목을 조항 번호처럼 만들지 않는다.
+
+            - 동의 화면 캡처에서 나온 문장은 보통 null.
+
+
+
+            # 참고 3. 예시 (prompts/fewshot.md)
+
+
+
+            # 추출 few-shot 예시 (T03)
+
+
+
+            추출 프롬프트(T06)의 "예시" 부분에 붙인다. 각 예시는 **원문 일부 → 해당 항목만의 출력**이다 (전체 스키마는 `prompts/schema.json`).
+
+
+
+            > ⚠️ 아래 원문은 처리방침에 흔히 쓰이는 표현을 본떠 **팀이 만든 예시 문장**이다.
+
+            > 정답 데이터(D 묶음)를 만들면서 실제 앱 처리방침 문장을 찾으면 같은 형식으로 추가하고, 출처(앱 이름, 확인 날짜)를
+            적는다.
+
+            > 정확도 평가(T15)에서 틀린 유형이 나오면 그 유형의 예시를 여기에 추가한다 (T16).
+
+
+
+            ---
+
+
+
+            ## A. 제3자 제공
+
+
+
+            ### A-1. 광고 목적 제공 (선택)
+
+            원문:
+
+            ```
+
+            제6조 (개인정보의 제3자 제공)
+
+            ② 회사는 이용자가 동의한 경우 맞춤형 광고를 위하여 휴대전화번호와 관심사 정보를 제휴 광고사 2곳에 제공합니다. 이 동의는
+            선택 사항입니다.
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "third_party": {
+
+              "found": true,
+
+              "evidence": [{ "text": "회사는 이용자가 동의한 경우 맞춤형 광고를 위하여 휴대전화번호와 관심사 정보를
+            제휴 광고사 2곳에 제공합니다.", "article": "제6조 ②" },
+
+                           { "text": "이 동의는 선택 사항입니다.", "article": "제6조 ②" }],
+
+              "provides": true, "has_legal_exception": false,
+
+              "recipients": [{ "name": "제휴 광고사 2곳", "count": 2, "purpose": "맞춤형 광고",
+            "purpose_type": "ads",
+
+                               "data_items": ["휴대전화번호", "관심사 정보"], "data_types": ["contact",
+            "behavior"], "required": false, "period_text": null }]
+
+            } }
+
+            ```
+
+
+
+            ### A-2. 오픈마켓 판매자에게 제공 (서비스 목적, 필수)
+
+            원문:
+
+            ```
+
+            회사는 주문한 상품의 배송과 교환·환불 처리를 위하여 구매자의 이름, 연락처, 배송지 주소를 해당 상품의 판매자에게 제공합니다.
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "third_party": {
+
+              "found": true,
+
+              "evidence": [{ "text": "회사는 주문한 상품의 배송과 교환·환불 처리를 위하여 구매자의 이름, 연락처,
+            배송지 주소를 해당 상품의 판매자에게 제공합니다.", "article": null }],
+
+              "provides": true, "has_legal_exception": false,
+
+              "recipients": [{ "name": "해당 상품의 판매자", "purpose": "배송, 교환·환불 처리", "purpose_type":
+            "service",
+
+                               "data_items": ["이름", "연락처", "배송지 주소"], "data_types":
+            ["identity", "contact"], "required": true, "period_text": null }]
+
+            } }
+
+            ```
+
+            판단 근거: 판매자는 회사 대신 일하는 게 아니라 **자기 판매 거래**를 위해 정보를 쓴다 → 제3자 제공. 가입에 동의 여부를
+            묻지 않으므로 필수.
+
+
+
+            ### A-3. 제공하지 않음 + 법령 예외
+
+            원문:
+
+            ```
+
+            제3조 회사는 이용자의 개인정보를 이 처리방침에서 알린 범위 안에서만 이용하며, 이용자의 사전 동의 없이 제3자에게 제공하지
+            않습니다. 다만 법령에 따라 요구되는 경우는 예외로 합니다.
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "third_party": {
+
+              "found": true,
+
+              "evidence": [{ "text": "회사는 이용자의 개인정보를 이 처리방침에서 알린 범위 안에서만 이용하며, 이용자의
+            사전 동의 없이 제3자에게 제공하지 않습니다.", "article": "제3조" },
+
+                           { "text": "다만 법령에 따라 요구되는 경우는 예외로 합니다.", "article": "제3조"
+            }],
+
+              "provides": false, "has_legal_exception": true, "recipients": []
+
+            } }
+
+            ```
+
+
+
+            ## B. 처리 위탁
+
+
+
+            ### B-1. 배송·결제 위탁
+
+            원문:
+
+            ```
+
+            제4조 (개인정보 처리의 위탁) ① 회사는 다음과 같이 개인정보 처리 업무를 위탁하고 있습니다. 수탁자: ○○로지스 / 위탁
+            업무: 상품 배송, 수탁자: △△페이먼츠 / 위탁 업무: 결제 처리
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "outsourcing": {
+
+              "found": true,
+
+              "evidence": [{ "text": "회사는 다음과 같이 개인정보 처리 업무를 위탁하고 있습니다.", "article":
+            "제4조 ①" },
+
+                           { "text": "수탁자: ○○로지스 / 위탁 업무: 상품 배송, 수탁자: △△페이먼츠 / 위탁
+            업무: 결제 처리", "article": "제4조 ①" }],
+
+              "contractors": [{ "name": "○○로지스", "task": "상품 배송", "task_type": "delivery"
+            },
+
+                              { "name": "△△페이먼츠", "task": "결제 처리", "task_type": "payment"
+            }]
+
+            } }
+
+            ```
+
+
+
+            ### B-2. 문자 발송 대행
+
+            원문:
+
+            ```
+
+            회사는 인증번호 및 주문 알림 문자 발송을 위하여 □□메시징에 휴대전화번호 처리를 위탁합니다.
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "outsourcing": {
+
+              "found": true,
+
+              "evidence": [{ "text": "회사는 인증번호 및 주문 알림 문자 발송을 위하여 □□메시징에 휴대전화번호 처리를
+            위탁합니다.", "article": null }],
+
+              "contractors": [{ "name": "□□메시징", "task": "인증번호 및 주문 알림 문자 발송", "task_type":
+            "messaging" }]
+
+            } }
+
+            ```
+
+
+
+            ### B-3. 국내 리전 클라우드 (국외 이전 아님)
+
+            원문:
+
+            ```
+
+            회사는 서비스 운영을 위하여 Amazon Web Services에 서버 운영을 위탁하며, 개인정보는 서울 리전에 저장됩니다.
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "outsourcing": {
+
+              "found": true,
+
+              "evidence": [{ "text": "회사는 서비스 운영을 위하여 Amazon Web Services에 서버 운영을
+            위탁하며, 개인정보는 서울 리전에 저장됩니다.", "article": null }],
+
+              "contractors": [{ "name": "Amazon Web Services", "task": "서버 운영", "task_type":
+            "infrastructure" }]
+
+            } }
+
+            ```
+
+            판단 근거: 해외 회사지만 **저장 위치가 국내라고 명시** → `overseas_transfer`에 넣지 않는다.
+
+
+
+            ## C. 국외 이전
+
+
+
+            ### C-1. 해외 클라우드 보관 (연락처 포함, 필수)
+
+            원문:
+
+            ```
+
+            제6조 ① 회사는 서비스 데이터 보관을 위하여 이용자의 이름, 휴대전화번호, 이메일을 미국에 있는 ◇◇클라우드의 서버로 이전합니다.
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "overseas_transfer": {
+
+              "found": true,
+
+              "evidence": [{ "text": "회사는 서비스 데이터 보관을 위하여 이용자의 이름, 휴대전화번호, 이메일을 미국에
+            있는 ◇◇클라우드의 서버로 이전합니다.", "article": "제6조 ①" }],
+
+              "transfers": [{ "recipient": "◇◇클라우드", "country": "미국", "data_items":
+            ["이름", "휴대전화번호", "이메일"],
+
+                              "data_types": ["identity", "contact"], "purpose": "서비스
+            데이터 보관", "purpose_type": "service", "required": true }]
+
+            } }
+
+            ```
+
+
+
+            ### C-2. 해외 고객센터 위탁 (위탁 + 국외 이전 동시)
+
+            원문:
+
+            ```
+
+            회사는 고객 상담 업무를 필리핀에 있는 ☆☆서포트에 위탁하며, 상담에 필요한 이름과 주문 내역이 이전됩니다.
+
+            ```
+
+            출력 (두 항목 모두):
+
+            ```json
+
+            { "outsourcing": {
+
+                "found": true,
+
+                "evidence": [{ "text": "회사는 고객 상담 업무를 필리핀에 있는 ☆☆서포트에 위탁하며, 상담에 필요한
+            이름과 주문 내역이 이전됩니다.", "article": null }],
+
+                "contractors": [{ "name": "☆☆서포트", "task": "고객 상담", "task_type": "customer_service"
+            }] },
+
+              "overseas_transfer": {
+
+                "found": true,
+
+                "evidence": [{ "text": "회사는 고객 상담 업무를 필리핀에 있는 ☆☆서포트에 위탁하며, 상담에 필요한
+            이름과 주문 내역이 이전됩니다.", "article": null }],
+
+                "transfers": [{ "recipient": "☆☆서포트", "country": "필리핀", "data_items":
+            ["이름", "주문 내역"],
+
+                                "data_types": ["identity", "behavior"], "purpose":
+            "고객 상담", "purpose_type": "service", "required": null }] } }
+
+            ```
+
+            판단 근거: 필수/선택이 적혀 있지 않으므로 `required: null`.
+
+
+
+            ### C-3. 해외 광고 플랫폼에 제공 (제3자 제공 + 국외 이전 동시)
+
+            원문:
+
+            ```
+
+            회사는 맞춤형 광고를 위하여 기기 광고 식별자와 앱 이용 기록을 싱가포르에 있는 ▽▽애즈에 제공합니다(선택).
+
+            ```
+
+            출력 (두 항목 모두):
+
+            ```json
+
+            { "third_party": {
+
+                "found": true,
+
+                "evidence": [{ "text": "회사는 맞춤형 광고를 위하여 기기 광고 식별자와 앱 이용 기록을 싱가포르에
+            있는 ▽▽애즈에 제공합니다(선택).", "article": null }],
+
+                "provides": true, "has_legal_exception": false,
+
+                "recipients": [{ "name": "▽▽애즈", "purpose": "맞춤형 광고", "purpose_type":
+            "ads", "data_items": ["기기 광고 식별자", "앱 이용 기록"],
+
+                                 "data_types": ["device", "behavior"], "required":
+            false, "period_text": null }] },
+
+              "overseas_transfer": {
+
+                "found": true,
+
+                "evidence": [{ "text": "회사는 맞춤형 광고를 위하여 기기 광고 식별자와 앱 이용 기록을 싱가포르에
+            있는 ▽▽애즈에 제공합니다(선택).", "article": null }],
+
+                "transfers": [{ "recipient": "▽▽애즈", "country": "싱가포르", "data_items":
+            ["기기 광고 식별자", "앱 이용 기록"],
+
+                                "data_types": ["device", "behavior"], "purpose": "맞춤형
+            광고", "purpose_type": "ads", "required": false }] } }
+
+            ```
+
+
+
+            ## D. 반례 (원문 표현과 실제가 다른 경우)
+
+
+
+            ### D-1. "위탁"이라고 썼지만 실질은 제3자 제공
+
+            원문:
+
+            ```
+
+            회사는 회원 관리 업무를 제휴사 ◎◎에 위탁하며, ◎◎는 위탁받은 정보를 자사 상품 안내에 활용할 수 있습니다.
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "third_party": {
+
+              "found": true,
+
+              "evidence": [{ "text": "회사는 회원 관리 업무를 제휴사 ◎◎에 위탁하며, ◎◎는 위탁받은 정보를 자사
+            상품 안내에 활용할 수 있습니다.", "article": null }],
+
+              "provides": true, "has_legal_exception": false,
+
+              "recipients": [{ "name": "◎◎", "purpose": "자사 상품 안내", "purpose_type":
+            "marketing", "data_items": [], "data_types": [], "required": null, "period_text":
+            null }]
+
+            } }
+
+            ```
+
+            판단 근거: 받는 회사가 **자기 상품 안내**에 쓴다 → 위탁이 아니라 제3자 제공. 원문에 위탁 표현이 있으니 `outsourcing`에도
+            함께 넣어도 되지만, `third_party`는 반드시 넣는다. 항목명이 없으면 빈 배열 (지어내지 않음).
+
+
+
+            ### D-2. "제공"이라고 썼지만 실질은 위탁
+
+            원문:
+
+            ```
+
+            회사는 상품 배송을 위하여 배송 업체에 이름, 주소, 전화번호를 제공하며, 배송 업체는 배송 완료 후 정보를 파기합니다.
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "outsourcing": {
+
+              "found": true,
+
+              "evidence": [{ "text": "회사는 상품 배송을 위하여 배송 업체에 이름, 주소, 전화번호를 제공하며, 배송
+            업체는 배송 완료 후 정보를 파기합니다.", "article": null }],
+
+              "contractors": [{ "name": "배송 업체", "task": "상품 배송", "task_type": "delivery"
+            }]
+
+            } }
+
+            ```
+
+            판단 근거: 배송 업체는 **회사의 배송 업무를 대신**하고 끝나면 파기한다 → 위탁. 받는 쪽이 자기 목적으로 쓴다는 내용이
+            있으면 제3자 제공으로 바꾼다.
+
+
+
+            ## E. 필수/선택과 동의 화면
+
+
+
+            ### E-1. 동의 화면 캡처
+
+            화면:
+
+            ```
+
+            ☐ 전체 동의
+
+            ☑ (필수) 서비스 이용약관 동의
+
+            ☑ (필수) 개인정보 수집·이용 동의
+
+            ☐ (선택) 마케팅 정보 수신 동의
+
+            ☐ (선택) 위치 기반 서비스 이용 동의
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "consent_items": [
+
+              { "id": "c1", "label": "서비스 이용약관 동의", "required": true, "checked_by_default":
+            true, "related_fields": [] },
+
+              { "id": "c2", "label": "개인정보 수집·이용 동의", "required": true, "checked_by_default":
+            true, "related_fields": ["collected_items", "purposes", "retention"] },
+
+              { "id": "c3", "label": "마케팅 정보 수신 동의", "required": false, "checked_by_default":
+            false, "related_fields": ["ads_marketing"] },
+
+              { "id": "c4", "label": "위치 기반 서비스 이용 동의", "required": false, "checked_by_default":
+            false, "related_fields": ["location"] }
+
+            ] }
+
+            ```
+
+            판단 근거: "전체 동의"는 동의 항목이 아니라 버튼이라 넣지 않는다. `checked_by_default`는 화면에 체크 상태가
+            보일 때만.
+
+
+
+            ### E-2. 보유 기간 환산
+
+            원문:
+
+            ```
+
+            제7조 ① 회사는 이용자가 탈퇴한 뒤에도 관계 법령에 따라 결제 및 재화 공급 기록을 5년간 보관합니다.
+
+            ② 서비스 이용 기록은 탈퇴 후 1년간 보관합니다.
+
+            ```
+
+            출력:
+
+            ```json
+
+            { "retention": {
+
+              "found": true,
+
+              "evidence": [{ "text": "회사는 이용자가 탈퇴한 뒤에도 관계 법령에 따라 결제 및 재화 공급 기록을 5년간
+            보관합니다.", "article": "제7조 ①" },
+
+                           { "text": "서비스 이용 기록은 탈퇴 후 1년간 보관합니다.", "article": "제7조
+            ②" }],
+
+              "items": [
+
+                { "data": "결제 및 재화 공급 기록", "period_text": "5년간", "period_months":
+            60, "after_withdrawal": true, "legal_basis": "관계 법령" },
+
+                { "data": "서비스 이용 기록", "period_text": "탈퇴 후 1년간", "period_months":
+            12, "after_withdrawal": true, "legal_basis": null }
+
+              ]
+
+            } }
+
+            ```
+
+            판단 근거: 두 번째는 법령 근거가 없다 → `legal_basis: null` (판정에서 R-RE-02 주의).
+
+
+
+            ### E-3. 찾을 수 없는 항목
+
+            원문에 만 14세 미만 내용이 없을 때:
+
+            ```json
+
+            { "children_under_14": { "found": false, "evidence": [], "accepts_children":
+            null, "guardian_consent": null, "method": null } }
+
+            ```
+
+            판단 근거: 없다고 **추측해서** `accepts_children: false`로 채우지 않는다.'
+        - id: 23a0308c-c3e3-4475-9f7b-32a9f30ae0ef
+          role: user
+          text: 'app_name: {{#1795867438461.app_name#}}
+
+            source_type: {{#1795874699801.source_type#}}
+
+            consent_ui: {{#1795874699801.consent_ui#}}
+
+            source_text: {{#1795874699801.source_text#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 2000
+        selected: false
+        structured_output_enabled: false
+        title: '[2] 항목 추출 - 재시도'
+        type: llm
+        vision:
+          enabled: false
+      height: 117
+      id: '17958848747770'
+      position:
+        x: 101.5723974369574
+        y: 1322.7447362694484
+      positionAbsolute:
+        x: 101.5723974369574
+        y: 1322.7447362694484
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "# Dify 코드 노드: [2] 추출 정리  (재시도 갈래의 [2] 추출 정리 - 재시도 도 같은 코드)\n# 입력 변수:\
+          \ llm_text    (String) ← [2] 항목 추출 LLM 노드의 text\n#            app_name \
+          \   (String) ← 시작 app_name\n#            source_type (String) ← [1] 입력 검사\
+          \ source_type\n#            consent_ui  (String) ← [1] 입력 검사 consent_ui\
+          \ (이미지 입력일 때만 값이 있음)\n# 출력 변수: extracted (String, prompts/schema.json 형식\
+          \ JSON), error_code (String), retry_hint (String)\n#\n# LLM 출력을 파싱한 뒤 prompts/schema.json에\
+          \ 맞게 다듬는다. JSON으로 읽히기만 하면 결과는 항상 스키마를 통과한다.\n#   - 빠진 항목은 \"찾지 못함\" 기본값으로\
+          \ 채운다\n#   - 허용값이 아닌 값은 other/null로 바꾸고, 필수 칸이 빠진 원소는 버린다\n#   - found가\
+          \ true인데 근거가 없으면 확인할 수 없으므로 \"찾지 못함\"으로 되돌린다 (환각 방지)\n#   - app_name·source_type은\
+          \ 입력값이 있으면 입력값을 쓴다 (LLM 값보다 우선)\n#   - consent_ui(캡처 체크박스)가 있으면 consent_items의\
+          \ label·required·순서는 consent_ui를 따른다\n# JSON으로 읽을 수 없으면 error_code = EXTRACT_FAILED,\
+          \ retry_hint에 이유 (재시도 LLM에 전달)\nimport json\nimport re\n\nFIELDS = [\"collected_items\"\
+          , \"purposes\", \"retention\", \"third_party\", \"outsourcing\",\n     \
+          \     \"overseas_transfer\", \"ads_marketing\", \"location\", \"children_under_14\"\
+          , \"withdrawal\"]\nENUMS = {\n    \"data_type\": [\"identity\", \"contact\"\
+          , \"location\", \"payment\", \"account\", \"device\", \"behavior\", \"media\"\
+          , \"sensitive\", \"other\"],\n    \"purpose_type\": [\"service\", \"marketing\"\
+          , \"ads\", \"analytics\", \"legal\", \"other\"],\n    \"task_type\": [\"\
+          delivery\", \"payment\", \"messaging\", \"customer_service\", \"infrastructure\"\
+          , \"marketing\", \"analytics\", \"other\"],\n    \"channel\": [\"in_app\"\
+          , \"web\", \"customer_center\", \"email\", \"other\"],\n    \"msg_channel\"\
+          : [\"sms\", \"email\", \"push\", \"call\", \"other\"],\n}\nCATEGORIES =\
+          \ [\"sns\", \"shopping\", \"game\", \"study\", \"etc\"]\nSOURCE_TYPES =\
+          \ [\"image\", \"video\", \"url\", \"text\"]\n# 프롬프트는 항목당 3개까지 요청하지만, 더 와도\
+          \ 올바른 근거는 5개까지 남긴다 (출력 길이만 막으면 됨)\nMAX_EVIDENCE = 5\n\n# 목록 칸의 원소 모양. \"\
+          !\"로 끝나면 필수 칸 (없거나 잘못되면 그 원소를 버림)\n# str: 빈칸 아닌 글자 / str?: 글자 또는 null /\
+          \ tri: true·false·null / bool / int?: 정수 또는 null / int+: 1 이상 정수(선택 칸)\n\
+          # enum:이름 / [str] / [enum:이름]\nITEM_SPECS = {\n    (\"collected_items\"\
+          , \"items\"): {\"name\": \"str!\", \"data_type\": \"enum:data_type!\", \"\
+          required\": \"tri!\"},\n    (\"purposes\", \"items\"): {\"purpose\": \"\
+          str!\", \"purpose_type\": \"enum:purpose_type!\", \"required\": \"tri!\"\
+          },\n    (\"retention\", \"items\"): {\"data\": \"str!\", \"period_text\"\
+          : \"str!\", \"period_months\": \"int?!\", \"after_withdrawal\": \"bool!\"\
+          ,\n                             \"legal_basis\": \"str?!\"},\n    (\"third_party\"\
+          , \"recipients\"): {\"name\": \"str!\", \"count\": \"int+\", \"purpose\"\
+          : \"str!\", \"purpose_type\": \"enum:purpose_type!\",\n                \
+          \                    \"data_items\": \"[str]!\", \"data_types\": \"[enum:data_type]!\"\
+          , \"required\": \"tri!\",\n                                    \"period_text\"\
+          : \"str?\"},\n    (\"outsourcing\", \"contractors\"): {\"name\": \"str!\"\
+          , \"task\": \"str!\", \"task_type\": \"enum:task_type\"},\n    (\"overseas_transfer\"\
+          , \"transfers\"): {\"recipient\": \"str!\", \"country\": \"str?!\", \"data_items\"\
+          : \"[str]!\",\n                                         \"data_types\":\
+          \ \"[enum:data_type]!\", \"purpose\": \"str!\",\n                      \
+          \                   \"purpose_type\": \"enum:purpose_type\", \"required\"\
+          : \"tri!\"},\n    (\"withdrawal\", \"methods\"): {\"channel\": \"enum:channel!\"\
+          , \"detail\": \"str!\"},\n}\n# 항목별 목록이 아닌 칸: (칸 이름, 형식, 기본값)\nSCALARS =\
+          \ {\n    \"third_party\": [(\"provides\", \"tri\", None), (\"has_legal_exception\"\
+          , \"bool\", False)],\n    \"location\": [(\"collected\", \"tri\", None),\
+          \ (\"purpose\", \"str?\", None), (\"required\", \"tri\", None)],\n    \"\
+          children_under_14\": [(\"accepts_children\", \"tri\", None), (\"guardian_consent\"\
+          , \"tri\", None), (\"method\", \"str?\", None)],\n}\n\n_MISSING = object()\n\
+          \n\ndef _parse_json(s):\n    s = (s or \"\").strip()\n    m = re.search(r\"\
+          ```(?:json)?\\s*(.*?)```\", s, re.S)\n    if m:\n        s = m.group(1).strip()\n\
+          \    try:\n        return json.loads(s)\n    except ValueError:\n      \
+          \  pass\n    i, j = s.find(\"{\"), s.rfind(\"}\")\n    if i != -1 and j\
+          \ > i:\n        try:\n            return json.loads(s[i:j + 1])\n      \
+          \  except ValueError:\n            return None\n    return None\n\n\ndef\
+          \ _coerce(v, kind):\n    \"\"\"형식에 맞게 바꾼 값, 바꿀 수 없으면 _MISSING\"\"\"\n  \
+          \  if kind == \"str\":\n        return v.strip() if isinstance(v, str) and\
+          \ v.strip() else _MISSING\n    if kind == \"str?\":\n        if v is None:\n\
+          \            return None\n        return v.strip() if isinstance(v, str)\
+          \ and v.strip() else None\n    if kind == \"tri\":\n        return v if\
+          \ isinstance(v, bool) else None\n    if kind == \"bool\":\n        return\
+          \ v if isinstance(v, bool) else _MISSING\n    if kind in (\"int?\", \"int+\"\
+          ):\n        if isinstance(v, bool):\n            return _MISSING\n     \
+          \   if isinstance(v, (int, float)) and float(v).is_integer():\n        \
+          \    n = int(v)\n        elif isinstance(v, str) and v.strip().isdigit():\n\
+          \            n = int(v.strip())\n        else:\n            return None\
+          \ if kind == \"int?\" else _MISSING\n        if kind == \"int+\" and n <\
+          \ 1:\n            return _MISSING\n        return n\n    if kind.startswith(\"\
+          enum:\"):\n        allowed = ENUMS[kind[5:]]\n        return v if v in allowed\
+          \ else \"other\"\n    if kind.startswith(\"[\") and kind.endswith(\"]\"\
+          ):\n        inner = kind[1:-1]\n        if not isinstance(v, list):\n  \
+          \          return []\n        out = []\n        for x in v:\n          \
+          \  c = _coerce(x, inner)\n            if c is not _MISSING and c is not\
+          \ None and c not in out:\n                out.append(c)\n        return\
+          \ out\n    return _MISSING\n\n\ndef _clean_item(it, spec):\n    if not isinstance(it,\
+          \ dict):\n        return None\n    out = {}\n    for key, kind in spec.items():\n\
+          \        required = kind.endswith(\"!\")\n        kind = kind.rstrip(\"\
+          !\")\n        if key not in it:\n            if required and kind not in\
+          \ (\"int?\", \"str?\", \"tri\", \"[str]\", \"[enum:data_type]\") and not\
+          \ kind.startswith(\"enum:\"):\n                return None\n           \
+          \ if not required:\n                continue\n            # 필수 칸이지만 비워도\
+          \ 뜻이 통하는 형식은 기본값으로 채운다\n            out[key] = [] if kind.startswith(\"\
+          [\") else (\"other\" if kind.startswith(\"enum:\") else None)\n        \
+          \    continue\n        c = _coerce(it[key], kind)\n        if c is _MISSING:\n\
+          \            if required:\n                return None\n            continue\n\
+          \        out[key] = c\n    return out\n\n\ndef _clean_evidence(ev):\n  \
+          \  out = []\n    for e in ev if isinstance(ev, list) else []:\n        if\
+          \ isinstance(e, str):\n            e = {\"text\": e, \"article\": None}\n\
+          \        if not isinstance(e, dict) or not isinstance(e.get(\"text\"), str)\
+          \ or not e[\"text\"].strip():\n            continue\n        art = e.get(\"\
+          article\")\n        item = {\"text\": e[\"text\"], \"article\": art.strip()\
+          \ if isinstance(art, str) and art.strip() else None}\n        if item not\
+          \ in out:\n            out.append(item)\n    return out[:MAX_EVIDENCE]\n\
+          \n\ndef _default_field(name):\n    f = {\"found\": False, \"evidence\":\
+          \ []}\n    for (fname, key) in ITEM_SPECS:\n        if fname == name:\n\
+          \            f[key] = []\n    for key, _, default in SCALARS.get(name, []):\n\
+          \        f[key] = default\n    if name == \"ads_marketing\":\n        f[\"\
+          personalized_ads\"] = {\"provided\": None, \"required\": None}\n       \
+          \ f[\"marketing_messages\"] = {\"provided\": None, \"required\": None, \"\
+          channels\": []}\n    return f\n\n\ndef _clean_field(name, raw):\n    f =\
+          \ _default_field(name)\n    if not isinstance(raw, dict):\n        return\
+          \ f\n    for (fname, key), spec in ITEM_SPECS.items():\n        if fname\
+          \ == name and isinstance(raw.get(key), list):\n            f[key] = [c for\
+          \ c in (_clean_item(x, spec) for x in raw[key]) if c is not None]\n    for\
+          \ key, kind, default in SCALARS.get(name, []):\n        if key in raw:\n\
+          \            c = _coerce(raw[key], kind)\n            f[key] = default if\
+          \ c is _MISSING else c\n    if name == \"ads_marketing\":\n        for key\
+          \ in (\"personalized_ads\", \"marketing_messages\"):\n            sub =\
+          \ raw.get(key) if isinstance(raw.get(key), dict) else {}\n            f[key][\"\
+          provided\"] = _coerce(sub.get(\"provided\"), \"tri\")\n            f[key][\"\
+          required\"] = _coerce(sub.get(\"required\"), \"tri\")\n        msgs = raw.get(\"\
+          marketing_messages\") if isinstance(raw.get(\"marketing_messages\"), dict)\
+          \ else {}\n        f[\"marketing_messages\"][\"channels\"] = _coerce(msgs.get(\"\
+          channels\"), \"[enum:msg_channel]\")\n    evidence = _clean_evidence(raw.get(\"\
+          evidence\"))\n    if raw.get(\"found\") is True and evidence:\n        f[\"\
+          found\"] = True\n        f[\"evidence\"] = evidence\n    elif raw.get(\"\
+          found\") is True:\n        # 근거 없이 \"찾았다\"고 한 항목은 확인할 수 없으므로 찾지 못함으로 되돌린다\n\
+          \        return _default_field(name)\n    else:\n        # found false면\
+          \ 근거·값을 비운다 (LLM이 값만 채워 둔 경우 판정이 엇갈리지 않게)\n        return _default_field(name)\n\
+          \    return f\n\n\ndef _key(s):\n    return \" \".join(str(s).split())\n\
+          \n\ndef _consent_items(llm_items, consent_ui):\n    llm_items = [x for x\
+          \ in (llm_items if isinstance(llm_items, list) else []) if isinstance(x,\
+          \ dict)]\n\n    def related(x):\n        rf = x.get(\"related_fields\")\n\
+          \        if not isinstance(rf, list):\n            return []\n        out\
+          \ = []\n        for k in rf:\n            if isinstance(k, str) and k in\
+          \ FIELDS and k not in out:\n                out.append(k)\n        return\
+          \ out\n\n    out = []\n    if consent_ui:\n        # 캡처에서 읽은 체크박스가 기준. LLM\
+          \ 결과에서는 related_fields만 이름(+필수 여부)으로 찾아 쓴다\n        for ui in consent_ui:\n\
+          \            label = _key(ui.get(\"label\", \"\"))\n            req = ui.get(\"\
+          required\")\n            match = next((x for x in llm_items if _key(x.get(\"\
+          label\", \"\")) == label and x.get(\"required\") == req), None) \\\n   \
+          \             or next((x for x in llm_items if _key(x.get(\"label\", \"\"\
+          )) == label), None)\n            out.append({\n                \"label\"\
+          : ui[\"label\"],\n                # 필수/선택 표시를 못 읽었으면 \"필수\"로 둔다 (꺼도 된다고\
+          \ 잘못 안내하지 않도록)\n                \"required\": req if isinstance(req, bool)\
+          \ else True,\n                \"checked_by_default\": ui.get(\"checked_by_default\"\
+          ) if isinstance(ui.get(\"checked_by_default\"), bool) else None,\n     \
+          \           \"related_fields\": related(match) if match else [],\n     \
+          \       })\n    else:\n        for x in llm_items:\n            if not isinstance(x.get(\"\
+          label\"), str) or not x[\"label\"].strip():\n                continue\n\
+          \            out.append({\n                \"label\": x[\"label\"].strip(),\n\
+          \                \"required\": x[\"required\"] if isinstance(x.get(\"required\"\
+          ), bool) else True,\n                \"checked_by_default\": x[\"checked_by_default\"\
+          ] if isinstance(x.get(\"checked_by_default\"), bool) else None,\n      \
+          \          \"related_fields\": related(x),\n            })\n    for i, x\
+          \ in enumerate(out, 1):\n        x[\"id\"] = f\"c{i}\"\n    return [{\"\
+          id\": x[\"id\"], **{k: x[k] for k in (\"label\", \"required\", \"checked_by_default\"\
+          , \"related_fields\")}} for x in out]\n\n\ndef clean(d, app_name=\"\", source_type=\"\
+          \", consent_ui=None):\n    fields = d.get(\"fields\") if isinstance(d.get(\"\
+          fields\"), dict) else {}\n    name = (app_name or \"\").strip() or (d[\"\
+          app_name\"].strip() if isinstance(d.get(\"app_name\"), str) and d[\"app_name\"\
+          ].strip() else None)\n    st = source_type if source_type in SOURCE_TYPES\
+          \ else (d.get(\"source_type\") if d.get(\"source_type\") in SOURCE_TYPES\
+          \ else \"text\")\n    return {\n        \"schema_version\": \"1.0\",\n \
+          \       \"app_name\": name,\n        \"category\": d.get(\"category\") if\
+          \ d.get(\"category\") in CATEGORIES else \"etc\",\n        \"source_type\"\
+          : st,\n        \"fields\": {k: _clean_field(k, fields.get(k)) for k in FIELDS},\n\
+          \        \"consent_items\": _consent_items(d.get(\"consent_items\"), consent_ui),\n\
+          \    }\n\n\ndef main(llm_text: str, app_name: str, source_type: str, consent_ui:\
+          \ str) -> dict:\n    out = {\"extracted\": \"\", \"error_code\": \"\", \"\
+          retry_hint\": \"\"}\n    d = _parse_json(llm_text)\n    if not isinstance(d,\
+          \ dict):\n        out[\"error_code\"] = \"EXTRACT_FAILED\"\n        tail\
+          \ = (llm_text or \"\").strip()[-40:]\n        out[\"retry_hint\"] = (\"\
+          출력이 JSON이 아니거나 중간에 끊겼다 (마지막 부분: \" + tail + \")\") if tail else \"출력이 비어\
+          \ 있었다\"\n        return out\n    if not isinstance(d.get(\"fields\"), dict):\n\
+          \        out[\"error_code\"] = \"EXTRACT_FAILED\"\n        out[\"retry_hint\"\
+          ] = \"JSON에 fields 칸이 없었다. 출력 틀의 키를 그대로 써야 한다\"\n        return out\n  \
+          \  ui = _parse_json('{\"ui\": ' + consent_ui + \"}\") if (consent_ui or\
+          \ \"\").strip() else None\n    ui = [x for x in (ui or {}).get(\"ui\") or\
+          \ [] if isinstance(x, dict) and str(x.get(\"label\") or \"\").strip()]\n\
+          \    out[\"extracted\"] = json.dumps(clean(d, app_name, source_type, ui),\
+          \ ensure_ascii=False)\n    return out\n"
+        code_language: python3
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        outputs:
+          error_code:
+            children: null
+            type: string
+          extracted:
+            children: null
+            type: string
+          retry_hint:
+            children: null
+            type: string
+        selected: false
+        title: '[2] 추출 정리 - 재시도'
+        type: code
+        variables:
+        - value_selector:
+          - '17958848747770'
+          - text
+          value_type: string
+          variable: llm_text
+        - value_selector:
+          - '1795867438461'
+          - app_name
+          value_type: string
+          variable: app_name
+        - value_selector:
+          - '1795874699801'
+          - source_type
+          value_type: string
+          variable: source_type
+        - value_selector:
+          - '1795874699801'
+          - consent_ui
+          value_type: string
+          variable: consent_ui
+      height: 52
+      id: '17958849923890'
+      position:
+        x: 380.0035832651741
+        y: 1322.7447362694484
+      positionAbsolute:
+        x: 380.0035832651741
+        y: 1322.7447362694484
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: empty
+            id: 47e58372-ef0b-469e-ba8a-ff741ccbf01c
+            value: ''
+            varType: string
+            variable_selector:
+            - '1795884067358'
+            - error_code
+          logical_operator: and
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        selected: false
+        title: '[2] 재시도 확인'
+        type: if-else
+      height: 140
+      id: '17958850780840'
+      position:
+        x: 663.1598630963582
+        y: 1322.7447362694484
+      positionAbsolute:
+        x: 663.1598630963582
+        y: 1322.7447362694484
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        advanced_settings:
+          group_enabled: true
+          groups:
+          - groupId: baa55b16-7201-4ce3-bd19-8e1cbc9afc86
+            group_name: error_code
+            output_type: string
+            variables:
+            - - '17958849923890'
+              - error_code
+            - - '1795884067358'
+              - error_code
+        output_type: any
+        selected: false
+        title: '[4] 에러 합치기'
+        type: variable-aggregator
+        variables: []
+      height: 136
+      id: '1795885136779'
+      position:
+        x: 918.1804826383859
+        y: 1322.7447362694484
+      positionAbsolute:
+        x: 918.1804826383859
+        y: 1322.7447362694484
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1795885136779'
+          - error_code
+          - output
+          value_type: object
+          variable: error_code
+        selected: false
+        title: '[4] 에러 응답'
+        type: end
+      height: 89
+      id: '1795885265201'
+      position:
+        x: 1172.6781978505617
+        y: 1322.7447362694484
+      positionAbsolute:
+        x: 1172.6781978505617
+        y: 1322.7447362694484
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1795884526889'
+          - extracted
+          - output
+          value_type: object
+          variable: extracted
+        - value_selector:
+          - '1795874699801'
+          - source_text
+          value_type: string
+          variable: source_text
+        selected: false
+        title: 출력 3
+        type: end
+      height: 115
+      id: '1795885334181'
+      position:
+        x: 1172.6781978505617
+        y: 1118.3557411140564
+      positionAbsolute:
+        x: 1172.6781978505617
+        y: 1118.3557411140564
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
     viewport:
-      x: -81.08830491807043
-      y: -119.44558302488804
-      zoom: 0.6431025996738653
+      x: 423.72332707016835
+      y: 24.707765244880534
+      zoom: 0.43527528164806234
   rag_pipeline_variables: []

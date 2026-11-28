@@ -51,6 +51,7 @@ issues/                T01~T33 이슈 원본(.md, milestone 포함) + create_iss
 app/                   Flutter 앱 (E~J 묶음)
 dify/                  Dify 워크플로우 DSL(.yml) 내보내기 백업 (B 묶음)
   nodes/                 코드 노드 소스 (파일 하나 = 노드 하나, Dify에 통째로 붙여 넣음) + test_nodes.py
+  sync_dsl.py            Dify가 내보낸 .ifpkg에서 dongjeon.yml 꺼내기 + 비밀 정보·코드 일치 검사
 prompts/               [A] 추출 스키마·항목 정의·용어·few-shot·판정 규칙
   schema.json            T01 추출 스키마        fields.md   T01 항목 정의·홈 문구
   terms.md, fewshot.md   T03 용어 구분·예시
@@ -91,7 +92,7 @@ Dify 코드 노드는 레포의 `dify/nodes/*.py`를 먼저 고치고 `python di
 - 이슈를 잡으면 자신을 Assignee로 지정하고, 브랜치는 `t21-result-summary`처럼 ID로 시작한다.
 - 선행 작업이 안 끝났으면 `docs/mock/`의 목업 JSON으로 먼저 진행해도 된다.
 - PR 본문에 `Closes #번호`를 적는다. 2인 팀이므로 셀프 머지 가능, 계약 파일 변경은 상대에게 알린다.
-- **Dify에서 워크플로우를 수정하면 DSL을 내보내 `dify/`에 커밋한다.** 커밋 메시지에 바뀐 노드와 (측정했다면) 정확도를 적는다.
+- **Dify에서 워크플로우를 수정하면 DSL(.ifpkg)을 내보내 `dify/`에 넣고 `python dify/sync_dsl.py`로 `dongjeon.yml`을 만들어 커밋한다.** 커밋 메시지에 바뀐 노드와 (측정했다면) 정확도를 적는다.
 - 디자인과 다르게 구현해야 하면 PR에 이유를 적고 `docs/design-map.md`의 "디자이너에게 확인할 것"에 추가한다.
 - 문서와 주석은 한국어로 쓴다.
 - **에이전트는 사용자에게 항상 한국어로 답한다.** 긴 작업 중간이나 분석 결과를 정리할 때도 예외 없음 (코드·경로·기술 용어만 원문).

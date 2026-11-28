@@ -38,6 +38,7 @@ python data/scripts/check_contract.py   # 계약 파일끼리 맞는지 검사 (
 python data/scripts/test_judge.py       # 신호등 판정 규칙 테스트
 python data/scripts/build_mocks.py      # docs/mock/ 목업 다시 만들기
 python dify/nodes/test_nodes.py         # Dify 코드 노드 테스트
+python dify/sync_dsl.py                 # Dify에서 내보낸 .ifpkg → dify/dongjeon.yml (비밀 정보·코드 일치 검사)
 python data/scripts/build_extract_prompt.py               # T06 추출 프롬프트 다시 만들기
 python data/scripts/validate_extracted.py 결과.json [원문.txt]  # Dify 추출 결과 스키마 검사·요약
 ./issues/create_issues.sh OWNER/REPO    # issues/*.md 를 GitHub 이슈로 등록 (gh CLI 필요)
