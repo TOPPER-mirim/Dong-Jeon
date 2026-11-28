@@ -56,9 +56,12 @@ prompts/               [A] 추출 스키마·항목 정의·용어·few-shot·�
   terms.md, fewshot.md   T03 용어 구분·예시
   rules.md, rules_cases.json  T04 판정 규칙·테스트 케이스
   transcribe_prompt.md   T05 캡처 화면 옮겨 적기 프롬프트
+  extract_rules.md       T06 항목 추출 지시문 (사람이 고치는 원본)
+  extract_prompt.md      T06 붙여 넣기용 전체 프롬프트 (자동 생성: build_extract_prompt.py, 직접 고치지 않음)
   examples/              OO마켓 예시 약관 원문 + 손으로 채운 추출 결과
 data/                  앱 목록·정답·정확도 결과(CSV), 사전 분석 JSON (C·D 묶음)
-  scripts/               judge.py(규칙 판정), test_judge.py, build_mocks.py(목업 생성), check_contract.py(계약 검사)
+  scripts/               judge.py(규칙 판정), test_judge.py, build_mocks.py(목업 생성), check_contract.py(계약 검사),
+                         build_extract_prompt.py(T06 프롬프트 생성), validate_extracted.py(Dify 추출 결과 검사)
 docs/                  [A] API 계약, 디자인 매핑, 묶음 안내
   api.md, result.schema.json  T02 결과 계약
   mock/                  T02 목업 (ok / unknown / error / 스트리밍 이벤트)
@@ -70,6 +73,7 @@ Dify 코드 노드는 레포의 `dify/nodes/*.py`를 먼저 고치고 `python di
 
 계약 파일(`prompts/`, `docs/api.md`, `docs/mock/`)을 고친 뒤에는 `python data/scripts/check_contract.py`를 실행해 통과를 확인한다.
 판정 규칙을 고쳤으면 `python data/scripts/build_mocks.py`로 목업도 다시 만든다.
+`fields.md`·`terms.md`·`fewshot.md`·`extract_rules.md`를 고쳤으면 `python data/scripts/build_extract_prompt.py`로 추출 프롬프트를 다시 만들고 Dify `[2] 항목 추출` 노드에 붙여 넣는다 (계약 검사가 낡은 프롬프트를 잡아낸다).
 
 ## 핵심 계약 파일 (작업 전 반드시 확인)
 

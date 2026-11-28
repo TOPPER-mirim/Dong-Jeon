@@ -171,6 +171,112 @@ ui = json.loads(run(img_n.main([c1, c2]))["consent_ui"])
 case("이미지 여러 장: 체크박스를 장 순서대로 모으고 겹친 것은 한 번만",
      [u["label"] for u in ui] == ["서비스 이용약관 동의", "마케팅 정보 수신 동의", "위치 기반 서비스 이용 동의"])
 
+# --- T06 [2] 추출 정리 ---
+import copy  # noqa: E402
+import random  # noqa: E402
+
+ext_n = load("n2_extract_parse")
+try:
+    import jsonschema
+    EXT_V = jsonschema.Draft202012Validator(json.load(open(os.path.join(ROOT, "prompts", "schema.json"), encoding="utf-8")))
+except ImportError:
+    EXT_V = None
+
+
+def ext(llm, app_name="", source_type="text", consent_ui=""):
+    o = ext_n.main(llm if isinstance(llm, str) else json.dumps(llm, ensure_ascii=False), app_name, source_type, consent_ui)
+    return o, (json.loads(o["extracted"]) if o["extracted"] else None)
+
+
+def valid(x):
+    return EXT_V is None or not list(EXT_V.iter_errors(x))
+
+
+o, x = ext(filled, source_type="text")
+case("추출: OO마켓 정답 예시를 넣으면 그대로 나옴", o["error_code"] == "" and x == filled)
+o, x = ext("```json\n" + json.dumps(filled, ensure_ascii=False) + "\n```")
+case("추출: ```json 으로 감싸도 읽음", x == filled)
+o, x = ext("죄송합니다. 분석할 수 없습니다.")
+case("추출: JSON 아님 → EXTRACT_FAILED + 재시도 이유", o["error_code"] == "EXTRACT_FAILED" and o["retry_hint"] and o["extracted"] == "")
+cut = json.dumps(filled, ensure_ascii=False)[:3000]
+o, x = ext(cut)
+case("추출: 출력이 중간에 끊김 → EXTRACT_FAILED, 끊긴 부분을 알려 줌", o["error_code"] == "EXTRACT_FAILED" and cut[-20:] in o["retry_hint"])
+o, x = ext({"app_name": "앱"})
+case("추출: fields 칸이 없음 → EXTRACT_FAILED", o["error_code"] == "EXTRACT_FAILED")
+
+o, x = ext({"fields": {"third_party": filled["fields"]["third_party"]}})
+case("추출: 일부 항목만 와도 나머지를 '찾지 못함'으로 채워 스키마 통과",
+     valid(x) and x["fields"]["third_party"] == filled["fields"]["third_party"]
+     and x["fields"]["location"] == {"found": False, "evidence": [], "collected": None, "purpose": None, "required": None})
+o, x = ext({"fields": {"location": {"found": True, "evidence": [], "collected": True, "purpose": "매장 안내", "required": False}}})
+case("추출: found true인데 근거가 없으면 찾지 못함으로 되돌림 (환각 방지)", x["fields"]["location"]["found"] is False and x["fields"]["location"]["collected"] is None)
+o, x = ext({"fields": {"location": {"found": False, "evidence": [], "collected": True, "purpose": "x", "required": True}}})
+case("추출: found false면 값도 비움", x["fields"]["location"]["collected"] is None)
+bad = {"category": "music", "source_type": "pdf", "app_name": "  ", "fields": {
+    "collected_items": {"found": True, "evidence": ["이름을 수집합니다."], "items": [
+        {"name": "이름", "data_type": "personal", "required": "yes"}, {"data_type": "contact"}, "전화번호"]},
+    "outsourcing": {"found": True, "evidence": [{"text": "배송을 위탁합니다.", "article": "  "}], "contractors": [
+        {"name": "가나택배", "task": "배송", "task_type": "shipping"}]},
+    "retention": {"found": True, "evidence": [{"text": "5년 보관합니다.", "article": "제7조"}], "items": [
+        {"data": "결제 기록", "period_text": "5년", "period_months": "60", "after_withdrawal": True, "legal_basis": ""}]},
+    "ads_marketing": {"found": True, "evidence": [{"text": "광고를 보냅니다.", "article": None}],
+                      "marketing_messages": {"provided": True, "required": False, "channels": ["kakao", "sms", "sms"]}}}}
+o, x = ext(bad)
+f = x["fields"]
+case("추출: 허용값이 아닌 값은 other/etc/null로, 필수 칸 빠진 원소는 버리고 스키마 통과",
+     valid(x) and x["category"] == "etc" and x["source_type"] == "text" and x["app_name"] is None
+     and f["collected_items"]["items"] == [{"name": "이름", "data_type": "other", "required": None}]
+     and f["collected_items"]["evidence"] == [{"text": "이름을 수집합니다.", "article": None}]
+     and f["outsourcing"]["contractors"][0]["task_type"] == "other" and f["outsourcing"]["evidence"][0]["article"] is None
+     and f["retention"]["items"][0]["period_months"] == 60 and f["retention"]["items"][0]["legal_basis"] is None
+     and f["ads_marketing"]["marketing_messages"]["channels"] == ["other", "sms"]
+     and f["ads_marketing"]["personalized_ads"] == {"provided": None, "required": None})
+many = {"fields": {"purposes": {"found": True, "items": [], "evidence": [{"text": f"문장 {i}.", "article": None} for i in range(8)]}}}
+case("추출: 근거는 항목당 최대 5개까지 남김", len(ext(many)[1]["fields"]["purposes"]["evidence"]) == 5)
+o, x = ext(dict(filled, app_name="엘엘엠이 지은 이름", source_type="url"), app_name="사용자가 넣은 이름", source_type="image")
+case("추출: app_name·source_type은 입력값 우선", x["app_name"] == "사용자가 넣은 이름" and x["source_type"] == "image")
+
+ui = [{"label": "개인정보 수집 및 이용 동의", "required": True, "checked_by_default": None},
+      {"label": "개인정보 수집 및 이용 동의", "required": False, "checked_by_default": False},
+      {"label": "마케팅 정보 수신 동의", "required": None, "checked_by_default": None}]
+llm_ci = [{"id": "c9", "label": "마케팅 정보 수신 동의", "required": False, "related_fields": ["ads_marketing", "없는키"]},
+          {"id": "c1", "label": "개인정보  수집 및 이용 동의", "required": False, "related_fields": ["collected_items"]},
+          {"id": "c2", "label": "엘엘엠이 지어낸 동의", "required": False, "related_fields": []}]
+o, x = ext({"fields": {}, "consent_items": llm_ci}, source_type="image", consent_ui=json.dumps(ui, ensure_ascii=False))
+ci = x["consent_items"]
+case("추출: 캡처 체크박스가 있으면 순서·이름·필수 여부는 캡처를 따르고 related_fields만 LLM에서",
+     valid(x) and [c["id"] for c in ci] == ["c1", "c2", "c3"] and [c["label"] for c in ci] == [u["label"] for u in ui]
+     and ci[0]["related_fields"] == ci[1]["related_fields"] == ["collected_items"]  # 이름이 같으면 관련 항목도 같음
+     and ci[2]["related_fields"] == ["ads_marketing"])
+case("추출: 캡처에서 필수/선택을 못 읽은 항목은 '필수'로 둠 (꺼도 된다고 잘못 안내하지 않게)", ci[2]["required"] is True)
+
+random.seed(7)
+
+
+def mutate(v, depth=0):
+    if isinstance(v, dict):
+        v = {k: mutate(x, depth + 1) for k, x in v.items() if random.random() > 0.08}
+        if random.random() < 0.05:
+            v["엉뚱한칸"] = "?"
+        return v
+    if isinstance(v, list):
+        return [mutate(x, depth + 1) for x in v if random.random() > 0.1]
+    r = random.random()
+    if r < 0.06:
+        return None
+    if r < 0.10:
+        return "문자열"
+    if r < 0.13:
+        return 123
+    if r < 0.15:
+        return [v]
+    return v
+
+
+fuzz = [ext(mutate(copy.deepcopy(filled)))[1] for _ in range(300)]
+case(f"추출: 무작위로 망가뜨린 출력 {len(fuzz)}개 모두 스키마 통과",
+     EXT_V is not None and all(x is None or valid(x) for x in fuzz) and sum(x is not None for x in fuzz) > 200)
+
 # --- 영상·빈 입력 ---
 case("영상: 준비 중 코드", run(video_n.main())["error_code"] == "VIDEO_NOT_READY")
 case("빈 입력: EMPTY_INPUT", run(empty_n.main())["error_code"] == "EMPTY_INPUT")

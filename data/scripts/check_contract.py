@@ -78,5 +78,11 @@ code_ids = set(judge.RULES) | {"R-OV-01", "R-OV-02", "R-OV-03", "R-OV-04"}
 if doc_ids != code_ids:
     problems.append(f"rules.md와 judge.py 규칙 ID 불일치: 문서만 {doc_ids - code_ids}, 코드만 {code_ids - doc_ids}")
 
+# 6) 추출 프롬프트(T06)가 fields.md·terms.md·fewshot.md·extract_rules.md 최신 내용으로 만들어져 있는지
+r = subprocess.run([sys.executable, P("data", "scripts", "build_extract_prompt.py"), "--check"], capture_output=True,
+                   text=True, encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+if r.returncode != 0:
+    problems.append(r.stdout.strip())
+
 print("\n".join(problems) if problems else "계약 검사 통과")
 sys.exit(1 if problems else 0)
