@@ -246,32 +246,6 @@ workflow:
         isInLoop: false
         sourceType: if-else
         targetType: code
-      id: 1795874991225-false-1795875072463-target
-      selected: false
-      source: '1795874991225'
-      sourceHandle: 'false'
-      target: '1795875072463'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: false
-        isInLoop: false
-        sourceType: code
-        targetType: end
-      id: 1795875072463-source-1795875785601-target
-      selected: false
-      source: '1795875072463'
-      sourceHandle: source
-      target: '1795875785601'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: false
-        isInLoop: false
-        sourceType: if-else
-        targetType: code
       id: 1795867514620-cf69718a-7fcc-494e-8aca-436746645d53-1795873755910-target
       selected: false
       source: '1795867514620'
@@ -456,11 +430,23 @@ workflow:
         isInLoop: false
         sourceType: variable-aggregator
         targetType: end
-      id: 1795885136779-source-1795885265201-target
+      id: 1795884526889-source-1795885334181-target
       selected: false
-      source: '1795885136779'
+      source: '1795884526889'
       sourceHandle: source
-      target: '1795885265201'
+      target: '1795885334181'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: variable-aggregator
+      id: 1795874991225-false-1795885136779-target
+      source: '1795874991225'
+      sourceHandle: 'false'
+      target: '1795885136779'
       targetHandle: target
       type: custom
       zIndex: 0
@@ -468,12 +454,22 @@ workflow:
         isInIteration: false
         isInLoop: false
         sourceType: variable-aggregator
-        targetType: end
-      id: 1795884526889-source-1795885334181-target
-      selected: false
-      source: '1795884526889'
+        targetType: code
+      id: 1795885136779-source-1795875072463-target
+      source: '1795885136779'
       sourceHandle: source
-      target: '1795885334181'
+      target: '1795875072463'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1795875072463-source-1795875785601-target
+      source: '1795875072463'
+      sourceHandle: source
+      target: '1795875785601'
       targetHandle: target
       type: custom
       zIndex: 0
@@ -1257,18 +1253,19 @@ workflow:
         type: code
         variables:
         - value_selector:
-          - '1795874699801'
+          - '1795885136779'
           - error_code
-          value_type: string
+          - output
+          value_type: object
           variable: error_code
       height: 52
       id: '1795875072463'
       position:
-        x: -434.91007518525083
-        y: 1271.4309956365614
+        x: 1633.5079445807353
+        y: 860.9679975606409
       positionAbsolute:
-        x: -434.91007518525083
-        y: 1271.4309956365614
+        x: 1633.5079445807353
+        y: 860.9679975606409
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -1282,18 +1279,18 @@ workflow:
           - result
           value_type: string
           variable: result
-        selected: false
+        selected: true
         title: 출력 2
         type: end
       height: 89
       id: '1795875785601'
       position:
-        x: -168.60970343113573
-        y: 1271.4309956365614
+        x: 1919.7239059534704
+        y: 860.9679975606409
       positionAbsolute:
-        x: -168.60970343113573
-        y: 1271.4309956365614
-      selected: false
+        x: 1919.7239059534704
+        y: 860.9679975606409
+      selected: true
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -4322,44 +4319,21 @@ workflow:
               - error_code
             - - '1795884067358'
               - error_code
+            - - '1795874699801'
+              - error_code
         output_type: any
         selected: false
         title: '[4] 에러 합치기'
         type: variable-aggregator
         variables: []
-      height: 136
+      height: 163
       id: '1795885136779'
       position:
-        x: 918.1804826383859
-        y: 1322.7447362694484
+        x: 1343.1988739872884
+        y: 860.9679975606409
       positionAbsolute:
-        x: 918.1804826383859
-        y: 1322.7447362694484
-      selected: false
-      sourcePosition: right
-      targetPosition: left
-      type: custom
-      width: 242
-      zIndex: 0
-    - data:
-        outputs:
-        - value_selector:
-          - '1795885136779'
-          - error_code
-          - output
-          value_type: object
-          variable: error_code
-        selected: false
-        title: '[4] 에러 응답'
-        type: end
-      height: 89
-      id: '1795885265201'
-      position:
-        x: 1172.6781978505617
-        y: 1322.7447362694484
-      positionAbsolute:
-        x: 1172.6781978505617
-        y: 1322.7447362694484
+        x: 1343.1988739872884
+        y: 860.9679975606409
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -4397,7 +4371,7 @@ workflow:
       width: 242
       zIndex: 0
     viewport:
-      x: 423.72332707016835
-      y: 24.707765244880534
-      zoom: 0.43527528164806234
+      x: -144.3951316004667
+      y: -101.30335388774193
+      zoom: 0.43527528164806273
   rag_pipeline_variables: []
