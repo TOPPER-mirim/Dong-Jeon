@@ -1,14 +1,25 @@
 # Dify 코드 노드: [1] 원문 확보 - 이미지 정리
-# 입력 변수: llm_text ([1] 원문 확보 - 이미지 LLM 노드의 text)
+# 입력 변수: pages (Array[String]) ← [1] 원문 확보 - 이미지 (반복 노드)의 output
+#            = 캡처 한 장마다 LLM이 옮겨 적은 결과(JSON 문자열), 화면 위→아래 순서
 # 출력 변수: source_text, consent_ui, error_code, source_type (모두 String)
-# LLM 출력 형식은 prompts/transcribe_prompt.md 참고.
+#
+# 하는 일: 장별 결과를 순서대로 이어 붙여 원문 하나로 만든다.
+#   - 모든 장에 반복되는 머리말·꼬리말(상단 제목, 하단 버튼)은 한 번만 남긴다
+#   - 앞 장 끝과 다음 장 처음에 겹쳐 찍힌 줄은 한 번만 남긴다 (잘려서 일부만 보인 줄은 온전한 쪽을 남김)
+#   - 체크박스(consent_ui)는 장 순서대로 모으고 같은 이름은 한 번만
+# LLM 한 장 출력 형식은 prompts/transcribe_prompt.md 참고.
 # consent_ui는 JSON 문자열: [{"label", "required", "checked_by_default"}, ...]
 #   → T06이 id(c1, c2…)와 related_fields를 붙여 prompts/schema.json의 consent_items로 만든다.
 import json
 import re
 
+# 잘린 줄을 "포함 관계"로 같은 줄로 볼 때 짧은 쪽의 최소 글자 수 (너무 짧으면 우연히 겹침)
+MIN_PARTIAL_LEN = 8
+# 장과 장 사이에서 겹침을 찾을 최대 줄 수
+MAX_OVERLAP_LINES = 30
 
-def _parse_json(s: str):
+
+def _parse_json(s):
     s = (s or "").strip()
     # ```json ... ``` 로 감싸 온 경우 벗겨낸다
     m = re.search(r"```(?:json)?\s*(.*?)```", s, re.S)
@@ -32,33 +43,102 @@ def _tri(v):
     return v if isinstance(v, bool) else None
 
 
-def main(llm_text: str) -> dict:
+def _key(line):
+    return " ".join(line.split())
+
+
+def _same_line(a, b, allow_partial):
+    ka, kb = _key(a), _key(b)
+    if ka == kb:
+        return True
+    if not allow_partial:
+        return False
+    short, long_ = (ka, kb) if len(ka) <= len(kb) else (kb, ka)
+    return len(short) >= MIN_PARTIAL_LEN and short in long_
+
+
+def _strip_repeated_edges(pages):
+    """모든 장(2장 이상)의 첫 줄이 같으면 2번째 장부터, 마지막 줄이 같으면 마지막 장 전까지 지운다."""
+    if len(pages) < 2 or any(not p for p in pages):
+        return pages
+    pages = [list(p) for p in pages]
+    if len({_key(p[0]) for p in pages}) == 1:
+        for p in pages[1:]:
+            p.pop(0)
+    if all(pages) and len({_key(p[-1]) for p in pages}) == 1:
+        for p in pages[:-1]:
+            p.pop()
+    return pages
+
+
+def merge_pages(pages):
+    """pages: 장별 줄 목록의 목록 → 이어 붙인 줄 목록"""
+    pages = _strip_repeated_edges([p for p in pages if p])
+    merged = []
+    for page in pages:
+        if not merged:
+            merged = list(page)
+            continue
+        overlap = 0
+        for k in range(min(len(merged), len(page), MAX_OVERLAP_LINES), 0, -1):
+            tail, head = merged[-k:], page[:k]
+            # 경계의 두 줄(앞 장의 겹침 시작 줄, 앞 장 마지막 줄)만 잘린 줄을 허용한다
+            if all(_same_line(tail[i], head[i], allow_partial=(i == 0 or i == k - 1)) for i in range(k)):
+                overlap = k
+                break
+        if overlap:
+            start = len(merged) - overlap
+            for i in range(overlap):
+                # 잘린 줄보다 온전한 줄(긴 쪽)을 남긴다
+                if len(_key(page[i])) > len(_key(merged[start + i])):
+                    merged[start + i] = page[i]
+        merged.extend(page[overlap:])
+    return merged
+
+
+def _lines(text):
+    return [line.rstrip() for line in (text or "").replace("\r\n", "\n").split("\n") if line.strip()]
+
+
+def main(pages: list) -> dict:
     out = {"source_text": "", "consent_ui": "", "error_code": "", "source_type": "image"}
-    d = _parse_json(llm_text)
-    if not isinstance(d, dict):
-        out["error_code"] = "INTERNAL"
-        return out
-    if d.get("readable") is False:
+    parsed = []
+    for raw in pages or []:
+        d = _parse_json(raw)
+        if not isinstance(d, dict):
+            # 한 장이라도 결과가 깨지면(출력이 중간에 끊긴 경우 등) 원문이 빠질 수 있으니 실패로 본다
+            out["error_code"] = "INTERNAL"
+            return out
+        parsed.append(d)
+    if not parsed:
         out["error_code"] = "UNREADABLE"
         return out
-    if d.get("is_policy") is False:
+
+    readable = [d for d in parsed if d.get("readable") is not False and (d.get("text") or "").strip()]
+    if not readable:
+        out["error_code"] = "UNREADABLE"
+        return out
+    # 여러 장 중 하나라도 약관·동의 화면이면 약관으로 본다
+    if not any(d.get("is_policy") is not False for d in readable):
         out["error_code"] = "NOT_A_POLICY"
         return out
 
-    text = d.get("text") or ""
-    if not text.strip():
-        out["error_code"] = "UNREADABLE"
-        return out
+    items, seen = [], set()
+    for d in readable:
+        for it in d.get("consent_ui") or []:
+            if not isinstance(it, dict) or not str(it.get("label") or "").strip():
+                continue
+            label = str(it["label"]).strip()
+            # 여러 장에 같은 체크박스가 겹쳐 찍힌 경우 처음 것만 남긴다
+            if _key(label) in seen:
+                continue
+            seen.add(_key(label))
+            items.append({
+                "label": label,
+                "required": _tri(it.get("required")),
+                "checked_by_default": _tri(it.get("checked_by_default")),
+            })
 
-    items = []
-    for it in d.get("consent_ui") or []:
-        if not isinstance(it, dict) or not str(it.get("label") or "").strip():
-            continue
-        items.append({
-            "label": str(it["label"]).strip(),
-            "required": _tri(it.get("required")),
-            "checked_by_default": _tri(it.get("checked_by_default")),
-        })
-    out["source_text"] = text
+    out["source_text"] = "\n".join(merge_pages([_lines(d.get("text")) for d in readable]))
     out["consent_ui"] = json.dumps(items, ensure_ascii=False) if items else ""
     return out

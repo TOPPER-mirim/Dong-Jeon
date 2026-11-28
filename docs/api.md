@@ -24,12 +24,13 @@
 - `user`: 기기마다 한 번 만든 무작위 문자열 (예: `device-3f9a…`). 이름·전화번호 등 개인정보를 넣지 않는다.
 
 ### 1-2. 파일 올리기 (이미지·영상일 때만)
+파일 **한 개당 한 번씩** 올리고, 받은 `id`를 1-3의 `upload_file_id`에 넣는다. 캡처가 3장이면 3번 올린다.
 ```bash
 curl -X POST "$DIFY_BASE/files/upload" \
   -H "Authorization: Bearer $DIFY_API_KEY" \
-  -F "file=@capture.png;type=image/png" \
+  -F "file=@capture1.png;type=image/png" \
   -F "user=device-3f9a"
-# 응답 예: {"id": "72fa9618-...", "name": "capture.png", "size": 123456, "extension": "png", "mime_type": "image/png", ...}
+# 응답 예: {"id": "72fa9618-...", "name": "capture1.png", "size": 123456, "extension": "png", "mime_type": "image/png", ...}
 ```
 
 ### 1-3. 워크플로우 실행
@@ -39,9 +40,10 @@ curl -N -X POST "$DIFY_BASE/workflows/run" \
   -H "Content-Type: application/json" \
   -d '{
     "inputs": {
-      "file": { "type": "image", "transfer_method": "local_file", "upload_file_id": "72fa9618-..." },
-      "url": "",
-      "text": "",
+      "images": [
+        { "type": "image", "transfer_method": "local_file", "upload_file_id": "72fa9618-..." },
+        { "type": "image", "transfer_method": "local_file", "upload_file_id": "8b0c1d22-..." }
+      ],
       "app_name": ""
     },
     "response_mode": "streaming",
@@ -52,12 +54,16 @@ curl -N -X POST "$DIFY_BASE/workflows/run" \
 **Start 노드 입력 변수** (B 묶음 T05가 이 이름으로 만든다)
 | 변수 | 타입 | 내용 |
 |---|---|---|
-| `file` | 파일 (선택) | 캡처 이미지(`type: image`) 또는 녹화 영상(`type: video`) |
+| `images` | 파일 목록 (선택) | 캡처 이미지 **1~10장**, `type: image`. **화면 위→아래 순서대로** 넣는다 (긴 약관은 스크롤하며 여러 장) |
+| `video` | 파일 (선택) | 화면 녹화 영상 1개, `type: video` (T29 전까지는 "준비 중" 에러) |
 | `url` | 텍스트 (선택) | 처리방침 링크 |
 | `text` | 긴 텍스트 (선택) | 붙여넣은 약관. Dify 변수의 최대 길이를 충분히 크게 설정할 것 |
 | `app_name` | 텍스트 (선택) | 사용자가 아는 앱 이름 |
 
-`file`, `url`, `text` 중 **하나만** 채운다. 셋 다 비면 `EMPTY_INPUT` 에러.
+`images`, `video`, `url`, `text` 중 **하나만** 채우고, 안 쓰는 변수는 `inputs`에서 빼거나 빈 값으로 둔다. 모두 비면 `EMPTY_INPUT` 에러.
+- 여러 장을 넣으면 한 번에 분석해 **결과 하나**가 나온다. 장과 장 사이에 겹치는 부분(스크롤로 다시 찍힌 줄)은 Dify가 한 번만 쓴다.
+- 최대 장수(10)는 임시값이다. Dify가 한 장씩 Gemini를 부르므로 무료 등급 분당 요청 한도에 따라 T05에서 조정하고 이 표를 고친다. 장수가 많을수록 분석 시간도 길어진다.
+- 입력 계약 변경 이력: 2026-11-28 `file`(단일) → `images`(여러 장) + `video`. 결과 JSON 형식은 그대로라 `schema_version`은 1.0 유지.
 
 - 앱은 `response_mode: "streaming"`을 쓴다 (로딩 4단계 표시 + 오래 걸려도 연결이 덜 끊김).
 - 일괄 분석 스크립트·Zapier(C 묶음)는 `"blocking"`을 써도 된다. 단, 응답이 오래 걸리면 중간에 끊길 수 있으니 실패 시 재시도.
@@ -178,7 +184,7 @@ Dify 노드 **제목 앞에 `[1]`~`[4]`를 붙이는 것이 약속**이다. 앱�
 
 | code | 언제 | message 예 |
 |---|---|---|
-| `EMPTY_INPUT` | file·url·text가 모두 비어 있음 | 분석할 약관을 넣어 주세요. |
+| `EMPTY_INPUT` | images·video·url·text가 모두 비어 있음 | 분석할 약관을 넣어 주세요. |
 | `NOT_A_POLICY` | 약관·동의 화면이 아님 | 약관이나 동의 화면을 찾지 못했어요. 가입 동의 화면이 보이게 다시 캡처해 주세요. |
 | `INSUFFICIENT_POLICY` | 보여줄 카드가 모두 확인 불가 | 약관 내용이 너무 짧아서 판단하기 어려워요. 처리방침 전체 링크를 넣어 주세요. |
 | `FETCH_FAILED` | URL을 열 수 없음 | 링크를 열 수 없어요. 처리방침 내용을 복사해서 텍스트로 넣어 주세요. |

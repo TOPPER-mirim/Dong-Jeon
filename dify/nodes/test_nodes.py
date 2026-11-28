@@ -79,16 +79,66 @@ e1 = {
     "has_agree_all": True,
 }
 raw = json.dumps(e1, ensure_ascii=False)
+
+
+def page(text, **kw):
+    return json.dumps({"is_policy": True, "readable": True, "text": text, "consent_ui": [], **kw}, ensure_ascii=False)
+
+
+# 한 장 (반복 노드 출력은 항상 배열)
 for label, llm in [("그대로", raw), ("```json 감쌈", f"```json\n{raw}\n```"), ("앞뒤 설명 문장", f"결과입니다.\n{raw}\n이상입니다.")]:
-    r = run(img_n.main(llm))
-    case(f"이미지: JSON {label} → 통과", r["error_code"] == "" and r["source_type"] == "image")
-ui = json.loads(run(img_n.main(raw))["consent_ui"])
-case("이미지: 빈 label 제거, 필드 3개", len(ui) == 2 and set(ui[0]) == {"label", "required", "checked_by_default"})
-case("이미지: 짧은 동의 화면도 키워드 검사 없이 통과", run(img_n.main(raw))["source_text"].startswith("전체 동의"))
-case("이미지: readable false → UNREADABLE", run(img_n.main('{"readable": false, "is_policy": true, "text": ""}'))["error_code"] == "UNREADABLE")
-case("이미지: is_policy false → NOT_A_POLICY", run(img_n.main('{"readable": true, "is_policy": false, "text": "게임 화면"}'))["error_code"] == "NOT_A_POLICY")
-case("이미지: JSON 아님 → INTERNAL", run(img_n.main("죄송합니다, 읽을 수 없습니다"))["error_code"] == "INTERNAL")
-case("이미지: 체크박스 없으면 consent_ui 빈 문자열", run(img_n.main('{"readable": true, "is_policy": true, "text": "제1조 개인정보", "consent_ui": []}'))["consent_ui"] == "")
+    r = run(img_n.main([llm]))
+    case(f"이미지 1장: JSON {label} → 통과", r["error_code"] == "" and r["source_type"] == "image")
+ui = json.loads(run(img_n.main([raw]))["consent_ui"])
+case("이미지 1장: 빈 label 제거, 필드 3개", len(ui) == 2 and set(ui[0]) == {"label", "required", "checked_by_default"})
+case("이미지 1장: 짧은 동의 화면도 키워드 검사 없이 통과", run(img_n.main([raw]))["source_text"].startswith("전체 동의"))
+case("이미지: readable false → UNREADABLE", run(img_n.main(['{"readable": false, "is_policy": true, "text": ""}']))["error_code"] == "UNREADABLE")
+case("이미지: is_policy false → NOT_A_POLICY", run(img_n.main(['{"readable": true, "is_policy": false, "text": "게임 화면"}']))["error_code"] == "NOT_A_POLICY")
+case("이미지: JSON 아님 → INTERNAL", run(img_n.main(["죄송합니다, 읽을 수 없습니다"]))["error_code"] == "INTERNAL")
+case("이미지: 빈 배열 → UNREADABLE", run(img_n.main([]))["error_code"] == "UNREADABLE")
+case("이미지: 체크박스 없으면 consent_ui 빈 문자열", run(img_n.main([page("제1조 개인정보")]))["consent_ui"] == "")
+
+# 여러 장: OO마켓 처리방침을 스크롤하며 찍은 것처럼 만든다
+#  - 모든 장 위에 앱 상단 제목, 아래에 가입 버튼이 고정으로 찍힘
+#  - 장마다 앞 장의 마지막 3줄이 다시 찍힘
+#  - 앞 장 맨 아래 줄은 잘려서 앞부분만 보이고, 다음 장 맨 위 줄은 잘려서 뒷부분만 보임
+HEADER, FOOTER = "← 개인정보 처리방침 보기", "동의하고 가입하기"
+L = [x for x in policy.split("\n") if x.strip()]
+SIZE, OVER = 12, 3
+pages, s = [], 0
+while s < len(L):
+    win = list(L[s:s + SIZE])
+    if s > 0 and len(win[0]) > 20:
+        win[0] = win[0][len(win[0]) // 3:]          # 위가 잘린 줄: 뒷부분만
+    if s + SIZE < len(L) and len(win[-1]) > 20:
+        win[-1] = win[-1][: len(win[-1]) * 2 // 3]  # 아래가 잘린 줄: 앞부분만
+    pages.append(page("\n".join([HEADER] + win + [FOOTER])))
+    if s + SIZE >= len(L):
+        break
+    s += SIZE - OVER
+r = run(img_n.main(pages))
+merged = r["source_text"].split("\n")
+case(f"이미지 {len(pages)}장: 이어 붙인 결과가 원문 줄과 정확히 같음 (머리말·꼬리말 1번씩)", merged == [HEADER] + L + [FOOTER])
+missing = [e for e in evidence if e not in r["source_text"]]
+case("이미지 여러 장: 근거 문장이 이어 붙인 원문에 그대로 있음", not missing)
+case("이미지 여러 장: 겹친 줄이 두 번 나오지 않음", len(merged) == len(set(merged)))
+
+two = [page("제1조 개인정보 수집\n① 회사는 이름을 수집합니다."), page("제2조 보유 기간\n① 탈퇴 시 파기합니다.")]
+case("이미지 여러 장: 겹침이 없으면 그대로 이어 붙임",
+     run(img_n.main(two))["source_text"] == "제1조 개인정보 수집\n① 회사는 이름을 수집합니다.\n제2조 보유 기간\n① 탈퇴 시 파기합니다.")
+case("이미지 여러 장: 한 장이 흐려도 나머지로 진행",
+     run(img_n.main([page("", readable=False), two[1]]))["source_text"].startswith("제2조"))
+case("이미지 여러 장: 약관이 아닌 장이 섞여도 하나라도 약관이면 통과",
+     run(img_n.main([page("게임 화면", is_policy=False), two[0]]))["error_code"] == "")
+case("이미지 여러 장: 한 장이라도 JSON이 깨지면(출력 끊김) → INTERNAL",
+     run(img_n.main([two[0], raw[: len(raw) // 2]]))["error_code"] == "INTERNAL")
+c1 = page("(필수) 서비스 이용약관 동의\n(선택) 마케팅 정보 수신 동의",
+          consent_ui=[{"label": "서비스 이용약관 동의", "required": True}, {"label": "마케팅 정보 수신 동의", "required": False}])
+c2 = page("(선택) 마케팅 정보 수신 동의\n(선택) 위치 기반 서비스 이용 동의",
+          consent_ui=[{"label": "마케팅  정보 수신 동의", "required": False}, {"label": "위치 기반 서비스 이용 동의", "required": False}])
+ui = json.loads(run(img_n.main([c1, c2]))["consent_ui"])
+case("이미지 여러 장: 체크박스를 장 순서대로 모으고 겹친 것은 한 번만",
+     [u["label"] for u in ui] == ["서비스 이용약관 동의", "마케팅 정보 수신 동의", "위치 기반 서비스 이용 동의"])
 
 # --- 영상·빈 입력 ---
 case("영상: 준비 중 코드", run(video_n.main())["error_code"] == "VIDEO_NOT_READY")
