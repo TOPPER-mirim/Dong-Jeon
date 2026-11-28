@@ -12,7 +12,7 @@
 | 묶음 | 이슈 | 상태 |
 |---|---|---|
 | A. 분석 기준 | T01–T04 | 산출물 반영 완료 (계약 검사 통과) |
-| B. Dify 워크플로우 | T05–T09 | 대기 |
+| B. Dify 워크플로우 | T05–T09 | T05 진행 중 (노드 설계·코드 완료, Dify 조립 대기) |
 | C. 데이터 파이프라인 | T10, T12–T14 | 대기 |
 | D. 정확도 평가 | T11, T15, T16 | 대기 |
 | E–K | T17–T33 | 대기 |
@@ -37,5 +37,6 @@ pip install -r requirements.txt
 python data/scripts/check_contract.py   # 계약 파일끼리 맞는지 검사 (스키마·목업·규칙)
 python data/scripts/test_judge.py       # 신호등 판정 규칙 테스트
 python data/scripts/build_mocks.py      # docs/mock/ 목업 다시 만들기
+python dify/nodes/test_nodes.py         # Dify 코드 노드 테스트
 ./issues/create_issues.sh OWNER/REPO    # issues/*.md 를 GitHub 이슈로 등록 (gh CLI 필요)
 ```

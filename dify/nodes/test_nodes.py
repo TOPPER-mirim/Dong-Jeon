@@ -1,0 +1,118 @@
+"""dify/nodes/*.py 코드 노드 테스트. 레포 루트에서: python dify/nodes/test_nodes.py
+Dify에 붙여 넣기 전에, 그리고 노드 코드를 고친 뒤에 실행한다.
+"""
+import importlib.util
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+
+
+def load(name):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, f"{name}.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+text_n, url_n, img_n = load("n1_text"), load("n1_url_clean"), load("n1_image_parse")
+video_n, empty_n, check_n, err_n = load("n1_video"), load("n1_empty"), load("n1_check"), load("n4_error")
+
+policy = open(os.path.join(ROOT, "prompts", "examples", "oomarket_policy.txt"), encoding="utf-8").read()
+filled = json.load(open(os.path.join(ROOT, "prompts", "examples", "oomarket_filled.json"), encoding="utf-8"))
+evidence = [ev["text"] for f in filled["fields"].values() for ev in f["evidence"]]
+
+results = []
+
+
+def case(name, cond):
+    results.append((name, bool(cond)))
+
+
+def run(branch_out):
+    """갈래 출력 → [1] 입력 검사 (Dify의 변수 집계 → 검사 흐름과 같음)"""
+    return check_n.main(**branch_out)
+
+
+# --- 텍스트 ---
+r = run(text_n.main(policy))
+case("텍스트: OO마켓 약관 통과", r["error_code"] == "" and r["source_type"] == "text")
+missing = [e for e in evidence if e not in r["source_text"]]
+case(f"텍스트: 근거 문장 {len(evidence)}개가 정규화 후에도 원문에 그대로 있음", not missing)
+r = run(text_n.main("오늘 급식 메뉴는 김치볶음밥이에요. 내일은 카레예요." * 10))
+case("텍스트: 약관 아님 → NOT_A_POLICY", r["error_code"] == "NOT_A_POLICY")
+r = run(text_n.main("   \n\n  "))
+case("텍스트: 공백만 → EMPTY_INPUT", r["error_code"] == "EMPTY_INPUT")
+case("정규화: CRLF·빈 줄·NBSP·폭 없는 공백·줄끝 공백",
+     check_n.normalize("﻿가\r\n\r\n\r\n\r\n나 다​  \n") == "가\n\n나 다")
+r = run(text_n.main("개인정보 수집 이용 동의 " * 5000))
+case("텍스트: 너무 김 → TOO_LONG", r["error_code"] == "TOO_LONG")
+
+# --- URL ---
+html = ("<html><head><title>t</title><style>p{color:red}</style><script>var a='개인정보';</script></head><body>"
+        "<nav>메뉴</nav>"
+        + "".join(f"<p>{line}</p>" if line.strip() else "<br/>" for line in policy.split("\n"))
+        + "<table><tr><th>항목</th><th>기간</th></tr><tr><td>결제 기록</td><td>5년</td></tr></table>"
+        + "</body></html>")
+u = url_n.main(html, 200)
+r = run(u)
+case("URL: HTML에서 본문 추출 후 통과", r["error_code"] == "" and r["source_type"] == "url")
+case("URL: script·style 내용 제외", "var a" not in u["source_text"] and "color:red" not in u["source_text"])
+case("URL: 표 칸 구분 유지", "결제 기록 | 5년" in u["source_text"])
+missing = [e for e in evidence if e not in r["source_text"]]
+case("URL: 근거 문장이 HTML 변환 후에도 원문에 그대로 있음", not missing)
+case("URL: &amp; 등 엔티티 복원", "A & B" in url_n.html_to_text("<p>A &amp; B</p>"))
+case("URL: 404 → FETCH_FAILED", run(url_n.main("<p>Not found</p>", 404))["error_code"] == "FETCH_FAILED")
+case("URL: 상태 코드 문자열도 처리", url_n.main(html, "200")["error_code"] == "")
+spa = "<html><body><div id='root'></div><script src='/app.js'></script><noscript>자바스크립트를 켜 주세요</noscript></body></html>"
+case("URL: JS로 그리는 빈 페이지 → FETCH_FAILED", run(url_n.main(spa, 200))["error_code"] == "FETCH_FAILED")
+
+# --- 이미지 ---
+e1 = {
+    "is_policy": True, "readable": True,
+    "text": "전체 동의\n(필수) 서비스 이용약관 동의\n(필수) 개인정보 수집·이용 동의\n(선택) 마케팅 정보 수신 동의",
+    "consent_ui": [{"label": "서비스 이용약관 동의", "required": True, "checked_by_default": True},
+                   {"label": "마케팅 정보 수신 동의", "required": False, "checked_by_default": None},
+                   {"label": "  ", "required": True}],
+    "has_agree_all": True,
+}
+raw = json.dumps(e1, ensure_ascii=False)
+for label, llm in [("그대로", raw), ("```json 감쌈", f"```json\n{raw}\n```"), ("앞뒤 설명 문장", f"결과입니다.\n{raw}\n이상입니다.")]:
+    r = run(img_n.main(llm))
+    case(f"이미지: JSON {label} → 통과", r["error_code"] == "" and r["source_type"] == "image")
+ui = json.loads(run(img_n.main(raw))["consent_ui"])
+case("이미지: 빈 label 제거, 필드 3개", len(ui) == 2 and set(ui[0]) == {"label", "required", "checked_by_default"})
+case("이미지: 짧은 동의 화면도 키워드 검사 없이 통과", run(img_n.main(raw))["source_text"].startswith("전체 동의"))
+case("이미지: readable false → UNREADABLE", run(img_n.main('{"readable": false, "is_policy": true, "text": ""}'))["error_code"] == "UNREADABLE")
+case("이미지: is_policy false → NOT_A_POLICY", run(img_n.main('{"readable": true, "is_policy": false, "text": "게임 화면"}'))["error_code"] == "NOT_A_POLICY")
+case("이미지: JSON 아님 → INTERNAL", run(img_n.main("죄송합니다, 읽을 수 없습니다"))["error_code"] == "INTERNAL")
+case("이미지: 체크박스 없으면 consent_ui 빈 문자열", run(img_n.main('{"readable": true, "is_policy": true, "text": "제1조 개인정보", "consent_ui": []}'))["consent_ui"] == "")
+
+# --- 영상·빈 입력 ---
+case("영상: 준비 중 코드", run(video_n.main())["error_code"] == "VIDEO_NOT_READY")
+case("빈 입력: EMPTY_INPUT", run(empty_n.main())["error_code"] == "EMPTY_INPUT")
+
+# --- 에러 응답이 계약(docs/result.schema.json)에 맞는지 ---
+codes = ["EMPTY_INPUT", "NOT_A_POLICY", "INSUFFICIENT_POLICY", "FETCH_FAILED", "UNREADABLE", "TOO_LONG",
+         "INTERNAL", "VIDEO_NOT_READY", "", "SOMETHING_ELSE"]
+outs = [json.loads(err_n.main(c)["result"]) for c in codes]
+try:
+    import jsonschema
+    res_schema = json.load(open(os.path.join(ROOT, "docs", "result.schema.json"), encoding="utf-8"))
+    v = jsonschema.Draft202012Validator({"$defs": res_schema["$defs"], "$ref": "#/$defs/error"})
+    bad = [o for o in outs if list(v.iter_errors(o))]
+    case("에러 응답: 모든 코드가 result.schema.json 통과", not bad)
+except ImportError:
+    print("(jsonschema 없음: 스키마 검증 건너뜀. pip install -r requirements.txt)")
+case("에러 응답: 내부 코드는 INTERNAL로", outs[7]["error"]["code"] == "INTERNAL" and "영상" in outs[7]["error"]["message"])
+case("에러 응답: 모르는 코드는 INTERNAL로", outs[9]["error"]["code"] == "INTERNAL")
+api = open(os.path.join(ROOT, "docs", "api.md"), encoding="utf-8").read()
+case("에러 응답: 문구가 docs/api.md 표와 같음", all(m in api for m in err_n.MESSAGES.values()))
+
+fails = [n for n, ok in results if not ok]
+for n, ok in results:
+    print(("통과 " if ok else "실패 ") + n)
+print(f"{len(results) - len(fails)}/{len(results)} 통과")
+sys.exit(1 if fails else 0)
