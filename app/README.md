@@ -37,7 +37,7 @@ service.analyze(UrlInput(url)).listen((event) {
 });
 ```
 
-- 입력: `ImageInput`, `VideoInput`(바이트 + 파일 이름), `UrlInput`, `PastedTextInput`
+- 입력: `ImagesInput`(캡처 1~10장, 화면 위→아래 순서), `VideoInput`, `UrlInput`, `PastedTextInput`. 파일은 `UploadFile`(바이트 + 파일 이름)로 넣어요.
 - 실패도 `AnalysisFailed` 이벤트로 와요. `error.code`는 api.md의 에러 코드, `error.kind`는 실패한 곳(네트워크·타임아웃·서버 등)이에요.
 - 구독을 끊으면(`cancel`) 진행 중인 요청도 끊어요.
 

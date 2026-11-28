@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'analysis_result.dart';
 
-/// 분석할 입력. 파일·URL·텍스트 중 하나예요 (`docs/api.md` 1-3).
+/// 분석할 입력. 캡처·영상·URL·텍스트 중 하나예요 (`docs/api.md` 1-3).
 sealed class AnalysisInput {
   const AnalysisInput({this.appName});
 
@@ -14,15 +14,14 @@ sealed class AnalysisInput {
   bool get isEmpty;
 }
 
-/// 먼저 올린 다음에 분석하는 파일 입력.
+/// 올릴 파일 하나.
 ///
 /// 웹에서도 쓸 수 있게 경로 대신 바이트를 받아요. 파일은 저장하지 않아요.
-sealed class FileInput extends AnalysisInput {
-  const FileInput({
+class UploadFile {
+  const UploadFile({
     required this.bytes,
     required this.filename,
     this.mimeType,
-    super.appName,
   });
 
   final Uint8List bytes;
@@ -30,9 +29,6 @@ sealed class FileInput extends AnalysisInput {
 
   /// 비워 두면 파일 이름의 확장자로 정해요.
   final String? mimeType;
-
-  @override
-  bool get isEmpty => bytes.isEmpty;
 
   String get resolvedMimeType =>
       mimeType ??
@@ -51,25 +47,42 @@ sealed class FileInput extends AnalysisInput {
   };
 }
 
-final class ImageInput extends FileInput {
-  const ImageInput({
-    required super.bytes,
-    required super.filename,
-    super.mimeType,
-    super.appName,
-  });
+/// 파일을 먼저 올린 다음에 분석하는 입력
+sealed class FileInput extends AnalysisInput {
+  const FileInput({super.appName});
+
+  /// 올리는 순서대로
+  List<UploadFile> get files;
+
+  @override
+  bool get isEmpty => files.isEmpty || files.any((f) => f.bytes.isEmpty);
+}
+
+/// 캡처 이미지. 여러 장을 넣어도 결과는 하나예요.
+final class ImagesInput extends FileInput {
+  const ImagesInput(this.images, {super.appName});
+
+  /// 한 번에 넣을 수 있는 장수 (`docs/api.md` 1-3, 임시값)
+  static const maxImages = 10;
+
+  /// 화면 위→아래 순서
+  final List<UploadFile> images;
+
+  @override
+  List<UploadFile> get files => images;
 
   @override
   SourceType get sourceType => SourceType.image;
 }
 
+/// 화면 녹화 영상
 final class VideoInput extends FileInput {
-  const VideoInput({
-    required super.bytes,
-    required super.filename,
-    super.mimeType,
-    super.appName,
-  });
+  const VideoInput(this.video, {super.appName});
+
+  final UploadFile video;
+
+  @override
+  List<UploadFile> get files => [video];
 
   @override
   SourceType get sourceType => SourceType.video;

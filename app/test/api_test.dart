@@ -246,7 +246,7 @@ void main() {
       expect(request.url.toString(), 'https://dify.example/v1/workflows/run');
       expect(request.headers['Authorization'], 'Bearer test-key');
       expect(jsonDecode(request.body), {
-        'inputs': {'url': '', 'text': '약관 원문', 'app_name': 'OO마켓'},
+        'inputs': {'text': '약관 원문', 'app_name': 'OO마켓'},
         'response_mode': 'streaming',
         'user': 'device-test',
       });
@@ -259,53 +259,80 @@ void main() {
         return http.Response.bytes(utf8.encode(okStream()), 200);
       });
       await run(service(client), const UrlInput(' https://a.example/p '));
-      expect(body['inputs'], {
-        'url': 'https://a.example/p',
-        'text': '',
-        'app_name': '',
-      });
+      expect(body['inputs'], {'url': 'https://a.example/p', 'app_name': ''});
     });
 
-    for (final (input, type, mime) in [
-      (
-        ImageInput(bytes: Uint8List.fromList([1, 2]), filename: 'a.PNG'),
-        'image',
-        'image/png',
-      ),
-      (
-        VideoInput(bytes: Uint8List.fromList([1, 2]), filename: 'a.mp4'),
-        'video',
-        'video/mp4',
-      ),
-    ]) {
-      test('$type 파일은 올린 다음 upload_file_id로 실행해요', () async {
-        final paths = <String>[];
-        late Map<String, dynamic> body;
-        final client = MockClient((request) async {
-          paths.add(request.url.path);
-          if (request.url.path.endsWith('files/upload')) {
-            final multipart = latin1.decode(request.bodyBytes);
-            expect(multipart, contains('name="user"'));
-            expect(multipart, contains('device-test'));
-            expect(multipart, contains('filename="${input.filename}"'));
-            expect(multipart, contains('content-type: $mime'));
-            return http.Response('{"id": "file-1"}', 201);
-          }
-          body = jsonDecode(request.body) as Map<String, dynamic>;
-          return http.Response.bytes(utf8.encode(okStream()), 200);
-        });
+    UploadFile file(String name) =>
+        UploadFile(bytes: Uint8List.fromList([1, 2]), filename: name);
 
-        final events = await run(service(client), input);
+    List<UploadFile> pages(int count) => [
+      for (var i = 0; i < count; i++) file('$i.png'),
+    ];
 
-        expect(events.map(describe), ['1', '2', '3', '4', 'done']);
-        expect(paths, ['/v1/files/upload', '/v1/workflows/run']);
-        expect((body['inputs'] as Map)['file'], {
-          'type': type,
-          'transfer_method': 'local_file',
-          'upload_file_id': 'file-1',
-        });
+    /// 올린 파일(이름과 형식), 실행 요청의 inputs, 이벤트를 모아요.
+    Future<(List<String>, Object?, List<String>)> upload(
+      FileInput input,
+    ) async {
+      final uploads = <String>[];
+      Object? inputs;
+      final client = MockClient((request) async {
+        if (request.url.path.endsWith('files/upload')) {
+          final multipart = latin1.decode(request.bodyBytes);
+          expect(multipart, contains('name="user"'));
+          expect(multipart, contains('device-test'));
+          final name = RegExp('filename="([^"]+)"').firstMatch(multipart)![1]!;
+          final sent = input.files.singleWhere((f) => f.filename == name);
+          expect(multipart, contains('content-type: ${sent.resolvedMimeType}'));
+          uploads.add('$name ${sent.resolvedMimeType}');
+          return http.Response('{"id": "id-$name"}', 201);
+        }
+        inputs = (jsonDecode(request.body) as Map)['inputs'];
+        return http.Response.bytes(utf8.encode(okStream()), 200);
       });
+      final events = await run(service(client), input);
+      return (uploads, inputs, events.map(describe).toList());
     }
+
+    Map<String, String> uploaded(String type, String name) => {
+      'type': type,
+      'transfer_method': 'local_file',
+      'upload_file_id': 'id-$name',
+    };
+
+    test('캡처 여러 장은 순서대로 올리고 images로 실행해요', () async {
+      final (uploads, inputs, events) = await upload(
+        ImagesInput([file('2.PNG'), file('1.jpg')]),
+      );
+      expect(uploads, ['2.PNG image/png', '1.jpg image/jpeg']);
+      expect(inputs, {
+        'images': [uploaded('image', '2.PNG'), uploaded('image', '1.jpg')],
+        'app_name': '',
+      });
+      expect(events, ['1', '2', '3', '4', 'done']);
+    });
+
+    test('영상은 video로 실행해요', () async {
+      final (uploads, inputs, _) = await upload(VideoInput(file('a.mp4')));
+      expect(uploads, ['a.mp4 video/mp4']);
+      expect(inputs, {'video': uploaded('video', 'a.mp4'), 'app_name': ''});
+    });
+
+    test('캡처는 10장까지만 받고, 넘으면 올리지 않아요', () async {
+      final (uploads, _, events) = await upload(ImagesInput(pages(10)));
+      expect(uploads, hasLength(10));
+      expect(events.last, 'done');
+
+      var calls = 0;
+      final client = MockClient((_) async {
+        calls++;
+        return http.Response('', 200);
+      });
+      final tooMany = await run(service(client), ImagesInput(pages(11)));
+      expect(tooMany.map(describe), ['result:TOO_LONG']);
+      final none = await run(service(client), const ImagesInput([]));
+      expect(none.map(describe), ['result:EMPTY_INPUT']);
+      expect(calls, 0);
+    });
 
     test('응답이 잘게 나뉘어 와도 읽어요', () async {
       for (final chunk in [1, 7, 4096]) {
@@ -372,7 +399,7 @@ void main() {
       });
       final events = await run(
         service(client),
-        ImageInput(bytes: Uint8List(1), filename: 'a.png'),
+        ImagesInput([UploadFile(bytes: Uint8List(1), filename: 'a.png')]),
       );
       expect(events.map(describe), ['1', 'server:INTERNAL']);
       expect(calls, 1);

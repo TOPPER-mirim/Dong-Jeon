@@ -13,10 +13,10 @@ class DifyTimeouts {
     this.upload = const Duration(seconds: 90),
     this.response = const Duration(seconds: 30),
     this.idle = const Duration(seconds: 60),
-    this.total = const Duration(minutes: 5),
+    this.total = const Duration(minutes: 10),
   });
 
-  /// 파일 올리기 전체
+  /// 파일 하나 올리기
   final Duration upload;
 
   /// 분석 요청을 보내고 응답이 시작될 때까지
@@ -25,7 +25,7 @@ class DifyTimeouts {
   /// 스트리밍 중에 아무것도 오지 않는 시간 (Dify는 중간에 ping을 보내요)
   final Duration idle;
 
-  /// 분석 한 번 전체
+  /// 분석 한 번 전체. 캡처는 한 장씩 읽어서 장수가 많으면 오래 걸려요.
   final Duration total;
 }
 
@@ -99,6 +99,18 @@ class DifyAnalysisService implements AnalysisService {
       );
       return;
     }
+    if (input is ImagesInput && input.images.length > ImagesInput.maxImages) {
+      emit(
+        AnalysisFailed(
+          AnalysisError(
+            kind: AnalysisFailureKind.result,
+            code: AnalysisErrorCode.tooLong,
+            message: '캡처는 ${ImagesInput.maxImages}장까지 넣을 수 있어요.',
+          ),
+        ),
+      );
+      return;
+    }
     if (baseUrl.isEmpty || _apiKey.isEmpty) {
       emit(
         AnalysisFailed(
@@ -113,13 +125,16 @@ class DifyAnalysisService implements AnalysisService {
 
     final user = await _userId();
 
-    String? fileId;
+    final fileIds = <String>[];
     AnalysisStage? reached;
     if (input is FileInput) {
       // 파일을 올리는 동안에도 로딩 화면이 1단계를 보여주게 해요.
       reached = AnalysisStage.reading;
       emit(AnalysisProgress(reached));
-      fileId = await _upload(client, input, user, abort);
+      // 장 순서가 곧 원문 순서라서 한 장씩 차례로 올려요.
+      for (final file in input.files) {
+        fileIds.add(await _upload(client, file, user, abort));
+      }
     }
 
     final request =
@@ -134,7 +149,7 @@ class DifyAnalysisService implements AnalysisService {
             'Accept': 'text/event-stream',
           })
           ..body = jsonEncode({
-            'inputs': _inputs(input, fileId),
+            'inputs': _inputs(input, fileIds),
             'response_mode': 'streaming',
             'user': user,
           });
@@ -175,7 +190,7 @@ class DifyAnalysisService implements AnalysisService {
   /// 파일을 올리고 `upload_file_id`를 받아요.
   Future<String> _upload(
     http.Client client,
-    FileInput input,
+    UploadFile file,
     String user,
     Future<void> abort,
   ) async {
@@ -190,9 +205,9 @@ class DifyAnalysisService implements AnalysisService {
           ..files.add(
             http.MultipartFile.fromBytes(
               'file',
-              input.bytes,
-              filename: input.filename,
-              contentType: MediaType.parse(input.resolvedMimeType),
+              file.bytes,
+              filename: file.filename,
+              contentType: MediaType.parse(file.resolvedMimeType),
             ),
           );
     final response = await client
@@ -206,17 +221,22 @@ class DifyAnalysisService implements AnalysisService {
     throw const FormatException('업로드 응답에 id가 없어요');
   }
 
-  /// Start 노드 입력. `file`, `url`, `text` 중 하나만 채워요.
-  Map<String, Object> _inputs(AnalysisInput input, String? fileId) {
+  /// Start 노드 입력. `images`, `video`, `url`, `text` 중 하나만 채우고
+  /// 안 쓰는 변수는 빼요.
+  Map<String, Object> _inputs(AnalysisInput input, List<String> fileIds) {
+    Map<String, String> uploaded(String id) => {
+      'type': input.sourceType.name,
+      'transfer_method': 'local_file',
+      'upload_file_id': id,
+    };
+
     return {
-      if (fileId != null)
-        'file': {
-          'type': input.sourceType.name,
-          'transfer_method': 'local_file',
-          'upload_file_id': fileId,
-        },
-      'url': input is UrlInput ? input.url.trim() : '',
-      'text': input is PastedTextInput ? input.text : '',
+      ...switch (input) {
+        ImagesInput() => {'images': fileIds.map(uploaded).toList()},
+        VideoInput() => {'video': uploaded(fileIds.single)},
+        UrlInput(:final url) => {'url': url.trim()},
+        PastedTextInput(:final text) => {'text': text},
+      },
       'app_name': input.appName?.trim() ?? '',
     };
   }
