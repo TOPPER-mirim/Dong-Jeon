@@ -14,6 +14,11 @@ POLICY_KEYWORDS = [
     "개인정보", "수집", "이용", "동의", "약관", "처리방침", "제3자", "보유", "파기",
     "위탁", "철회", "목적", "회원", "탈퇴",
 ]
+# 영어 처리방침용 (한국어 요청 정보 없이 받으면 해외 앱은 영어판을 주는 경우가 있음, 2026-11-29 CapCut)
+POLICY_KEYWORDS_EN = [
+    "privacy", "personal information", "personal data", "collect", "share", "third part",
+    "retain", "retention", "consent", "opt out", "cookie", "delete",
+]
 MIN_KEYWORDS = 4
 
 _ZERO_WIDTH = dict.fromkeys(map(ord, "​‌‍﻿"), None)
@@ -42,7 +47,9 @@ def main(source_text: str, consent_ui: str, error_code: str, source_type: str) -
         return out
     # 이미지는 LLM이 이미 약관 화면인지 판단했다 (동의 화면은 글이 짧아 키워드 기준이 맞지 않음)
     if source_type in ("url", "text"):
-        hits = sum(1 for k in POLICY_KEYWORDS if k in text)
+        lower = text.lower()
+        hits = max(sum(1 for k in POLICY_KEYWORDS if k in text),
+                   sum(1 for k in POLICY_KEYWORDS_EN if k in lower))
         if hits < MIN_KEYWORDS:
             out["error_code"] = "NOT_A_POLICY"
             return out

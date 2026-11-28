@@ -43,6 +43,14 @@ missing = [e for e in evidence if e not in r["source_text"]]
 case(f"텍스트: 근거 문장 {len(evidence)}개가 정규화 후에도 원문에 그대로 있음", not missing)
 r = run(text_n.main("오늘 급식 메뉴는 김치볶음밥이에요. 내일은 카레예요." * 10))
 case("텍스트: 약관 아님 → NOT_A_POLICY", r["error_code"] == "NOT_A_POLICY")
+# 실제 사례 (2026-11-29 CapCut URL): 한국어 요청 정보 없이 받으면 영어(미국) 처리방침이 옴
+en_policy = ("CapCut US Privacy Policy\nThis Privacy Policy explains how we collect, use, share, and otherwise process the "
+             "personal information of US users. We may share information with third parties with your consent. "
+             "We retain information for as long as necessary to provide the Services. You can opt out of marketing emails.")
+r = run(text_n.main(en_policy))
+case("텍스트: 영어 처리방침도 약관으로 통과", r["error_code"] == "")
+r = run(text_n.main("The weather today is sunny with a high of 20 degrees. Tomorrow will be cloudy. " * 5))
+case("텍스트: 영어 일반 글은 NOT_A_POLICY", r["error_code"] == "NOT_A_POLICY")
 r = run(text_n.main("   \n\n  "))
 case("텍스트: 공백만 → EMPTY_INPUT", r["error_code"] == "EMPTY_INPUT")
 case("정규화: CRLF·빈 줄·NBSP·폭 없는 공백·줄끝 공백",
@@ -137,6 +145,18 @@ r = run(img_n.main([page("CapCut 개인정보 처리방침\n3. 정보 공유 방
 case("이미지 여러 장: 문단 중간에서 장이 나뉘어도 겹친 글자를 지우고 한 문단으로 이음",
      r["source_text"].split("\n") == ["CapCut 개인정보 처리방침", "3. 정보 공유 방법", full, "당사 기업 그룹",
                                       "당사는 계열사와 정보를 공유할 수 있습니다."])
+# 실제 사례 (2026-11-29 CapCut 10장): 같은 줄을 장마다 띄어쓰기만 다르게 옮겨 적음 ("자격 증명" / "자격증명")
+acc_a = "계정 정보. 이러한 정보에는 예를 들어 생년월일, 로그인 자격 증명, 전화번호 및 이용자 프로필에 공개하기로 선택한 기타"
+acc_b = "계정 정보. 이러한 정보에는 예를 들어 생년월일, 로그인 자격증명, 전화번호 및 이용자 프로필에 공개하기로 선택한 기타 정보가 포함될 수 있습니다."
+r = run(img_n.main([page("1. 당사가 수집하는 정보\n이용자가 제공하는 정보\n" + acc_a),
+                    page("이용자가 제공하는 정보\n" + acc_b + "\n이용자 콘텐츠. 당사는 콘텐츠를 수집할 수 있습니다.")]))
+case("이미지 여러 장: 장마다 띄어쓰기만 다르게 옮겨 적은 줄도 같은 줄로 보고 한 번만 남김",
+     r["source_text"].split("\n") == ["1. 당사가 수집하는 정보", "이용자가 제공하는 정보", acc_b,
+                                      "이용자 콘텐츠. 당사는 콘텐츠를 수집할 수 있습니다."])
+r = run(img_n.main([page("제3조 수집 항목\n회사는 이용자의 이름과 휴대 전화번호를 수집하고"),
+                    page("이름과 휴대전화번호를 수집하고 보관합니다.\n제4조 보유 기간")]))
+case("이미지 여러 장: 문단 중간에서 나뉜 줄도 띄어쓰기 차이를 무시하고 이음",
+     r["source_text"].split("\n") == ["제3조 수집 항목", "회사는 이용자의 이름과 휴대 전화번호를 수집하고 보관합니다.", "제4조 보유 기간"])
 case("이미지 여러 장: 겹친 글자가 9자 이하면 우연일 수 있어 잇지 않음",
      len(run(img_n.main([page("제1조 개인정보를 수집합니다"), page("수집합니다 그리고 보관합니다")]))["source_text"].split("\n")) == 2)
 

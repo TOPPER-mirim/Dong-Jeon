@@ -14,7 +14,7 @@ JSON 구조는 `prompts/schema.json`. 이 문서는 **사람과 추출 프롬프
 | 키 | 규칙 |
 |---|---|
 | `app_name` | 앱이 넘겨준 값이 있으면 그대로. 없으면 원문의 회사·서비스명. 못 찾으면 null |
-| `category` | `sns` / `shopping` / `game` / `study` / `etc`. 서비스 성격으로 판단, 애매하면 `etc` |
+| `category` | `sns` / `shopping` / `game` / `study` / `etc`. 서비스의 **주된 용도** 하나 (교육·코딩·시험·어학은 `study`). 기준과 예시는 `prompts/extract_rules.md` 5번, 정말 모를 때만 `etc` |
 | `consent_items` | 동의 화면의 체크박스 하나하나. 처리방침만 있으면 "선택 동의"로 명시된 것들로 구성. `label`은 원문 그대로 |
 
 ---

@@ -46,12 +46,14 @@ def _tri(v):
 
 
 def _key(line):
-    return " ".join(line.split())
+    """비교용 열쇠: 공백을 모두 뺀다. 같은 줄도 장마다 띄어쓰기가 다르게 옮겨 적히기 때문
+    (2026-11-29 CapCut: "자격 증명" / "자격증명")"""
+    return "".join(line.split())
 
 
 def _join(a, b, allow_partial):
     """앞 장의 줄 a와 다음 장의 줄 b가 같은 줄(문단)이면 합친 줄을, 아니면 None을 돌려준다.
-    allow_partial=False면 글자 그대로 같을 때만 같은 줄로 본다."""
+    비교는 공백을 무시한다. allow_partial=False면 (공백 말고) 글자가 모두 같을 때만 같은 줄로 본다."""
     ka, kb = _key(a), _key(b)
     if ka == kb:
         return a
@@ -64,7 +66,13 @@ def _join(a, b, allow_partial):
     # 문단 중간에서 장이 나뉨: a의 끝부분 = b의 앞부분 → 겹친 글자를 한 번만 남기고 잇는다
     for s in range(min(len(ka), len(kb)), MIN_JOIN_CHARS - 1, -1):
         if ka.endswith(kb[:s]):
-            return ka + kb[s:]
+            # b에서 공백이 아닌 글자 s개가 끝나는 위치를 찾아, 그 뒤(원래 띄어쓰기 그대로)를 a에 붙인다
+            seen = 0
+            for cut, ch in enumerate(b):
+                if not ch.isspace():
+                    seen += 1
+                    if seen == s:
+                        return a.rstrip() + b[cut + 1:]
     return None
 
 
