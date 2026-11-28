@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 분석 요청(Dify)에 필요해요. debug 매니페스트에만 있으면 릴리스에서 실패해요. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="동전"
         android:name="${applicationName}"

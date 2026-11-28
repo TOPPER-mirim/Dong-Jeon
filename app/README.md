@@ -18,9 +18,41 @@ flutter analyze
 flutter test
 ```
 
-- `USE_MOCK=true`: 실제 Dify 호출 없이 `assets/mock/`의 목업을 써요. 지금은 설정값과 JSON 읽기까지만 있고, 분석 흐름은 T18에서 연결해요.
-- API 키와 엔드포인트는 코드에 적지 않고 `--dart-define`으로만 넣어요.
+- `USE_MOCK=true`: 실제 Dify 호출 없이 `assets/mock/`의 목업을 써요. 결과는 `--dart-define=MOCK_RESULT=ok`(기본)`|unknown|error`로 골라요. 입력 화면은 T19에서 연결해요.
+- API 키와 엔드포인트는 코드에 적지 않고 `--dart-define`으로만 넣어요 (아래 "분석 서비스").
 - 디버그 빌드의 홈에는 **공통 위젯 미리보기** 버튼이 있어요. 릴리스 빌드에는 `--dart-define=SHOW_PREVIEW=true`를 넣었을 때만 나와요.
+
+## 분석 서비스
+
+모든 분석 호출(홈 입력, 플로팅 캡처·녹화)은 `lib/api/analysis_service.dart` 하나로 해요. 형식은 [docs/api.md](../docs/api.md)가 기준이에요.
+
+```dart
+final service = AnalysisService.fromConfig(); // 설정에 따라 목업 또는 Dify
+service.analyze(UrlInput(url)).listen((event) {
+  switch (event) {
+    case AnalysisProgress(:final stage):   // 로딩 단계 (stage.number, stage.message)
+    case AnalysisCompleted(:final result): // AnalysisResult
+    case AnalysisFailed(:final error):     // error.message를 그대로 보여줘요
+  }
+});
+```
+
+- 입력: `ImageInput`, `VideoInput`(바이트 + 파일 이름), `UrlInput`, `PastedTextInput`
+- 실패도 `AnalysisFailed` 이벤트로 와요. `error.code`는 api.md의 에러 코드, `error.kind`는 실패한 곳(네트워크·타임아웃·서버 등)이에요.
+- 구독을 끊으면(`cancel`) 진행 중인 요청도 끊어요.
+
+실제 Dify를 부르려면 `app/dart_defines.json`을 만들어요. 이 파일은 `.gitignore`에 있어서 커밋되지 않아요.
+
+```json
+{ "DIFY_BASE_URL": "https://api.dify.ai/v1", "DIFY_API_KEY": "(워크플로우 앱의 API 키)" }
+```
+
+```bash
+flutter run --dart-define-from-file=dart_defines.json
+```
+
+- `--dart-define` 값은 빌드 결과물 안에 들어가요. 특히 **웹 빌드는 누구나 키를 볼 수 있으니** 배포 방식은 T31에서 확인해요.
+- 실제 Dify 호출은 아직 확인하지 못했어요 (T09 이후). 웹에서의 호출(CORS)도 그때 확인해요.
 
 ## 폴더 구조
 
@@ -28,6 +60,7 @@ flutter test
 lib/
   main.dart, app.dart   앱 시작, 이름 있는 경로(AppRoutes), 스플래시 → 메인 전환
   config.dart           --dart-define 설정
+  api/                  분석 서비스, 결과 모델 (T18)
   theme/                색, 간격·모서리, 글자 스타일, 신호등 등급(RiskLevel)
   widgets/              공통 위젯
   screens/              화면 (main_shell: GNB + 탭 3개, dev/: 개발용)
