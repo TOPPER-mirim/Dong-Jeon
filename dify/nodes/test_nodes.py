@@ -123,6 +123,37 @@ missing = [e for e in evidence if e not in r["source_text"]]
 case("이미지 여러 장: 근거 문장이 이어 붙인 원문에 그대로 있음", not missing)
 case("이미지 여러 장: 겹친 줄이 두 번 나오지 않음", len(merged) == len(set(merged)))
 
+# 실제 사례 (2026-11-28 CapCut 캡처): LLM이 화면의 여러 줄을 문단 한 줄로 합쳐 적어서,
+# 장 경계가 문단 중간에 걸리면 앞 장 끝 줄 = 문단 앞부분, 다음 장 첫 줄 = 문단 중간~끝 이 된다
+para_a = ("• 다른 플랫폼에 표시되는 광고를 통해 서비스 홍보를 지원하는 광고 및 측정 파트너와 협력합니다"
+          "(이 중 일부는 다른 웹사이트, 앱 및 서비스에서의 이용자 활동을 기반으로 할")
+para_b = ("른 웹사이트, 앱 및 서비스에서의 이용자 활동을 기반으로 할 수 있습니다). "
+          "이러한 파트너는 당사가 당사 광고 캠페인의 효과를 측정하는 데 도움을 줄 수도 있습니다.")
+full = ("• 다른 플랫폼에 표시되는 광고를 통해 서비스 홍보를 지원하는 광고 및 측정 파트너와 협력합니다"
+        "(이 중 일부는 다른 웹사이트, 앱 및 서비스에서의 이용자 활동을 기반으로 할 수 있습니다). "
+        "이러한 파트너는 당사가 당사 광고 캠페인의 효과를 측정하는 데 도움을 줄 수도 있습니다.")
+r = run(img_n.main([page("CapCut 개인정보 처리방침\n3. 정보 공유 방법\n" + para_a),
+                    page(para_b + "\n당사 기업 그룹\n당사는 계열사와 정보를 공유할 수 있습니다.")]))
+case("이미지 여러 장: 문단 중간에서 장이 나뉘어도 겹친 글자를 지우고 한 문단으로 이음",
+     r["source_text"].split("\n") == ["CapCut 개인정보 처리방침", "3. 정보 공유 방법", full, "당사 기업 그룹",
+                                      "당사는 계열사와 정보를 공유할 수 있습니다."])
+case("이미지 여러 장: 겹친 글자가 9자 이하면 우연일 수 있어 잇지 않음",
+     len(run(img_n.main([page("제1조 개인정보를 수집합니다"), page("수집합니다 그리고 보관합니다")]))["source_text"].split("\n")) == 2)
+
+# 실제 사례 (2026-11-29 CJ 계열 앱 가입 동의 화면): 같은 이름의 동의가 필수·선택으로 하나씩 있음
+cj_text = ("전체 동의\n필수 서비스 이용에 꼭 필요한 동의\n필수 서비스 이용약관 동의\n필수 개인정보 수집 및 이용 동의\n"
+           "선택 선택항목 동의\n선택 개인정보 수집 및 이용 동의\n선택 마케팅 정보 수신 동의\n푸시 알림\n이메일\nSMS\n"
+           "선택 CJ옴니서비스 이용을 위한 개인정보 제 3자 제공 동의\n다음")
+cj_ui = [{"label": "서비스 이용약관 동의", "required": True, "checked_by_default": None},
+         {"label": "개인정보 수집 및 이용 동의", "required": True, "checked_by_default": None},
+         {"label": "개인정보 수집 및 이용 동의", "required": False, "checked_by_default": None},
+         {"label": "마케팅 정보 수신 동의", "required": False, "checked_by_default": None},
+         {"label": "CJ옴니서비스 이용을 위한 개인정보 제 3자 제공 동의", "required": False, "checked_by_default": None}]
+ui = json.loads(run(img_n.main([page(cj_text, consent_ui=cj_ui)]))["consent_ui"] or "[]")
+case("이미지: 이름이 같아도 필수·선택이 다르면 둘 다 남김", ui == cj_ui)
+ui = json.loads(run(img_n.main([page(cj_text, consent_ui=json.dumps(cj_ui, ensure_ascii=False))]))["consent_ui"] or "[]")
+case("이미지: LLM이 consent_ui를 JSON 글자로 감싸 보내도 읽음", ui == cj_ui)
+
 two = [page("제1조 개인정보 수집\n① 회사는 이름을 수집합니다."), page("제2조 보유 기간\n① 탈퇴 시 파기합니다.")]
 case("이미지 여러 장: 겹침이 없으면 그대로 이어 붙임",
      run(img_n.main(two))["source_text"] == "제1조 개인정보 수집\n① 회사는 이름을 수집합니다.\n제2조 보유 기간\n① 탈퇴 시 파기합니다.")

@@ -15,6 +15,8 @@ import re
 
 # 잘린 줄을 "포함 관계"로 같은 줄로 볼 때 짧은 쪽의 최소 글자 수 (너무 짧으면 우연히 겹침)
 MIN_PARTIAL_LEN = 8
+# 앞 줄 끝부분 = 다음 줄 앞부분으로 겹친 것으로 볼 최소 글자 수 (문단 중간에서 장이 나뉜 경우)
+MIN_JOIN_CHARS = 10
 # 장과 장 사이에서 겹침을 찾을 최대 줄 수
 MAX_OVERLAP_LINES = 30
 
@@ -47,14 +49,23 @@ def _key(line):
     return " ".join(line.split())
 
 
-def _same_line(a, b, allow_partial):
+def _join(a, b, allow_partial):
+    """앞 장의 줄 a와 다음 장의 줄 b가 같은 줄(문단)이면 합친 줄을, 아니면 None을 돌려준다.
+    allow_partial=False면 글자 그대로 같을 때만 같은 줄로 본다."""
     ka, kb = _key(a), _key(b)
     if ka == kb:
-        return True
+        return a
     if not allow_partial:
-        return False
+        return None
+    # 잘린 줄: 한쪽이 다른 쪽에 통째로 들어 있으면 온전한(긴) 쪽
     short, long_ = (ka, kb) if len(ka) <= len(kb) else (kb, ka)
-    return len(short) >= MIN_PARTIAL_LEN and short in long_
+    if len(short) >= MIN_PARTIAL_LEN and short in long_:
+        return a if long_ == ka else b
+    # 문단 중간에서 장이 나뉨: a의 끝부분 = b의 앞부분 → 겹친 글자를 한 번만 남기고 잇는다
+    for s in range(min(len(ka), len(kb)), MIN_JOIN_CHARS - 1, -1):
+        if ka.endswith(kb[:s]):
+            return ka + kb[s:]
+    return None
 
 
 def _strip_repeated_edges(pages):
@@ -79,19 +90,16 @@ def merge_pages(pages):
         if not merged:
             merged = list(page)
             continue
-        overlap = 0
+        overlap, joined = 0, None
         for k in range(min(len(merged), len(page), MAX_OVERLAP_LINES), 0, -1):
             tail, head = merged[-k:], page[:k]
-            # 경계의 두 줄(앞 장의 겹침 시작 줄, 앞 장 마지막 줄)만 잘린 줄을 허용한다
-            if all(_same_line(tail[i], head[i], allow_partial=(i == 0 or i == k - 1)) for i in range(k)):
-                overlap = k
+            # 경계의 두 줄(겹침 첫 줄 = 다음 장 맨 위, 겹침 끝 줄 = 앞 장 맨 아래)만 잘린 줄을 허용한다
+            res = [_join(tail[i], head[i], allow_partial=(i == 0 or i == k - 1)) for i in range(k)]
+            if all(x is not None for x in res):
+                overlap, joined = k, res
                 break
         if overlap:
-            start = len(merged) - overlap
-            for i in range(overlap):
-                # 잘린 줄보다 온전한 줄(긴 쪽)을 남긴다
-                if len(_key(page[i])) > len(_key(merged[start + i])):
-                    merged[start + i] = page[i]
+            merged[len(merged) - overlap:] = joined
         merged.extend(page[overlap:])
     return merged
 
@@ -125,17 +133,26 @@ def main(pages: list) -> dict:
 
     items, seen = [], set()
     for d in readable:
-        for it in d.get("consent_ui") or []:
+        ui = d.get("consent_ui") or []
+        if isinstance(ui, str):
+            # LLM이 배열을 JSON 글자로 한 번 더 감싸 보낸 경우
+            ui = _parse_json('{"ui": ' + ui + "}") or {}
+            ui = ui.get("ui") or []
+        if not isinstance(ui, list):
+            continue
+        for it in ui:
             if not isinstance(it, dict) or not str(it.get("label") or "").strip():
                 continue
             label = str(it["label"]).strip()
-            # 여러 장에 같은 체크박스가 겹쳐 찍힌 경우 처음 것만 남긴다
-            if _key(label) in seen:
+            required = _tri(it.get("required"))
+            # 여러 장에 같은 체크박스가 겹쳐 찍힌 경우 처음 것만 남긴다.
+            # 이름이 같아도 필수·선택이 다르면 다른 체크박스다 (예: 필수/선택 "개인정보 수집 및 이용 동의")
+            if (_key(label), required) in seen:
                 continue
-            seen.add(_key(label))
+            seen.add((_key(label), required))
             items.append({
                 "label": label,
-                "required": _tri(it.get("required")),
+                "required": required,
                 "checked_by_default": _tri(it.get("checked_by_default")),
             })
 
