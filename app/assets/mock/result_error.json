@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "status": "error",
+  "error": {
+    "code": "NOT_A_POLICY",
+    "message": "약관이나 동의 화면을 찾지 못했어요. 가입 동의 화면이 보이게 다시 캡처해 주세요."
+  }
+}
