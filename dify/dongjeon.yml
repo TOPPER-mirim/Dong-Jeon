@@ -1,0 +1,1493 @@
+app:
+  description: '2026 전국 청소년 AI 경진대회 프로젝트 `동전` Dify 워크플로우
+
+    '
+  icon: i_000001
+  icon_background: null
+  icon_type: image
+  mode: workflow
+  name: Dong-Jeon
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/gemini:0.9.16@bf6898c7c0808724ac91f8524795b2e1c64e70520f3ba25260c0b3f185839990
+    version: null
+kind: app
+site:
+  chat_color_theme: null
+  chat_color_theme_inverted: false
+  copyright: null
+  custom_disclaimer: ''
+  default_language: ko-KR
+  description: null
+  icon: i_000001
+  icon_background: null
+  icon_type: image
+  input_placeholder: null
+  privacy_policy: null
+  show_workflow_steps: true
+  title: Dong-Jeon
+  use_icon_as_answer_icon: false
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        knowledge_file_size_limit: 15
+        single_chunk_attachment_limit: 10
+        skill_file_size_limit: 50
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: if-else
+      id: 1795867438461-source-1795867514620-target
+      selected: false
+      source: '1795867438461'
+      sourceHandle: source
+      target: '1795867514620'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: http-request
+      id: 1795867514620-71a3af65-4f27-4401-97f3-674064abde28-1795873804568-target
+      selected: false
+      source: '1795867514620'
+      sourceHandle: 71a3af65-4f27-4401-97f3-674064abde28
+      target: '1795873804568'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1795873804568-source-1795874047176-target
+      selected: false
+      source: '1795873804568'
+      sourceHandle: source
+      target: '1795874047176'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1795867514620-89fc751a-0315-4acc-9e90-7b9cd3396797-1795874180539-target
+      selected: false
+      source: '1795867514620'
+      sourceHandle: 89fc751a-0315-4acc-9e90-7b9cd3396797
+      target: '1795874180539'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1795867514620-false-1795874272104-target
+      selected: false
+      source: '1795867514620'
+      sourceHandle: 'false'
+      target: '1795874272104'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1795873630554-source-1795874453115-target
+      selected: false
+      source: '1795873630554'
+      sourceHandle: source
+      target: '1795874453115'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1795873755910-source-1795874453115-target
+      selected: false
+      source: '1795873755910'
+      sourceHandle: source
+      target: '1795874453115'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1795874047176-source-1795874453115-target
+      selected: false
+      source: '1795874047176'
+      sourceHandle: source
+      target: '1795874453115'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1795874180539-source-1795874453115-target
+      selected: false
+      source: '1795874180539'
+      sourceHandle: source
+      target: '1795874453115'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1795874272104-source-1795874453115-target
+      selected: false
+      source: '1795874272104'
+      sourceHandle: source
+      target: '1795874453115'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: code
+      id: 1795874453115-source-1795874699801-target
+      selected: false
+      source: '1795874453115'
+      sourceHandle: source
+      target: '1795874699801'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1795874699801-source-1795874991225-target
+      selected: false
+      source: '1795874699801'
+      sourceHandle: source
+      target: '1795874991225'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1795874991225-false-1795875072463-target
+      selected: false
+      source: '1795874991225'
+      sourceHandle: 'false'
+      target: '1795875072463'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: end
+      id: 1795874991225-true-1795875173447-target
+      selected: false
+      source: '1795874991225'
+      sourceHandle: 'true'
+      target: '1795875173447'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1795875072463-source-1795875785601-target
+      selected: false
+      source: '1795875072463'
+      sourceHandle: source
+      target: '1795875785601'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1795867514620-cf69718a-7fcc-494e-8aca-436746645d53-1795873755910-target
+      selected: false
+      source: '1795867514620'
+      sourceHandle: cf69718a-7fcc-494e-8aca-436746645d53
+      target: '1795873755910'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1795878641435'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1795878641435start-source-17958786626820-target
+      source: 1795878641435start
+      sourceHandle: source
+      target: '17958786626820'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: iteration
+      id: 1795867514620-true-1795878641435-target
+      source: '1795867514620'
+      sourceHandle: 'true'
+      target: '1795878641435'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1795878641435-source-1795873630554-target
+      source: '1795878641435'
+      sourceHandle: source
+      target: '1795873630554'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1795878641435'
+        sourceType: llm
+        targetType: loop-end
+      id: 17958786626820-source-1795878916282-target
+      source: '17958786626820'
+      sourceHandle: source
+      target: '1795878916282'
+      targetHandle: target
+      type: custom
+      zIndex: 1001
+    nodes:
+    - data:
+        selected: false
+        title: 시작
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          allowed_file_upload_methods:
+          - local_file
+          hide: false
+          hint: ''
+          label: images
+          max_length: 10
+          options: []
+          placeholder: ''
+          required: false
+          type: file-list
+          variable: images
+        - default: ''
+          hint: ''
+          label: url
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: url
+        - default: ''
+          hint: ''
+          label: text
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: text
+        - default: ''
+          hint: ''
+          label: app_name
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: app_name
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - video
+          allowed_file_upload_methods:
+          - local_file
+          default: ''
+          hide: false
+          hint: ''
+          label: media
+          options: []
+          placeholder: ''
+          required: false
+          type: file
+          variable: media
+      height: 213
+      id: '1795867438461'
+      position:
+        x: -422.6621108639541
+        y: 288.79109905561404
+      positionAbsolute:
+        x: -422.6621108639541
+        y: 288.79109905561404
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: d69da93e-6cf2-46cf-8f04-3c3a02d482bf
+            value: ''
+            varType: array[file]
+            variable_selector:
+            - '1795867438461'
+            - images
+          id: 'true'
+          logical_operator: and
+        - case_id: cf69718a-7fcc-494e-8aca-436746645d53
+          conditions:
+          - comparison_operator: exists
+            id: 89267344-6350-4b01-b369-e2bb0e27e979
+            value: ''
+            varType: file
+            variable_selector:
+            - '1795867438461'
+            - media
+          id: cf69718a-7fcc-494e-8aca-436746645d53
+          logical_operator: and
+        - case_id: 71a3af65-4f27-4401-97f3-674064abde28
+          conditions:
+          - comparison_operator: not empty
+            id: d89e992c-7996-4173-9971-45376bf8be9c
+            value: ''
+            varType: string
+            variable_selector:
+            - '1795867438461'
+            - url
+          id: 71a3af65-4f27-4401-97f3-674064abde28
+          logical_operator: and
+        - case_id: 89fc751a-0315-4acc-9e90-7b9cd3396797
+          conditions:
+          - comparison_operator: not empty
+            id: 7ce8afe4-0e2c-4c7f-b73c-0ce94dfadf61
+            value: ''
+            varType: string
+            variable_selector:
+            - '1795867438461'
+            - text
+          id: 89fc751a-0315-4acc-9e90-7b9cd3396797
+          logical_operator: and
+        selected: false
+        title: '[1] 입력 판별'
+        type: if-else
+      height: 268
+      id: '1795867514620'
+      position:
+        x: -128.9043448509483
+        y: 309.79109905561404
+      positionAbsolute:
+        x: -128.9043448509483
+        y: 309.79109905561404
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "# Dify 코드 노드: [1] 원문 확보 - 이미지 정리\n# 입력 변수: pages (Array[String]) ←\
+          \ [1] 원문 확보 - 이미지 (반복 노드)의 output\n#            = 캡처 한 장마다 LLM이 옮겨 적은 결과(JSON\
+          \ 문자열), 화면 위→아래 순서\n# 출력 변수: source_text, consent_ui, error_code, source_type\
+          \ (모두 String)\n#\n# 하는 일: 장별 결과를 순서대로 이어 붙여 원문 하나로 만든다.\n#   - 모든 장에 반복되는\
+          \ 머리말·꼬리말(상단 제목, 하단 버튼)은 한 번만 남긴다\n#   - 앞 장 끝과 다음 장 처음에 겹쳐 찍힌 줄은 한 번만 남긴다\
+          \ (잘려서 일부만 보인 줄은 온전한 쪽을 남김)\n#   - 체크박스(consent_ui)는 장 순서대로 모으고 같은 이름은 한\
+          \ 번만\n# LLM 한 장 출력 형식은 prompts/transcribe_prompt.md 참고.\n# consent_ui는 JSON\
+          \ 문자열: [{\"label\", \"required\", \"checked_by_default\"}, ...]\n#   → T06이\
+          \ id(c1, c2…)와 related_fields를 붙여 prompts/schema.json의 consent_items로 만든다.\n\
+          import json\nimport re\n\n# 잘린 줄을 \"포함 관계\"로 같은 줄로 볼 때 짧은 쪽의 최소 글자 수 (너무\
+          \ 짧으면 우연히 겹침)\nMIN_PARTIAL_LEN = 8\n# 앞 줄 끝부분 = 다음 줄 앞부분으로 겹친 것으로 볼 최소 글자\
+          \ 수 (문단 중간에서 장이 나뉜 경우)\nMIN_JOIN_CHARS = 10\n# 장과 장 사이에서 겹침을 찾을 최대 줄 수\n\
+          MAX_OVERLAP_LINES = 30\n\n\ndef _parse_json(s):\n    s = (s or \"\").strip()\n\
+          \    # ```json ... ``` 로 감싸 온 경우 벗겨낸다\n    m = re.search(r\"```(?:json)?\\\
+          s*(.*?)```\", s, re.S)\n    if m:\n        s = m.group(1).strip()\n    try:\n\
+          \        return json.loads(s)\n    except ValueError:\n        pass\n  \
+          \  # 앞뒤에 설명 문장이 붙은 경우: 첫 { 부터 마지막 } 까지\n    i, j = s.find(\"{\"), s.rfind(\"\
+          }\")\n    if i != -1 and j > i:\n        try:\n            return json.loads(s[i:j\
+          \ + 1])\n        except ValueError:\n            return None\n    return\
+          \ None\n\n\ndef _tri(v):\n    return v if isinstance(v, bool) else None\n\
+          \n\ndef _key(line):\n    return \" \".join(line.split())\n\n\ndef _join(a,\
+          \ b, allow_partial):\n    \"\"\"앞 장의 줄 a와 다음 장의 줄 b가 같은 줄(문단)이면 합친 줄을, 아니면\
+          \ None을 돌려준다.\n    allow_partial=False면 글자 그대로 같을 때만 같은 줄로 본다.\"\"\"\n \
+          \   ka, kb = _key(a), _key(b)\n    if ka == kb:\n        return a\n    if\
+          \ not allow_partial:\n        return None\n    # 잘린 줄: 한쪽이 다른 쪽에 통째로 들어\
+          \ 있으면 온전한(긴) 쪽\n    short, long_ = (ka, kb) if len(ka) <= len(kb) else (kb,\
+          \ ka)\n    if len(short) >= MIN_PARTIAL_LEN and short in long_:\n      \
+          \  return a if long_ == ka else b\n    # 문단 중간에서 장이 나뉨: a의 끝부분 = b의 앞부분\
+          \ → 겹친 글자를 한 번만 남기고 잇는다\n    for s in range(min(len(ka), len(kb)), MIN_JOIN_CHARS\
+          \ - 1, -1):\n        if ka.endswith(kb[:s]):\n            return ka + kb[s:]\n\
+          \    return None\n\n\ndef _strip_repeated_edges(pages):\n    \"\"\"모든 장(2장\
+          \ 이상)의 첫 줄이 같으면 2번째 장부터, 마지막 줄이 같으면 마지막 장 전까지 지운다.\"\"\"\n    if len(pages)\
+          \ < 2 or any(not p for p in pages):\n        return pages\n    pages = [list(p)\
+          \ for p in pages]\n    if len({_key(p[0]) for p in pages}) == 1:\n     \
+          \   for p in pages[1:]:\n            p.pop(0)\n    if all(pages) and len({_key(p[-1])\
+          \ for p in pages}) == 1:\n        for p in pages[:-1]:\n            p.pop()\n\
+          \    return pages\n\n\ndef merge_pages(pages):\n    \"\"\"pages: 장별 줄 목록의\
+          \ 목록 → 이어 붙인 줄 목록\"\"\"\n    pages = _strip_repeated_edges([p for p in pages\
+          \ if p])\n    merged = []\n    for page in pages:\n        if not merged:\n\
+          \            merged = list(page)\n            continue\n        overlap,\
+          \ joined = 0, None\n        for k in range(min(len(merged), len(page), MAX_OVERLAP_LINES),\
+          \ 0, -1):\n            tail, head = merged[-k:], page[:k]\n            #\
+          \ 경계의 두 줄(겹침 첫 줄 = 다음 장 맨 위, 겹침 끝 줄 = 앞 장 맨 아래)만 잘린 줄을 허용한다\n          \
+          \  res = [_join(tail[i], head[i], allow_partial=(i == 0 or i == k - 1))\
+          \ for i in range(k)]\n            if all(x is not None for x in res):\n\
+          \                overlap, joined = k, res\n                break\n     \
+          \   if overlap:\n            merged[len(merged) - overlap:] = joined\n \
+          \       merged.extend(page[overlap:])\n    return merged\n\n\ndef _lines(text):\n\
+          \    return [line.rstrip() for line in (text or \"\").replace(\"\\r\\n\"\
+          , \"\\n\").split(\"\\n\") if line.strip()]\n\n\ndef main(pages: list) ->\
+          \ dict:\n    out = {\"source_text\": \"\", \"consent_ui\": \"\", \"error_code\"\
+          : \"\", \"source_type\": \"image\"}\n    parsed = []\n    for raw in pages\
+          \ or []:\n        d = _parse_json(raw)\n        if not isinstance(d, dict):\n\
+          \            # 한 장이라도 결과가 깨지면(출력이 중간에 끊긴 경우 등) 원문이 빠질 수 있으니 실패로 본다\n   \
+          \         out[\"error_code\"] = \"INTERNAL\"\n            return out\n \
+          \       parsed.append(d)\n    if not parsed:\n        out[\"error_code\"\
+          ] = \"UNREADABLE\"\n        return out\n\n    readable = [d for d in parsed\
+          \ if d.get(\"readable\") is not False and (d.get(\"text\") or \"\").strip()]\n\
+          \    if not readable:\n        out[\"error_code\"] = \"UNREADABLE\"\n  \
+          \      return out\n    # 여러 장 중 하나라도 약관·동의 화면이면 약관으로 본다\n    if not any(d.get(\"\
+          is_policy\") is not False for d in readable):\n        out[\"error_code\"\
+          ] = \"NOT_A_POLICY\"\n        return out\n\n    items, seen = [], set()\n\
+          \    for d in readable:\n        ui = d.get(\"consent_ui\") or []\n    \
+          \    if isinstance(ui, str):\n            # LLM이 배열을 JSON 글자로 한 번 더 감싸 보낸\
+          \ 경우\n            ui = _parse_json('{\"ui\": ' + ui + \"}\") or {}\n   \
+          \         ui = ui.get(\"ui\") or []\n        if not isinstance(ui, list):\n\
+          \            continue\n        for it in ui:\n            if not isinstance(it,\
+          \ dict) or not str(it.get(\"label\") or \"\").strip():\n               \
+          \ continue\n            label = str(it[\"label\"]).strip()\n           \
+          \ required = _tri(it.get(\"required\"))\n            # 여러 장에 같은 체크박스가 겹쳐\
+          \ 찍힌 경우 처음 것만 남긴다.\n            # 이름이 같아도 필수·선택이 다르면 다른 체크박스다 (예: 필수/선택\
+          \ \"개인정보 수집 및 이용 동의\")\n            if (_key(label), required) in seen:\n\
+          \                continue\n            seen.add((_key(label), required))\n\
+          \            items.append({\n                \"label\": label,\n       \
+          \         \"required\": required,\n                \"checked_by_default\"\
+          : _tri(it.get(\"checked_by_default\")),\n            })\n\n    out[\"source_text\"\
+          ] = \"\\n\".join(merge_pages([_lines(d.get(\"text\")) for d in readable]))\n\
+          \    out[\"consent_ui\"] = json.dumps(items, ensure_ascii=False) if items\
+          \ else \"\"\n    return out\n"
+        code_language: python3
+        desc: 원문 확보 - 이미지 정리
+        outputs:
+          consent_ui:
+            children: null
+            type: string
+          error_code:
+            children: null
+            type: string
+          source_text:
+            children: null
+            type: string
+          source_type:
+            children: null
+            type: string
+        selected: false
+        title: '[1] 원문 확보 - 이미지 정리'
+        type: code
+        variables:
+        - value_selector:
+          - '1795878641435'
+          - output
+          value_type: array[string]
+          variable: pages
+      height: 80
+      id: '1795873630554'
+      position:
+        x: 981.3622620027382
+        y: 194.8911701161957
+      positionAbsolute:
+        x: 981.3622620027382
+        y: 194.8911701161957
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "# Dify 코드 노드: [1] 원문 확보 - 영상 (임시)\n# 영상 분석 방식은 T29에서 정한다. 그 전까지는 \"\
+          준비 중\" 에러만 돌려준다.\n# 입력 변수: 없음\n# 출력 변수: source_text, consent_ui, error_code,\
+          \ source_type (모두 String)\n\n\ndef main() -> dict:\n    return {\n     \
+          \   \"source_text\": \"\",\n        \"consent_ui\": \"\",\n        \"error_code\"\
+          : \"VIDEO_NOT_READY\",  # [4] 에러 응답에서 INTERNAL + 안내 문구로 바뀜\n        \"source_type\"\
+          : \"video\",\n    }\n"
+        code_language: python3
+        desc: 영상 분석은 준비 중" 에러를 낸다.
+        outputs:
+          consent_ui:
+            children: null
+            type: string
+          error_code:
+            children: null
+            type: string
+          source_text:
+            children: null
+            type: string
+          source_type:
+            children: null
+            type: string
+        selected: false
+        title: '[1] 원문 확보 - 영상'
+        type: code
+        variables: []
+      height: 80
+      id: '1795873755910'
+      position:
+        x: 532.6596741604458
+        y: 355.0206312295626
+      positionAbsolute:
+        x: 532.6596741604458
+        y: 355.0206312295626
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        default_value:
+        - key: body
+          type: string
+          value: ''
+        - key: status_code
+          type: number
+          value: 0
+        - key: headers
+          type: object
+          value: '{}'
+        desc: 원문 확보 - URL
+        error_strategy: default-value
+        headers: User-Agent:Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML,
+          like Gecko) Chrome/120 Mobile Safari/537.36
+        method: get
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          connect: 10
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+          read: 30
+        title: '[1] 원문 확보 - URL'
+        type: http-request
+        url: '{{#1795867438461.url#}}'
+        variables: []
+      height: 187
+      id: '1795873804568'
+      position:
+        x: 532.6596741604458
+        y: 446.0206312295626
+      positionAbsolute:
+        x: 532.6596741604458
+        y: 446.0206312295626
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "# Dify 코드 노드: [1] 원문 확보 - URL 정리\n# 입력 변수: body (HTTP 요청 노드의 body),\
+          \ status_code (HTTP 요청 노드의 status_code, Number)\n# 출력 변수: source_text, consent_ui,\
+          \ error_code, source_type (모두 String)\n# 표준 라이브러리만 쓴다 (Dify 코드 샌드박스에는 bs4\
+          \ 등이 없음).\nfrom html.parser import HTMLParser\nfrom html import unescape\n\
+          \n# 본문 텍스트가 이보다 짧으면 JS로 그려지는 페이지라 내용을 못 가져온 것으로 본다\nMIN_TEXT_LEN = 200\n\
+          \nSKIP_TAGS = {\"script\", \"style\", \"noscript\", \"head\", \"svg\", \"\
+          template\", \"iframe\"}\nBLOCK_TAGS = {\n    \"p\", \"div\", \"br\", \"\
+          li\", \"ul\", \"ol\", \"tr\", \"table\", \"section\", \"article\",\n   \
+          \ \"h1\", \"h2\", \"h3\", \"h4\", \"h5\", \"h6\", \"header\", \"footer\"\
+          , \"dt\", \"dd\", \"pre\", \"blockquote\",\n}\nCELL_TAGS = {\"td\", \"th\"\
+          }\n\n\nclass _TextExtractor(HTMLParser):\n    def __init__(self):\n    \
+          \    super().__init__(convert_charrefs=True)\n        self.parts = []\n\
+          \        self.skip_depth = 0\n\n    def handle_starttag(self, tag, attrs):\n\
+          \        if tag in SKIP_TAGS:\n            self.skip_depth += 1\n      \
+          \  elif tag in BLOCK_TAGS:\n            self.parts.append(\"\\n\")\n   \
+          \     elif tag in CELL_TAGS:\n            self.parts.append(\" | \")\n\n\
+          \    def handle_startendtag(self, tag, attrs):\n        if tag == \"br\"\
+          :\n            self.parts.append(\"\\n\")\n\n    def handle_endtag(self,\
+          \ tag):\n        if tag in SKIP_TAGS:\n            self.skip_depth = max(0,\
+          \ self.skip_depth - 1)\n        elif tag in BLOCK_TAGS:\n            self.parts.append(\"\
+          \\n\")\n\n    def handle_data(self, data):\n        if self.skip_depth ==\
+          \ 0:\n            self.parts.append(data)\n\n\ndef html_to_text(html: str)\
+          \ -> str:\n    p = _TextExtractor()\n    p.feed(html or \"\")\n    p.close()\n\
+          \    text = unescape(\"\".join(p.parts))\n    # 줄 안의 연속 공백만 줄이고 줄바꿈은 남긴다\
+          \ (조항 구분에 필요)\n    lines = [\" \".join(line.split()) for line in text.split(\"\
+          \\n\")]\n    return \"\\n\".join(line for line in lines if line)\n\n\ndef\
+          \ main(body: str, status_code: float) -> dict:\n    out = {\"source_text\"\
+          : \"\", \"consent_ui\": \"\", \"error_code\": \"\", \"source_type\": \"\
+          url\"}\n    try:\n        code = int(status_code or 0)\n    except (TypeError,\
+          \ ValueError):\n        code = 0\n    if code >= 400 or code == 0:\n   \
+          \     out[\"error_code\"] = \"FETCH_FAILED\"\n        return out\n    text\
+          \ = html_to_text(body)\n    if len(text) < MIN_TEXT_LEN:\n        out[\"\
+          error_code\"] = \"FETCH_FAILED\"\n        return out\n    out[\"source_text\"\
+          ] = text\n    return out\n"
+        code_language: python3
+        desc: HTML 태그·script·style 제거, 표는 `칸 | 칸`으로. 본문이 200자 미만이면 JS로 그리는 페이지로 보고
+          `FETCH_FAILED`.
+        outputs:
+          consent_ui:
+            children: null
+            type: string
+          error_code:
+            children: null
+            type: string
+          source_text:
+            children: null
+            type: string
+          source_type:
+            children: null
+            type: string
+        selected: false
+        title: '[1] 원문 확보 - URL 정리'
+        type: code
+        variables:
+        - value_selector:
+          - '1795873804568'
+          - body
+          value_type: string
+          variable: body
+        - value_selector:
+          - '1795873804568'
+          - status_code
+          value_type: number
+          variable: status_code
+      height: 112
+      id: '1795874047176'
+      position:
+        x: 849.5500760980428
+        y: 455.4963415534879
+      positionAbsolute:
+        x: 849.5500760980428
+        y: 455.4963415534879
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "# Dify 코드 노드: [1] 원문 확보 - 텍스트\n# 입력 변수: text (Start.text)\n# 출력 변수:\
+          \ source_text, consent_ui, error_code, source_type (모두 String)\n# 정규화·길이·약관\
+          \ 여부 검사는 [1] 입력 검사 노드에서 한 번에 한다.\n\n\ndef main(text: str) -> dict:\n   \
+          \ return {\n        \"source_text\": text or \"\",\n        \"consent_ui\"\
+          : \"\",\n        \"error_code\": \"\",\n        \"source_type\": \"text\"\
+          ,\n    }\n"
+        code_language: python3
+        outputs:
+          consent_ui:
+            children: null
+            type: string
+          error_code:
+            children: null
+            type: string
+          source_text:
+            children: null
+            type: string
+          source_type:
+            children: null
+            type: string
+        selected: false
+        title: '[1] 원문 확보 - 텍스트'
+        type: code
+        variables:
+        - value_selector:
+          - '1795867438461'
+          - text
+          value_type: string
+          variable: text
+      height: 52
+      id: '1795874180539'
+      position:
+        x: 532.6596741604458
+        y: 672.0206312295626
+      positionAbsolute:
+        x: 532.6596741604458
+        y: 672.0206312295626
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "# Dify 코드 노드: [1] 입력 없음\n# [1] 입력 판별의 ELSE 갈래 (file·url·text가 모두 비어\
+          \ 있음)\n# 입력 변수: 없음\n# 출력 변수: source_text, consent_ui, error_code, source_type\
+          \ (모두 String)\n\n\ndef main() -> dict:\n    return {\"source_text\": \"\"\
+          , \"consent_ui\": \"\", \"error_code\": \"EMPTY_INPUT\", \"source_type\"\
+          : \"text\"}\n"
+        code_language: python3
+        outputs:
+          consent_ui:
+            children: null
+            type: string
+          error_code:
+            children: null
+            type: string
+          source_text:
+            children: null
+            type: string
+          source_type:
+            children: null
+            type: string
+        selected: false
+        title: '[1] 입력 없음'
+        type: code
+        variables: []
+      height: 52
+      id: '1795874272104'
+      position:
+        x: 532.6596741604458
+        y: 763.0206312295626
+      positionAbsolute:
+        x: 532.6596741604458
+        y: 763.0206312295626
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        advanced_settings:
+          group_enabled: true
+          groups:
+          - groupId: 73440b4e-d21e-4dff-ab0f-9b0683422249
+            group_name: source_text
+            output_type: string
+            variables:
+            - - '1795874047176'
+              - source_text
+            - - '1795874272104'
+              - source_text
+            - - '1795874180539'
+              - source_text
+            - - '1795873755910'
+              - source_text
+            - - '1795873630554'
+              - source_text
+          - groupId: ef7af7b6-de14-44e5-911e-60340fe4f537
+            group_name: consent_ui
+            output_type: string
+            variables:
+            - - '1795874047176'
+              - consent_ui
+            - - '1795874272104'
+              - consent_ui
+            - - '1795874180539'
+              - consent_ui
+            - - '1795873755910'
+              - consent_ui
+            - - '1795873630554'
+              - consent_ui
+          - groupId: a8b13013-f6da-43f6-9fb2-3c8aa1ca9ae8
+            group_name: error_code
+            output_type: string
+            variables:
+            - - '1795874047176'
+              - error_code
+            - - '1795874272104'
+              - error_code
+            - - '1795873755910'
+              - error_code
+            - - '1795874180539'
+              - error_code
+            - - '1795873630554'
+              - error_code
+          - groupId: bcc911eb-0b3b-469e-99d4-452b690c11cd
+            group_name: source_type
+            output_type: string
+            variables:
+            - - '1795874047176'
+              - source_type
+            - - '1795874272104'
+              - source_type
+            - - '1795874180539'
+              - source_type
+            - - '1795873755910'
+              - source_type
+            - - '1795873630554'
+              - source_type
+        output_type: string
+        selected: false
+        title: '[1] 원문 합치기'
+        type: variable-aggregator
+        variables:
+        - - '1795874047176'
+          - source_text
+        - - '1795874047176'
+          - consent_ui
+        - - '1795874047176'
+          - error_code
+        - - '1795874047176'
+          - source_type
+        - - '1795873630554'
+          - source_text
+        - - '1795873630554'
+          - error_code
+        - - '1795873630554'
+          - consent_ui
+        - - '1795873630554'
+          - source_type
+        - - '1795874272104'
+          - source_text
+        - - '1795874272104'
+          - consent_ui
+        - - '1795874272104'
+          - error_code
+        - - '1795874272104'
+          - source_type
+        - - '1795874180539'
+          - source_text
+        - - '1795874180539'
+          - consent_ui
+        - - '1795874180539'
+          - error_code
+        - - '1795874180539'
+          - source_type
+        - - '1795873755910'
+          - source_text
+        - - '1795873755910'
+          - consent_ui
+        - - '1795873755910'
+          - error_code
+        - - '1795873755910'
+          - source_type
+      height: 700
+      id: '1795874453115'
+      position:
+        x: 1234.4519038872797
+        y: 446.0206312295626
+      positionAbsolute:
+        x: 1234.4519038872797
+        y: 446.0206312295626
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "# Dify 코드 노드: [1] 입력 검사\n# 입력 변수: source_text, consent_ui, error_code,\
+          \ source_type  ← [1] 원문 합치기(변수 집계) 노드의 각 그룹\n# 출력 변수: source_text, consent_ui,\
+          \ source_type, error_code (모두 String)\n#\n# 여기서 정규화한 source_text가 **이후 모든\
+          \ 노드가 쓰는 유일한 원문**이다.\n# T07 근거 검증도 이 텍스트와 대조하므로, 정규화 방식을 바꾸면 T07도 같이 확인할\
+          \ 것.\nimport re\n\n# 처리 한도 (임시값). 긴 약관 테스트 결과를 보고 docs/dify-nodes.md 와 함께\
+          \ 조정한다.\nMAX_CHARS = 60000\n\n# 이 단어들 중 서로 다른 것이 MIN_KEYWORDS개 이상 있어야 약관·처리방침으로\
+          \ 본다 (URL·텍스트 입력만)\nPOLICY_KEYWORDS = [\n    \"개인정보\", \"수집\", \"이용\", \"\
+          동의\", \"약관\", \"처리방침\", \"제3자\", \"보유\", \"파기\",\n    \"위탁\", \"철회\", \"\
+          목적\", \"회원\", \"탈퇴\",\n]\nMIN_KEYWORDS = 4\n\n_ZERO_WIDTH = dict.fromkeys(map(ord,\
+          \ \"​‌‍\uFEFF\"), None)\n\n\ndef normalize(text: str) -> str:\n    t = (text\
+          \ or \"\").replace(\"\\r\\n\", \"\\n\").replace(\"\\r\", \"\\n\")\n    t\
+          \ = t.replace(\" \", \" \").replace(\"　\", \" \").translate(_ZERO_WIDTH)\n\
+          \    t = \"\\n\".join(line.rstrip() for line in t.split(\"\\n\"))\n    t\
+          \ = re.sub(r\"\\n{3,}\", \"\\n\\n\", t)\n    return t.strip()\n\n\ndef main(source_text:\
+          \ dict, consent_ui: dict, error_code: dict, source_type: dict) -> dict:\n\
+          \    out = {\"source_text\": \"\", \"consent_ui\": consent_ui or \"\", \"\
+          source_type\": source_type or \"text\",\n           \"error_code\": error_code\
+          \ or \"\"}\n    if out[\"error_code\"]:\n        return out\n\n    text\
+          \ = normalize(source_text)\n    if not text:\n        out[\"error_code\"\
+          ] = \"EMPTY_INPUT\" if source_type == \"text\" else \"UNREADABLE\"\n   \
+          \     return out\n    if len(text) > MAX_CHARS:\n        out[\"error_code\"\
+          ] = \"TOO_LONG\"\n        return out\n    # 이미지는 LLM이 이미 약관 화면인지 판단했다 (동의\
+          \ 화면은 글이 짧아 키워드 기준이 맞지 않음)\n    if source_type in (\"url\", \"text\"):\n\
+          \        hits = sum(1 for k in POLICY_KEYWORDS if k in text)\n        if\
+          \ hits < MIN_KEYWORDS:\n            out[\"error_code\"] = \"NOT_A_POLICY\"\
+          \n            return out\n\n    out[\"source_text\"] = text\n    return\
+          \ out\n"
+        code_language: python3
+        outputs:
+          consent_ui:
+            children: null
+            type: string
+          error_code:
+            children: null
+            type: string
+          source_text:
+            children: null
+            type: string
+          source_type:
+            children: null
+            type: string
+        selected: false
+        title: '[1] 입력 검사'
+        type: code
+        variables:
+        - value_selector:
+          - '1795874453115'
+          - source_text
+          - output
+          value_type: object
+          variable: source_text
+        - value_selector:
+          - '1795874453115'
+          - consent_ui
+          - output
+          value_type: object
+          variable: consent_ui
+        - value_selector:
+          - '1795874453115'
+          - error_code
+          - output
+          value_type: object
+          variable: error_code
+        - value_selector:
+          - '1795874453115'
+          - source_type
+          - output
+          value_type: object
+          variable: source_type
+      height: 52
+      id: '1795874699801'
+      position:
+        x: 1536.4519038872797
+        y: 446.0206312295626
+      positionAbsolute:
+        x: 1536.4519038872797
+        y: 446.0206312295626
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: empty
+            id: 80bc1506-c143-4056-865f-c701e7ce65c1
+            value: ''
+            varType: string
+            variable_selector:
+            - '1795874699801'
+            - error_code
+          logical_operator: and
+        selected: false
+        title: IF/ELSE 2
+        type: if-else
+      height: 140
+      id: '1795874991225'
+      position:
+        x: 1838.4519038872797
+        y: 446.0206312295626
+      positionAbsolute:
+        x: 1838.4519038872797
+        y: 446.0206312295626
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "# Dify 코드 노드: [4] 에러 응답\n# 입력 변수: error_code ([1] 입력 검사의 error_code)\n\
+          # 출력 변수: result (String) → 에러용 끝(End) 노드의 출력 변수 result 로 연결\n# 형식: docs/api.md\
+          \ 4절, docs/mock/result_error.json\nimport json\n\nMESSAGES = {\n    \"EMPTY_INPUT\"\
+          : \"분석할 약관을 넣어 주세요.\",\n    \"NOT_A_POLICY\": \"약관이나 동의 화면을 찾지 못했어요. 가입\
+          \ 동의 화면이 보이게 다시 캡처해 주세요.\",\n    \"INSUFFICIENT_POLICY\": \"약관 내용이 너무 짧아서\
+          \ 판단하기 어려워요. 처리방침 전체 링크를 넣어 주세요.\",\n    \"FETCH_FAILED\": \"링크를 열 수 없어요.\
+          \ 처리방침 내용을 복사해서 텍스트로 넣어 주세요.\",\n    \"UNREADABLE\": \"글자가 잘 보이지 않아요. 화면을\
+          \ 확대해서 다시 캡처해 주세요.\",\n    \"TOO_LONG\": \"약관이 너무 길어요. 개인정보 처리방침 부분만 넣어\
+          \ 주세요.\",\n    \"INTERNAL\": \"잠시 문제가 생겼어요. 조금 뒤에 다시 시도해 주세요.\",\n}\n\n\
+          # 계약(docs/api.md)에 없는 워크플로우 내부 코드 → (계약 코드, 안내 문구)\nINTERNAL_ALIASES = {\n\
+          \    \"VIDEO_NOT_READY\": (\"INTERNAL\", \"영상 분석은 아직 준비 중이에요. 화면을 캡처해서 올려\
+          \ 주세요.\"),\n}\n\n\ndef main(error_code: str) -> dict:\n    code = error_code\
+          \ or \"INTERNAL\"\n    if code in INTERNAL_ALIASES:\n        code, message\
+          \ = INTERNAL_ALIASES[code]\n    elif code in MESSAGES:\n        message\
+          \ = MESSAGES[code]\n    else:\n        code, message = \"INTERNAL\", MESSAGES[\"\
+          INTERNAL\"]\n    result = {\"schema_version\": \"1.0\", \"status\": \"error\"\
+          , \"error\": {\"code\": code, \"message\": message}}\n    return {\"result\"\
+          : json.dumps(result, ensure_ascii=False)}\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: '[4] 에러 응답'
+        type: code
+        variables:
+        - value_selector:
+          - '1795874699801'
+          - error_code
+          value_type: string
+          variable: error_code
+      height: 52
+      id: '1795875072463'
+      position:
+        x: 2129.167089437872
+        y: 632.7330157561172
+      positionAbsolute:
+        x: 2129.167089437872
+        y: 632.7330157561172
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1795874699801'
+          - source_text
+          value_type: string
+          variable: source_text
+        - value_selector:
+          - '1795874699801'
+          - consent_ui
+          value_type: string
+          variable: consent_ui
+        - value_selector:
+          - '1795874699801'
+          - source_type
+          value_type: string
+          variable: source_type
+        selected: false
+        title: 끝(임시)
+        type: end
+      height: 142
+      id: '1795875173447'
+      position:
+        x: 2129.167089437872
+        y: 466.93217940702834
+      positionAbsolute:
+        x: 2129.167089437872
+        y: 466.93217940702834
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1795875072463'
+          - result
+          value_type: string
+          variable: result
+        selected: false
+        title: 출력 2
+        type: end
+      height: 89
+      id: '1795875785601'
+      position:
+        x: 2431.167089437872
+        y: 632.7330157561172
+      positionAbsolute:
+        x: 2431.167089437872
+        y: 632.7330157561172
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 222.44996446970896
+        is_parallel: false
+        iterator_input_type: array[file]
+        iterator_selector:
+        - '1795867438461'
+        - images
+        output_selector:
+        - '17958786626820'
+        - text
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1795878641435start
+        title: 반복
+        type: iteration
+        width: 735.3757856318005
+      height: 222
+      id: '1795878641435'
+      position:
+        x: 169.91082289952953
+        y: 100.1578596265084
+      positionAbsolute:
+        x: 169.91082289952953
+        y: 100.1578596265084
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 735
+      zIndex: 0
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1795878641435start
+      parentId: '1795878641435'
+      position:
+        x: 24
+        y: 68
+      positionAbsolute:
+        x: 193.91082289952953
+        y: 168.1578596265084
+      selectable: false
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1001
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 원문 확보 - 이미지
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1795878641435'
+        model:
+          completion_params:
+            max_output_tokens: 8192
+            temperature: 0
+          mode: chat
+          name: gemini-3.1-flash-lite
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 162626b3-5fd7-4b6c-9ebd-7dd24cdff6cf
+          role: system
+          text: '```
+
+            너는 휴대폰 화면 캡처에서 글자를 옮겨 적는 도구다. 해석하거나 요약하지 않는다.
+
+
+
+            입력은 캡처 이미지 한 장이다. 긴 약관을 스크롤하며 찍은 여러 장 중 한 장일 수 있다. 이 장에 보이는 것만 적는다.
+
+
+
+            할 일
+
+            1. 화면이 앱·웹 서비스의 이용약관, 개인정보 처리방침, 개인정보 수집·이용 동의, 회원가입 동의 화면인지 판단한다.
+
+            2. 화면에 보이는 글자를 위에서 아래, 왼쪽에서 오른쪽 순서로 한 글자도 바꾸지 않고 옮겨 적는다.
+
+               - 맞춤법이 틀려도 고치지 않는다. 줄바꿈은 화면의 문단·항목 단위로 넣는다.
+
+               - 조항 번호(제5조, ①, 1.)와 괄호 표시((필수), [선택])도 그대로 적는다.
+
+               - 상태 표시줄(시간, 배터리), 키보드, 광고 배너처럼 약관과 관계없는 글자는 적지 않는다.
+
+               - 잘려서 일부만 보이는 줄은 보이는 만큼만 적는다. 안 보이는 내용을 추측해서 채우지 않는다.
+
+               - 화면 맨 위나 맨 아래에서 잘려 일부만 보이는 줄도, 읽히는 글자는 그대로 적는다. 장 번호나 구분선은 넣지 않는다.
+
+               - 화면 위·아래에 고정된 제목 줄이나 버튼("동의하고 가입하기" 등)도 보이는 대로 적는다.
+
+            3. 동의 항목을 하나씩 찾아 consent_ui에 넣는다.
+
+               - 동의 항목이란 사용자가 하나씩 켜고 끌 수 있는 동의 줄이다. 체크 표시는 네모, 동그라미, ✓ 아이콘, 토글 스위치
+            등 모양이 다양하다.
+
+                 체크 모양이 잘 안 보여도 "필수"나 "선택" 표시가 붙은 동의 줄은 동의 항목으로 본다.
+
+               - label: 항목 이름. 필수/선택 표시는 빼고 이름만 그대로 (예: "선택 마케팅 정보 수신 동의" → "마케팅 정보
+            수신 동의")
+
+               - required: 필수 표시가 있으면 true, 선택 표시가 있으면 false, 표시가 없으면 null.
+
+                 표시는 (필수), [필수], 괄호 없는 "필수" 글자, 색 배지 등 모양이 다양하다.
+
+               - checked_by_default: 체크된 상태로 보이면 true, 비어 있으면 false, 알 수 없으면 null
+
+               - 이름이 같아도 필수와 선택으로 따로 있으면 두 개 다 넣는다.
+
+               - 넣지 않는 것:
+
+                 · "전체 동의", "모두 동의" 버튼 → has_agree_all로만 표시
+
+                 · 아래 여러 항목을 한꺼번에 켜는 묶음 줄 (예: "서비스 이용에 꼭 필요한 동의", "선택항목 동의"처럼 바로 아래
+            줄들을 묶는 제목)
+
+                 · 한 동의 안에서 받는 방법만 고르는 작은 선택지 (예: 마케팅 수신 아래의 "푸시 알림", "이메일", "SMS")
+
+                   → 위의 동의 항목 하나로 본다. 이 글자들은 text에는 그대로 적는다.
+
+
+
+            예시 화면:
+
+              전체 동의
+
+              필수 서비스 이용에 꼭 필요한 동의
+
+              필수 서비스 이용약관 동의
+
+              필수 개인정보 수집 및 이용 동의
+
+              선택 선택항목 동의
+
+              선택 개인정보 수집 및 이용 동의
+
+              선택 마케팅 정보 수신 동의
+
+              푸시 알림 / 이메일 / SMS
+
+              선택 OO서비스 이용을 위한 개인정보 제3자 제공 동의
+
+            예시 consent_ui:
+
+              [ {"label": "서비스 이용약관 동의", "required": true, "checked_by_default": null},
+
+                {"label": "개인정보 수집 및 이용 동의", "required": true, "checked_by_default":
+            null},
+
+                {"label": "개인정보 수집 및 이용 동의", "required": false, "checked_by_default":
+            null},
+
+                {"label": "마케팅 정보 수신 동의", "required": false, "checked_by_default":
+            null},
+
+                {"label": "OO서비스 이용을 위한 개인정보 제3자 제공 동의", "required": false, "checked_by_default":
+            null} ]
+
+              ("전체 동의", 묶음 줄 2개, 푸시 알림·이메일·SMS는 넣지 않았다)
+
+
+
+            반드시 아래 JSON 하나만 출력한다. 설명 문장이나 ``` 를 붙이지 않는다. consent_ui는 글자가 아니라 배열로 넣는다.
+
+            {
+
+              "is_policy": true 또는 false,
+
+              "readable": true 또는 false,
+
+              "text": "옮겨 적은 글자 전체",
+
+              "consent_ui": [ { "label": "...", "required": true/false/null, "checked_by_default":
+            true/false/null } ],
+
+              "has_agree_all": true 또는 false
+
+            }
+
+
+
+            - 글자가 흐리거나 너무 작아 대부분 읽을 수 없으면 readable: false, text: ""
+
+            - 약관·동의 화면이 아니면 is_policy: false (text는 그래도 적는다)
+
+            - 체크박스가 없는 화면(처리방침 본문만 보이는 화면)이면 consent_ui: []
+
+            ```'
+        - id: 6bc84d7e-8dce-4588-b47d-6fc751246209
+          role: user
+          text: '
+
+
+            ```
+
+            이 캡처 화면을 규칙대로 옮겨 적어 줘.
+
+            ```
+
+
+
+            ## 출력 예 (fewshot.md E-1 화면)
+
+
+
+            ```json
+
+            {
+
+              "is_policy": true,
+
+              "readable": true,
+
+              "text": "전체 동의\n(필수) 서비스 이용약관 동의\n(필수) 개인정보 수집·이용 동의\n(선택) 마케팅 정보 수신
+            동의\n(선택) 위치 기반 서비스 이용 동의",
+
+              "consent_ui": [
+
+                { "label": "서비스 이용약관 동의", "required": true, "checked_by_default":
+            true },
+
+                { "label": "개인정보 수집·이용 동의", "required": true, "checked_by_default":
+            true },
+
+                { "label": "마케팅 정보 수신 동의", "required": false, "checked_by_default":
+            false },
+
+                { "label": "위치 기반 서비스 이용 동의", "required": false, "checked_by_default":
+            false }
+
+              ],
+
+              "has_agree_all": true
+
+            }
+
+            ```'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 2000
+        selected: false
+        title: '[1] 원문 확보 - 이미지'
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - '1795878641435'
+            - item
+          enabled: true
+      height: 145
+      id: '17958786626820'
+      parentId: '1795878641435'
+      position:
+        x: 177.43680434205413
+        y: 57
+      positionAbsolute:
+        x: 347.34762724158367
+        y: 157.1578596265084
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1001
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1795878641435'
+        selected: false
+        title: 루프 종료
+        type: loop-end
+      height: 54
+      id: '1795878916282'
+      parentId: '1795878641435'
+      position:
+        x: 475.3757856318004
+        y: 57.44996446970896
+      positionAbsolute:
+        x: 645.2866085313299
+        y: 157.60782409621737
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-simple
+      width: 244
+      zIndex: 1001
+    viewport:
+      x: -81.08830491807043
+      y: -119.44558302488804
+      zoom: 0.6431025996738653
+  rag_pipeline_variables: []

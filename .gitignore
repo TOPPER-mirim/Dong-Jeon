@@ -29,3 +29,6 @@ Thumbs.db
 
 # Claude Code 개인 설정
 .claude/settings.local.json
+
+# Dify 앱 패키지(zip). 레포에는 안의 app.yaml을 dify/dongjeon.yml로 저장한다 (docs/dify-nodes.md)
+dify/*.ifpkg

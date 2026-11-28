@@ -5,6 +5,9 @@ Dify 화면에서 이 문서대로 노드를 만든다. 코드 노드 소스는 
 
 - 노드 코드를 고치면: 레포의 파일을 먼저 고치고 `python dify/nodes/test_nodes.py` 통과 → Dify에 붙여 넣기
 - Dify에서 바꾼 뒤에는: DSL 내보내기 → `dify/dongjeon.yml` 커밋 (CLAUDE.md 작업 규칙)
+  - 지금 Dify는 `Dong-Jeon.ifpkg`(zip: `app.yaml` + `manifest.yaml` + 아이콘)로 내보낸다. **안의 `app.yaml`만** `dify/dongjeon.yml`로 덮어써서 커밋한다 (`.ifpkg`는 `.gitignore`).
+  - 커밋 전에 `dify/dongjeon.yml`에 키가 없는지 확인한다 (Gemini 키는 DSL에 들어가지 않지만, HTTP 노드 헤더 등에 직접 넣은 값은 들어간다).
+  - 코드 노드의 `def main(...)` 첫 줄 타입 표시는 Dify가 입력 변수에 맞춰 자동으로 고친다 (예: `status_code: float`). 동작과 무관하니 레포 파일과 달라도 된다.
 - 노드 제목 앞의 `[1]`~`[4]`는 앱 로딩 화면 단계와 연결된 **계약**이다 (`docs/api.md` 2절). 지우거나 바꾸지 않는다.
 
 ---
@@ -124,6 +127,8 @@ Dify 화면에서 이 문서대로 노드를 만든다. 코드 노드 소스는 
 `dify/nodes/n1_check.py`. 입력 4개 = 위 그룹 4개의 **`output`**. 출력 `source_text`, `consent_ui`, `source_type`, `error_code`.
 
 > ⚠️ 집계 그룹을 켜면 그룹 값은 `[1] 원문 합치기 › consent_ui › output`처럼 한 단계 안쪽에 있다.
+> 갈래 노드의 입력·출력 변수를 바꾸거나 코드를 다시 붙여 넣은 뒤에는, 이 노드의 4개 그룹에 그 갈래 변수가 **아직 연결돼 있는지** 다시 확인한다.
+> 연결이 조용히 끊기면 에러 없이 그 값만 빈 채로 넘어간다 (2026-11-29 이미지 갈래 `consent_ui`가 빠졌던 사례).
 > 그룹 이름(`consent_ui`)에 바로 연결하면 `{"output": …}` 딕셔너리가 들어와서
 > `Output consent_ui must be a string, got dict instead.` 에러가 난다. 반드시 `output`을 고른다.
 
@@ -160,7 +165,7 @@ Dify 편집 화면의 "실행"으로 아래를 돌리고, 실행 로그 캡처�
 |---|---|---|---|
 | 1 | 텍스트: `prompts/examples/oomarket_policy.txt` 전체 | `source_type: text`, `source_text`가 원문과 같음 (끝까지 잘리지 않음) | ✅ 2026-11-28 |
 | 2 | URL: 실제 앱 개인정보 처리방침 링크 1개 | `source_type: url`, 본문 글자만 나옴 | ✅ 2026-11-29 (Google 처리방침. 메뉴·언어 목록 글자도 함께 들어옴 — 알려진 한계 참고) |
-| 3 | 이미지: 실제 앱 가입 동의 화면 캡처 1장 | `source_text`가 화면 글자와 같고 `consent_ui`에 체크박스가 나옴 | ☐ |
+| 3 | 이미지: 실제 앱 가입 동의 화면 캡처 1장 | `source_text`가 화면 글자와 같고 `consent_ui`에 체크박스가 나옴 | ✅ 2026-11-29 (가입 동의 화면, 필수·선택 같은 이름 항목 포함) |
 | 4 | 아무것도 안 넣음 | `result`에 `EMPTY_INPUT` | ✅ 2026-11-29 |
 | 5 | 약관 아닌 텍스트 (예: 뉴스 기사) | `NOT_A_POLICY` | ✅ 2026-11-29 |
 | 6 | 없는 URL (예: `https://example.com/404-test`) | `FETCH_FAILED` | ✅ 2026-11-29 |
