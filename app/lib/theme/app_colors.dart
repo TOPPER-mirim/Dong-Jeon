@@ -34,6 +34,12 @@ abstract final class AppColors {
   static const accordionTitle = Color(0xFF474747);
   static const cardShadow = Color(0x0A000000);
 
+  // 로딩 (Figma `21:316`)
+  static const loadingStepOff = Color(0xCCFFFFFF);
+
+  /// 단계 상자의 안쪽 그림자: rgba(0, 119, 255, 0.24)
+  static const loadingStepShadow = Color(0x3D0077FF);
+
   // 배경·선
   static const background = Color(0xFFFCFCFC);
   static const surface = Color(0xFFFFFFFF);

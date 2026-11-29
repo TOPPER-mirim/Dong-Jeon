@@ -87,7 +87,7 @@ Future<void> tapVisible(WidgetTester tester, Finder finder) async {
 Future<void> expectLoadingThenResult(WidgetTester tester) async {
   await tester.pump(const Duration(milliseconds: 50));
   expect(find.byType(AnalysisScreen), findsOneWidget);
-  expect(find.text('1/4'), findsOneWidget);
+  expect(find.text(AnalysisScreen.title), findsOneWidget);
   for (var i = 0; i < 6; i++) {
     await tester.pump(const Duration(milliseconds: 200));
   }
@@ -196,7 +196,8 @@ void main() {
     final error =
         jsonDecode(File('assets/mock/result_error.json').readAsStringSync())
             as Map<String, dynamic>;
-    expect(find.text((error['error'] as Map)['message'] as String), findsOne);
+    final message = (error['error'] as Map)['message'] as String;
+    expect(find.text(message.replaceAll('. ', '.\n')), findsOne);
     expect(find.byType(ResultScreen), findsNothing);
 
     await tester.tap(find.text('돌아가기'));
