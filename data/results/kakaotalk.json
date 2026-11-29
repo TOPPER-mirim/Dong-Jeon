@@ -1,31 +1,54 @@
 {
  "schema_version": "1.0",
  "status": "ok",
- "analyzed_at": "2026-11-29",
+ "analyzed_at": "2026-11-30",
  "app_name": "카카오톡",
  "category": "sns",
  "source_type": "text",
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "탈퇴 후에도 기록을 최대 5년간 보관해요",
-  "서비스 제공을 위해 정보를 다른 곳에 줘요",
-  "가입 전 약관의 보관 기간을 꼭 확인하세요"
+  "연락처와 위치 등 많은 정보를 받아서 써요",
+  "탈퇴해도 일부 기록을 최대 5년까지 보관해요",
+  "가입 전에 아래 카드를 하나씩 확인해 보세요"
  ],
  "level_counts": {
   "danger": 0,
-  "caution": 5,
+  "caution": 6,
   "normal": 3,
   "unknown": 0
  },
- "shown_count": 8,
+ "shown_count": 9,
  "cards": [
+  {
+   "field": "collected_items",
+   "field_label": "수집 항목",
+   "level": "caution",
+   "rule_id": "R-CI-02",
+   "title": "연락처와 위치 등 많은 정보를 받아서 써요",
+   "reason": "꼭 동의해야 하는 항목에 위치정보가 들어 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "카카오톡 가입 시\n카카오톡 전화번호(국가번호포함), 닉네임, 프로필사진, 스마트폰 등 단말기 주소록 내에 저장된 연락처 정보(전화번호, 이름)",
+     "article": null
+    },
+    {
+     "text": "서비스 이용 시\n친구 목록, 카카오톡 ID, 서비스 이용 내역, 서비스 내 구매 및 결제 내역",
+     "article": null
+    },
+    {
+     "text": "서비스 이용 과정에서 서비스 이용 내역*이 수집될 수 있습니다. * 서비스 이용 내역이란 서비스 이용 과정에서 자동화된 방법으로 생성되거나 이용자가 입력한 정보가 송수신되면서 카카오 서버에 자동으로 기록 및 수집될 수 있는 정보를 의미합니다.",
+     "article": null
+    }
+   ]
+  },
   {
    "field": "retention",
    "field_label": "보유 기간",
    "level": "caution",
    "rule_id": "R-RE-02",
-   "title": "탈퇴 후에도 기록을 최대 5년 보관해요",
+   "title": "탈퇴해도 일부 기록을 최대 5년까지 보관해요",
    "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
@@ -36,6 +59,10 @@
     {
      "text": "2)권리침해 신고 및 유해정보 신고 이력은 5년간 보관 후 파기합니다.",
      "article": null
+    },
+    {
+     "text": "3)카카오톡에서 아래 정보는 일정기간 저장 후 파기합니다.\n고객센터 웹을 통한 카카오톡 탈퇴 시 카카오톡 재가입 제한을 위해 수집한 휴대전화번호는 60일간 보관 후 파기합니다.",
+     "article": null
     }
    ]
   },
@@ -44,12 +71,16 @@
    "field_label": "제3자 제공",
    "level": "caution",
    "rule_id": "R-TP-02",
-   "title": "서비스 이용을 위해 정보를 다른 회사에 줘요",
+   "title": "다른 회사에 내 정보를 넘겨요",
    "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
-   "note": null,
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
      "text": "카카오는 이용자가 카카오계정 로그인 서비스를 이용하거나 외부 제휴사 등의 서비스를 이용하기 위하여 필요한 범위 내에서 개인정보를 제3자에게 제공하고 있습니다.",
+     "article": null
+    },
+    {
+     "text": "외부 제휴사 등의 서비스 이용 시 이용자에게 제3자 제공 동의를 받은 후 개인정보를 제공하고 있습니다.",
      "article": null
     }
    ]
@@ -59,7 +90,7 @@
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-01",
-   "title": "개인정보 처리를 외부 업체에 맡겨요",
+   "title": "서비스 제공 업무를 외부 업체에 맡겨요",
    "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
@@ -74,9 +105,9 @@
    "field_label": "국외 이전",
    "level": "caution",
    "rule_id": "R-OT-02",
-   "title": "해외 서비스 이용 시 정보가 해외로 옮겨져요",
+   "title": "일부 정보가 해외로 옮겨져요",
    "reason": "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.",
-   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
      "text": "또한 해외 서비스 이용을 위해 이용자의 동의를 받아 국외로 개인정보가 제공될 수 있으며, 「개인정보 보호법」 제28조의8 제1항 제1호에 근거하여 국외 이전 시 제공받는 자 및 이전국가 등에 대해 고지하여 별도 동의를 받고 있습니다.",
@@ -89,7 +120,7 @@
    "field_label": "맞춤형 광고 수신",
    "level": "caution",
    "rule_id": "R-AD-02",
-   "title": "내 관심사를 분석해 맞춤형 광고를 보여줘요",
+   "title": "맞춤 광고나 광고 메시지를 보내요",
    "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
@@ -104,7 +135,7 @@
    "field_label": "수집 목적",
    "level": "normal",
    "rule_id": "R-PU-90",
-   "title": "수집 목적을 항목마다 분명히 알려줘요",
+   "title": "회원 관리와 서비스 개선을 위해 정보를 써요",
    "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
@@ -123,9 +154,9 @@
    "field_label": "위치 정보",
    "level": "normal",
    "rule_id": "R-LO-90",
-   "title": "위치 기반 서비스를 제공해요",
+   "title": "위치 기반 서비스를 위해 정보를 써요",
    "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
-   "note": null,
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
      "text": "카카오는 위치정보의 보호 및 이용 등에 관한 법률(이하 ‘위치정보법’)에 따라 아래와 같이 개인위치정보를 처리합니다.",
@@ -138,12 +169,12 @@
    "field_label": "만 14세 미만 아동",
    "level": "normal",
    "rule_id": "R-CH-90",
-   "title": "14세 미만은 보호자 동의가 필요해요",
+   "title": "만 14세 미만은 보호자 동의가 필요해요",
    "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
-     "text": "14세 미만 아동의 개인정보를 처리하기 위하여 동의가 필요한 경우에는 법정대리인의 동의를 받습니다.",
+     "text": "만 14세 미만 아동의 법정대리인 동의여부 확인, 법정대리인 권리행사 시 본인 확인",
      "article": null
     }
    ]
@@ -151,9 +182,9 @@
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "서비스 내 기능에서 탈퇴할 수 있어요. 고객센터(문의하기)로 요청해도 돼요.",
+ "withdraw_guide": "서비스 내 기능 또는 고객센터(문의하기)를 통해 탈퇴하고 정보를 지울 수 있어요.",
  "metrics": {
-  "collected_item_count": 10,
+  "collected_item_count": 17,
   "third_party_count": 1
  },
  "extracted": {
@@ -166,11 +197,6 @@
     "found": true,
     "evidence": [
      {
-      "text": "카카오계정 가입 시\n이메일(카카오 또는 타사 이메일), 비밀번호, 연락처(이메일, 전화번호 중 최소 1개는 필수), 닉네임, 프로필사진",
-      "article": null,
-      "verified": true
-     },
-     {
       "text": "카카오톡 가입 시\n카카오톡 전화번호(국가번호포함), 닉네임, 프로필사진, 스마트폰 등 단말기 주소록 내에 저장된 연락처 정보(전화번호, 이름)",
       "article": null,
       "verified": true
@@ -179,23 +205,18 @@
       "text": "서비스 이용 시\n친구 목록, 카카오톡 ID, 서비스 이용 내역, 서비스 내 구매 및 결제 내역",
       "article": null,
       "verified": true
+     },
+     {
+      "text": "서비스 이용 과정에서 서비스 이용 내역*이 수집될 수 있습니다. * 서비스 이용 내역이란 서비스 이용 과정에서 자동화된 방법으로 생성되거나 이용자가 입력한 정보가 송수신되면서 카카오 서버에 자동으로 기록 및 수집될 수 있는 정보를 의미합니다.",
+      "article": null,
+      "verified": true
      }
     ],
     "items": [
      {
-      "name": "이메일",
+      "name": "카카오톡 전화번호",
       "data_type": "contact",
-      "required": null
-     },
-     {
-      "name": "비밀번호",
-      "data_type": "account",
       "required": true
-     },
-     {
-      "name": "전화번호",
-      "data_type": "contact",
-      "required": null
      },
      {
       "name": "닉네임",
@@ -208,7 +229,7 @@
       "required": true
      },
      {
-      "name": "주소록 내 연락처 정보(전화번호, 이름)",
+      "name": "단말기 주소록 내 연락처 정보(전화번호, 이름)",
       "data_type": "contact",
       "required": true
      },
@@ -228,8 +249,53 @@
       "required": true
      },
      {
-      "name": "구매 및 결제 내역",
+      "name": "서비스 내 구매 및 결제 내역",
       "data_type": "payment",
+      "required": true
+     },
+     {
+      "name": "단말기정보(단말기 종류 및 기기 식별값, 광고 식별자, OS 정보, 버전 정보, 통신사 정보, 언어/시간 설정 정보, 네트워크 상태 정보 등)",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "IP주소",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "쿠키",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "방문 및 접속기록",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "서비스 부정이용 기록",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "이용자 간 입력 및 공유한 콘텐츠",
+      "data_type": "media",
+      "required": true
+     },
+     {
+      "name": "이용자가 입력한 검색어",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "위치정보",
+      "data_type": "location",
+      "required": true
+     },
+     {
+      "name": "카카오톡 채널 추가 상태 및 내역",
+      "data_type": "behavior",
       "required": true
      }
     ]
@@ -255,7 +321,7 @@
       "required": true
      },
      {
-      "purpose": "맞춤형 콘텐츠 추천 및 마케팅 활용",
+      "purpose": "맞춤형 콘텐츠 추천 및 이벤트, 광고 등 마케팅",
       "purpose_type": "marketing",
       "required": false
      }
@@ -273,19 +339,24 @@
       "text": "2)권리침해 신고 및 유해정보 신고 이력은 5년간 보관 후 파기합니다.",
       "article": null,
       "verified": true
+     },
+     {
+      "text": "3)카카오톡에서 아래 정보는 일정기간 저장 후 파기합니다.\n고객센터 웹을 통한 카카오톡 탈퇴 시 카카오톡 재가입 제한을 위해 수집한 휴대전화번호는 60일간 보관 후 파기합니다.",
+      "article": null,
+      "verified": true
      }
     ],
     "items": [
      {
       "data": "카카오계정 및 탈퇴안내 이메일 주소",
-      "period_text": "탈퇴일부터 1년",
+      "period_text": "탈퇴일부터 최대 1년",
       "period_months": 12,
       "after_withdrawal": true,
       "legal_basis": null
      },
      {
       "data": "서비스 부정이용 기록",
-      "period_text": "탈퇴일부터 1년",
+      "period_text": "탈퇴일부터 최대 1년",
       "period_months": 12,
       "after_withdrawal": true,
       "legal_basis": null
@@ -294,6 +365,13 @@
       "data": "권리침해 신고 및 유해정보 신고 이력",
       "period_text": "5년",
       "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": null
+     },
+     {
+      "data": "카카오톡 재가입 제한을 위한 휴대전화번호",
+      "period_text": "60일",
+      "period_months": 2,
       "after_withdrawal": true,
       "legal_basis": null
      }
@@ -306,16 +384,21 @@
       "text": "카카오는 이용자가 카카오계정 로그인 서비스를 이용하거나 외부 제휴사 등의 서비스를 이용하기 위하여 필요한 범위 내에서 개인정보를 제3자에게 제공하고 있습니다.",
       "article": null,
       "verified": true
+     },
+     {
+      "text": "외부 제휴사 등의 서비스 이용 시 이용자에게 제3자 제공 동의를 받은 후 개인정보를 제공하고 있습니다.",
+      "article": null,
+      "verified": true
      }
     ],
     "recipients": [
      {
       "name": "외부 제휴사",
-      "purpose": "서비스 이용",
+      "purpose": "외부 제휴사 등의 서비스 이용",
       "purpose_type": "service",
       "data_items": [],
       "data_types": [],
-      "required": null
+      "required": false
      }
     ],
     "provides": true,
@@ -353,9 +436,9 @@
       "country": null,
       "data_items": [],
       "data_types": [],
-      "purpose": "해외 서비스 이용",
+      "purpose": "국외 제휴 업체의 서비스 이용",
       "purpose_type": "service",
-      "required": true
+      "required": false
      }
     ]
    },
@@ -389,13 +472,13 @@
     ],
     "collected": true,
     "purpose": "위치기반서비스 제공",
-    "required": null
+    "required": false
    },
    "children_under_14": {
     "found": true,
     "evidence": [
      {
-      "text": "14세 미만 아동의 개인정보를 처리하기 위하여 동의가 필요한 경우에는 법정대리인의 동의를 받습니다.",
+      "text": "만 14세 미만 아동의 법정대리인 동의여부 확인, 법정대리인 권리행사 시 본인 확인",
       "article": null,
       "verified": true
      }

@@ -68,7 +68,7 @@ curl -N -X POST "$DIFY_BASE/workflows/run" \
 - 입력 계약 변경 이력: 2026-11-28 `file`(단일) → `images`(여러 장) + `video`. 결과 JSON 형식은 그대로라 `schema_version`은 1.0 유지.
 
 - 앱은 `response_mode: "streaming"`을 쓴다 (로딩 4단계 표시 + 오래 걸려도 연결이 덜 끊김).
-- 일괄 분석 스크립트·Zapier(C 묶음)는 `"blocking"`을 써도 된다. 단, 응답이 오래 걸리면 중간에 끊길 수 있으니 실패 시 재시도.
+- 일괄 분석 스크립트(C 묶음, `batch_analyze.py`)도 `streaming`을 쓴다 (`blocking`은 오래 걸리면 중간에 끊길 수 있음).
 - 이 문서의 요청·응답 모양은 Dify 공개 문서 기준이다. T05에서 실제로 호출해 보고 다른 점이 있으면 이 문서를 고친다.
 
 ### 1-4. 결과 받기
@@ -133,6 +133,7 @@ Dify 노드 **제목 앞에 `[1]`~`[4]`를 붙이는 것이 약속**이다. 앱�
 
 - 근거 시트 "왜 'OO'인가요?" 본문 = `title` + `". "` + `reason` (디자인: "연락처·위치 정보가 광고 업체 3곳에 제공돼요. 광고·마케팅 목적으로 …")
 - 조항 표시는 "개인정보 처리방침 " + `article` (null이면 조항 줄 숨김)
+- `evidence[0]`은 판정 규칙에 걸린 내용이 담긴 문장이다 (판정 코드가 정렬, `prompts/rules.md` 3-1절). 추출 근거에 맞는 문장이 없으면 보장하지 못한다
 - `level: unknown`이면 `evidence`가 빈 배열. 시트를 열지 않거나, 원문 상자 없이 `reason`만 보여준다 (디자인 확인 필요)
 
 ### `optional_items[]` — 이건 꺼도 돼요 행 (Figma `53:4493`)
@@ -199,7 +200,7 @@ Dify 노드 **제목 앞에 `[1]`~`[4]`를 붙이는 것이 약속**이다. 앱�
 ---
 
 ## 5. 앱이 기기에 저장하는 것 (기록 화면, G 묶음 참고)
-`app_name`, `category`, `overall`, `analyzed_at`(+ 분석한 시각), 그리고 기록을 눌러 결과를 다시 보려면 결과 JSON에서 `extracted`의 `evidence`를 뺀 나머지. **캡처 이미지·영상·URL·붙여넣은 원문은 저장하지 않는다.** (최종 범위는 디자인 확인 후 T24에서 확정)
+`app_name`, `category`, `overall`, 분석한 시각, 그리고 기록을 눌러 결과를 다시 보기 위한 결과 JSON (`extracted.fields.*.evidence`는 비움). **캡처 이미지·영상·URL·붙여넣은 원문은 저장하지 않는다.** T24에서 확정 (`docs/design-map.md` "기록에 저장하는 것", 코드 `app/lib/data/analysis_history.dart`).
 
 ## 6. 바꿀 때
 - 필드를 추가·변경하면 `schema_version`을 올리고, `docs/result.schema.json`, `data/scripts/build_mocks.py`를 고쳐 목업을 다시 만든다.

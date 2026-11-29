@@ -10,7 +10,7 @@ import '../../theme/app_metrics.dart';
 import '../../theme/app_text.dart';
 import '../../widgets/app_icons.dart';
 import '../../widgets/app_segmented_tabs.dart';
-import '../explore_screen.dart';
+import '../main_shell.dart';
 import 'can_off_tab.dart';
 import 'compare_tab.dart';
 import 'summary_tab.dart';
@@ -50,17 +50,8 @@ class _ResultScreenState extends State<ResultScreen> {
 
   void _select(int index) => setState(() => _tab = index);
 
-  /// 둘러보기를 결과 화면 위에 열어요. 뒤로 가면 결과가 그대로 남아 있어요.
-  void _explore() {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => Scaffold(
-          appBar: AppBar(),
-          body: ExploreScreen(initialCategory: widget.result.category),
-        ),
-      ),
-    );
-  }
+  /// 결과 화면을 닫고, 둘러보기 탭을 이 결과의 카테고리로 열어요.
+  void _explore() => openExplore(context, category: widget.result.category);
 
   @override
   Widget build(BuildContext context) {

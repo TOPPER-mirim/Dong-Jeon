@@ -8,14 +8,14 @@
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "광고 업체에 내 활동 기록을 줘요",
-  "서비스 운영을 외부 업체에 맡겨요",
-  "가입 전에 아래 카드를 하나씩 확인해 보세요"
+  "광고를 위해 내 정보를 여러 회사에 줘요",
+  "내 정보가 미국 서버로 옮겨져요",
+  "앱 설정에서 광고 수신을 끌 수 있어요"
  ],
  "level_counts": {
-  "danger": 1,
+  "danger": 2,
   "caution": 3,
-  "normal": 3,
+  "normal": 2,
   "unknown": 0
  },
  "shown_count": 7,
@@ -25,16 +25,31 @@
    "field_label": "제3자 제공",
    "level": "danger",
    "rule_id": "R-TP-01",
-   "title": "광고 업체에 내 활동 기록을 줘요",
+   "title": "광고 회사들에 내 정보를 줘요",
    "reason": "광고·마케팅 목적으로 정보를 다른 회사에 제공하면 '위험'으로 분류돼요.",
-   "note": null,
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
-     "text": "Duolingo는 귀하에게 맞춤형 광고를 제공하기 위한 목적으로 귀하의 개인정보를 처리 및 공유할 수 있습니다.",
+     "text": "맞춤형 광고를 제공하기 위해, 당사는 Unity, Meta, LiftOff, Pangle, Moloco 및 Google 등 다양한 마케팅 분석 서비스 제공자, 웹사이트 분석 업체 및 제3자 광고 네트워크와 협력할 수 있습니다.",
      "article": null
     },
     {
-     "text": "맞춤형 광고를 제공하기 위해, 당사는 Unity, Meta, LiftOff, Pangle, Moloco 및 Google 등 다양한 마케팅 분석 서비스 제공자, 웹사이트 분석 업체 및 제3자 광고 네트워크와 협력할 수 있습니다.",
+     "text": "귀하의 프로필이 공개인 경우, 제3자 웹사이트 또는 웹 스크래퍼가 귀하의 공개 정보를 읽고, 수집하고, 자체 목적으로 이용할 수 있습니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "danger",
+   "rule_id": "R-OT-01",
+   "title": "내 정보가 미국으로 옮겨져요",
+   "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "Duolingo는 미국에 기반을 두고 있으며, 미국에서 데이터를 처리합니다. 미국은 귀하의 거주 관할권과 동등한 수준의 데이터 보호를 제공하지 않을 수 있습니다. Duolingo는 미국 외 지역 사용자의 데이터를 미국으로 이전할 수 있습니다.",
      "article": null
     }
    ]
@@ -55,26 +70,11 @@
    ]
   },
   {
-   "field": "overseas_transfer",
-   "field_label": "국외 이전",
-   "level": "caution",
-   "rule_id": "R-OT-02",
-   "title": "내 정보를 미국 서버로 옮겨요",
-   "reason": "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.",
-   "note": null,
-   "evidence": [
-    {
-     "text": "Duolingo는 미국에 기반을 두고 있으며, 미국에서 데이터를 처리합니다. 미국은 귀하의 거주 관할권과 동등한 수준의 데이터 보호를 제공하지 않을 수 있습니다. Duolingo는 미국 외 지역 사용자의 데이터를 미국으로 이전할 수 있습니다.",
-     "article": null
-    }
-   ]
-  },
-  {
    "field": "ads_marketing",
    "field_label": "맞춤형 광고 수신",
    "level": "caution",
    "rule_id": "R-AD-02",
-   "title": "맞춤형 광고를 받을 수 있어요",
+   "title": "맞춤형 광고를 받게 돼요",
    "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
@@ -83,7 +83,22 @@
      "article": null
     },
     {
-     "text": "귀하는 앱 설정에서 맞춤형 광고 수신을 거부할 수 있습니다.",
+     "text": "귀하는 앱 설정에서 필수적이지 않은 메시지 수신을 거부할 수 있습니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "children_under_14",
+   "field_label": "만 14세 미만 아동",
+   "level": "caution",
+   "rule_id": "R-CH-01",
+   "title": "만 14세 미만도 가입할 수 있어요",
+   "reason": "만 14세 미만도 가입할 수 있는데 보호자 동의 방법이 없으면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "Duolingo는 아동 사용자(미국에서 13세 미만이거나, 해당 국가에서 디지털 동의 연령 미만인 사용자)를 부모가 통제할 수 있도록 하고 Duolingo가 작동하는 데 필요한 최소한의 정보만 수집하기 위해, 아동 사용자를 비아동 사용자와 다르게 취급합니다.",
      "article": null
     }
    ]
@@ -93,7 +108,7 @@
    "field_label": "수집 목적",
    "level": "normal",
    "rule_id": "R-PU-90",
-   "title": "서비스 제공과 광고를 위해 정보를 써요",
+   "title": "서비스 제공과 광고를 위해 써요",
    "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
@@ -103,6 +118,10 @@
     },
     {
      "text": "Duolingo는 귀하에게 맞춤형 광고를 제공하기 위한 목적으로 귀하의 개인정보를 처리 및 공유할 수 있습니다.",
+     "article": null
+    },
+    {
+     "text": "Duolingo는 법 준수, 당사의 이익 또는 재산 보호, 사기 또는 기타 불법 활동 방지, 법 집행 지원 또는 긴급한 위해 방지를 위해 필요하다고 판단되는 경우 개인정보를 공유할 수 있습니다.",
      "article": null
     }
    ]
@@ -125,26 +144,11 @@
      "article": null
     }
    ]
-  },
-  {
-   "field": "children_under_14",
-   "field_label": "만 14세 미만 아동",
-   "level": "normal",
-   "rule_id": "R-CH-90",
-   "title": "만 14세 미만은 보호자 동의가 필요해요",
-   "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
-   "note": null,
-   "evidence": [
-    {
-     "text": "Duolingo는 아동 사용자(미국에서 13세 미만이거나, 해당 국가에서 디지털 동의 연령 미만인 사용자)를 부모가 통제할 수 있도록 하고 Duolingo가 작동하는 데 필요한 최소한의 정보만 수집하기 위해, 아동 사용자를 비아동 사용자와 다르게 취급합니다.",
-     "article": null
-    }
-   ]
   }
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "앱 내 설정 페이지 및 Duolingo Data Vault에서 동의를 취소할 수 있어요.",
+ "withdraw_guide": "Duolingo Data Vault 및 설정 페이지에서 취소해요. privacy@duolingo.com으로 요청해도 돼요.",
  "metrics": {
   "collected_item_count": 8,
   "third_party_count": 1
@@ -178,42 +182,42 @@
      {
       "name": "사용자 이름",
       "data_type": "identity",
-      "required": null
+      "required": true
      },
      {
       "name": "연령",
       "data_type": "identity",
-      "required": null
+      "required": true
      },
      {
       "name": "이메일 주소",
       "data_type": "contact",
-      "required": null
+      "required": true
      },
      {
       "name": "전화번호",
       "data_type": "contact",
-      "required": null
+      "required": false
      },
      {
       "name": "브라우저 및 기기 데이터",
       "data_type": "device",
-      "required": null
+      "required": true
      },
      {
       "name": "로그 데이터",
       "data_type": "device",
-      "required": null
+      "required": true
      },
      {
       "name": "IP 주소",
       "data_type": "device",
-      "required": null
+      "required": true
      },
      {
-      "name": "연락처 정보(전화번호, 이름, 사진)",
+      "name": "연락처 정보(전화번호, 이름, 사진 등)",
       "data_type": "contact",
-      "required": null
+      "required": false
      }
     ]
    },
@@ -229,18 +233,28 @@
       "text": "Duolingo는 귀하에게 맞춤형 광고를 제공하기 위한 목적으로 귀하의 개인정보를 처리 및 공유할 수 있습니다.",
       "article": null,
       "verified": true
+     },
+     {
+      "text": "Duolingo는 법 준수, 당사의 이익 또는 재산 보호, 사기 또는 기타 불법 활동 방지, 법 집행 지원 또는 긴급한 위해 방지를 위해 필요하다고 판단되는 경우 개인정보를 공유할 수 있습니다.",
+      "article": null,
+      "verified": true
      }
     ],
     "items": [
      {
       "purpose": "서비스 제공 및 개선",
       "purpose_type": "service",
-      "required": null
+      "required": true
      },
      {
       "purpose": "맞춤형 광고 제공",
       "purpose_type": "ads",
-      "required": null
+      "required": false
+     },
+     {
+      "purpose": "법적 의무 준수 및 유해 활동 방지",
+      "purpose_type": "legal",
+      "required": true
      }
     ]
    },
@@ -260,7 +274,7 @@
     ],
     "items": [
      {
-      "data": "개인정보",
+      "data": "개인정보 전반",
       "period_text": "계정 삭제 시까지",
       "period_months": null,
       "after_withdrawal": false,
@@ -279,19 +293,19 @@
     "found": true,
     "evidence": [
      {
-      "text": "Duolingo는 귀하에게 맞춤형 광고를 제공하기 위한 목적으로 귀하의 개인정보를 처리 및 공유할 수 있습니다.",
+      "text": "맞춤형 광고를 제공하기 위해, 당사는 Unity, Meta, LiftOff, Pangle, Moloco 및 Google 등 다양한 마케팅 분석 서비스 제공자, 웹사이트 분석 업체 및 제3자 광고 네트워크와 협력할 수 있습니다.",
       "article": null,
       "verified": true
      },
      {
-      "text": "맞춤형 광고를 제공하기 위해, 당사는 Unity, Meta, LiftOff, Pangle, Moloco 및 Google 등 다양한 마케팅 분석 서비스 제공자, 웹사이트 분석 업체 및 제3자 광고 네트워크와 협력할 수 있습니다.",
+      "text": "귀하의 프로필이 공개인 경우, 제3자 웹사이트 또는 웹 스크래퍼가 귀하의 공개 정보를 읽고, 수집하고, 자체 목적으로 이용할 수 있습니다.",
       "article": null,
       "verified": true
      }
     ],
     "recipients": [
      {
-      "name": "Unity, Meta, LiftOff, Pangle, Moloco, Google 등 광고 네트워크 및 분석 업체",
+      "name": "마케팅 분석 서비스 제공자, 웹사이트 분석 업체 및 제3자 광고 네트워크",
       "purpose": "맞춤형 광고 제공",
       "purpose_type": "ads",
       "data_items": [
@@ -300,12 +314,11 @@
       "data_types": [
        "behavior"
       ],
-      "required": null,
-      "period_text": null
+      "required": false
      }
     ],
     "provides": true,
-    "has_legal_exception": false
+    "has_legal_exception": true
    },
    "outsourcing": {
     "found": true,
@@ -348,14 +361,17 @@
       "recipient": "Duolingo, Inc.",
       "country": "미국",
       "data_items": [
-       "전체 개인정보"
+       "수집된 개인정보 전반"
       ],
       "data_types": [
-       "other"
+       "identity",
+       "contact",
+       "device",
+       "behavior"
       ],
-      "purpose": "서비스 제공 및 운영",
+      "purpose": "서비스 운영 및 데이터 처리",
       "purpose_type": "service",
-      "required": null
+      "required": true
      }
     ]
    },
@@ -368,7 +384,7 @@
       "verified": true
      },
      {
-      "text": "귀하는 앱 설정에서 맞춤형 광고 수신을 거부할 수 있습니다.",
+      "text": "귀하는 앱 설정에서 필수적이지 않은 메시지 수신을 거부할 수 있습니다.",
       "article": null,
       "verified": true
      }
@@ -403,8 +419,8 @@
      }
     ],
     "accepts_children": true,
-    "guardian_consent": true,
-    "method": "부모 이메일 주소 수집 및 안내 이메일 발송"
+    "guardian_consent": null,
+    "method": "부모 이메일 주소 수집"
    },
    "withdrawal": {
     "found": true,
@@ -413,17 +429,16 @@
       "text": "Duolingo Data Vault에서 개인정보에 대한 접근 또는 삭제를 요청하고 계정을 삭제할 수 있습니다.",
       "article": null,
       "verified": true
-     },
-     {
-      "text": "귀하는 설정 페이지에서 정보를 업데이트 또는 정정하고, 일부 거부(옵트아웃) 권리를 행사할 수 있습니다.",
-      "article": null,
-      "verified": true
      }
     ],
     "methods": [
      {
       "channel": "in_app",
-      "detail": "설정 페이지 및 Duolingo Data Vault"
+      "detail": "Duolingo Data Vault 및 설정 페이지"
+     },
+     {
+      "channel": "email",
+      "detail": "privacy@duolingo.com"
      }
     ]
    }

@@ -1,4 +1,4 @@
-"""앱 목록(data/apps.csv)을 Dify 워크플로우로 일괄 분석한다 (T12, Zapier 대신. 이유는 docs/zapier.md).
+"""앱 목록(data/apps.csv)을 Dify 워크플로우로 일괄 분석한다 (T12. Zapier를 쓰지 않는 이유는 docs/batch-analyze.md).
 
 레포 루트에서 (키는 환경 변수로만, 레포·명령 기록에 남기지 않기):
   PowerShell: $env:DIFY_API_KEY = "app-..."      Git Bash: export DIFY_API_KEY=app-...
@@ -30,6 +30,12 @@ import policy_fetch as pf  # noqa: E402
 ROOT = pf.ROOT
 APPS = os.path.join(ROOT, "data", "apps.csv")
 RESULTS_DIR = os.path.join(ROOT, "data", "results")
+# 진단용 중간 결과 (커밋하지 않음, .gitignore). 정확도 평가(T16)에서 틀린 원인을 볼 때 쓴다
+DEBUG_DIR = os.path.join(ROOT, "data", "results_debug")
+# 이 노드들의 출력을 저장한다: AI 원본 추출(검증 전), 추출 정리, 근거 검증 보고서
+DEBUG_NODES = {"[2] 항목 추출": "llm_text", "[2] 항목 추출 - 재시도": "llm_text_retry",
+               "[2] 추출 정리": "extracted_before_verify", "[2] 추출 정리 - 재시도": "extracted_before_verify_retry",
+               "[3] 근거 검증": "verify"}
 RESULTS_CSV = os.path.join(ROOT, "data", "results.csv")
 POLICIES = os.path.join(ROOT, "data", "policies")
 SOURCES = os.path.join(ROOT, "data", "sources")  # local로 연 원문 (file은 data/policies 그대로)
@@ -79,7 +85,7 @@ def prepare(app):
     return {"url": app["policy_url"], "app_name": name}, "Dify가 URL을 직접 엶"
 
 
-def run_dify(inputs, key, base, timeout=600):
+def run_dify(inputs, key, base, timeout=600, debug=None):
     """streaming으로 실행하고 workflow_finished의 (status, result 문자열, error)를 돌려준다.
     status가 partial-succeeded여도 result가 있으면 정상이다: 오류 처리를 '기본값'으로 둔 노드(URL 가져오기, 요약 LLM)가
     실패해도 워크플로우는 계약 형식 결과(FETCH_FAILED 에러나 기본 문장 결과)를 낸다. 실패한 노드는 error에 적는다."""
@@ -100,6 +106,10 @@ def run_dify(inputs, key, base, timeout=600):
                 d = ev.get("data") or {}
                 if d.get("status") in ("failed", "exception"):
                     failed_nodes.append(f"{d.get('title')}: {str(d.get('error'))[:120]}")
+                if debug is not None and d.get("title") in DEBUG_NODES:
+                    debug[DEBUG_NODES[d["title"]]] = d.get("outputs")
+                if debug is not None:
+                    debug["failed_nodes"] = failed_nodes
             if ev.get("event") == "workflow_finished":
                 d = ev.get("data") or {}
                 err = d.get("error") or ("; ".join(failed_nodes) if failed_nodes else None)
@@ -109,10 +119,12 @@ def run_dify(inputs, key, base, timeout=600):
     return "failed", None, "workflow_finished 이벤트를 받지 못함"
 
 
-def analyze(inputs, key, base, tries=3):
+def analyze(inputs, key, base, tries=3, debug=None):
     for i in range(tries):
         try:
-            status, result, err = run_dify(inputs, key, base)
+            if debug is not None:
+                debug.clear()
+            status, result, err = run_dify(inputs, key, base, debug=debug)
         except urllib.error.HTTPError as e:
             msg = e.read().decode("utf-8", "replace")[:200]
             if e.code in (429, 500, 502, 503, 504) and i < tries - 1:
@@ -128,6 +140,30 @@ def analyze(inputs, key, base, tries=3):
             return None, f"Dify 실행 실패 ({status}): {err}"
         return (json.loads(result) if isinstance(result, str) else result), (err if status == "partial-succeeded" else None)
     return None, "재시도 초과"
+
+
+def save_debug(app_id, debug):
+    """[2] AI 원본 추출·[3] 근거 검증 보고서를 data/results_debug/<app_id>.json으로 (진단용)"""
+    if not debug:
+        return
+    os.makedirs(DEBUG_DIR, exist_ok=True)
+    out = {}
+    for k, v in debug.items():
+        # 문자열로 온 JSON은 풀어서 보기 좋게
+        if isinstance(v, dict):
+            v = {kk: _maybe_json(vv) for kk, vv in v.items()}
+        out[k] = v
+    with open(os.path.join(DEBUG_DIR, f"{app_id}.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+
+
+def _maybe_json(v):
+    if isinstance(v, str) and v[:1] in "{[":
+        try:
+            return json.loads(v)
+        except ValueError:
+            return v
+    return v
 
 
 def rebuild_results_csv():
@@ -195,7 +231,9 @@ def main():
         app["status"] = "분석중"
         write_apps(fields, apps)
         t0 = time.time()
-        result, err = analyze(inputs, key, base)
+        debug = {}
+        result, err = analyze(inputs, key, base, debug=debug)
+        save_debug(app["app_id"], debug)
         took = time.time() - t0
         if result is not None and err:
             print(f"   ℹ️ {app['app_id']}: 일부 노드 실패를 기본값으로 처리함 — {err[:150]}")

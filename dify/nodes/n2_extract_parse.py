@@ -8,7 +8,7 @@
 # LLM 출력을 파싱한 뒤 prompts/schema.json에 맞게 다듬는다. JSON으로 읽히기만 하면 결과는 항상 스키마를 통과한다.
 #   - 빠진 항목은 "찾지 못함" 기본값으로 채운다
 #   - 허용값이 아닌 값은 other/null로 바꾸고, 필수 칸이 빠진 원소는 버린다
-#   - found가 true인데 근거가 없으면 확인할 수 없으므로 "찾지 못함"으로 되돌린다 (환각 방지)
+#   - found가 true인데 근거가 없으면 값은 남기고 evidence []로 넘긴다. [3] 근거 검증이 원문에서 근거를 찾고, 못 찾으면 찾지 못함으로 내린다 (환각 방지)
 #   - app_name·source_type은 입력값이 있으면 입력값을 쓴다 (LLM 값보다 우선)
 #   - consent_ui(캡처 체크박스)가 있으면 consent_items의 label·required·순서는 consent_ui를 따른다
 # JSON으로 읽을 수 없으면 error_code = EXTRACT_FAILED, retry_hint에 이유 (재시도 LLM에 전달)
@@ -184,12 +184,11 @@ def _clean_field(name, raw):
         msgs = raw.get("marketing_messages") if isinstance(raw.get("marketing_messages"), dict) else {}
         f["marketing_messages"]["channels"] = _coerce(msgs.get("channels"), "[enum:msg_channel]")
     evidence = _clean_evidence(raw.get("evidence"))
-    if raw.get("found") is True and evidence:
+    if raw.get("found") is True:
+        # 근거를 빠뜨렸어도(evidence []) 값은 남겨 둔다. [3] 근거 검증이 원문에서 근거 문장을 찾아 채우고,
+        # 못 찾으면 그때 찾지 못함으로 내린다 (무신사 2026-11-30: LLM이 제3자 제공 근거만 빠뜨림)
         f["found"] = True
         f["evidence"] = evidence
-    elif raw.get("found") is True:
-        # 근거 없이 "찾았다"고 한 항목은 확인할 수 없으므로 찾지 못함으로 되돌린다
-        return _default_field(name)
     else:
         # found false면 근거·값을 비운다 (LLM이 값만 채워 둔 경우 판정이 엇갈리지 않게)
         return _default_field(name)

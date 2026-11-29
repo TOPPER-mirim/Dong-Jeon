@@ -5,10 +5,12 @@
 # prompts/rules.md 규칙표의 코드 버전. LLM을 쓰지 않는다 (신호등은 규칙으로만 정함).
 # - 결과: 카드 목록, 종합 등급, 꺼도 돼요 항목, 지표 등 [4] 결과 조립에 필요한 값
 # - 보여 줄 카드가 모두 확인 불가면 error_code = INSUFFICIENT_POLICY (rules.md 4절)
+# - 카드 근거는 판정에 걸린 내용이 담긴 문장을 맨 앞으로 옮긴다 (앱은 첫 번째만 보여줌, rules.md 3-1절)
 # - 로컬에서는 data/scripts/judge.py가 이 파일을 불러 쓴다 (test_judge.py, build_mocks.py, check_contract.py).
 # - 규칙을 바꾸면 rules.md, rules_cases.json, 이 파일을 같은 커밋에서 고친다.
 import json
 import re
+import unicodedata
 
 LEVEL_ORDER = {"danger": 0, "caution": 1, "normal": 2, "unknown": 3}
 
@@ -123,6 +125,15 @@ def _legal_max(data_name):
     return None
 
 
+def _kept_over_limit(i):
+    """R-RE-02에 걸리는 탈퇴 후 보관: 법령 근거가 없거나, 법정 상한보다 길거나 상한이 있는데 기간이 없음"""
+    if i.get("legal_basis") is None:
+        return True
+    mx = _legal_max(i.get("data"))
+    months = i.get("period_months")
+    return mx is not None and (not isinstance(months, (int, float)) or months > mx)
+
+
 def judge_field(key, f):
     """한 항목의 (rule_id, note_id). 여러 규칙이 걸리면 더 나쁜 등급, 같은 등급이면 위에 적힌 규칙."""
     f = _dict(f)
@@ -146,15 +157,7 @@ def judge_field(key, f):
         after = [i for i in _list(f.get("items")) if i.get("after_withdrawal")]
         if not after:
             return "R-RE-90", None
-        over = False
-        for i in after:
-            mx = _legal_max(i.get("data"))
-            months = i.get("period_months")
-            if i.get("legal_basis") is None:
-                over = True
-            elif mx is not None and (not isinstance(months, (int, float)) or months > mx):
-                over = True
-        return ("R-RE-02", None) if over else ("R-RE-01", "N-LEGAL")
+        return ("R-RE-02", None) if any(_kept_over_limit(i) for i in after) else ("R-RE-01", "N-LEGAL")
 
     if key == "third_party":
         recips = _list(f.get("recipients"))
@@ -226,6 +229,92 @@ def _consent_note(items):
     return None
 
 
+# --- 근거 순서 (rules.md 3-1절) ---
+# 추출 LLM은 중요한 문장을 맨 앞에 두라는 지시를 자주 어긴다. 앱은 첫 번째 근거만 보여주므로
+# 판정에 걸린 대상(추출 값)과 얼마나 겹치는지 점수를 매겨 높은 문장부터 놓는다. 점수가 같으면 원래 순서.
+
+# 어느 문장에나 나와서 겹쳐도 의미가 없는 말
+COMMON_WORDS = {"및", "등", "또는", "관한", "대한", "관련", "위한", "따른", "기록", "정보", "개인정보", "데이터", "회원", "목적"}
+PERIOD = re.compile(r"(\d+)\s*(년|개월|주|일|시간|years?|months?|weeks?|days?)")
+AD_WORDS = re.compile(r"광고|마케팅|홍보|프로모션|advertis|marketing|promot")
+GUARDIAN_WORDS = re.compile(r"보호자|대리인|부모|parent|guardian")
+CONSENT_WORDS = re.compile(r"동의|consent")
+
+
+def _lower(s):
+    return unicodedata.normalize("NFKC", str(s or "")).lower()
+
+
+def _plain(s):
+    """비교용: 전각→반각, 소문자, 글자·숫자만 남김 ("청약 철회" = "청약철회", "5 년" = "5년")"""
+    return re.sub(r"[\W_]+", "", _lower(s))
+
+
+def _mentions(value, sentence):
+    """value의 낱말 중 절반 이상이 문장에 있는지. 어느 문장에나 나오는 흔한 말은 세지 않는다"""
+    words = [w for w in re.split(r"[\W_]+", _lower(value)) if len(w) >= 2 and w not in COMMON_WORDS]
+    text = _plain(sentence)
+    return bool(words) and 2 * sum(w in text for w in words) >= len(words)
+
+
+def _retention_score(sentence, item):
+    """기간 4 + 법령 근거 3 + 보관 대상 2"""
+    period = _plain(item.get("period_text"))
+    wanted = set(PERIOD.findall(_lower(item.get("period_text"))))
+    # 숫자가 있는 기간은 숫자+단위로 비교 ("1년"이 "11년"에 걸리지 않게), 없으면("영구보관") 글자 그대로
+    if wanted:
+        same_period = bool(wanted & set(PERIOD.findall(_lower(sentence))))
+    else:
+        same_period = bool(period) and period in _plain(sentence)
+    basis = str(item.get("legal_basis") or "")
+    # "전자상거래법"은 원문에 "전자상거래 등에서의 소비자보호에 관한 법률"로 적히므로 끝의 "법"을 떼고도 찾는다
+    short = _plain(basis[:-1]) if basis.endswith("법") and len(basis) > 3 else ""
+    same_basis = _mentions(basis, sentence) or (bool(short) and short in _plain(sentence))
+    return 4 * same_period + 3 * same_basis + 2 * _mentions(item.get("data"), sentence)
+
+
+def _evidence_scorer(rule_id, f):
+    """문장 → 점수 함수. 순서를 바꾸지 않는 규칙이면 None"""
+    if rule_id in ("R-RE-01", "R-RE-02"):
+        hits = [i for i in _list(f.get("items")) if i.get("after_withdrawal")]
+        if rule_id == "R-RE-02":
+            hits = [i for i in hits if _kept_over_limit(i)]
+        return lambda s: max((_retention_score(s, i) for i in hits), default=0)
+
+    if rule_id in ("R-CI-01", "R-CI-02"):
+        kind = "sensitive" if rule_id == "R-CI-01" else "location"
+        names = [i.get("name") for i in _list(f.get("items")) if i.get("required") is True and i.get("data_type") == kind]
+        return lambda s: sum(_mentions(n, s) for n in names)
+
+    if rule_id in ("R-PU-01", "R-TP-01"):
+        if rule_id == "R-PU-01":
+            hits = [[i.get("purpose")] for i in _list(f.get("items"))
+                    if i.get("purpose_type") in ("marketing", "ads") and i.get("required") is True]
+        else:
+            hits = [[r.get("name"), r.get("purpose")] for r in _list(f.get("recipients"))
+                    if r.get("purpose_type") in ("ads", "marketing")]
+
+        def ads_score(s):
+            if not AD_WORDS.search(_lower(s)):
+                return 0  # 광고 이야기가 없는 문장은 이 규칙의 근거가 아님
+            # 광고 대상(받는 자·목적)을 말하면 2, 광고 이야기만 있으면 1. 낱말을 더 많이 맞혔다고 올리지 않는다
+            # ("이러한 광고 협력사들은…"처럼 앞 문장에 기대는 문장이 원래 첫 문장을 밀어내지 않게)
+            return 1 + any(_mentions(v, s) for values in hits for v in values)
+
+        return ads_score
+
+    if rule_id == "R-CH-90" and f.get("accepts_children") is True and f.get("guardian_consent") is True:
+        return lambda s: int(bool(GUARDIAN_WORDS.search(_lower(s)) and CONSENT_WORDS.search(_lower(s))))
+
+    return None
+
+
+def order_evidence(rule_id, f, evidence):
+    """판정에 걸린 내용이 담긴 근거를 앞으로 (sorted는 점수가 같으면 원래 순서를 유지)"""
+    score = _evidence_scorer(rule_id, _dict(f))
+    return sorted(evidence, key=lambda e: -score(e["text"])) if score else list(evidence)
+
+
 def _related(c):
     return [k for k in (c.get("related_fields") or []) if isinstance(k, str) and k in FIELD_ORDER]
 
@@ -291,8 +380,8 @@ def judge(extracted):
                 "rule_id": rule_id,
                 "reason": reason,
                 "note": NOTES[note_id] if note_id else None,
-                "evidence": [{"text": e.get("text") or "", "article": e.get("article")} for e in _list(f.get("evidence"))
-                             if e.get("verified", True)],
+                "evidence": order_evidence(rule_id, f, [{"text": e.get("text") or "", "article": e.get("article")}
+                                                        for e in _list(f.get("evidence")) if e.get("verified", True)]),
                 "title": UNKNOWN_TITLE[key] if level == "unknown" else None,  # 나머지는 T09(LLM)가 채움
             })
     cards.sort(key=lambda c: (LEVEL_ORDER[c["level"]], FIELD_ORDER.index(c["field"])))

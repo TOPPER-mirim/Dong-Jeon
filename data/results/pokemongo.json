@@ -30,11 +30,11 @@
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
-     "text": "We share de-identified data with third parties for performance, industry and market analysis.",
+     "text": "We may share Personal Data with our third-party publishing partners for their direct marketing purposes only if we have your express permission.",
      "article": "3"
     },
     {
-     "text": "We may share Personal Data with our third-party publishing partners for their direct marketing purposes only if we have your express permission.",
+     "text": "We share de-identified data with third parties for performance, industry and market analysis.",
      "article": "3"
     }
    ]
@@ -151,11 +151,11 @@
    "note": null,
    "evidence": [
     {
-     "text": "Residents of the Republic of Korea, anyone under 14 years old.",
+     "text": "Verifiable parental consent is required for the collection, use, or disclosure of a child’s Personal Data.",
      "article": "8"
     },
     {
-     "text": "Verifiable parental consent is required for the collection, use, or disclosure of a child’s Personal Data.",
+     "text": "Residents of the Republic of Korea, anyone under 14 years old.",
      "article": "8"
     }
    ]

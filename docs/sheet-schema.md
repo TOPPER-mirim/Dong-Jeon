@@ -11,7 +11,7 @@
 | 카테고리 평균 (`category_avg`) | 시트 수식 (보기용) + `export_catalog.py` (앱용) | 둘 다 같은 규칙 (아래). 앱에 들어가는 값은 `export_catalog.py`가 계산한 것 |
 | 정답 (`golden`), 일치율 (`accuracy`) | 시트 | D 묶음 (T11, T15) |
 
-일괄 분석을 Zapier 대신 스크립트로 하는 이유는 `docs/zapier.md`.
+일괄 분석은 스크립트로 한다 (Zapier는 쓰지 않음, 이유는 `docs/batch-analyze.md`).
 
 ## 탭과 열
 

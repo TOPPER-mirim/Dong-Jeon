@@ -1,0 +1,304 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:dongjeon/api/analysis_service.dart';
+import 'package:dongjeon/api/dify_stream.dart';
+import 'package:dongjeon/data/analysis_history.dart';
+import 'package:dongjeon/data/history_filter.dart';
+import 'package:dongjeon/screens/analysis/result_screen.dart';
+import 'package:dongjeon/screens/history/history_filter_sheet.dart';
+import 'package:dongjeon/screens/history_screen.dart';
+import 'package:dongjeon/theme/app_theme.dart';
+import 'package:dongjeon/theme/risk_level.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+AnalysisResult _load(String name) =>
+    (DifyEventInterpreter.parseResult(
+              File('assets/mock/$name.json').readAsStringSync(),
+            )
+            as AnalysisCompleted)
+        .result;
+
+/// 원본 결과를 이름·카테고리·등급만 바꿔서 여러 개 만들어요.
+AnalysisResult _variant(String appName, String category, String overall) {
+  final json = Map<String, dynamic>.of(_load('result_ok').json)
+    ..['app_name'] = appName
+    ..['category'] = category
+    ..['overall'] = overall;
+  return AnalysisResult.fromJson(json);
+}
+
+/// 2026-11-25 (수) 오후 3시
+final _now = DateTime(2026, 11, 25, 15);
+
+HistoryRecord _record(
+  String id,
+  DateTime at, {
+  RiskLevel level = RiskLevel.caution,
+  AppCategory category = AppCategory.shopping,
+}) => HistoryRecord(
+  id: id,
+  savedAt: at,
+  appName: id,
+  category: category,
+  overall: level,
+  resultJson: const {},
+);
+
+Future<AnalysisHistoryStore> _storeWith(
+  List<(AnalysisResult, DateTime)> items, [
+  MemoryHistoryStorage? storage,
+]) async {
+  var clock = _now;
+  final store = AnalysisHistoryStore(
+    storage: storage ?? MemoryHistoryStorage(),
+    now: () => clock,
+  );
+  for (final (result, at) in items) {
+    clock = at;
+    await store.add(result);
+  }
+  return store;
+}
+
+Future<void> _pump(WidgetTester tester, AnalysisHistoryStore store) async {
+  tester.view.physicalSize = const Size(402, 1400);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(
+    MaterialApp(
+      theme: buildAppTheme(),
+      home: Scaffold(
+        body: HistoryScreen(store: store, now: () => _now),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  group('묶음·문구', () {
+    test('오늘 / 이번 주(월요일부터) / 이전으로 나뉘어요', () {
+      expect(
+        HistoryGroup.of(DateTime(2026, 11, 25, 0, 1), _now),
+        HistoryGroup.today,
+      );
+      expect(
+        HistoryGroup.of(DateTime(2026, 11, 23, 9), _now),
+        HistoryGroup.thisWeek,
+      );
+      expect(
+        HistoryGroup.of(DateTime(2026, 11, 22, 23), _now),
+        HistoryGroup.earlier,
+      );
+    });
+
+    test('행 둘째 줄: 오늘은 시각, 그 전은 날짜', () {
+      expect(
+        historyCaption(_record('a', DateTime(2026, 11, 25, 20, 34)), _now),
+        '쇼핑 · 오후 8:34',
+      );
+      expect(
+        historyCaption(_record('a', DateTime(2026, 11, 25, 0, 5)), _now),
+        '쇼핑 · 오전 12:05',
+      );
+      expect(
+        historyCaption(_record('a', DateTime(2026, 11, 18, 9)), _now),
+        '쇼핑 · 2026.11.18',
+      );
+    });
+
+    test('필터 조합: 등급 × 기간 × 카테고리', () {
+      final records = [
+        _record('today-caution-shop', DateTime(2026, 11, 25, 9)),
+        _record(
+          'oct-danger-sns',
+          DateTime(2026, 10, 2),
+          level: RiskLevel.danger,
+          category: AppCategory.sns,
+        ),
+        _record(
+          'aug-normal-game',
+          DateTime(2026, 8, 20),
+          level: RiskLevel.normal,
+          category: AppCategory.game,
+        ),
+        _record(
+          'lastyear-danger-shop',
+          DateTime(2025, 11, 1),
+          level: RiskLevel.danger,
+        ),
+      ];
+      List<String> ids(HistoryFilter f) => [
+        for (final r in f.apply(records, _now)) r.id,
+      ];
+      expect(ids(const HistoryFilter(period: HistoryPeriod.thisMonth)), [
+        'today-caution-shop',
+      ]);
+      expect(ids(const HistoryFilter(period: HistoryPeriod.threeMonths)), [
+        'today-caution-shop',
+        'oct-danger-sns',
+      ]);
+      expect(ids(const HistoryFilter(period: HistoryPeriod.oneYear)).length, 3);
+      expect(ids(const HistoryFilter(level: RiskLevel.danger)), [
+        'oct-danger-sns',
+        'lastyear-danger-shop',
+      ]);
+      expect(
+        ids(
+          const HistoryFilter(
+            level: RiskLevel.danger,
+            period: HistoryPeriod.oneYear,
+            category: AppCategory.sns,
+          ),
+        ),
+        ['oct-danger-sns'],
+      );
+      expect(const HistoryFilter(level: RiskLevel.danger).isDetailed, isFalse);
+      expect(const HistoryFilter(category: AppCategory.sns).isDetailed, isTrue);
+    });
+  });
+
+  group('저장', () {
+    test('앱을 다시 켜도(새 store) 기록이 남고, 최근 것이 앞에 와요', () async {
+      final storage = MemoryHistoryStorage();
+      await _storeWith([
+        (_variant('첫째', 'shopping', 'normal'), DateTime(2026, 11, 20, 10)),
+        (_variant('둘째', 'sns', 'caution'), DateTime(2026, 11, 24, 10)),
+        (_variant('셋째', 'game', 'danger'), DateTime(2026, 11, 25, 10)),
+      ], storage);
+      final reopened = AnalysisHistoryStore(storage: storage);
+      await reopened.load();
+      expect([for (final r in reopened.records) r.appName], ['셋째', '둘째', '첫째']);
+      final r = reopened.records.first;
+      expect((r.category, r.overall), (AppCategory.game, RiskLevel.danger));
+      expect(r.toResult()?.displayName, '셋째');
+    });
+
+    test('저장 데이터에 이미지·URL·붙여 넣은 원문이 없고, 추출 단계 근거 문장은 빼요', () async {
+      final storage = MemoryHistoryStorage();
+      await _storeWith([(_load('result_ok'), _now)], storage);
+      final saved = storage.value!;
+      final record = (jsonDecode(saved) as List).single as Map<String, dynamic>;
+      expect(record.keys.toSet(), {
+        'id',
+        'saved_at',
+        'app_name',
+        'category',
+        'overall',
+        'result',
+      });
+      final fields = (record['result']['extracted']['fields'] as Map).values;
+      expect(fields.every((f) => (f['evidence'] as List).isEmpty), isTrue);
+      expect(saved.contains('http'), isFalse);
+      expect(saved.contains('base64'), isFalse);
+      // 결과 화면의 근거 시트는 카드 근거를 쓰므로 남아 있어요.
+      expect((record['result']['cards'] as List).first['evidence'], isNotEmpty);
+    });
+
+    test('${AnalysisHistoryStore.maxRecords}건을 넘으면 오래된 것부터 지워요', () async {
+      final store = await _storeWith([
+        for (var i = 0; i < AnalysisHistoryStore.maxRecords + 3; i++)
+          (
+            _variant('앱$i', 'shopping', 'normal'),
+            _now.add(Duration(minutes: i)),
+          ),
+      ]);
+      expect(store.records.length, AnalysisHistoryStore.maxRecords);
+      expect(store.records.last.appName, '앱3');
+    });
+
+    test('저장된 내용이 깨져 있어도 빈 기록으로 시작해요', () async {
+      final storage = MemoryHistoryStorage()..value = '{깨짐';
+      final store = AnalysisHistoryStore(storage: storage);
+      await store.load();
+      expect(store.loaded, isTrue);
+      expect(store.records, isEmpty);
+    });
+  });
+
+  group('화면', () {
+    testWidgets('기록이 없으면 빈 화면 안내', (tester) async {
+      await _pump(
+        tester,
+        AnalysisHistoryStore(storage: MemoryHistoryStorage()),
+      );
+      expect(find.text(HistoryScreen.emptyTitle), findsOneWidget);
+    });
+
+    testWidgets('오늘·이번 주·이전으로 묶어 보여주고, 칩으로 등급을 걸러요', (tester) async {
+      final store = await _storeWith([
+        (_variant('지난달앱', 'shopping', 'danger'), DateTime(2026, 10, 30, 9)),
+        (_variant('월요일앱', 'sns', 'normal'), DateTime(2026, 11, 23, 9)),
+        (
+          _variant('오늘앱', 'shopping', 'caution'),
+          DateTime(2026, 11, 25, 12, 12),
+        ),
+      ]);
+      await _pump(tester, store);
+      for (final t in [
+        '오늘',
+        '이번 주',
+        '이전',
+        '오늘앱',
+        '월요일앱',
+        '지난달앱',
+        '쇼핑 · 오후 12:12',
+        'SNS · 2026.11.23',
+      ]) {
+        expect(find.text(t), findsOneWidget, reason: t);
+      }
+      await tester.tap(find.byKey(const ValueKey('history-chip-danger')));
+      await tester.pumpAndSettle();
+      expect(find.text('지난달앱'), findsOneWidget);
+      expect(find.text('오늘앱'), findsNothing);
+      expect(find.text('오늘'), findsNothing);
+    });
+
+    testWidgets('필터 시트: 카테고리를 고르고 적용하면 "총 N건" 목록, 칩 선택이 풀려요', (tester) async {
+      final store = await _storeWith([
+        (_variant('쇼핑1', 'shopping', 'caution'), DateTime(2026, 11, 25, 9)),
+        (_variant('쇼핑2', 'shopping', 'normal'), DateTime(2026, 11, 2, 9)),
+        (_variant('게임1', 'game', 'normal'), DateTime(2026, 11, 24, 9)),
+      ]);
+      await _pump(tester, store);
+      await tester.tap(find.bySemanticsLabel('필터'));
+      await tester.pumpAndSettle();
+      expect(find.byType(HistoryFilterSheet), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('sheet-category-쇼핑')));
+      await tester.tap(find.byKey(const ValueKey('sheet-period-이번달')));
+      await tester.tap(find.text(HistoryFilterSheet.apply));
+      await tester.pumpAndSettle();
+      expect(find.text('총 2건'), findsOneWidget);
+      expect(find.text('게임1'), findsNothing);
+      expect(find.text('오늘'), findsNothing);
+      // 칩을 누르면 필터 시트 조건은 풀리고 다시 묶음 목록
+      await tester.tap(find.byKey(const ValueKey('history-chip-all')));
+      await tester.pumpAndSettle();
+      expect(find.text('게임1'), findsOneWidget);
+      expect(find.text('총 3건'), findsNothing);
+    });
+
+    testWidgets('행을 누르면 저장된 결과로 결과 화면을 열어요', (tester) async {
+      final store = await _storeWith([(_load('result_ok'), _now)]);
+      await _pump(tester, store);
+      await tester.tap(find.text('OO마켓'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ResultScreen), findsOneWidget);
+      expect(find.text('연락처·위치를 광고 업체 3곳과 공유해요'), findsOneWidget);
+    });
+
+    testWidgets('왼쪽으로 밀면 지우고, 되돌리기로 살려요', (tester) async {
+      final store = await _storeWith([(_load('result_ok'), _now)]);
+      await _pump(tester, store);
+      await tester.drag(find.text('OO마켓'), const Offset(-500, 0));
+      await tester.pumpAndSettle();
+      expect(store.records, isEmpty);
+      expect(find.text(HistoryScreen.deleted), findsOneWidget);
+      await tester.tap(find.text('되돌리기'));
+      await tester.pumpAndSettle();
+      expect(store.records.length, 1);
+    });
+  });
+}

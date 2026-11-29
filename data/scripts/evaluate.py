@@ -144,13 +144,18 @@ def count_ok(gold, ai):
     return abs(a - g) <= max(1, int(g * 0.2))  # 정답의 20%(내림) 또는 1개까지
 
 
+def skip_value2(name, key, gold):
+    """만 14세 미만 가입을 받지 않으면(value N) 보호자 동의(value2)는 평가하지 않는다 (2026-11-30 합의)"""
+    return name == "children_under_14" and key == "value2" and gold.get("value") == "N"
+
+
 def compare_field(name, gold, ai_field):
     """(사실 일치, 신호등 일치, 개수 일치 또는 None, ai 사실)"""
     ai = facts_from_field(name, ai_field)
     ok = gold.get("found") == ai["found"]
     if ok and gold.get("found") == "Y":
         for k in ("value", "value2"):
-            if k in FACTS[name] and gold.get(k):
+            if k in FACTS[name] and gold.get(k) and not skip_value2(name, k, gold):
                 ok = ok and gold[k] == ai.get(k)
     lv = J.RULES[J.judge_field(name, field_from_facts(name, gold))[0]][0] == J.RULES[J.judge_field(name, ai_field)[0]][0]
     cnt = count_ok(gold.get("count"), ai.get("count")) if "count" in FACTS[name] and gold.get("count") else None
@@ -240,14 +245,86 @@ def git_hash(path):
         return "?"
 
 
+def compare_files(path_a, path_b):
+    """정답 파일 두 개(예: 사람 vs Claude)를 같은 (앱, 항목)끼리 비교. 다른 곳은 원문을 다시 보고 정답을 고친다."""
+    def first_rows(path):
+        out = {}
+        for r in filled(read_golden(path)):
+            out.setdefault((r["app_id"], r["field"]), r)
+        return out
+
+    a, b = first_rows(path_a), first_rows(path_b)
+    both = sorted(set(a) & set(b), key=lambda k: (k[0], FIELDS.index(k[1]) if k[1] in FIELDS else 99))
+    if not both:
+        print("두 파일에 같이 채워진 (app_id, field)가 없어요.")
+        return
+    keys = ("found", "value", "value2")
+    stats = {f: [0, 0, 0, 0] for f in FIELDS}  # 사실 같음, 신호등 같음, 개수 같음, n
+    diffs = []
+    one_sided = []
+    for k in both:
+        ra, rb = a[k], b[k]
+        fld = k[1]
+        # 한쪽만 채운 칸(value·value2)은 비교에서 빼고 따로 센다: 빈칸은 "판단 보류"라 다르다고 볼 수 없음
+        if skip_value2(fld, "value2", ra) or skip_value2(fld, "value2", rb):
+            ra, rb = {**ra, "value2": ""}, {**rb, "value2": ""}
+        half = [x for x in ("value", "value2") if bool(ra.get(x)) != bool(rb.get(x))]
+        same = all(ra.get(x, "") == rb.get(x, "") for x in keys if x not in half)
+        if half:
+            one_sided.append((k, half, ra, rb))
+            ra = {**ra, **{x: "" for x in half}}
+            rb = {**rb, **{x: "" for x in half}}
+        la = J.RULES[J.judge_field(fld, field_from_facts(fld, ra))[0]][0]
+        lb = J.RULES[J.judge_field(fld, field_from_facts(fld, rb))[0]][0]
+        cnt = count_ok(ra.get("count"), rb.get("count")) if ra.get("count") and rb.get("count") else None
+        s = stats[fld]
+        s[0] += same
+        s[1] += la == lb
+        s[2] += bool(cnt)
+        s[3] += 1
+        if not same or cnt is False:
+            diffs.append((k, ra, rb, la, lb))
+    name_a, name_b = os.path.basename(path_a), os.path.basename(path_b)
+    print(f"{name_a} vs {name_b}: 같이 채운 칸 {len(both)}개 (앱 {len({k[0] for k in both})}개)\n")
+    print(f"{'항목':14} {'사실 같음':>9} {'신호등 같음':>10}  n")
+    for fld in FIELDS:
+        s = stats[fld]
+        if s[3]:
+            print(f"  {LABEL[fld]:12} {pct(s[0], s[3]):>9} {pct(s[1], s[3]):>10}  {s[3]}")
+    tot = [sum(s[i] for s in stats.values()) for i in range(4)]
+    print(f"  {'전체':12} {pct(tot[0], tot[3]):>9} {pct(tot[1], tot[3]):>10}  {tot[3]}")
+    if one_sided:
+        print(f"\n한쪽만 채운 칸 {len(one_sided)}개 (비교에서 뺌. 정답을 채울지 정하기)")
+        for (app, fld), half, ra, rb in one_sided:
+            got = ", ".join(f"{x}: {ra.get(x) or '빈칸'} vs {rb.get(x) or '빈칸'}" for x in half)
+            print(f"  {app:12} {LABEL[fld]:10} {got}")
+    if diffs:
+        print(f"\n다른 곳 {len(diffs)}개 (found·value·value2 (count) / 신호등) → 원문을 다시 보고 정답을 정해요")
+        fmt = lambda r: "·".join(x for x in (r.get("found", ""), r.get("value", ""), r.get("value2", "")) if x) + \
+            (f" ({r['count']})" if r.get("count") else "")  # noqa: E731
+        for (app, fld), ra, rb, la, lb in diffs:
+            lv = "" if la == lb else f"  신호등 {la}≠{lb}"
+            print(f"  {app:12} {LABEL[fld]:10} {fmt(ra):16} vs {fmt(rb):16}{lv}")
+            if rb.get("memo"):
+                print(f"  {'':12} {'':10} └ {name_b} 메모: {rb['memo'][:90]}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--note", default="", help="이번 회차에 바꾼 것 (회차 기록에 남김)")
     ap.add_argument("--no-save", action="store_true")
     ap.add_argument("--agreement", action="store_true", help="같은 앱을 여러 사람이 채운 줄끼리 비교 (T11)")
     ap.add_argument("--template", action="store_true", help="golden.csv에 '완료' 앱의 빈 줄 추가")
+    ap.add_argument("--golden", default=GOLDEN, help="정답 파일 (기본 data/golden.csv. 예: data/golden_claude.csv)")
+    ap.add_argument("--compare", nargs=2, metavar=("A", "B"),
+                    help="정답 파일 두 개를 항목별로 비교 (예: 사람 data/golden.csv vs Claude data/golden_claude.csv)")
     a = ap.parse_args()
-    rows = read_golden()
+
+    if a.compare:
+        compare_files(*a.compare)
+        return
+
+    rows = read_golden(a.golden)
 
     if a.template:
         with open(P("data", "apps.csv"), encoding="utf-8-sig", newline="") as f:

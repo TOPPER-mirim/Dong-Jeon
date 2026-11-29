@@ -31,11 +31,11 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('gnb-history')));
     await tester.pumpAndSettle();
-    expect(find.text('준비 중이에요 (T24)'), findsOneWidget);
+    expect(find.text('아직 분석 기록이 없어요'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('gnb-explore')));
     await tester.pumpAndSettle();
-    expect(find.text('준비 중이에요 (T25)'), findsOneWidget);
+    expect(find.text('앱 이름으로 찾기'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('gnb-home')));
     await tester.pumpAndSettle();

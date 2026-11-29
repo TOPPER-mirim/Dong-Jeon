@@ -230,7 +230,9 @@ case("추출: 일부 항목만 와도 나머지를 '찾지 못함'으로 채워 
      valid(x) and x["fields"]["third_party"] == filled["fields"]["third_party"]
      and x["fields"]["location"] == {"found": False, "evidence": [], "collected": None, "purpose": None, "required": None})
 o, x = ext({"fields": {"location": {"found": True, "evidence": [], "collected": True, "purpose": "매장 안내", "required": False}}})
-case("추출: found true인데 근거가 없으면 찾지 못함으로 되돌림 (환각 방지)", x["fields"]["location"]["found"] is False and x["fields"]["location"]["collected"] is None)
+case("추출: found true인데 근거가 없으면 값은 남기고 evidence []로 넘김 (근거 검증이 원문에서 찾거나 찾지 못함으로 내림)",
+     x["fields"]["location"]["found"] is True and x["fields"]["location"]["evidence"] == []
+     and x["fields"]["location"]["collected"] is True)
 o, x = ext({"fields": {"location": {"found": False, "evidence": [], "collected": True, "purpose": "x", "required": True}}})
 case("추출: found false면 값도 비움", x["fields"]["location"]["collected"] is None)
 bad = {"category": "music", "source_type": "pdf", "app_name": "  ", "fields": {
@@ -294,9 +296,18 @@ def mutate(v, depth=0):
     return v
 
 
+def valid_before_verify(x):
+    """[2] 추출 정리 출력 검사: 근거를 빠뜨린 항목(found true, evidence [])은 다음 노드가 처리하므로 허용"""
+    y = copy.deepcopy(x)
+    for f in y["fields"].values():
+        if f.get("found") and not f.get("evidence"):
+            f["evidence"] = [{"text": "(근거 검증이 채움)", "article": None}]
+    return valid(y)
+
+
 fuzz = [ext(mutate(copy.deepcopy(filled)))[1] for _ in range(300)]
-case(f"추출: 무작위로 망가뜨린 출력 {len(fuzz)}개 모두 스키마 통과",
-     EXT_V is not None and all(x is None or valid(x) for x in fuzz) and sum(x is not None for x in fuzz) > 200)
+case(f"추출: 무작위로 망가뜨린 출력 {len(fuzz)}개 모두 스키마 통과 (근거 빠진 항목은 근거 검증 몫)",
+     EXT_V is not None and all(x is None or valid_before_verify(x) for x in fuzz) and sum(x is not None for x in fuzz) > 200)
 
 # --- T07 [3] 근거 검증 ---
 ver_n = load("n3_verify")
@@ -381,6 +392,59 @@ x, rep = ver(loc([{"text": "없는 문장입니다 정말로 없는 문장.", "a
 case("근거 검증: 일부 근거만 검증되면 그것만 남기고 found 유지",
      x["fields"]["location"]["found"] and len(x["fields"]["location"]["evidence"]) == 1 and rep["dropped"] == 1)
 
+# 중간 생략 인용 (무신사 2026-11-30 실제 사례)
+WD_SRC = ("7.2 권리 행사방법\n정보주체는 언제든지 서비스에서 직접 자신의 개인정보를 열람하거나 정정, 삭제할 수 있으며, "
+          "\"회원탈퇴\"를 통해 개인정보의 처리에 대한 동의를 철회할 수 있습니다.\n1. 무신사: 마이 > 설정 > 회원탈퇴")
+WD_FULL = WD_SRC.split("\n")[1]
+x, rep = ver({"withdrawal": {"found": True, "methods": [{"channel": "in_app", "detail": "회원탈퇴"}], "evidence": [
+    {"text": "정보주체는 \"회원탈퇴\"를 통해 개인정보의 처리에 대한 동의를 철회할 수 있습니다.", "article": "7.2"}]}}, WD_SRC)
+case("근거 검증: 문장 중간만 생략한 인용은 인정하고 원문 전체 문장으로 바꿈 (소제목은 붙이지 않음)",
+     rep["abridged"] == 1 and x["fields"]["withdrawal"]["evidence"][0]["text"] == WD_FULL)
+NEG_ABR = "회사는 이용자의 개인정보를 광고 업체에 제공하지 않으며, 배송 업체에는 주소를 제공합니다."
+x, rep = ver({"third_party": {"found": True, "provides": True, "has_legal_exception": False, "recipients": [], "evidence": [
+    {"text": "회사는 이용자의 개인정보를 광고 업체에 제공합니다.", "article": None}]}}, NEG_ABR)
+case("근거 검증: 생략한 부분에 부정어(않)가 있으면 인정하지 않음 (\"제공하지 않으며\"를 빼서 뜻이 뒤집힌 인용)",
+     rep["abridged"] == 0 and x["fields"]["third_party"]["found"] is False)
+
+# 근거를 빠뜨린 항목: 원문에서 근거를 찾아 채움 (무신사 2026-11-30: 제3자 제공 근거만 빠뜨림)
+TP_SRC = ("2. 개인정보의 제3자 제공\n회사는 다음의 하나에 해당되는 경우 개인정보를 제3자에게 제공합니다.\n"
+          "2.1 정보주체의 동의를 받아 개인정보를 제3자 제공하는 경우\n(주)무신사페이먼츠\n무신사머니 서비스 제공")
+x, rep = ver({"third_party": {"found": True, "provides": True, "has_legal_exception": False, "evidence": [],
+                              "recipients": [{"name": "(주)무신사페이먼츠", "purpose": "무신사머니", "purpose_type": "service",
+                                              "data_items": [], "data_types": [], "required": True}]}}, TP_SRC)
+ev_tp = x["fields"]["third_party"]["evidence"]
+case("근거 검증: 근거를 빠뜨린 항목은 원문에서 근거 문장을 찾아 채움 (완전한 문장 우선, 소제목·짧은 줄 제외)",
+     rep["auto_evidence"] == ["third_party"] and ev_tp and ev_tp[0]["text"] == "회사는 다음의 하나에 해당되는 경우 개인정보를 제3자에게 제공합니다."
+     and all(e["verified"] for e in ev_tp))
+x, rep = ver({"third_party": {"found": True, "provides": True, "has_legal_exception": False, "evidence": [],
+                              "recipients": [{"name": "가나다광고", "purpose": "광고", "purpose_type": "ads",
+                                              "data_items": [], "data_types": [], "required": False}]}}, SRC)
+case("근거 검증: 근거를 빠뜨렸고 원문에서도 못 찾으면 찾지 못함으로 내림",
+     x["fields"]["third_party"]["found"] is False and rep["downgraded"] == ["third_party"] and not rep["auto_evidence"])
+x, rep = ver({"third_party": {"found": True, "provides": True, "has_legal_exception": False,
+                              "evidence": [{"text": "광고 업체에 판매합니다.", "article": None}],
+                              "recipients": [{"name": "(주)무신사페이먼츠", "purpose": "x", "purpose_type": "ads",
+                                              "data_items": [], "data_types": [], "required": False}]}}, TP_SRC)
+case("근거 검증: 근거를 냈는데 모두 원문에 없으면(지어냄) 자동으로 찾지 않고 찾지 못함으로 내림",
+     x["fields"]["third_party"]["found"] is False and not rep["auto_evidence"])
+
+# 항목마다 근거 (콴다 2026-11-30: 근거가 일반 원칙 문장뿐, '탈퇴 후 보관' 표 줄이 없었음)
+QANDA_RET = ("가. 개인정보의 보유 및 이용기간\n콴다팀은 원칙적으로 동의를 받은 기간의 범위에서 개인정보를 보관하고, 목적이 달성되면 지체 없이 파기합니다.\n"
+             "| 보존항목\n| 근거법령\n| 보존기간\n| 계약 또는 청약철회 등에 관한 기록\n| 전자상거래 등에서의 소비자보호에 관한 법률\n| 5년\n"
+             "| 서비스 방문기록, 접속로그, 접속 IP\n| 통신비밀보호법\n| 3개월")
+x, rep = ver({"retention": {"found": True, "evidence": [
+    {"text": "콴다팀은 원칙적으로 동의를 받은 기간의 범위에서 개인정보를 보관하고, 목적이 달성되면 지체 없이 파기합니다.", "article": None}],
+    "items": [{"data": "계약 또는 청약철회 등에 관한 기록", "period_text": "5년", "period_months": 60, "after_withdrawal": True,
+               "legal_basis": "전자상거래법"},
+              {"data": "서비스 방문기록, 접속로그, 접속 IP", "period_text": "3개월", "period_months": 3, "after_withdrawal": False,
+               "legal_basis": "통신비밀보호법"}]}}, QANDA_RET)
+ev_r = [e["text"] for e in x["fields"]["retention"]["evidence"]]
+case("근거 검증: 탈퇴 후 보관 항목의 근거가 없으면 그 이름이 든 원문 표 줄(이름·법령·기간)을 근거에 더함",
+     len(ev_r) == 2 and ev_r[1].startswith("계약 또는 청약철회 등에 관한 기록") and "5년" in ev_r[1]
+     and rep["item_evidence"] == [{"field": "retention", "added": 1}])
+x, rep = ver(copy.deepcopy(filled), policy)
+case("근거 검증: OO마켓처럼 항목마다 근거가 이미 있으면 더하지 않음", rep["item_evidence"] == [])
+
 x, rep = ver(copy.deepcopy(filled), policy)
 case(f"근거 검증: OO마켓 정답 예시는 근거 {len(evidence)}개 모두 그대로 인정, 내려가는 항목 없음",
      rep["exact"] == len(evidence) and rep["dropped"] == 0 and not rep["downgraded"]
@@ -418,6 +482,65 @@ pg["fields"]["overseas_transfer"] = {"found": True, "transfers": [], "evidence":
 j, _ = jmain(pg)
 case("신호등 판정: 국외 이전 대상 없이 '옮길 수 있다'만 있으면 주의 R-OT-03 (프로그래머스)",
      j["field_results"]["overseas_transfer"] == {"level": "caution", "rule_id": "R-OT-03"})
+
+def first_evidence(field, value, texts):
+    """value를 field에 넣고 판정한 카드의 (rule_id, 근거 문장 목록)"""
+    doc = copy.deepcopy(filled)
+    doc["fields"][field] = dict(value, found=True,
+                                evidence=[{"text": t, "article": None, "verified": True} for t in texts])
+    card = next(c for c in jmain(doc)[0]["cards"] if c["field"] == field)
+    return card["rule_id"], [e["text"] for e in card["evidence"]]
+
+
+def kept(data, period_text, months, basis, after=True):
+    return {"data": data, "period_text": period_text, "period_months": months, "after_withdrawal": after,
+            "legal_basis": basis}
+
+
+# 실제 사례 (2026-11-30 가상 약관): 접속 기록 3개월 '주의' 카드의 근거로 "탈퇴 시 지체 없이 파기"가 보였음
+GONE = "회사는 회원 탈퇴 시 개인정보를 지체 없이 파기합니다."
+LOG = "다만 접속 기록은 「통신비밀보호법」에 따라 회원 탈퇴 후에도 3개월간 보관한 뒤 파기합니다."
+ret = {"items": [kept("개인정보", "지체 없이", None, None, after=False), kept("접속 기록", "3개월", 3, "통신비밀보호법")]}
+case("근거 순서: 보유 기간 주의(R-RE-01)는 탈퇴 후 보관 문장(제4조 ②)이 첫 번째",
+     first_evidence("retention", ret, [GONE, LOG]) == ("R-RE-01", [LOG, GONE]))
+case("근거 순서: 이미 맞는 순서면 그대로", first_evidence("retention", ret, [LOG, GONE])[1] == [LOG, GONE])
+case("근거 순서: 겹치는 내용이 없으면 원래 순서", first_evidence("retention", ret, ["가나다라.", GONE])[1] == ["가나다라.", GONE])
+# data/results/megastudy: 법정 보관(5년)이 아니라 규칙에 걸린 대상(아이디 영구보관)의 문장이 먼저
+LAW5 = "계약 또는 청약철회 등에 관한 기록 : 5년 (전자상거래 등에서의 소비자보호에 관한 법률 제6조)"
+FOREVER = "회원 가입 및 관리 : 회원 탈퇴 시까지 (중복가입 방지를 위해 아이디는 영구보관)"
+case("근거 순서: R-RE-02는 근거 없이·상한을 넘겨 보관하는 대상의 문장이 먼저",
+     first_evidence("retention", {"items": [kept("계약 또는 청약철회 기록", "5년", 60, "전자상거래법"),
+                                            kept("회원 아이디", "영구보관", None, None)]},
+                    [LAW5, FOREVER]) == ("R-RE-02", [FOREVER, LAW5]))
+# data/results/band: "5 년"처럼 띄어 쓰고, "전자상거래법"이 긴 법령명으로 적힘
+BAND = "전자상거래 등에서의 소비자보호에 관한 법률 제 6 조 계약 또는 청약철회 등에 관한 기록 5 년"
+case("근거 순서: 띄어 쓴 기간(5 년)과 긴 법령명도 같은 것으로 봄",
+     first_evidence("retention", {"items": [kept("계약 또는 청약철회 등에 관한 기록", "5년", 60, "전자상거래법")]},
+                    [GONE, BAND])[1] == [BAND, GONE])
+case("근거 순서: 기간 1년은 11년에 걸리지 않음",
+     first_evidence("retention", {"items": [kept("가입 정보", "1년", 12, None)]},
+                    ["11년 동안 운영했어요.", "탈퇴 후 1년간 보관합니다."])[1][0] == "탈퇴 후 1년간 보관합니다.")
+# data/results/elice, naver, youtube, pokemongo
+BASIC, RRN = "처리 항목: 이름, 로그인 ID, 이메일", "처리 항목: 휴대전화번호, 주민등록번호(디지털융합훈련 과정)"
+case("근거 순서: 민감정보 위험(R-CI-01)은 그 정보가 적힌 문장이 먼저",
+     first_evidence("collected_items", {"items": [{"name": "주민등록번호", "data_type": "sensitive", "required": True}]},
+                    [BASIC, RRN]) == ("R-CI-01", [RRN, BASIC]))
+MEMBER = "이용자 식별 등 회원관리를 위하여 개인정보를 이용합니다."
+ADS = "콘텐츠와 광고를 포함한 맞춤 서비스 제공을 위하여 개인정보를 이용합니다."
+case("근거 순서: 필수 광고 목적(R-PU-01)은 광고 문장이 먼저",
+     first_evidence("purposes", {"items": [{"purpose": "맞춤 서비스 및 광고 제공", "purpose_type": "ads", "required": True}]},
+                    [MEMBER, ADS]) == ("R-PU-01", [ADS, MEMBER]))
+NOSHARE = "Google은 다음 경우를 제외하고 사용자 개인정보를 공유하지 않습니다."
+PARTNER = "개인 식별이 불가능한 정보를 파트너(예: 게시자, 광고주)와 공유할 수 있습니다."
+case("근거 순서: 광고 목적 제공(R-TP-01)은 광고 상대와 공유하는 문장이 먼저",
+     first_evidence("third_party", {"provides": True, "has_legal_exception": True, "recipients": [
+         {"name": "제휴 파트너(광고주, 게시자 등)", "purpose": "광고 및 측정", "purpose_type": "ads"}]},
+                    [NOSHARE, PARTNER]) == ("R-TP-01", [PARTNER, NOSHARE]))
+KID, PARENT = "Residents of the Republic of Korea, anyone under 14 years old.", "Verifiable parental consent is required."
+case("근거 순서: 보호자 동의(R-CH-90)는 동의를 받는다는 문장이 먼저",
+     first_evidence("children_under_14", {"accepts_children": True, "guardian_consent": True, "method": None},
+                    [KID, PARENT]) == ("R-CH-90", [PARENT, KID]))
+
 outs = [jmain(ver(d, policy)[0]) for d in fuzz if d is not None]
 case(f"신호등 판정: 추출 정리·근거 검증을 거친 무작위 출력 {len(outs)}개도 멈추지 않고 판정 (JUDGE_FAILED 없음)",
      all(c in ("", "INSUFFICIENT_POLICY") for _, c in outs)
@@ -442,6 +565,18 @@ case("요약 준비: 원문 전체는 넣지 않음 (근거는 카드마다 앞�
 case("요약 준비: 확인 불가 카드는 제목을 만들지 않게 따로, 마지막 줄 규칙 문구 전달",
      li["unknown_fields"] == ["만 14세 미만 아동"] and li["summary_lines_needed"] == 2
      and li["summary_last_line"] == "선택 항목 4개는 꺼도 가입할 수 있어요")
+trig = {c["field"]: c["trigger"] for c in li["cards"]}
+case("요약 준비: 카드마다 판정에 걸린 항목(trigger)을 넘김 (OO마켓: 광고 업체 3곳, 미국 카타클라우드)",
+     "마바애드" in (trig.get("third_party") or "") and "카타클라우드" in (trig.get("overseas_transfer") or "")
+     and "결제 및 재화 공급 기록" in (trig.get("retention") or ""))
+COUPANG_RET = {"found": True, "items": [
+    {"data": "회원 가입 정보", "period_text": "회원탈퇴 시 90일", "period_months": 3, "after_withdrawal": True, "legal_basis": None},
+    {"data": "대금결제 및 재화 공급 기록", "period_text": "5년", "period_months": 60, "after_withdrawal": True,
+     "legal_basis": "전자상거래법"}]}
+t = prep_n.trigger_of(judge_n.judge_field("retention", {**COUPANG_RET, "evidence": [{"text": "x"}]})[0], COUPANG_RET)
+case("요약 준비: 쿠팡 보유 기간 trigger는 '회원 가입 정보 90일, 법 근거 없음'만 (법정 보관인 결제 기록 5년은 빠짐)",
+     t is not None and "회원 가입 정보" in t and "90일" in t and "대금결제" not in t)
+case("요약 준비: 법정 보존 기간 표가 판정 노드(n3_judge)와 같음", prep_n.LEGAL_MAX_MONTHS == judge_n.LEGAL_MAX_MONTHS)
 
 mock_ok = json.load(open(os.path.join(ROOT, "docs", "mock", "result_ok.json"), encoding="utf-8"))
 good = {"summary": mock_ok["summary"][:2],

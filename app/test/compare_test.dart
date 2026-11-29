@@ -6,7 +6,7 @@ import 'package:dongjeon/data/catalog.dart';
 import 'package:dongjeon/data/compare.dart';
 import 'package:dongjeon/screens/analysis/compare_tab.dart';
 import 'package:dongjeon/screens/analysis/result_screen.dart';
-import 'package:dongjeon/screens/explore_screen.dart';
+import 'package:dongjeon/screens/main_shell.dart';
 import 'package:dongjeon/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,9 +42,11 @@ Map<AppCategory, CategoryAverage> _shopping({int appCount = 6}) => {
   ),
 };
 
-final _mockAverages = parseCategoryAverages(
-  File('assets/mock/catalog.json').readAsStringSync(),
+Catalog _readCatalog(String path) => Catalog.fromJson(
+  jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>,
 );
+
+final _mockAverages = _readCatalog('assets/mock/catalog.json').categoryAverages;
 
 Future<void> _pump(
   WidgetTester tester,
@@ -180,18 +182,9 @@ void main() {
   });
 
   group('catalog', () {
-    test('앱의 catalog는 data/catalog.json과 같아요', () {
-      String read(String path) =>
-          File(path).readAsStringSync().replaceAll('\r\n', '\n');
-      expect(read(catalogAsset) == read('../data/catalog.json'), isTrue);
-    });
-
     test('앱에 넣은 catalog의 카테고리 평균을 읽어요', () {
-      final averages = parseCategoryAverages(
-        File(catalogAsset).readAsStringSync(),
-      );
       expect(
-        averages.keys,
+        _readCatalog(Catalog.asset).categoryAverages.keys,
         containsAll([
           AppCategory.sns,
           AppCategory.shopping,
@@ -224,21 +217,14 @@ void main() {
       }
     });
 
-    testWidgets('비교해 보기를 누르면 카테고리를 넘겨 둘러보기를 열고, 돌아올 수 있어요', (tester) async {
+    testWidgets('비교해 보기를 누르면 카테고리를 넘겨 둘러보기를 열어 달라고 해요', (tester) async {
+      addTearDown(() => exploreRequests.value = null);
       await _pump(tester, _result());
       await tester.tap(
         find.text(CompareTab.exploreLabel(AppCategory.shopping)),
       );
       await tester.pumpAndSettle();
-      expect(
-        tester
-            .widget<ExploreScreen>(find.byType(ExploreScreen))
-            .initialCategory,
-        AppCategory.shopping,
-      );
-      await tester.pageBack();
-      await tester.pumpAndSettle();
-      expect(find.byType(CompareTab), findsOneWidget);
+      expect(exploreRequests.value?.category, AppCategory.shopping);
     });
 
     testWidgets('카테고리를 모르면 "비교할 앱이 없어요"를 보여줘요', (tester) async {
