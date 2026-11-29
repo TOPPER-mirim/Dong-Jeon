@@ -112,7 +112,9 @@ test/
 ## 분석 결과 (T21)
 
 - `screens/analysis/result_screen.dart`는 상단 바·탭 3개·하단 안내, `summary_tab.dart`는 요약 탭, `evidence_sheet.dart`는 근거 상세 시트예요.
-- "이건 꺼도 돼요"(T22), "동종 앱 비교"(T23) 탭은 아직 "준비 중" 안내만 있어요. 탭을 바꾸면 요약 탭의 스크롤 위치는 처음으로 돌아가요.
+- `can_off_tab.dart`는 "이건 꺼도 돼요"(T22), `compare_tab.dart`는 "동종 앱 비교"(T23) 탭이에요. 탭을 바꾸면 스크롤 위치는 처음으로 돌아가요.
+- 비교 문구 규칙은 `data/compare.dart`에 있어요. 기준은 `docs/compare-rules.md`예요.
+- 카테고리 평균은 `assets/catalog.json`에서 읽어요(목업 모드는 `assets/mock/catalog.json`). `data/catalog.json`이 바뀌면 레포 루트에서 `python data/scripts/export_catalog.py --copy-to app/assets/catalog.json`으로 다시 만들거나 그 파일을 복사해요. 두 파일이 다르면 `flutter test`가 실패해요.
 - 항목 카드는 결과에 온 순서 그대로 보여줘요. 확인 불가 행은 눌러도 시트가 열리지 않아요.
 - 근거 시트의 원문과 조항은 첫 번째 근거(`evidence[0]`)예요.
 

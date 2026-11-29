@@ -4,19 +4,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../api/analysis_service.dart';
+import '../../data/catalog.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_metrics.dart';
 import '../../theme/app_text.dart';
 import '../../widgets/app_icons.dart';
 import '../../widgets/app_segmented_tabs.dart';
+import '../main_shell.dart';
 import 'can_off_tab.dart';
+import 'compare_tab.dart';
 import 'summary_tab.dart';
 
 /// 분석 결과 화면 (Figma `49:3306`): 상단 바 + 탭 3개.
-///
-/// "동종 앱 비교"(T23) 탭은 아직 자리만 있어요.
 class ResultScreen extends StatefulWidget {
-  const ResultScreen({super.key, required this.result});
+  const ResultScreen({
+    super.key,
+    required this.result,
+    this.loadAverages = loadCategoryAverages,
+  });
 
   static const title = '분석 결과';
   static const tabs = ['요약', '이건 꺼도 돼요', '동종 앱 비교'];
@@ -25,6 +30,9 @@ class ResultScreen extends StatefulWidget {
   static const canOffTab = 1;
 
   final AnalysisResult result;
+
+  /// 비교 탭의 카테고리 평균을 읽는 함수
+  final Future<Map<AppCategory, CategoryAverage>> Function() loadAverages;
 
   @override
   State<ResultScreen> createState() => _ResultScreenState();
@@ -36,7 +44,14 @@ class _ResultScreenState extends State<ResultScreen> {
   /// "이건 꺼도 돼요"에서 고른 항목. 화면을 닫으면 사라지고, 저장도 전송도 하지 않아요.
   Set<String> _agreedIds = const {};
 
+  /// 비교 탭을 처음 열 때 한 번만 읽어요.
+  late final Future<Map<AppCategory, CategoryAverage>> _averages = widget
+      .loadAverages();
+
   void _select(int index) => setState(() => _tab = index);
+
+  /// 결과 화면을 닫고, 둘러보기 탭을 이 결과의 카테고리로 열어요.
+  void _explore() => openExplore(context, category: widget.result.category);
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +79,11 @@ class _ResultScreenState extends State<ResultScreen> {
                 agreedIds: _agreedIds,
                 onChanged: (ids) => setState(() => _agreedIds = ids),
               ),
-              _ => const _PreparingTab(),
+              _ => CompareTab(
+                result: widget.result,
+                averages: _averages,
+                onExplore: _explore,
+              ),
             },
           ),
           _Disclaimer(widget.result.disclaimer),
@@ -175,20 +194,6 @@ class _Disclaimer extends StatelessWidget {
             style: AppText.of(12, color: AppColors.textBody),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _PreparingTab extends StatelessWidget {
-  const _PreparingTab();
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Text(
-        '이 탭은 준비 중이에요',
-        style: AppText.of(15, color: AppColors.textMuted),
       ),
     );
   }

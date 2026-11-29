@@ -3,7 +3,9 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 import '../api/analysis_result.dart';
+import '../config.dart';
 import '../theme/risk_level.dart';
+import 'mock_assets.dart';
 
 /// 미리 분석한 앱 목록과 카테고리 평균 (`docs/api.md` 7절, `data/catalog.json`).
 ///
@@ -83,6 +85,8 @@ class CategoryAverage {
 
   /// 평균에 들어간 앱 수. 3개 미만이면 비교하지 않아요.
   final int appCount;
+
+  /// 평균을 낼 앱이 없으면 null
   final double? collectedItemCount;
   final double? thirdPartyCount;
 }
@@ -121,6 +125,15 @@ class CatalogApp {
 
   /// 누르면 이 결과로 결과 화면을 바로 열어요 (기록에는 남기지 않음).
   final AnalysisResult result;
+}
+
+/// 비교 탭(T23)이 쓰는 카테고리 평균. 목업 모드에서는 디자인과 값이 같은 목업 catalog를 읽어요.
+Future<Map<AppCategory, CategoryAverage>> loadCategoryAverages() async {
+  // bundle을 넘기면 캐시를 쓰지 않아서, 목업 catalog가 둘러보기의 캐시와 섞이지 않아요.
+  final catalog = AppConfig.useMock
+      ? await Catalog.load(bundle: rootBundle, path: MockAssets.catalog)
+      : await Catalog.load();
+  return catalog.categoryAverages;
 }
 
 /// 검색어 비교용: 공백 없이, 영어는 소문자로 ("리그 오브" = "리그오브", "x" = "X")

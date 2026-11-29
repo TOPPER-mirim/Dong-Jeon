@@ -23,11 +23,20 @@ abstract final class AppIconAssets {
   static const filterOn = '$_dir/filter_on.svg';
   static const closeSquare = '$_dir/close_square.svg';
   static const sheetHandle = '$_dir/sheet_handle.svg';
+
+  /// 동종 앱 비교의 쇼핑 카테고리 아이콘 (33×33)
+  static const categoryShopping = '$_dir/category_shopping.svg';
+
+  /// 비교 배지의 ▲ (16×16). 색을 바꾸거나 뒤집어서도 써요.
+  static const badgeTriangle = '$_dir/badge_triangle.svg';
 }
 
 /// 목록 행 오른쪽의 `>` 아이콘 (24×24)
 class ArrowRightIcon extends StatelessWidget {
-  const ArrowRightIcon({super.key});
+  const ArrowRightIcon({super.key, this.color});
+
+  /// null이면 원본의 회색
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +46,12 @@ class ArrowRightIcon extends StatelessWidget {
         // 원본은 아래를 향한 모양이라 반시계 방향으로 90도 돌려요.
         child: RotatedBox(
           quarterTurns: 3,
-          child: SvgPicture.asset(AppIconAssets.arrowRight),
+          child: SvgPicture.asset(
+            AppIconAssets.arrowRight,
+            colorFilter: color == null
+                ? null
+                : ColorFilter.mode(color!, BlendMode.srcIn),
+          ),
         ),
       ),
     );
