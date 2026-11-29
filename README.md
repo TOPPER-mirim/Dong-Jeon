@@ -13,8 +13,8 @@
 |---|---|---|
 | A. 분석 기준 | T01–T04 | 산출물 반영 완료 (계약 검사 통과) |
 | B. Dify 워크플로우 | T05–T09 | 완료 (T05–T09, 텍스트·URL·이미지 정상 결과 확인) |
-| C. 데이터 파이프라인 | T10, T12–T14 | 진행 중 (앱 34개 목록·스크립트·규칙·catalog 형식 완료, 일괄 분석 실행 대기) |
-| D. 정확도 평가 | T11, T15, T16 | 대기 |
+| C. 데이터 파이프라인 | T10, T12–T14 | catalog 생성 (정상 결과 30개, 카테고리마다 5개 이상). 남은 것: 구글 시트 만들기, 보류 4개 |
+| D. 정확도 평가 | T11, T15, T16 | 양식·가이드·평가 스크립트 완료, 정답 작성 대기 (앱 30개 × 10항목) |
 | E–K | T17–T33 | 대기 |
 
 묶음 설명과 완료 기준은 [docs/bundles.md](docs/bundles.md).
@@ -48,5 +48,7 @@ python data/scripts/check_apps.py                         # T10 apps.csv 처리�
 python data/scripts/batch_analyze.py --dry-run            # T12 일괄 분석 (DIFY_API_KEY 환경 변수 필요)
 python data/scripts/test_compare.py                       # T13 비교 문구 규칙 테스트
 python data/scripts/export_catalog.py                     # T14 data/catalog.json 만들기
+python data/scripts/evaluate.py --note "바꾼 것"          # T15 정답 vs AI 항목별 일치율 (data/eval/에 회차 저장)
+python data/scripts/evaluate.py --agreement              # T11 두 사람이 채운 정답 비교
 ./issues/create_issues.sh OWNER/REPO    # issues/*.md 를 GitHub 이슈로 등록 (gh CLI 필요)
 ```

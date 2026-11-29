@@ -1,0 +1,453 @@
+{
+ "schema_version": "1.0",
+ "status": "ok",
+ "analyzed_at": "2026-11-29",
+ "app_name": "테무",
+ "category": "shopping",
+ "source_type": "text",
+ "overall": "caution",
+ "overall_rule_id": "R-OV-02",
+ "summary": [
+  "내 정보를 미국 서버로 옮겨서 처리해요",
+  "결제 기록은 탈퇴 후에도 5년 보관돼요",
+  "가입 전 약관을 꼼꼼히 확인하세요"
+ ],
+ "level_counts": {
+  "danger": 0,
+  "caution": 5,
+  "normal": 3,
+  "unknown": 0
+ },
+ "shown_count": 8,
+ "cards": [
+  {
+   "field": "retention",
+   "field_label": "보유 기간",
+   "level": "caution",
+   "rule_id": "R-RE-01",
+   "title": "탈퇴 후에도 결제 기록은 5년 보관돼요",
+   "reason": "탈퇴한 뒤에도 정보를 일정 기간 보관한다고 적혀 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 끌 수 없어요. 법에서 정한 보관이라 선택 항목이 아니에요.",
+   "evidence": [
+    {
+     "text": "Temu는 이용자와 Temu간에 체결한 계약에 따라 이용자에게 서비스를 제공하는 기간 동안 개인정보를 보존하며, 이용자가 당사 서비스 해지 및 회원 계정의 삭제를 요청하면 90일 이내에 파기 조치를 취합니다.",
+     "article": null
+    },
+    {
+     "text": "대금결제 및 재화 등의 공급에 관한 기록: 5년",
+     "article": "전자상거래 등에서의 소비자보호에 관한 법률(제6조)"
+    }
+   ]
+  },
+  {
+   "field": "third_party",
+   "field_label": "제3자 제공",
+   "level": "caution",
+   "rule_id": "R-TP-02",
+   "title": "계약 이행을 위해 다른 회사에 정보를 줘요",
+   "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "당사는 (개인정보 보호법) 제17조 제1항 제1호에 따라 귀하의 동의를 전제로, 계약 이행을 위해 귀하의 개인정보를 여기에 기재된 바와 같이 한국내 제3자에 제공할 수 있습니다.",
+     "article": "개인정보의 제3자 제공"
+    }
+   ]
+  },
+  {
+   "field": "outsourcing",
+   "field_label": "처리 위탁",
+   "level": "caution",
+   "rule_id": "R-OS-01",
+   "title": "서비스 제공을 외부 업체에 맡겨요",
+   "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "당사는 계약상 의무를 이행하고 귀하에게 효율적인 서비스를 제공하기 위해, 국내외 제3자 기업에게 개인정보의 처리를 위탁합니다.",
+     "article": "개인정보의 처리 위탁"
+    }
+   ]
+  },
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "caution",
+   "rule_id": "R-OT-02",
+   "title": "모든 정보를 미국 서버로 옮겨요",
+   "reason": "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "당사가 대한민국(“한국”)에서 수집하는 모든 개인정보는 미국에 소재한 당사 서버에 저장되며 직접 처리됩니다.",
+     "article": null
+    },
+    {
+     "text": "당사가 국외에 소재한 제3자 기업에게 개인정보의 처리를 위탁하는 경우, (개인정보 보호법) 제28조의8 제1항 제3호에 따라 여기에 기재된 바와 같이 개인정보를 이전합니다.",
+     "article": "개인정보의 처리 위탁"
+    }
+   ]
+  },
+  {
+   "field": "ads_marketing",
+   "field_label": "맞춤형 광고 수신",
+   "level": "caution",
+   "rule_id": "R-AD-02",
+   "title": "맞춤형 광고와 마케팅 정보를 보내요",
+   "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
+   "evidence": [
+    {
+     "text": "당사, 당사의 서비스 제공자 및 제3의 광고 파트너는 관심기반의 광고 목적으로 귀하의 개인정보를 수집하고 사용할 수 있습니다.",
+     "article": null
+    },
+    {
+     "text": "당사는, 관련 법률이 허용하는 범위 내에서 귀하에게 직접 마케팅 정보(예컨대, 이메일, SMS 또는 푸시 알림)를 보낼 수 있습니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "normal",
+   "rule_id": "R-PU-90",
+   "title": "정보를 서비스 개선과 운영에 써요",
+   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "당사는 수집한 개인정보를 서비스 개발, 개선, 지원 및 제공을 포함한 다양한 목적으로 사용하며, 귀하가 당사의 이용 약관을 이행하고 수행하는 동시에 해당 기능을 사용할 수 있도록 합니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "location",
+   "field_label": "위치 정보",
+   "level": "normal",
+   "rule_id": "R-LO-90",
+   "title": "대략적인 위치 정보를 수집해요",
+   "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "당사는 기술적 정보를 기반으로 한 귀하의 대략적인 위치 데이터(예: IP 주소)를 수집합니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "children_under_14",
+   "field_label": "만 14세 미만 아동",
+   "level": "normal",
+   "rule_id": "R-CH-90",
+   "title": "만 14세 미만은 가입할 수 없어요",
+   "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "서비스는 만 14세 미만의 이용자를 대상으로 하지 않습니다.",
+     "article": "아동"
+    }
+   ]
+  }
+ ],
+ "optional_items": [],
+ "optional_count": 0,
+ "withdraw_guide": "앱 설정 내 계정 삭제 메뉴에서 탈퇴할 수 있어요. privacy@temu.com으로 요청해도 돼요.",
+ "metrics": {
+  "collected_item_count": 8,
+  "third_party_count": 1
+ },
+ "extracted": {
+  "schema_version": "1.0",
+  "app_name": "테무",
+  "category": "shopping",
+  "source_type": "text",
+  "fields": {
+   "collected_items": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "당사가 수집하는 개인정보 유형은 다음과 같습니다. 당사는 개인정보 보호법 제15조 제1항 제1호 및 제22조 제1항 제7호에 따라 귀하의 동의를 받아 아래와 같은 개인정보를 수집합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "계정 및 프로필 당사는 귀하의 Temu 계정을 생성 및 관리하기 위해, 귀하의 계정에 대한 로그인 자격 증명 수단으로서 귀하의 휴대폰 번호 또는 이메일 주소를 수집하고, 귀하의 계정에 사용자 식별번호를 부여할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "구매 거래를 완료하고 주문을 이행하기 위해 당사는 귀하의 서비스상 주문과 관련된 데이터(예: 거래 내역, 연령대 확인), 거래를 완료하는 것에 필요한 결제 정보(예: 결제 카드 번호 또는 지급에 필요한 다른 제3자 결제 정보), 제품 사이즈 확인 목적으로 귀하가 제공한 정보, 배송 주소(예: 시, 도, 거주 국가, 우편 번호) 및 수취인 연락처 정보(예: 성함, 휴대폰 번호)를 수집합니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "name": "휴대폰 번호",
+      "data_type": "contact",
+      "required": null
+     },
+     {
+      "name": "이메일 주소",
+      "data_type": "contact",
+      "required": null
+     },
+     {
+      "name": "사용자 식별번호",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "결제 정보(결제 카드 번호 등)",
+      "data_type": "payment",
+      "required": null
+     },
+     {
+      "name": "배송 주소",
+      "data_type": "contact",
+      "required": null
+     },
+     {
+      "name": "개인통관고유부호",
+      "data_type": "sensitive",
+      "required": null
+     },
+     {
+      "name": "기기 정보(모델, OS, IP 등)",
+      "data_type": "device",
+      "required": null
+     },
+     {
+      "name": "서비스 이용 기록",
+      "data_type": "behavior",
+      "required": null
+     }
+    ]
+   },
+   "purposes": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "당사는 수집한 개인정보를 서비스 개발, 개선, 지원 및 제공을 포함한 다양한 목적으로 사용하며, 귀하가 당사의 이용 약관을 이행하고 수행하는 동시에 해당 기능을 사용할 수 있도록 합니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "purpose": "계정 생성 및 유지",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "제품 주문 및 배송",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "마케팅 및 광고",
+      "purpose_type": "ads",
+      "required": null
+     },
+     {
+      "purpose": "사기 방지 및 보안",
+      "purpose_type": "legal",
+      "required": null
+     }
+    ]
+   },
+   "retention": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "Temu는 이용자와 Temu간에 체결한 계약에 따라 이용자에게 서비스를 제공하는 기간 동안 개인정보를 보존하며, 이용자가 당사 서비스 해지 및 회원 계정의 삭제를 요청하면 90일 이내에 파기 조치를 취합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "대금결제 및 재화 등의 공급에 관한 기록: 5년",
+      "article": "전자상거래 등에서의 소비자보호에 관한 법률(제6조)",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "data": "대금결제 및 재화 공급 기록",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래법"
+     },
+     {
+      "data": "소비자 불만 또는 분쟁처리 기록",
+      "period_text": "3년",
+      "period_months": 36,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래법"
+     },
+     {
+      "data": "웹사이트·앱 방문 기록",
+      "period_text": "3개월",
+      "period_months": 3,
+      "after_withdrawal": true,
+      "legal_basis": "통신비밀보호법"
+     }
+    ]
+   },
+   "third_party": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "당사는 (개인정보 보호법) 제17조 제1항 제1호에 따라 귀하의 동의를 전제로, 계약 이행을 위해 귀하의 개인정보를 여기에 기재된 바와 같이 한국내 제3자에 제공할 수 있습니다.",
+      "article": "개인정보의 제3자 제공",
+      "verified": true
+     }
+    ],
+    "recipients": [
+     {
+      "name": "한국내 제3자",
+      "purpose": "계약 이행",
+      "purpose_type": "service",
+      "data_items": [],
+      "data_types": [],
+      "required": true
+     }
+    ],
+    "provides": true,
+    "has_legal_exception": false
+   },
+   "outsourcing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "당사는 계약상 의무를 이행하고 귀하에게 효율적인 서비스를 제공하기 위해, 국내외 제3자 기업에게 개인정보의 처리를 위탁합니다.",
+      "article": "개인정보의 처리 위탁",
+      "verified": true
+     }
+    ],
+    "contractors": [
+     {
+      "name": "국내외 제3자 기업",
+      "task": "서비스 제공 및 계약 이행",
+      "task_type": "other"
+     }
+    ]
+   },
+   "overseas_transfer": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "당사가 대한민국(“한국”)에서 수집하는 모든 개인정보는 미국에 소재한 당사 서버에 저장되며 직접 처리됩니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "당사가 국외에 소재한 제3자 기업에게 개인정보의 처리를 위탁하는 경우, (개인정보 보호법) 제28조의8 제1항 제3호에 따라 여기에 기재된 바와 같이 개인정보를 이전합니다.",
+      "article": "개인정보의 처리 위탁",
+      "verified": true
+     }
+    ],
+    "transfers": [
+     {
+      "recipient": "당사(미국 서버)",
+      "country": "미국",
+      "data_items": [
+       "수집된 모든 개인정보"
+      ],
+      "data_types": [
+       "other"
+      ],
+      "purpose": "데이터 저장 및 처리",
+      "purpose_type": "service",
+      "required": true
+     }
+    ]
+   },
+   "ads_marketing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "당사, 당사의 서비스 제공자 및 제3의 광고 파트너는 관심기반의 광고 목적으로 귀하의 개인정보를 수집하고 사용할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "당사는, 관련 법률이 허용하는 범위 내에서 귀하에게 직접 마케팅 정보(예컨대, 이메일, SMS 또는 푸시 알림)를 보낼 수 있습니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "personalized_ads": {
+     "provided": true,
+     "required": false
+    },
+    "marketing_messages": {
+     "provided": true,
+     "required": false,
+     "channels": [
+      "email",
+      "sms",
+      "push"
+     ]
+    }
+   },
+   "location": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "당사는 기술적 정보를 기반으로 한 귀하의 대략적인 위치 데이터(예: IP 주소)를 수집합니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "collected": true,
+    "purpose": "서비스 제공 및 개선",
+    "required": null
+   },
+   "children_under_14": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "서비스는 만 14세 미만의 이용자를 대상으로 하지 않습니다.",
+      "article": "아동",
+      "verified": true
+     }
+    ],
+    "accepts_children": false,
+    "guardian_consent": null,
+    "method": null
+   },
+   "withdrawal": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "귀하는 앱의 '설정' 부분에서 계정을 삭제할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "귀하는 “문의하기”(마지막 부분)에 명시된 바에 따라 당사에 연락하여 권리를 행사할 수 있습니다.",
+      "article": "귀하의 권리",
+      "verified": true
+     }
+    ],
+    "methods": [
+     {
+      "channel": "in_app",
+      "detail": "앱 설정 내 계정 삭제"
+     },
+     {
+      "channel": "email",
+      "detail": "privacy@temu.com"
+     }
+    ]
+   }
+  },
+  "consent_items": []
+ },
+ "disclaimer": "이 결과는 법률 자문이 아니에요. 약관은 바뀔 수 있으니 분석 날짜를 함께 확인해 주세요."
+}

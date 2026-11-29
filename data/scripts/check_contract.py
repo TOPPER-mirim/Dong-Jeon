@@ -116,11 +116,12 @@ import export_catalog  # noqa: E402
 for path in (P("docs", "mock", "catalog.json"), P("data", "catalog.json")):
     if os.path.exists(path):
         problems += [f"{os.path.relpath(path, ROOT)}: {p}" for p in export_catalog.problems(json.load(open(path, encoding="utf-8")))]
-# 9) 비교 문구 규칙(T13) 테스트
-r = subprocess.run([sys.executable, P("data", "scripts", "test_compare.py")], capture_output=True, text=True,
-                   encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
-if r.returncode != 0:
-    problems.append("test_compare 실패:\n" + "\n".join(x for x in r.stdout.splitlines() if x.startswith("실패")))
+# 9) 비교 문구 규칙(T13)·정확도 평가(T15) 테스트 (평가 사실이 판정 규칙과 어긋나지 않는지 포함)
+for t in ("test_compare.py", "test_evaluate.py"):
+    r = subprocess.run([sys.executable, P("data", "scripts", t)], capture_output=True, text=True,
+                       encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+    if r.returncode != 0:
+        problems.append(f"{t} 실패:\n" + "\n".join(x for x in r.stdout.splitlines() if x.startswith("실패")))
 
 print("\n".join(problems) if problems else "계약 검사 통과")
 sys.exit(1 if problems else 0)

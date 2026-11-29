@@ -1,0 +1,425 @@
+{
+ "schema_version": "1.0",
+ "status": "ok",
+ "analyzed_at": "2026-11-29",
+ "app_name": "라인",
+ "category": "sns",
+ "source_type": "text",
+ "overall": "caution",
+ "overall_rule_id": "R-OV-02",
+ "summary": [
+  "개인정보가 일본 서버로 옮겨져요",
+  "탈퇴 후에도 기록이 5년 보관돼요",
+  "서비스 이용을 위해 업무를 맡겨요"
+ ],
+ "level_counts": {
+  "danger": 0,
+  "caution": 5,
+  "normal": 3,
+  "unknown": 0
+ },
+ "shown_count": 8,
+ "cards": [
+  {
+   "field": "retention",
+   "field_label": "보유 기간",
+   "level": "caution",
+   "rule_id": "R-RE-01",
+   "title": "탈퇴해도 결제 기록은 5년 보관돼요",
+   "reason": "탈퇴한 뒤에도 정보를 일정 기간 보관한다고 적혀 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 끌 수 없어요. 법에서 정한 보관이라 선택 항목이 아니에요.",
+   "evidence": [
+    {
+     "text": "회사는 고객의 요청에 따른 서비스를 제공하고, 본 방침에 기재되어 있는 이용목적을 달성하기 위하여, 또는 적용법을 준수하기 위하여 개인정보를 수집·보유합니다.",
+     "article": "6.c."
+    },
+    {
+     "text": "계약 또는 청약철회 등에 관한 기록 | 5년 | 전자상거래 등에서의 소비자보호에 관한 법률",
+     "article": "11.b."
+    }
+   ]
+  },
+  {
+   "field": "third_party",
+   "field_label": "제3자 제공",
+   "level": "caution",
+   "rule_id": "R-TP-02",
+   "title": "동의 시 다른 회사에 정보를 줘요",
+   "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
+   "evidence": [
+    {
+     "text": "회사는 원칙적으로 고객의 동의 없이 개인정보를 외부에 제공하지 않습니다. 단, 고객이 외부 제휴사의 서비스를 이용하기 위하여 개인정보 제공에 직접 동의를 한 경우, 그리고 관련 법령에 의거해 회사에 개인정보 제출 의무가 발생한 경우에 한하여 개인정보를 제공하고 있습니다.",
+     "article": "11.a.i."
+    }
+   ]
+  },
+  {
+   "field": "outsourcing",
+   "field_label": "처리 위탁",
+   "level": "caution",
+   "rule_id": "R-OS-01",
+   "title": "서비스 운영을 외부 업체에 맡겨요",
+   "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 서비스 제공을 위하여 필요한 업무 중 일부를 아래와 같이 외부 협력회사(재위탁하는 경우를 포함)에 위탁하고 있으며",
+     "article": "11.a.ii."
+    }
+   ]
+  },
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "caution",
+   "rule_id": "R-OT-02",
+   "title": "정보가 일본 서버로 옮겨져요",
+   "reason": "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "회사가 서비스 제공을 위해 수집한 고객의 모든 개인정보는 수집단계부터 안전한 암호화통신을 이용하여 일본에 위치한 데이터센터로 전송되며",
+     "article": "11.c."
+    }
+   ]
+  },
+  {
+   "field": "ads_marketing",
+   "field_label": "맞춤형 광고 수신",
+   "level": "caution",
+   "rule_id": "R-AD-02",
+   "title": "맞춤형 광고를 위해 정보를 써요",
+   "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "고객의 성별, 구입이력 등으로부터 추천 상품이나 뉴스 기사의 소개 등, 고객에게 추천 정보 전송; 전송한 광고의 효과 측정;",
+     "article": "4.d."
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "normal",
+   "rule_id": "R-PU-90",
+   "title": "서비스 제공과 개선을 위해 써요",
+   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 고객에게 서비스를 제공하거나, 안심할 수 있고 보다 좋은 서비스를 제공하기 위한 연구·개발에 도움이 되거나, 광고도 포함하여 보다 고객에게 관련성이 높은 서비스를 제공하기 위하여 개인정보를 이용합니다.",
+     "article": "4."
+    }
+   ]
+  },
+  {
+   "field": "location",
+   "field_label": "위치 정보",
+   "level": "normal",
+   "rule_id": "R-LO-90",
+   "title": "위치 정보를 활용해 서비스를 제공해요",
+   "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
+   "evidence": [
+    {
+     "text": "고객의 위치정보에 따른 콘텐츠를 제공하거나, 고객이 회사 서비스 내에서 다른 고객과 위치정보를 공유하거나, 회사에서 고객에게 최적화된 검색결과를 제공함에 있어서 이용 단말의 위치정보를 수집하는 경우가 있습니다.",
+     "article": "3.b.ii."
+    }
+   ]
+  },
+  {
+   "field": "children_under_14",
+   "field_label": "만 14세 미만 아동",
+   "level": "normal",
+   "rule_id": "R-CH-90",
+   "title": "만 14세 미만은 보호자 동의가 필요해요",
+   "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "아동 고객이 회사 서비스를 이용하여 개인정보를 제공하는 경우에는 법정대리인의 동의 하에 진행하여 주시기 바랍니다.",
+     "article": "9.a."
+    }
+   ]
+  }
+ ],
+ "optional_items": [],
+ "optional_count": 0,
+ "withdraw_guide": "앱 내 설정의 LINE 탈퇴 메뉴에서 계정을 삭제하고 동의를 취소할 수 있어요.",
+ "metrics": {
+  "collected_item_count": 6,
+  "third_party_count": 1
+ },
+ "extracted": {
+  "schema_version": "1.0",
+  "app_name": "라인",
+  "category": "sns",
+  "source_type": "text",
+  "fields": {
+   "collected_items": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "계정을 생성할 때의 전화번호, 메일주소 등",
+      "article": "3.a.",
+      "verified": true
+     },
+     {
+      "text": "고객의 프로필 정보(아이콘 이미지, 표시명, 상태 메시지, 검색용 ID 등을 포함)",
+      "article": "3.a.",
+      "verified": true
+     },
+     {
+      "text": "회사는 고객이 회사 서비스를 언제, 어떻게 이용했는지를 자동적으로 수집합니다.",
+      "article": "3.b.i.",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "name": "전화번호",
+      "data_type": "contact",
+      "required": true
+     },
+     {
+      "name": "메일주소",
+      "data_type": "contact",
+      "required": true
+     },
+     {
+      "name": "프로필 정보(아이콘 이미지, 표시명, 상태 메시지, 검색용 ID)",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "위치 정보",
+      "data_type": "location",
+      "required": null
+     },
+     {
+      "name": "단말 정보(광고식별자, Cookie ID, OS, 언어 설정 등)",
+      "data_type": "device",
+      "required": null
+     },
+     {
+      "name": "서비스 이용현황(이용 날짜, 시간, 검색 결과, 구입 서비스, 열람·클릭 콘텐츠 등)",
+      "data_type": "behavior",
+      "required": null
+     }
+    ]
+   },
+   "purposes": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 고객에게 서비스를 제공하거나, 안심할 수 있고 보다 좋은 서비스를 제공하기 위한 연구·개발에 도움이 되거나, 광고도 포함하여 보다 고객에게 관련성이 높은 서비스를 제공하기 위하여 개인정보를 이용합니다.",
+      "article": "4.",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "purpose": "회사 서비스의 제공·유지",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "회사 서비스의 개발·개선",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "보안 및 부정이용 방지, 대응",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "회사 서비스의 고객에 대한 최적화(광고 포함)",
+      "purpose_type": "ads",
+      "required": null
+     }
+    ]
+   },
+   "retention": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 고객의 요청에 따른 서비스를 제공하고, 본 방침에 기재되어 있는 이용목적을 달성하기 위하여, 또는 적용법을 준수하기 위하여 개인정보를 수집·보유합니다.",
+      "article": "6.c.",
+      "verified": true
+     },
+     {
+      "text": "계약 또는 청약철회 등에 관한 기록 | 5년 | 전자상거래 등에서의 소비자보호에 관한 법률",
+      "article": "11.b.",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "data": "계약 또는 청약철회 등에 관한 기록",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래법"
+     },
+     {
+      "data": "대금결제 및 재화 등의 공급에 관한 기록",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래법"
+     },
+     {
+      "data": "웹사이트 및 앱 방문∙접속 기록",
+      "period_text": "3개월",
+      "period_months": 3,
+      "after_withdrawal": true,
+      "legal_basis": "통신비밀보호법"
+     }
+    ]
+   },
+   "third_party": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 원칙적으로 고객의 동의 없이 개인정보를 외부에 제공하지 않습니다. 단, 고객이 외부 제휴사의 서비스를 이용하기 위하여 개인정보 제공에 직접 동의를 한 경우, 그리고 관련 법령에 의거해 회사에 개인정보 제출 의무가 발생한 경우에 한하여 개인정보를 제공하고 있습니다.",
+      "article": "11.a.i.",
+      "verified": true
+     }
+    ],
+    "recipients": [
+     {
+      "name": "외부 제휴사",
+      "purpose": "외부 제휴사 서비스 이용",
+      "purpose_type": "service",
+      "data_items": [],
+      "data_types": [],
+      "required": false
+     }
+    ],
+    "provides": true,
+    "has_legal_exception": true
+   },
+   "outsourcing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 서비스 제공을 위하여 필요한 업무 중 일부를 아래와 같이 외부 협력회사(재위탁하는 경우를 포함)에 위탁하고 있으며",
+      "article": "11.a.ii.",
+      "verified": true
+     }
+    ],
+    "contractors": [
+     {
+      "name": "인포뱅크",
+      "task": "문자서비스 전송 시스템 운영",
+      "task_type": "messaging"
+     },
+     {
+      "name": "라인플러스(주)",
+      "task": "서비스제공을 위한 시스템 개발 및 유지 보수",
+      "task_type": "infrastructure"
+     },
+     {
+      "name": "(주)인컴즈",
+      "task": "고객상담",
+      "task_type": "customer_service"
+     }
+    ]
+   },
+   "overseas_transfer": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사가 서비스 제공을 위해 수집한 고객의 모든 개인정보는 수집단계부터 안전한 암호화통신을 이용하여 일본에 위치한 데이터센터로 전송되며",
+      "article": "11.c.",
+      "verified": true
+     }
+    ],
+    "transfers": [
+     {
+      "recipient": "LY Corporation",
+      "country": "일본",
+      "data_items": [
+       "수집, 보관하는 개인정보를 포함하는 데이터 일체"
+      ],
+      "data_types": [
+       "other"
+      ],
+      "purpose": "서비스 제공, CS 처리 등을 위한 시스템 개발∙분석 및 운영",
+      "purpose_type": "service",
+      "required": true
+     }
+    ]
+   },
+   "ads_marketing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "고객의 성별, 구입이력 등으로부터 추천 상품이나 뉴스 기사의 소개 등, 고객에게 추천 정보 전송; 전송한 광고의 효과 측정;",
+      "article": "4.d.",
+      "verified": true
+     }
+    ],
+    "personalized_ads": {
+     "provided": true,
+     "required": null
+    },
+    "marketing_messages": {
+     "provided": true,
+     "required": null,
+     "channels": [
+      "push",
+      "email"
+     ]
+    }
+   },
+   "location": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "고객의 위치정보에 따른 콘텐츠를 제공하거나, 고객이 회사 서비스 내에서 다른 고객과 위치정보를 공유하거나, 회사에서 고객에게 최적화된 검색결과를 제공함에 있어서 이용 단말의 위치정보를 수집하는 경우가 있습니다.",
+      "article": "3.b.ii.",
+      "verified": true
+     }
+    ],
+    "collected": true,
+    "purpose": "콘텐츠 제공, 위치정보 공유, 최적화된 검색결과 제공",
+    "required": false
+   },
+   "children_under_14": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "아동 고객이 회사 서비스를 이용하여 개인정보를 제공하는 경우에는 법정대리인의 동의 하에 진행하여 주시기 바랍니다.",
+      "article": "9.a.",
+      "verified": true
+     }
+    ],
+    "accepts_children": true,
+    "guardian_consent": true,
+    "method": "법정대리인 동의"
+   },
+   "withdrawal": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "고객은 언제든지 “LINE탈퇴” 등을 통해 개인정보의 수집 및 이용 동의를 철회할 수 있습니다.",
+      "article": "11.d.",
+      "verified": true
+     }
+    ],
+    "methods": [
+     {
+      "channel": "in_app",
+      "detail": "LINE 탈퇴"
+     }
+    ]
+   }
+  },
+  "consent_items": []
+ },
+ "disclaimer": "이 결과는 법률 자문이 아니에요. 약관은 바뀔 수 있으니 분석 날짜를 함께 확인해 주세요."
+}

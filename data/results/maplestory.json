@@ -1,0 +1,8 @@
+{
+ "schema_version": "1.0",
+ "status": "error",
+ "error": {
+  "code": "INSUFFICIENT_POLICY",
+  "message": "약관 내용이 너무 짧아서 판단하기 어려워요. 처리방침 전체 링크를 넣어 주세요."
+ }
+}

@@ -1,0 +1,440 @@
+{
+ "schema_version": "1.0",
+ "status": "ok",
+ "analyzed_at": "2026-11-30",
+ "app_name": "엠베스트",
+ "category": "study",
+ "source_type": "text",
+ "overall": "caution",
+ "overall_rule_id": "R-OV-02",
+ "summary": [
+  "일부 정보가 해외로 옮겨져요",
+  "탈퇴 후에도 아이디는 영구 보관돼요",
+  "가입 전 약관을 꼼꼼히 확인하세요"
+ ],
+ "level_counts": {
+  "danger": 1,
+  "caution": 4,
+  "normal": 2,
+  "unknown": 0
+ },
+ "shown_count": 7,
+ "cards": [
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "danger",
+   "rule_id": "R-OT-01",
+   "title": "일부 정보가 해외 서버로 옮겨져요",
+   "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 원활한 서비스 제공 및 맞춤형 혜택 안내를 위하여 아래와 같이 개인정보 처리 업무를 국외에 위탁(이전)하고 있습니다.",
+     "article": "6. 개인정보의 국외이전"
+    }
+   ]
+  },
+  {
+   "field": "retention",
+   "field_label": "보유 기간",
+   "level": "caution",
+   "rule_id": "R-RE-02",
+   "title": "탈퇴해도 아이디는 영구 보관돼요",
+   "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회원 가입 및 회원 관리\n회원 탈퇴 시까지 (아이디의 경우 중복가입방지를 위해 영구보관)",
+     "article": null
+    },
+    {
+     "text": "계약 이행 및 서비스 제공\n회원 탈퇴 시까지 또는 목적 달성 시까지(관계법령에 따라 보존할 필요가 있는 경우 해당 법령에서 요구하는 기한까지)",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "third_party",
+   "field_label": "제3자 제공",
+   "level": "caution",
+   "rule_id": "R-TP-02",
+   "title": "필요 시 다른 회사에 정보를 제공해요",
+   "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사가 개인정보를 제공하는 경우에는 반드시 사전에 이용자에게 해당 사실을 알리고 동의를 구하고 있으며 안내한 이용목적 내에서만 사용합니다.",
+     "article": "4. 개인정보 제3자 제공"
+    }
+   ]
+  },
+  {
+   "field": "outsourcing",
+   "field_label": "처리 위탁",
+   "level": "caution",
+   "rule_id": "R-OS-01",
+   "title": "업무를 외부 업체에 맡겨요",
+   "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 원활한 개인정보 업무 처리를 위하여 다음과 같이 개인정보 처리 업무를 위탁하고 있습니다.",
+     "article": "5. 개인정보 처리의 위탁"
+    }
+   ]
+  },
+  {
+   "field": "ads_marketing",
+   "field_label": "맞춤형 광고 수신",
+   "level": "caution",
+   "rule_id": "R-AD-02",
+   "title": "맞춤형 광고 정보를 받게 될 수 있어요",
+   "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
+   "evidence": [
+    {
+     "text": "마케팅 및 광고\n자회사 및 그룹사의 교육상품 홍보, 이벤트 등 광고성 정보 전달 등",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "normal",
+   "rule_id": "R-PU-90",
+   "title": "정보를 목적에 맞게 받아서 써요",
+   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회원 가입 및 회원 관리\n이용자 식별, 가입의사 확인 및 가입 횟수 제한, 불법 및 부정 이용방지, 고지사항 전달 등",
+     "article": null
+    },
+    {
+     "text": "계약 이행 및 서비스 제공\n서비스 제공, 구매 및 요금 결제, 배송 등",
+     "article": null
+    },
+    {
+     "text": "마케팅 및 광고\n자회사 및 그룹사의 교육상품 홍보, 이벤트 등 광고성 정보 전달 등",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "children_under_14",
+   "field_label": "만 14세 미만 아동",
+   "level": "normal",
+   "rule_id": "R-CH-90",
+   "title": "만 14세 미만은 보호자 동의가 필요해요",
+   "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 아동의 개인정보에 대하여 아래의 행위를 하는 경우 해당 아동의 법정대리인의 동의를 얻도록 하고 있습니다.",
+     "article": "3. 만 14세 미만 아동의 개인정보 처리"
+    }
+   ]
+  }
+ ],
+ "optional_items": [],
+ "optional_count": 0,
+ "withdraw_guide": "웹사이트의 마이페이지에서 탈퇴 신청 메뉴를 이용하세요. 개인정보보호책임자에게 서면, 전화, 전자우편으로 요청해도 돼요.",
+ "metrics": {
+  "collected_item_count": 8,
+  "third_party_count": 0
+ },
+ "extracted": {
+  "schema_version": "1.0",
+  "app_name": "엠베스트",
+  "category": "study",
+  "source_type": "text",
+  "fields": {
+   "collected_items": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회원 가입 및 회원 관리\n아이디, 비밀번호, 이름, 생년월일, 휴대전화번호 등",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "계약 이행 및 서비스 제공\n아이디, 이름, 결제정보, 배송정보 등",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "마케팅 및 광고\n아이디, 이름, 휴대전화번호, 이메일주소 등",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "name": "아이디",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "비밀번호",
+      "data_type": "account",
+      "required": true
+     },
+     {
+      "name": "이름",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "생년월일",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "휴대전화번호",
+      "data_type": "contact",
+      "required": true
+     },
+     {
+      "name": "결제정보",
+      "data_type": "payment",
+      "required": true
+     },
+     {
+      "name": "배송정보",
+      "data_type": "contact",
+      "required": true
+     },
+     {
+      "name": "이메일주소",
+      "data_type": "contact",
+      "required": false
+     }
+    ]
+   },
+   "purposes": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회원 가입 및 회원 관리\n이용자 식별, 가입의사 확인 및 가입 횟수 제한, 불법 및 부정 이용방지, 고지사항 전달 등",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "계약 이행 및 서비스 제공\n서비스 제공, 구매 및 요금 결제, 배송 등",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "마케팅 및 광고\n자회사 및 그룹사의 교육상품 홍보, 이벤트 등 광고성 정보 전달 등",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "purpose": "회원 가입 및 관리",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "계약 이행 및 서비스 제공",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "마케팅 및 광고",
+      "purpose_type": "marketing",
+      "required": false
+     }
+    ]
+   },
+   "retention": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회원 가입 및 회원 관리\n회원 탈퇴 시까지 (아이디의 경우 중복가입방지를 위해 영구보관)",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "계약 이행 및 서비스 제공\n회원 탈퇴 시까지 또는 목적 달성 시까지(관계법령에 따라 보존할 필요가 있는 경우 해당 법령에서 요구하는 기한까지)",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "data": "회원 가입 및 관리 정보",
+      "period_text": "회원 탈퇴 시까지",
+      "period_months": null,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "아이디",
+      "period_text": "영구보관",
+      "period_months": null,
+      "after_withdrawal": true,
+      "legal_basis": null
+     },
+     {
+      "data": "계약 이행 및 서비스 제공 정보",
+      "period_text": "회원 탈퇴 시까지 또는 목적 달성 시까지",
+      "period_months": null,
+      "after_withdrawal": false,
+      "legal_basis": null
+     }
+    ]
+   },
+   "third_party": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사가 개인정보를 제공하는 경우에는 반드시 사전에 이용자에게 해당 사실을 알리고 동의를 구하고 있으며 안내한 이용목적 내에서만 사용합니다.",
+      "article": "4. 개인정보 제3자 제공",
+      "verified": true
+     }
+    ],
+    "recipients": [],
+    "provides": true,
+    "has_legal_exception": true
+   },
+   "outsourcing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 원활한 개인정보 업무 처리를 위하여 다음과 같이 개인정보 처리 업무를 위탁하고 있습니다.",
+      "article": "5. 개인정보 처리의 위탁",
+      "verified": true
+     }
+    ],
+    "contractors": [
+     {
+      "name": "주식회사 SLX",
+      "task": "물품배송",
+      "task_type": "delivery"
+     },
+     {
+      "name": "토스페이먼츠 주식회사",
+      "task": "신용카드, 무통장, 계좌이체",
+      "task_type": "payment"
+     },
+     {
+      "name": "LG유플러스",
+      "task": "문자메세지 전송, 카카오톡 알림톡 전송",
+      "task_type": "messaging"
+     },
+     {
+      "name": "블룸에이아이",
+      "task": "채팅 상담",
+      "task_type": "customer_service"
+     }
+    ]
+   },
+   "overseas_transfer": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 원활한 서비스 제공 및 맞춤형 혜택 안내를 위하여 아래와 같이 개인정보 처리 업무를 국외에 위탁(이전)하고 있습니다.",
+      "article": "6. 개인정보의 국외이전",
+      "verified": true
+     }
+    ],
+    "transfers": [
+     {
+      "recipient": "Meta Platforms, Inc.",
+      "country": "미국",
+      "data_items": [
+       "해시 처리된 휴대전화번호"
+      ],
+      "data_types": [
+       "contact"
+      ],
+      "purpose": "맞춤형 광고 송출을 위한 타겟 고객 매칭 대행",
+      "purpose_type": "ads",
+      "required": null
+     },
+     {
+      "recipient": "Google LLC",
+      "country": "미국",
+      "data_items": [
+       "해시 처리된 휴대전화번호"
+      ],
+      "data_types": [
+       "contact"
+      ],
+      "purpose": "맞춤형 광고 송출을 위한 타겟 고객 매칭 대행",
+      "purpose_type": "ads",
+      "required": null
+     }
+    ]
+   },
+   "ads_marketing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "마케팅 및 광고\n자회사 및 그룹사의 교육상품 홍보, 이벤트 등 광고성 정보 전달 등",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "personalized_ads": {
+     "provided": true,
+     "required": false
+    },
+    "marketing_messages": {
+     "provided": true,
+     "required": false,
+     "channels": [
+      "sms",
+      "email"
+     ]
+    }
+   },
+   "location": {
+    "found": false,
+    "evidence": [],
+    "collected": null,
+    "purpose": null,
+    "required": null
+   },
+   "children_under_14": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 아동의 개인정보에 대하여 아래의 행위를 하는 경우 해당 아동의 법정대리인의 동의를 얻도록 하고 있습니다.",
+      "article": "3. 만 14세 미만 아동의 개인정보 처리",
+      "verified": true
+     }
+    ],
+    "accepts_children": true,
+    "guardian_consent": true,
+    "method": "휴대폰 본인인증, 공동인증서"
+   },
+   "withdrawal": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "이용자와 법정대리인은 언제든지 회원가입 시 개인정보의 수집 ·이용 ·제공 등에 대해 동의한 의사표시를 철회(회원 탈퇴) 할 수 있습니다.",
+      "article": "8. 이용자와 법정대리인의 권리 및 행사방법",
+      "verified": true
+     }
+    ],
+    "methods": [
+     {
+      "channel": "in_app",
+      "detail": "웹사이트의 [마이페이지]-[회원정보수정]-[탈퇴 신청] 메뉴"
+     },
+     {
+      "channel": "customer_center",
+      "detail": "개인정보보호책임자에게 서면, 전화 또는 전자우편"
+     }
+    ]
+   }
+  },
+  "consent_items": []
+ },
+ "disclaimer": "이 결과는 법률 자문이 아니에요. 약관은 바뀔 수 있으니 분석 날짜를 함께 확인해 주세요."
+}

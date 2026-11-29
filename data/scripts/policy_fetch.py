@@ -55,7 +55,19 @@ def decode(raw, header_charset=None):
         return raw.decode("cp949", "replace")
 
 
-def fetch(url, timeout=25):
+def fetch(url, timeout=25, tries=2):
+    """fetch_once를 서버 에러(5xx)·시간 초과일 때 한 번 더 (크림이 가끔 500을 줌)"""
+    import time
+    for i in range(tries):
+        text, info = fetch_once(url, timeout)
+        why = info.get("why", "")
+        if info["ok"] or i == tries - 1 or not (why.startswith("HTTPError: HTTP Error 5") or "timed out" in why):
+            return text, info
+        time.sleep(3)
+    return text, info
+
+
+def fetch_once(url, timeout=25):
     """(text, info). info = {ok, code, chars, ko, en, why}. ok면 text를 Dify에 text로 보내도 된다"""
     if not url:
         return "", {"ok": False, "why": "URL 없음"}

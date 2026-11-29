@@ -1,0 +1,599 @@
+{
+ "schema_version": "1.0",
+ "status": "ok",
+ "analyzed_at": "2026-11-30",
+ "app_name": "콴다",
+ "category": "study",
+ "source_type": "text",
+ "overall": "caution",
+ "overall_rule_id": "R-OV-02",
+ "summary": [
+  "내 정보가 해외 서버로 옮겨질 수 있어요",
+  "결제 기록은 탈퇴 후에도 5년 보관돼요",
+  "가입 전에 아래 카드를 하나씩 확인해 보세요"
+ ],
+ "level_counts": {
+  "danger": 1,
+  "caution": 4,
+  "normal": 3,
+  "unknown": 0
+ },
+ "shown_count": 8,
+ "cards": [
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "danger",
+   "rule_id": "R-OT-01",
+   "title": "내 정보가 해외 서버로 옮겨져요",
+   "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "콴다팀은 서비스 제공 등을 위해 아래와 같이 이용자의 개인정보를 국외로 이전할 수 있습니다.",
+     "article": "5."
+    }
+   ]
+  },
+  {
+   "field": "retention",
+   "field_label": "보유 기간",
+   "level": "caution",
+   "rule_id": "R-RE-02",
+   "title": "탈퇴해도 결제 기록은 5년 보관돼요",
+   "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "콴다팀은 이용자로부터 개인정보를 수집하는 경우 원칙적으로 이용자로부터 동의를 받은 기간의 범위에서 개인정보를 이용∙보관하고, 수집 및 이용 목적이 달성된 경우에는 이용자의 개인정보를 지체 없이 파기합니다.",
+     "article": "6. 가."
+    }
+   ]
+  },
+  {
+   "field": "third_party",
+   "field_label": "제3자 제공",
+   "level": "caution",
+   "rule_id": "R-TP-02",
+   "title": "내 정보를 다른 회사에 제공해요",
+   "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "현재 이루어지고 있는 개인정보의 제3자 제공 내역은 아래와 같습니다.",
+     "article": "3."
+    }
+   ]
+  },
+  {
+   "field": "outsourcing",
+   "field_label": "처리 위탁",
+   "level": "caution",
+   "rule_id": "R-OS-01",
+   "title": "서비스 운영을 외부 업체에 맡겨요",
+   "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "콴다팀은 이용자에 대한 서비스 제공 등을 위해 아래와 같은 개인정보 처리 업무를 외부에 위탁하고 있습니다.",
+     "article": "4."
+    }
+   ]
+  },
+  {
+   "field": "ads_marketing",
+   "field_label": "맞춤형 광고 수신",
+   "level": "caution",
+   "rule_id": "R-AD-02",
+   "title": "맞춤형 광고와 마케팅 정보를 보내요",
+   "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회원의 관심, 기호, 성향, 학습정보 등의 추정을 통한 맞춤형 컨텐츠 추천 및 마케팅에 활용",
+     "article": "2."
+    },
+    {
+     "text": "이벤트 및 광고성 정보 제공 및 참여기회 제공",
+     "article": "2."
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "normal",
+   "rule_id": "R-PU-90",
+   "title": "수집 목적을 항목마다 분명히 알려줘요",
+   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "콴다팀은 수집한 개인정보를 아래와 같은 목적으로 이용합니다.",
+     "article": "2."
+    }
+   ]
+  },
+  {
+   "field": "location",
+   "field_label": "위치 정보",
+   "level": "normal",
+   "rule_id": "R-LO-90",
+   "title": "서비스 제공을 위해 위치 정보를 써요",
+   "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회원의 네트워크 접속에 따른 지리적 정보",
+     "article": "1. 나."
+    },
+    {
+     "text": "위치 정보",
+     "article": "1. 나."
+    }
+   ]
+  },
+  {
+   "field": "children_under_14",
+   "field_label": "만 14세 미만 아동",
+   "level": "normal",
+   "rule_id": "R-CH-90",
+   "title": "만 14세 미만은 보호자 동의가 필요해요",
+   "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "만 14세 미만 아동 회원의 경우 수집항목 | • 법정대리인의 이름, 휴대전화번호",
+     "article": "1. 가."
+    },
+    {
+     "text": "이용자 또는 그의 법정대리인은 언제든지 본인 또는 (법정대리인의 경우) 만 14세 미만 아동 이용자의 개인정보에 대해 열람, 정정, 삭제, 처리정지를 요구할 수 있습니다.",
+     "article": "7."
+    }
+   ]
+  }
+ ],
+ "optional_items": [],
+ "optional_count": 0,
+ "withdraw_guide": "이런 곳에서 동의를 끌 수 있어요: 전체메뉴 > 설정 > 회원탈퇴, 좌측 하단 설정 > 회원탈퇴, 이메일 또는 채팅상담",
+ "metrics": {
+  "collected_item_count": 18,
+  "third_party_count": 3
+ },
+ "extracted": {
+  "schema_version": "1.0",
+  "app_name": "콴다",
+  "category": "study",
+  "source_type": "text",
+  "fields": {
+   "collected_items": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "콴다팀은 이용자에 대한 서비스 제공 등을 위하여 아래와 같은 개인정보를 수집합니다.",
+      "article": "1. 가.",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "name": "이름",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "닉네임",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "이메일 주소",
+      "data_type": "contact",
+      "required": null
+     },
+     {
+      "name": "프로필 사진",
+      "data_type": "media",
+      "required": null
+     },
+     {
+      "name": "성별",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "생년월일",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "휴대전화번호",
+      "data_type": "contact",
+      "required": null
+     },
+     {
+      "name": "주소",
+      "data_type": "contact",
+      "required": null
+     },
+     {
+      "name": "위치 정보",
+      "data_type": "location",
+      "required": null
+     },
+     {
+      "name": "결제 내역",
+      "data_type": "payment",
+      "required": null
+     },
+     {
+      "name": "계좌번호",
+      "data_type": "payment",
+      "required": null
+     },
+     {
+      "name": "단말기 정보",
+      "data_type": "device",
+      "required": null
+     },
+     {
+      "name": "접속 IP",
+      "data_type": "device",
+      "required": null
+     },
+     {
+      "name": "쿠키",
+      "data_type": "device",
+      "required": null
+     },
+     {
+      "name": "광고 식별자",
+      "data_type": "device",
+      "required": null
+     },
+     {
+      "name": "서비스 이용 기록",
+      "data_type": "behavior",
+      "required": null
+     },
+     {
+      "name": "음성(녹음)",
+      "data_type": "media",
+      "required": null
+     },
+     {
+      "name": "주민등록번호",
+      "data_type": "sensitive",
+      "required": null
+     }
+    ]
+   },
+   "purposes": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "콴다팀은 수집한 개인정보를 아래와 같은 목적으로 이용합니다.",
+      "article": "2.",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "purpose": "회원 식별 및 본인 확인",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "서비스 제공 및 요금 결제",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "맞춤형 컨텐츠 추천 및 마케팅",
+      "purpose_type": "marketing",
+      "required": null
+     },
+     {
+      "purpose": "서비스 품질 향상 및 통계 분석",
+      "purpose_type": "analytics",
+      "required": null
+     },
+     {
+      "purpose": "강사 등록 심사 및 계약",
+      "purpose_type": "service",
+      "required": null
+     }
+    ]
+   },
+   "retention": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "콴다팀은 이용자로부터 개인정보를 수집하는 경우 원칙적으로 이용자로부터 동의를 받은 기간의 범위에서 개인정보를 이용∙보관하고, 수집 및 이용 목적이 달성된 경우에는 이용자의 개인정보를 지체 없이 파기합니다.",
+      "article": "6. 가.",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "data": "계약 또는 청약철회 등에 관한 기록",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래법"
+     },
+     {
+      "data": "대금결제 및 재화 등의 공급에 관한 기록",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래법"
+     },
+     {
+      "data": "소비자의 불만 또는 분쟁처리에 관한 기록",
+      "period_text": "3년",
+      "period_months": 36,
+      "after_withdrawal": true,
+      "legal_basis": null
+     }
+    ]
+   },
+   "third_party": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "현재 이루어지고 있는 개인정보의 제3자 제공 내역은 아래와 같습니다.",
+      "article": "3.",
+      "verified": true
+     }
+    ],
+    "recipients": [
+     {
+      "name": "매칭되는 학생 및 보호자(학부모)",
+      "purpose": "과외 교습 진행 및 연락",
+      "purpose_type": "service",
+      "data_items": [
+       "이름",
+       "휴대전화번호",
+       "재학 대학 정보",
+       "교습 가능 과목"
+      ],
+      "data_types": [
+       "identity",
+       "contact"
+      ],
+      "required": null,
+      "period_text": "이용목적 달성시까지"
+     },
+     {
+      "name": "과외교습 대상 학생",
+      "purpose": "과외교습 복기",
+      "purpose_type": "service",
+      "data_items": [
+       "온라인 강의장 내 과외교습 녹음/녹화 내용"
+      ],
+      "data_types": [
+       "media"
+      ],
+      "required": null,
+      "period_text": "교습일로부터 최장 6개월"
+     },
+     {
+      "name": "국세청",
+      "purpose": "소득세 징수 업무 처리",
+      "purpose_type": "legal",
+      "data_items": [
+       "이름",
+       "주민등록번호",
+       "계좌번호",
+       "소득 정보"
+      ],
+      "data_types": [
+       "identity",
+       "sensitive",
+       "payment"
+      ],
+      "required": null,
+      "period_text": "이용목적 달성시까지"
+     }
+    ],
+    "provides": true,
+    "has_legal_exception": true
+   },
+   "outsourcing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "콴다팀은 이용자에 대한 서비스 제공 등을 위해 아래와 같은 개인정보 처리 업무를 외부에 위탁하고 있습니다.",
+      "article": "4.",
+      "verified": true
+     }
+    ],
+    "contractors": [
+     {
+      "name": "㈜아임포트 등",
+      "task": "온라인 결제 및 관련 업무 처리",
+      "task_type": "payment"
+     },
+     {
+      "name": "Amazon Web Services, Inc. 등",
+      "task": "클라우드 시스템 운영 및 정보 보관",
+      "task_type": "infrastructure"
+     },
+     {
+      "name": "Google LLC (Firebase) 등",
+      "task": "이용자 데이터 분석",
+      "task_type": "analytics"
+     },
+     {
+      "name": "㈜넥스티아 등",
+      "task": "메시지 발송",
+      "task_type": "messaging"
+     },
+     {
+      "name": "㈜콴다씨엑스",
+      "task": "서비스 운영 및 고객 상담",
+      "task_type": "customer_service"
+     }
+    ]
+   },
+   "overseas_transfer": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "콴다팀은 서비스 제공 등을 위해 아래와 같이 이용자의 개인정보를 국외로 이전할 수 있습니다.",
+      "article": "5.",
+      "verified": true
+     }
+    ],
+    "transfers": [
+     {
+      "recipient": "Apple Inc.",
+      "country": "미국",
+      "data_items": [
+       "회원식별정보",
+       "구매상품 내역",
+       "결제정보"
+      ],
+      "data_types": [
+       "identity",
+       "payment"
+      ],
+      "purpose": "온라인 결제처리",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "recipient": "Google LLC",
+      "country": "미국",
+      "data_items": [
+       "식별정보",
+       "연락처",
+       "학업성취도 등"
+      ],
+      "data_types": [
+       "identity",
+       "contact",
+       "behavior"
+      ],
+      "purpose": "결제처리 및 앱 개발 솔루션",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "recipient": "Adjust GmbH",
+      "country": "독일",
+      "data_items": [
+       "로그데이터",
+       "위치정보",
+       "디바이스정보"
+      ],
+      "data_types": [
+       "device",
+       "location",
+       "behavior"
+      ],
+      "purpose": "마케팅 분석",
+      "purpose_type": "marketing",
+      "required": null
+     }
+    ]
+   },
+   "ads_marketing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회원의 관심, 기호, 성향, 학습정보 등의 추정을 통한 맞춤형 컨텐츠 추천 및 마케팅에 활용",
+      "article": "2.",
+      "verified": true
+     },
+     {
+      "text": "이벤트 및 광고성 정보 제공 및 참여기회 제공",
+      "article": "2.",
+      "verified": true
+     }
+    ],
+    "personalized_ads": {
+     "provided": true,
+     "required": null
+    },
+    "marketing_messages": {
+     "provided": true,
+     "required": null,
+     "channels": [
+      "sms",
+      "email",
+      "push"
+     ]
+    }
+   },
+   "location": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회원의 네트워크 접속에 따른 지리적 정보",
+      "article": "1. 나.",
+      "verified": true
+     },
+     {
+      "text": "위치 정보",
+      "article": "1. 나.",
+      "verified": true
+     }
+    ],
+    "collected": true,
+    "purpose": "서비스 제공 및 맞춤형 서비스",
+    "required": null
+   },
+   "children_under_14": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "만 14세 미만 아동 회원의 경우 수집항목 | • 법정대리인의 이름, 휴대전화번호",
+      "article": "1. 가.",
+      "verified": true
+     },
+     {
+      "text": "이용자 또는 그의 법정대리인은 언제든지 본인 또는 (법정대리인의 경우) 만 14세 미만 아동 이용자의 개인정보에 대해 열람, 정정, 삭제, 처리정지를 요구할 수 있습니다.",
+      "article": "7.",
+      "verified": true
+     }
+    ],
+    "accepts_children": true,
+    "guardian_consent": true,
+    "method": "법정대리인 이름, 휴대전화번호 수집 및 본인인증"
+   },
+   "withdrawal": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "콴다 웹페이지(https://qanda.ai)에서 – 좌측 하단 설정(⚙) 버튼 > 회원탈퇴",
+      "article": "7.",
+      "verified": true
+     },
+     {
+      "text": "콴다 앱에서 – 우측 하단 전체메뉴(☰) 버튼 > 우측 상단 설정(⚙) 버튼 > 회원탈퇴",
+      "article": "7.",
+      "verified": true
+     }
+    ],
+    "methods": [
+     {
+      "channel": "web",
+      "detail": "좌측 하단 설정 > 회원탈퇴"
+     },
+     {
+      "channel": "in_app",
+      "detail": "전체메뉴 > 설정 > 회원탈퇴"
+     },
+     {
+      "channel": "customer_center",
+      "detail": "이메일 또는 채팅상담"
+     }
+    ]
+   }
+  },
+  "consent_items": []
+ },
+ "disclaimer": "이 결과는 법률 자문이 아니에요. 약관은 바뀔 수 있으니 분석 날짜를 함께 확인해 주세요."
+}

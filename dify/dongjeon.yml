@@ -4591,41 +4591,46 @@ workflow:
           ),\n    \"R-TP-02\": (\"caution\", \"광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.\"\
           ),\n    \"R-TP-90\": (\"normal\", \"다른 회사에 정보를 제공하지 않는다고 적혀 있으면 '보통'으로 분류돼요.\"\
           ),\n    \"R-OS-01\": (\"caution\", \"회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로\
-          \ 분류돼요.\"),\n    \"R-OS-90\": (\"normal\", \"외부 업체에 일을 맡기지 않는다고 적혀 있으면 '보통'으로\
-          \ 분류돼요.\"),\n    \"R-OT-01\": (\"danger\", \"연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.\"\
-          ),\n    \"R-OT-02\": (\"caution\", \"정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.\"\
-          ),\n    \"R-OT-03\": (\"caution\", \"해외로 옮길 수 있다고만 적혀 있고 어디로 옮기는지 적혀 있지\
-          \ 않으면 '주의'로 분류돼요.\"),\n    \"R-OT-90\": (\"normal\", \"정보를 해외로 옮기지 않는다고\
-          \ 적혀 있으면 '보통'으로 분류돼요.\"),\n    \"R-AD-01\": (\"danger\", \"광고를 받는 것이 꼭 동의해야\
-          \ 하는 항목에 들어 있으면 '위험'으로 분류돼요.\"),\n    \"R-AD-02\": (\"caution\", \"광고 수신이\
-          \ 선택 동의에 들어 있으면 '주의'로 분류돼요.\"),\n    \"R-AD-90\": (\"normal\", \"광고를 보내지\
-          \ 않는다고 적혀 있으면 '보통'으로 분류돼요.\"),\n    \"R-LO-01\": (\"caution\", \"위치정보를 꼭\
-          \ 동의해야 한다면 '주의'로 분류돼요.\"),\n    \"R-LO-02\": (\"caution\", \"위치정보를 왜 쓰는지\
-          \ 적혀 있지 않으면 '주의'로 분류돼요.\"),\n    \"R-LO-90\": (\"normal\", \"위치정보를 쓰지 않거나,\
-          \ 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.\"),\n    \"R-CH-01\": (\"caution\", \"\
-          만 14세 미만도 가입할 수 있는데 보호자 동의 방법이 없으면 '주의'로 분류돼요.\"),\n    \"R-CH-90\": (\"\
-          normal\", \"만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.\"),\n \
-          \   \"R-WD-01\": (\"caution\", \"앱이나 웹에서 바로 취소할 수 없고 고객센터로만 가능하면 '주의'로 분류돼요.\"\
-          ),\n    \"R-WD-90\": (\"normal\", \"앱이나 웹에서 바로 동의를 취소할 수 있으면 '보통'으로 분류돼요.\"\
-          ),\n    \"R-XX-00\": (\"unknown\", \"약관에서 이 내용을 찾을 수 없어서 판단하지 않았어요. 가입 화면에서\
-          \ 직접 확인해 보세요.\"),\n}\n\nNOTES = {\n    \"N-OPTIONAL\": \"이 항목은 선택 동의예요.\
-          \ 체크하지 않아도 가입할 수 있어요.\",\n    \"N-REQUIRED\": \"이 항목은 필수 동의라 끌 수 없어요. 가입\
-          \ 전에 한 번 더 생각해 보세요.\",\n    \"N-LEGAL\": \"이 항목은 끌 수 없어요. 법에서 정한 보관이라 선택\
-          \ 항목이 아니에요.\",\n    \"N-EXCEPTION\": \"예외가 한 가지 있어요. 법령에 따라 요구되는 경우에는 정보가\
-          \ 제공될 수 있어요.\",\n}\n\n# 법정 보존 기간 상한 (개월). 보관 대상 이름에 키워드가 있으면 적용.\n# 출처:\
-          \ 전자상거래법 시행령 제6조 (표시·광고 6개월, 계약·청약철회 5년, 대금결제·재화공급 5년, 소비자 불만·분쟁 3년),\n\
-          #       통신비밀보호법 시행령 제41조 (로그기록 등 통신사실확인자료 3개월)\nLEGAL_MAX_MONTHS = [\n \
-          \   (r\"표시|광고\", 6),\n    (r\"계약|청약\", 60),\n    (r\"결제|대금|재화|공급\", 60),\n\
-          \    (r\"불만|분쟁\", 36),\n    (r\"접속\\s*기록|로그|접속\\s*로그|IP\", 3),\n]\n\nCORE_FIELDS\
-          \ = [\"purposes\", \"retention\", \"third_party\", \"outsourcing\", \"overseas_transfer\"\
-          , \"children_under_14\"]\n\n# R-OT-03: 국외 이전 근거는 있는데 이전 대상이 비었을 때, 근거에 부정어가\
-          \ 있으면 \"옮기지 않음\"으로 본다\nNEGATIONS = [\"않\", \"없\", \"아니\", \"never\", \"\
-          not \"]\n\n\ndef _list(v):\n    \"\"\"목록 값만 받고, 목록 안의 dict만 남긴다 (Dify에서\
-          \ 값이 비정상이어도 멈추지 않게)\"\"\"\n    return [x for x in v if isinstance(x, dict)]\
-          \ if isinstance(v, list) else []\n\n\ndef _dict(v):\n    return v if isinstance(v,\
-          \ dict) else {}\n\n\ndef _legal_max(data_name):\n    for pattern, months\
-          \ in LEGAL_MAX_MONTHS:\n        if re.search(pattern, data_name or \"\"\
-          ):\n            return months\n    return None\n\n\ndef judge_field(key,\
+          \ 분류돼요.\"),\n    \"R-OS-02\": (\"caution\", \"외부 업체에 맡길 수 있다고만 적혀 있고 어느\
+          \ 업체인지 적혀 있지 않으면 '주의'로 분류돼요.\"),\n    \"R-OS-90\": (\"normal\", \"외부 업체에\
+          \ 일을 맡기지 않는다고 적혀 있으면 '보통'으로 분류돼요.\"),\n    \"R-OT-01\": (\"danger\", \"\
+          연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.\"),\n    \"R-OT-02\": (\"caution\", \"정보를\
+          \ 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.\"),\n    \"R-OT-03\": (\"caution\", \"해외로\
+          \ 옮길 수 있다고만 적혀 있고 어디로 옮기는지 적혀 있지 않으면 '주의'로 분류돼요.\"),\n    \"R-OT-90\": (\"\
+          normal\", \"정보를 해외로 옮기지 않는다고 적혀 있으면 '보통'으로 분류돼요.\"),\n    \"R-AD-01\": (\"\
+          danger\", \"광고를 받는 것이 꼭 동의해야 하는 항목에 들어 있으면 '위험'으로 분류돼요.\"),\n    \"R-AD-02\"\
+          : (\"caution\", \"광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.\"),\n    \"R-AD-90\"\
+          : (\"normal\", \"광고를 보내지 않는다고 적혀 있으면 '보통'으로 분류돼요.\"),\n    \"R-LO-01\":\
+          \ (\"caution\", \"위치정보를 꼭 동의해야 한다면 '주의'로 분류돼요.\"),\n    \"R-LO-02\": (\"\
+          caution\", \"위치정보를 왜 쓰는지 적혀 있지 않으면 '주의'로 분류돼요.\"),\n    \"R-LO-90\": (\"\
+          normal\", \"위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.\"),\n    \"R-CH-01\"\
+          : (\"caution\", \"만 14세 미만도 가입할 수 있는데 보호자 동의 방법이 없으면 '주의'로 분류돼요.\"),\n \
+          \   \"R-CH-90\": (\"normal\", \"만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면\
+          \ '보통'으로 분류돼요.\"),\n    \"R-WD-01\": (\"caution\", \"앱이나 웹에서 바로 취소할 수 없고\
+          \ 고객센터로만 가능하면 '주의'로 분류돼요.\"),\n    \"R-WD-90\": (\"normal\", \"앱이나 웹에서 바로\
+          \ 동의를 취소할 수 있으면 '보통'으로 분류돼요.\"),\n    \"R-XX-00\": (\"unknown\", \"약관에서\
+          \ 이 내용을 찾을 수 없어서 판단하지 않았어요. 가입 화면에서 직접 확인해 보세요.\"),\n}\n\nNOTES = {\n  \
+          \  \"N-OPTIONAL\": \"이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.\",\n    \"N-REQUIRED\"\
+          : \"이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.\",\n    \"N-LEGAL\": \"이\
+          \ 항목은 끌 수 없어요. 법에서 정한 보관이라 선택 항목이 아니에요.\",\n    \"N-EXCEPTION\": \"예외가 한\
+          \ 가지 있어요. 법령에 따라 요구되는 경우에는 정보가 제공될 수 있어요.\",\n}\n\n# 법정 보존 기간 상한 (개월). 보관\
+          \ 대상 이름에 키워드가 있으면 적용.\n# 출처: 전자상거래법 시행령 제6조 (표시·광고 6개월, 계약·청약철회 5년, 대금결제·재화공급\
+          \ 5년, 소비자 불만·분쟁 3년),\n#       통신비밀보호법 시행령 제41조 (로그기록 등 통신사실확인자료 3개월)\nLEGAL_MAX_MONTHS\
+          \ = [\n    (r\"표시|광고\", 6),\n    (r\"계약|청약\", 60),\n    (r\"결제|대금|재화|공급\"\
+          , 60),\n    (r\"불만|분쟁\", 36),\n    (r\"접속\\s*기록|로그|접속\\s*로그|IP\", 3),\n\
+          ]\n\nCORE_FIELDS = [\"purposes\", \"retention\", \"third_party\", \"outsourcing\"\
+          , \"overseas_transfer\", \"children_under_14\"]\n\n# R-OT-03: 국외 이전 근거는\
+          \ 있는데 이전 대상이 비었을 때, 근거에 부정어가 있으면 \"옮기지 않음\"으로 본다\nNEGATIONS = [\"않\", \"\
+          없\", \"아니\", \"never\", \"not \"]\n\n\ndef _list(v):\n    \"\"\"목록 값만 받고,\
+          \ 목록 안의 dict만 남긴다 (Dify에서 값이 비정상이어도 멈추지 않게)\"\"\"\n    return [x for x in\
+          \ v if isinstance(x, dict)] if isinstance(v, list) else []\n\n\ndef _dict(v):\n\
+          \    return v if isinstance(v, dict) else {}\n\n\ndef _no_negation(f):\n\
+          \    \"\"\"근거 문장이 있고, 어느 근거에도 부정어(않·없·아니·never·not)가 없는지 (\"~할 수 있습니다\"\
+          류)\"\"\"\n    texts = [str(e.get(\"text\") or \"\").lower() for e in _list(f.get(\"\
+          evidence\"))]\n    return bool(texts) and not any(n in t for t in texts\
+          \ for n in NEGATIONS)\n\n\ndef _legal_max(data_name):\n    for pattern,\
+          \ months in LEGAL_MAX_MONTHS:\n        if re.search(pattern, data_name or\
+          \ \"\"):\n            return months\n    return None\n\n\ndef judge_field(key,\
           \ f):\n    \"\"\"한 항목의 (rule_id, note_id). 여러 규칙이 걸리면 더 나쁜 등급, 같은 등급이면 위에\
           \ 적힌 규칙.\"\"\"\n    f = _dict(f)\n    if not f.get(\"found\"):\n       \
           \ return \"R-XX-00\", None\n\n    if key == \"collected_items\":\n     \
@@ -4651,56 +4656,56 @@ workflow:
           \        if recips or f.get(\"provides\") is True:\n            return \"\
           R-TP-02\", _consent_note(recips)\n        return \"R-TP-90\", \"N-EXCEPTION\"\
           \ if f.get(\"has_legal_exception\") else None\n\n    if key == \"outsourcing\"\
-          :\n        return (\"R-OS-01\", None) if _list(f.get(\"contractors\")) else\
-          \ (\"R-OS-90\", None)\n\n    if key == \"overseas_transfer\":\n        tr\
-          \ = _list(f.get(\"transfers\"))\n        hot = [t for t in tr if {\"contact\"\
-          , \"location\"} & set(x for x in (t.get(\"data_types\") or []) if isinstance(x,\
-          \ str))]\n        if hot:\n            return \"R-OT-01\", _consent_note(hot)\n\
-          \        if tr:\n            return \"R-OT-02\", _consent_note(tr)\n   \
-          \     # 근거는 있는데 이전 대상이 비었음: \"옮기지 않습니다\"면 보통, \"옮길 수 있습니다\"(조건부·링크로만 안내)면\
-          \ 주의\n        texts = [str(e.get(\"text\") or \"\").lower() for e in _list(f.get(\"\
-          evidence\"))]\n        if texts and not any(n in t for t in texts for n\
-          \ in NEGATIONS):\n            return \"R-OT-03\", None\n        return \"\
-          R-OT-90\", None\n\n    if key == \"ads_marketing\":\n        parts = [_dict(f.get(\"\
-          personalized_ads\")), _dict(f.get(\"marketing_messages\"))]\n        provided\
-          \ = [p for p in parts if p.get(\"provided\") is True]\n        if any(p.get(\"\
-          required\") is True for p in provided):\n            return \"R-AD-01\"\
-          , \"N-REQUIRED\"\n        if provided:\n            return \"R-AD-02\",\
-          \ \"N-OPTIONAL\" if all(p.get(\"required\") is False for p in provided)\
-          \ else None\n        return \"R-AD-90\", None\n\n    if key == \"location\"\
-          :\n        if f.get(\"collected\") is True:\n            if f.get(\"required\"\
-          ) is True:\n                return \"R-LO-01\", \"N-REQUIRED\"\n       \
-          \     if not f.get(\"purpose\"):\n                return \"R-LO-02\", None\n\
-          \            return \"R-LO-90\", \"N-OPTIONAL\" if f.get(\"required\") is\
-          \ False else None\n        return \"R-LO-90\", None\n\n    if key == \"\
-          children_under_14\":\n        if f.get(\"accepts_children\") is True and\
-          \ f.get(\"guardian_consent\") is not True:\n            return \"R-CH-01\"\
-          , None\n        return \"R-CH-90\", None\n\n    if key == \"withdrawal\"\
-          :\n        ch = {m.get(\"channel\") for m in _list(f.get(\"methods\"))}\n\
-          \        if ch and not ({\"in_app\", \"web\"} & ch):\n            return\
-          \ \"R-WD-01\", None\n        return \"R-WD-90\", None\n\n    raise KeyError(key)\n\
-          \n\ndef _consent_note(items):\n    reqs = [i.get(\"required\") for i in\
-          \ items]\n    if reqs and all(r is False for r in reqs):\n        return\
-          \ \"N-OPTIONAL\"\n    if any(r is True for r in reqs):\n        return \"\
-          N-REQUIRED\"\n    return None\n\n\ndef _related(c):\n    return [k for k\
-          \ in (c.get(\"related_fields\") or []) if isinstance(k, str) and k in FIELD_ORDER]\n\
-          \n\ndef _has_optional_consent(key, consent_items):\n    return any(c.get(\"\
-          required\") is False and key in _related(c) for c in consent_items)\n\n\n\
-          def is_shown(key, level, f, consent_items):\n    \"\"\"요약 탭에 카드로 보여줄지 (rules.md\
-          \ '카드 표시 규칙').\"\"\"\n    if key in CORE_FIELDS:\n        return True\n\
-          \    if key == \"withdrawal\":\n        return False  # withdraw_guide로\
-          \ 따로 보여줌\n    if key == \"collected_items\":\n        return level in (\"\
-          danger\", \"caution\")  # 보통이면 비교 탭에서 보여줌\n    # ads_marketing, location:\
-          \ 꺼도 돼요 탭에 나오면 요약에서는 숨김\n    if not f.get(\"found\"):\n        return False\n\
-          \    if _has_optional_consent(key, consent_items):\n        return level\
-          \ == \"danger\"\n    return level in (\"danger\", \"caution\", \"normal\"\
-          ) and _is_active(key, f)\n\n\ndef _is_active(key, f):\n    if key == \"\
-          ads_marketing\":\n        return any(_dict(f.get(p)).get(\"provided\") is\
-          \ True for p in (\"personalized_ads\", \"marketing_messages\"))\n    if\
-          \ key == \"location\":\n        return f.get(\"collected\") is True\n  \
-          \  return True\n\n\ndef overall_of(counts):\n    if counts[\"danger\"] >=\
-          \ 3:\n        return \"danger\", \"R-OV-01\"\n    if counts[\"danger\"]\
-          \ >= 1 or counts[\"caution\"] >= 1:\n        return \"caution\", \"R-OV-02\"\
+          :\n        if _list(f.get(\"contractors\")):\n            return \"R-OS-01\"\
+          , None\n        # 근거는 있는데 업체 목록이 비었음 (카카오: \"일부를 외부에 위탁할 수 있습니다\", 목록은 다른\
+          \ 페이지) → R-OT-03과 같은 방식\n        if _no_negation(f):\n            return\
+          \ \"R-OS-02\", None\n        return \"R-OS-90\", None\n\n    if key == \"\
+          overseas_transfer\":\n        tr = _list(f.get(\"transfers\"))\n       \
+          \ hot = [t for t in tr if {\"contact\", \"location\"} & set(x for x in (t.get(\"\
+          data_types\") or []) if isinstance(x, str))]\n        if hot:\n        \
+          \    return \"R-OT-01\", _consent_note(hot)\n        if tr:\n          \
+          \  return \"R-OT-02\", _consent_note(tr)\n        # 근거는 있는데 이전 대상이 비었음:\
+          \ \"옮기지 않습니다\"면 보통, \"옮길 수 있습니다\"(조건부·링크로만 안내)면 주의\n        if _no_negation(f):\n\
+          \            return \"R-OT-03\", None\n        return \"R-OT-90\", None\n\
+          \n    if key == \"ads_marketing\":\n        parts = [_dict(f.get(\"personalized_ads\"\
+          )), _dict(f.get(\"marketing_messages\"))]\n        provided = [p for p in\
+          \ parts if p.get(\"provided\") is True]\n        if any(p.get(\"required\"\
+          ) is True for p in provided):\n            return \"R-AD-01\", \"N-REQUIRED\"\
+          \n        if provided:\n            return \"R-AD-02\", \"N-OPTIONAL\" if\
+          \ all(p.get(\"required\") is False for p in provided) else None\n      \
+          \  return \"R-AD-90\", None\n\n    if key == \"location\":\n        if f.get(\"\
+          collected\") is True:\n            if f.get(\"required\") is True:\n   \
+          \             return \"R-LO-01\", \"N-REQUIRED\"\n            if not f.get(\"\
+          purpose\"):\n                return \"R-LO-02\", None\n            return\
+          \ \"R-LO-90\", \"N-OPTIONAL\" if f.get(\"required\") is False else None\n\
+          \        return \"R-LO-90\", None\n\n    if key == \"children_under_14\"\
+          :\n        if f.get(\"accepts_children\") is True and f.get(\"guardian_consent\"\
+          ) is not True:\n            return \"R-CH-01\", None\n        return \"\
+          R-CH-90\", None\n\n    if key == \"withdrawal\":\n        ch = {m.get(\"\
+          channel\") for m in _list(f.get(\"methods\"))}\n        if ch and not ({\"\
+          in_app\", \"web\"} & ch):\n            return \"R-WD-01\", None\n      \
+          \  return \"R-WD-90\", None\n\n    raise KeyError(key)\n\n\ndef _consent_note(items):\n\
+          \    reqs = [i.get(\"required\") for i in items]\n    if reqs and all(r\
+          \ is False for r in reqs):\n        return \"N-OPTIONAL\"\n    if any(r\
+          \ is True for r in reqs):\n        return \"N-REQUIRED\"\n    return None\n\
+          \n\ndef _related(c):\n    return [k for k in (c.get(\"related_fields\")\
+          \ or []) if isinstance(k, str) and k in FIELD_ORDER]\n\n\ndef _has_optional_consent(key,\
+          \ consent_items):\n    return any(c.get(\"required\") is False and key in\
+          \ _related(c) for c in consent_items)\n\n\ndef is_shown(key, level, f, consent_items):\n\
+          \    \"\"\"요약 탭에 카드로 보여줄지 (rules.md '카드 표시 규칙').\"\"\"\n    if key in CORE_FIELDS:\n\
+          \        return True\n    if key == \"withdrawal\":\n        return False\
+          \  # withdraw_guide로 따로 보여줌\n    if key == \"collected_items\":\n      \
+          \  return level in (\"danger\", \"caution\")  # 보통이면 비교 탭에서 보여줌\n    # ads_marketing,\
+          \ location: 꺼도 돼요 탭에 나오면 요약에서는 숨김\n    if not f.get(\"found\"):\n      \
+          \  return False\n    if _has_optional_consent(key, consent_items):\n   \
+          \     return level == \"danger\"\n    return level in (\"danger\", \"caution\"\
+          , \"normal\") and _is_active(key, f)\n\n\ndef _is_active(key, f):\n    if\
+          \ key == \"ads_marketing\":\n        return any(_dict(f.get(p)).get(\"provided\"\
+          ) is True for p in (\"personalized_ads\", \"marketing_messages\"))\n   \
+          \ if key == \"location\":\n        return f.get(\"collected\") is True\n\
+          \    return True\n\n\ndef overall_of(counts):\n    if counts[\"danger\"\
+          ] >= 3:\n        return \"danger\", \"R-OV-01\"\n    if counts[\"danger\"\
+          ] >= 1 or counts[\"caution\"] >= 1:\n        return \"caution\", \"R-OV-02\"\
           \n    if counts[\"unknown\"] >= 3:\n        return \"caution\", \"R-OV-04\"\
           \n    return \"normal\", \"R-OV-03\"\n\n\ndef _count(r):\n    c = r.get(\"\
           count\")\n    return c if isinstance(c, int) and not isinstance(c, bool)\
@@ -5093,22 +5098,23 @@ workflow:
           : \"탈퇴해도 정보를 오래 보관해요\",\n    \"R-RE-01\": \"탈퇴해도 일부 기록은 보관돼요\",\n    \"\
           R-RE-90\": \"탈퇴 후에도 보관한다는 내용은 없어요\",\n    \"R-TP-01\": \"광고 업체에 내 정보를 넘겨요\"\
           ,\n    \"R-TP-02\": \"다른 회사에 내 정보를 넘겨요\",\n    \"R-TP-90\": \"다른 회사에 넘긴다는\
-          \ 내용은 없어요\",\n    \"R-OS-01\": \"회사 일을 외부 업체에 맡겨요\",\n    \"R-OS-90\": \"\
-          외부 업체에 맡긴다는 내용은 없어요\",\n    \"R-OT-01\": \"연락처나 위치가 해외로 옮겨져요\",\n    \"\
-          R-OT-02\": \"일부 정보가 해외로 옮겨져요\",\n    \"R-OT-03\": \"정보가 해외로 옮겨질 수 있어요\"\
-          ,\n    \"R-OT-90\": \"해외로 옮긴다는 내용은 없어요\",\n    \"R-AD-01\": \"광고 수신에 꼭 동의해야\
-          \ 해요\",\n    \"R-AD-02\": \"맞춤 광고나 광고 메시지를 보내요\",\n    \"R-AD-90\": \"광고를\
-          \ 보낸다는 내용은 없어요\",\n    \"R-LO-01\": \"위치정보에 꼭 동의해야 해요\",\n    \"R-LO-02\"\
-          : \"위치정보를 왜 쓰는지 안 적혀 있어요\",\n    \"R-LO-90\": \"위치정보를 어디에 쓰는지 적혀 있어요\",\n\
-          \    \"R-CH-01\": \"만 14세 미만 보호자 동의 방법이 없어요\",\n    \"R-CH-90\": \"만 14세\
-          \ 미만 보호 방법이 적혀 있어요\",\n    \"R-WD-01\": \"동의 취소는 고객센터로만 할 수 있어요\",\n   \
-          \ \"R-WD-90\": \"앱이나 웹에서 동의를 끌 수 있어요\",\n}\nFALLBACK_DESC = {\n    \"ads_marketing\"\
-          : \"광고·이벤트 소식에 내 정보를 써요.\",\n    \"third_party\": \"내 정보를 다른 회사에 넘겨요.\"\
-          ,\n    \"location\": \"내 위치 정보를 써요.\",\n    \"overseas_transfer\": \"내 정보를\
-          \ 해외로 옮겨요.\",\n    \"collected_items\": \"정보를 더 받아요.\",\n    \"purposes\"\
-          : \"정보를 다른 목적에도 써요.\",\n}\nFALLBACK_SUMMARY = \"가입 전에 아래 카드를 하나씩 확인해 보세요\"\
-          \nCHANNEL_NAME = {\"in_app\": \"앱 설정\", \"web\": \"웹사이트\", \"customer_center\"\
-          : \"고객센터\", \"email\": \"이메일\"}\n\n\ndef today_kst():\n    return datetime.now(timezone(timedelta(hours=9))).strftime(\"\
+          \ 내용은 없어요\",\n    \"R-OS-01\": \"회사 일을 외부 업체에 맡겨요\",\n    \"R-OS-02\": \"\
+          외부 업체에 맡길 수 있다고 적혀 있어요\",\n    \"R-OS-90\": \"외부 업체에 맡긴다는 내용은 없어요\",\n \
+          \   \"R-OT-01\": \"연락처나 위치가 해외로 옮겨져요\",\n    \"R-OT-02\": \"일부 정보가 해외로 옮겨져요\"\
+          ,\n    \"R-OT-03\": \"정보가 해외로 옮겨질 수 있어요\",\n    \"R-OT-90\": \"해외로 옮긴다는\
+          \ 내용은 없어요\",\n    \"R-AD-01\": \"광고 수신에 꼭 동의해야 해요\",\n    \"R-AD-02\": \"\
+          맞춤 광고나 광고 메시지를 보내요\",\n    \"R-AD-90\": \"광고를 보낸다는 내용은 없어요\",\n    \"R-LO-01\"\
+          : \"위치정보에 꼭 동의해야 해요\",\n    \"R-LO-02\": \"위치정보를 왜 쓰는지 안 적혀 있어요\",\n   \
+          \ \"R-LO-90\": \"위치정보를 어디에 쓰는지 적혀 있어요\",\n    \"R-CH-01\": \"만 14세 미만 보호자\
+          \ 동의 방법이 없어요\",\n    \"R-CH-90\": \"만 14세 미만 보호 방법이 적혀 있어요\",\n    \"R-WD-01\"\
+          : \"동의 취소는 고객센터로만 할 수 있어요\",\n    \"R-WD-90\": \"앱이나 웹에서 동의를 끌 수 있어요\",\n\
+          }\nFALLBACK_DESC = {\n    \"ads_marketing\": \"광고·이벤트 소식에 내 정보를 써요.\",\n\
+          \    \"third_party\": \"내 정보를 다른 회사에 넘겨요.\",\n    \"location\": \"내 위치 정보를\
+          \ 써요.\",\n    \"overseas_transfer\": \"내 정보를 해외로 옮겨요.\",\n    \"collected_items\"\
+          : \"정보를 더 받아요.\",\n    \"purposes\": \"정보를 다른 목적에도 써요.\",\n}\nFALLBACK_SUMMARY\
+          \ = \"가입 전에 아래 카드를 하나씩 확인해 보세요\"\nCHANNEL_NAME = {\"in_app\": \"앱 설정\",\
+          \ \"web\": \"웹사이트\", \"customer_center\": \"고객센터\", \"email\": \"이메일\"}\n\
+          \n\ndef today_kst():\n    return datetime.now(timezone(timedelta(hours=9))).strftime(\"\
           %Y-%m-%d\")\n\n\ndef parse_llm(text):\n    \"\"\"LLM 출력에서 JSON 객체를 꺼낸다.\
           \ 코드 블록(```json)이나 앞뒤 설명이 붙어도 된다. 실패하면 {}\"\"\"\n    if isinstance(text,\
           \ dict):\n        return text\n    s = str(text or \"\")\n    a, b = s.find(\"\
@@ -5139,69 +5145,72 @@ workflow:
           \ 바로 앞뒤 단어\"\"\"\n    steps = []\n    for i, ch in enumerate(text):\n  \
           \      if ch == \">\":\n            left = re.findall(r\"[^\\s>\\[\\]]+\"\
           , text[:i])\n            right = re.findall(r\"[^\\s>\\[\\]]+\", text[i\
-          \ + 1:])\n            if left and right:\n                s = _squash(left[-1])\
-          \ + \">\" + _squash(right[0])\n                if s not in steps:\n    \
-          \                steps.append(s)\n    return steps\n\n\ndef _withdraw_fallback(methods):\n\
-          \    \"\"\"원문 철회 방법을 그대로 나열. 앱·웹·이메일을 먼저, 글자 수를 넘으면 뒤의 것부터 뺀다\"\"\"\n  \
-          \  head = \"이런 곳에서 동의를 끌 수 있어요: \"\n    order = {\"in_app\": 0, \"web\"\
-          : 1, \"email\": 2, \"customer_center\": 3}\n    places = []\n    for m in\
-          \ sorted([m for m in methods if isinstance(m, dict)], key=lambda m: order.get(m.get(\"\
-          channel\"), 9)):\n        d = str(m.get(\"detail\") or \"\").strip() or\
-          \ CHANNEL_NAME.get(m.get(\"channel\"), \"\")\n        if d and d not in\
-          \ places and len(head + \", \".join(places + [d])) <= MAX_LEN[\"withdraw_guide\"\
-          ]:\n            places.append(d)\n    return (head + \", \".join(places))\
-          \ if places else None\n\n\ndef assemble(extracted, judged, llm, analyzed_at=None):\n\
-          \    \"\"\"(result dict, report dict). llm = parse_llm()의 결과 (빈 dict여도 됨)\"\
-          \"\"\n    llm = llm if isinstance(llm, dict) else {}\n    known = known_numbers(extracted,\
-          \ judged)\n    report = {\"llm_parsed\": bool(llm), \"fallback\": []}\n\n\
-          \    wd = (extracted.get(\"fields\") or {}).get(\"withdrawal\") or {}\n\
-          \    paths = \" \".join(_squash(m.get(\"detail\")) for m in (wd.get(\"methods\"\
-          ) or []) if isinstance(m, dict))\n    paths += \" \" + \" \".join(_squash(e.get(\"\
-          text\")) for e in (wd.get(\"evidence\") or []) if isinstance(e, dict))\n\
-          \n    def pick(value, kind, fallback, where):\n        why = problem(value,\
-          \ kind, known, paths if kind == \"withdraw_guide\" else None)\n        if\
-          \ why is None:\n            return value.strip()\n        report[\"fallback\"\
-          ].append({\"where\": where, \"why\": why, \"llm\": value if isinstance(value,\
-          \ str) else None})\n        return fallback\n\n    titles = llm.get(\"card_titles\"\
-          ) if isinstance(llm.get(\"card_titles\"), dict) else {}\n    cards = []\n\
-          \    for c in judged[\"cards\"]:\n        if c[\"level\"] == \"unknown\"\
-          :\n            title = c[\"title\"]  # 확인 불가는 고정 문구 (n3_judge.UNKNOWN_TITLE)\n\
-          \        else:\n            title = pick(titles.get(c[\"field\"]), \"card_title\"\
-          , FALLBACK_TITLE.get(c[\"rule_id\"], c[\"field_label\"]),\n            \
-          \             f\"cards.{c['field']}\")\n        cards.append({\"field\"\
-          : c[\"field\"], \"field_label\": c[\"field_label\"], \"level\": c[\"level\"\
-          ], \"rule_id\": c[\"rule_id\"],\n                      \"title\": title,\
-          \ \"reason\": c[\"reason\"], \"note\": c[\"note\"], \"evidence\": c[\"evidence\"\
-          ]})\n\n    opt_llm = llm.get(\"optional\") if isinstance(llm.get(\"optional\"\
-          ), dict) else {}\n    opts = []\n    for o in judged[\"optional_items\"\
-          ]:\n        g = opt_llm.get(o[\"id\"]) if isinstance(opt_llm.get(o[\"id\"\
-          ]), dict) else {}\n        label = re.sub(r\"^\\((선택|필수)\\)\\s*\", \"\"\
-          , str(o[\"label\"] or \"\")).strip()\n        base_title = re.sub(r\"\\\
-          s*동의$\", \"\", label) or label or \"선택 항목\"\n        rel = o[\"related_fields\"\
-          ][0] if o[\"related_fields\"] else \"\"\n        opts.append({\"id\": o[\"\
-          id\"], \"label\": o[\"label\"], \"level\": o[\"level\"], \"related_fields\"\
-          : o[\"related_fields\"],\n                     \"title\": pick(g.get(\"\
-          title\"), \"optional_title\", base_title, f\"optional.{o['id']}.title\"\
-          ),\n                     \"desc\": pick(g.get(\"desc\"), \"optional_desc\"\
-          , FALLBACK_DESC.get(rel, \"체크하지 않아도 가입할 수 있어요.\"),\n                   \
-          \               f\"optional.{o['id']}.desc\")})\n\n    action = judged.get(\"\
-          summary_action_line\")\n    need = 2 if action else 3\n    # 요약 기본 문장 =\
-          \ 카드 제목 중 요약 한 줄에 들어가는 것 (위험부터)\n    spare = [c[\"title\"] for c in cards\
-          \ if c[\"level\"] != \"unknown\" and len(c[\"title\"]) <= MAX_LEN[\"summary\"\
-          ]]\n    spare.append(FALLBACK_SUMMARY)\n    raw = llm.get(\"summary\") if\
-          \ isinstance(llm.get(\"summary\"), list) else []\n    lines = []\n    for\
-          \ i in range(need):\n        fb = next((s for s in spare if s not in lines),\
-          \ FALLBACK_SUMMARY)\n        if i == 2:  # 선택 항목이 없어 3줄을 다 만들 때, 마지막 줄은\
-          \ 행동 안내 (summary_prompt.md)\n            fb = FALLBACK_SUMMARY\n       \
-          \ lines.append(pick(raw[i] if i < len(raw) else None, \"summary\", fb, f\"\
-          summary.{i + 1}\"))\n    if action:\n        lines.append(action)\n\n  \
-          \  guide = None\n    if wd.get(\"found\"):  # 약관에서 철회 방법을 못 찾았으면 LLM이 뭘\
-          \ 써도 null (앱이 \"찾을 수 없어요\"로 표시)\n        guide = pick(llm.get(\"withdraw_guide\"\
-          ), \"withdraw_guide\", _withdraw_fallback(wd.get(\"methods\") or []),\n\
-          \                     \"withdraw_guide\")\n\n    result = {\n        \"\
-          schema_version\": \"1.0\", \"status\": \"ok\", \"analyzed_at\": analyzed_at\
-          \ or today_kst(),\n        \"app_name\": extracted.get(\"app_name\"), \"\
-          category\": extracted.get(\"category\") or \"etc\",\n        \"source_type\"\
+          \ + 1:])\n            if left and right:\n                # 칸 이름 앞뒤의 문장\
+          \ 부호는 뺀다 (\"회원탈퇴,\" \"관리)에서\" 등. 콴다·SSF샵 2026-11-30)\n                a\
+          \ = re.sub(r\"[,.;:!?·'\\\"()]+$\", \"\", left[-1])\n                b =\
+          \ re.sub(r\"^[,.;:!?·'\\\"()]+|[,.;:!?·'\\\"()]+$\", \"\", right[0])\n \
+          \               s = _squash(a) + \">\" + _squash(b)\n                if\
+          \ a and b and s not in steps:\n                    steps.append(s)\n   \
+          \ return steps\n\n\ndef _withdraw_fallback(methods):\n    \"\"\"원문 철회 방법을\
+          \ 그대로 나열. 앱·웹·이메일을 먼저, 글자 수를 넘으면 뒤의 것부터 뺀다\"\"\"\n    head = \"이런 곳에서 동의를\
+          \ 끌 수 있어요: \"\n    order = {\"in_app\": 0, \"web\": 1, \"email\": 2, \"\
+          customer_center\": 3}\n    places = []\n    for m in sorted([m for m in\
+          \ methods if isinstance(m, dict)], key=lambda m: order.get(m.get(\"channel\"\
+          ), 9)):\n        d = str(m.get(\"detail\") or \"\").strip() or CHANNEL_NAME.get(m.get(\"\
+          channel\"), \"\")\n        if d and d not in places and len(head + \", \"\
+          .join(places + [d])) <= MAX_LEN[\"withdraw_guide\"]:\n            places.append(d)\n\
+          \    return (head + \", \".join(places)) if places else None\n\n\ndef assemble(extracted,\
+          \ judged, llm, analyzed_at=None):\n    \"\"\"(result dict, report dict).\
+          \ llm = parse_llm()의 결과 (빈 dict여도 됨)\"\"\"\n    llm = llm if isinstance(llm,\
+          \ dict) else {}\n    known = known_numbers(extracted, judged)\n    report\
+          \ = {\"llm_parsed\": bool(llm), \"fallback\": []}\n\n    wd = (extracted.get(\"\
+          fields\") or {}).get(\"withdrawal\") or {}\n    paths = \" \".join(_squash(m.get(\"\
+          detail\")) for m in (wd.get(\"methods\") or []) if isinstance(m, dict))\n\
+          \    paths += \" \" + \" \".join(_squash(e.get(\"text\")) for e in (wd.get(\"\
+          evidence\") or []) if isinstance(e, dict))\n\n    def pick(value, kind,\
+          \ fallback, where):\n        why = problem(value, kind, known, paths if\
+          \ kind == \"withdraw_guide\" else None)\n        if why is None:\n     \
+          \       return value.strip()\n        report[\"fallback\"].append({\"where\"\
+          : where, \"why\": why, \"llm\": value if isinstance(value, str) else None})\n\
+          \        return fallback\n\n    titles = llm.get(\"card_titles\") if isinstance(llm.get(\"\
+          card_titles\"), dict) else {}\n    cards = []\n    for c in judged[\"cards\"\
+          ]:\n        if c[\"level\"] == \"unknown\":\n            title = c[\"title\"\
+          ]  # 확인 불가는 고정 문구 (n3_judge.UNKNOWN_TITLE)\n        else:\n            title\
+          \ = pick(titles.get(c[\"field\"]), \"card_title\", FALLBACK_TITLE.get(c[\"\
+          rule_id\"], c[\"field_label\"]),\n                         f\"cards.{c['field']}\"\
+          )\n        cards.append({\"field\": c[\"field\"], \"field_label\": c[\"\
+          field_label\"], \"level\": c[\"level\"], \"rule_id\": c[\"rule_id\"],\n\
+          \                      \"title\": title, \"reason\": c[\"reason\"], \"note\"\
+          : c[\"note\"], \"evidence\": c[\"evidence\"]})\n\n    opt_llm = llm.get(\"\
+          optional\") if isinstance(llm.get(\"optional\"), dict) else {}\n    opts\
+          \ = []\n    for o in judged[\"optional_items\"]:\n        g = opt_llm.get(o[\"\
+          id\"]) if isinstance(opt_llm.get(o[\"id\"]), dict) else {}\n        label\
+          \ = re.sub(r\"^\\((선택|필수)\\)\\s*\", \"\", str(o[\"label\"] or \"\")).strip()\n\
+          \        base_title = re.sub(r\"\\s*동의$\", \"\", label) or label or \"선택\
+          \ 항목\"\n        rel = o[\"related_fields\"][0] if o[\"related_fields\"]\
+          \ else \"\"\n        opts.append({\"id\": o[\"id\"], \"label\": o[\"label\"\
+          ], \"level\": o[\"level\"], \"related_fields\": o[\"related_fields\"],\n\
+          \                     \"title\": pick(g.get(\"title\"), \"optional_title\"\
+          , base_title, f\"optional.{o['id']}.title\"),\n                     \"desc\"\
+          : pick(g.get(\"desc\"), \"optional_desc\", FALLBACK_DESC.get(rel, \"체크하지\
+          \ 않아도 가입할 수 있어요.\"),\n                                  f\"optional.{o['id']}.desc\"\
+          )})\n\n    action = judged.get(\"summary_action_line\")\n    need = 2 if\
+          \ action else 3\n    # 요약 기본 문장 = 카드 제목 중 요약 한 줄에 들어가는 것 (위험부터)\n    spare\
+          \ = [c[\"title\"] for c in cards if c[\"level\"] != \"unknown\" and len(c[\"\
+          title\"]) <= MAX_LEN[\"summary\"]]\n    spare.append(FALLBACK_SUMMARY)\n\
+          \    raw = llm.get(\"summary\") if isinstance(llm.get(\"summary\"), list)\
+          \ else []\n    lines = []\n    for i in range(need):\n        fb = next((s\
+          \ for s in spare if s not in lines), FALLBACK_SUMMARY)\n        if i ==\
+          \ 2:  # 선택 항목이 없어 3줄을 다 만들 때, 마지막 줄은 행동 안내 (summary_prompt.md)\n       \
+          \     fb = FALLBACK_SUMMARY\n        lines.append(pick(raw[i] if i < len(raw)\
+          \ else None, \"summary\", fb, f\"summary.{i + 1}\"))\n    if action:\n \
+          \       lines.append(action)\n\n    guide = None\n    if wd.get(\"found\"\
+          ):  # 약관에서 철회 방법을 못 찾았으면 LLM이 뭘 써도 null (앱이 \"찾을 수 없어요\"로 표시)\n        guide\
+          \ = pick(llm.get(\"withdraw_guide\"), \"withdraw_guide\", _withdraw_fallback(wd.get(\"\
+          methods\") or []),\n                     \"withdraw_guide\")\n\n    result\
+          \ = {\n        \"schema_version\": \"1.0\", \"status\": \"ok\", \"analyzed_at\"\
+          : analyzed_at or today_kst(),\n        \"app_name\": extracted.get(\"app_name\"\
+          ), \"category\": extracted.get(\"category\") or \"etc\",\n        \"source_type\"\
           : extracted.get(\"source_type\") or \"text\",\n        \"overall\": judged[\"\
           overall\"], \"overall_rule_id\": judged[\"overall_rule_id\"],\n        \"\
           summary\": lines,\n        \"level_counts\": judged[\"level_counts\"], \"\
@@ -5221,7 +5230,7 @@ workflow:
           result:
             children: null
             type: string
-        selected: false
+        selected: true
         title: '[4] 결과 조립'
         type: code
         variables:
@@ -5248,7 +5257,7 @@ workflow:
       positionAbsolute:
         x: 2554.652076969894
         y: 1118.3557411140564
-      selected: false
+      selected: true
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -5303,7 +5312,7 @@ workflow:
       width: 242
       zIndex: 0
     viewport:
-      x: -1780.1029630214484
-      y: -679.824720458975
-      zoom: 0.8705505632961252
+      x: -2208.8690580158072
+      y: -860.9470252349608
+      zoom: 1.0000000000000018
   rag_pipeline_variables: []

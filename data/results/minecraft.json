@@ -1,0 +1,433 @@
+{
+ "schema_version": "1.0",
+ "status": "ok",
+ "analyzed_at": "2026-11-30",
+ "app_name": "마인크래프트",
+ "category": "game",
+ "source_type": "text",
+ "overall": "caution",
+ "overall_rule_id": "R-OV-02",
+ "summary": [
+  "광고를 위해 내 정보를 다른 회사에 줘요",
+  "내 정보가 미국 등 해외 서버로 옮겨져요",
+  "내 정보가 미국 등 해외 서버로 옮겨져요"
+ ],
+ "level_counts": {
+  "danger": 1,
+  "caution": 3,
+  "normal": 4,
+  "unknown": 0
+ },
+ "shown_count": 8,
+ "cards": [
+  {
+   "field": "third_party",
+   "field_label": "제3자 제공",
+   "level": "danger",
+   "rule_id": "R-TP-01",
+   "title": "광고를 위해 내 정보를 다른 회사에 줘요",
+   "reason": "광고·마케팅 목적으로 정보를 다른 회사에 제공하면 '위험'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "Microsoft는 사용자의 동의가 있거나, 거래를 완료하거나, 사용자가 요청 또는 승인한 제품을 제공하는 데 필요하거나, 개인 데이터 사용 방법 섹션에 설명된 다른 목적을 수행하는 데 필요한 경우, 사용자의 개인 데이터를 공개합니다.",
+     "article": null
+    },
+    {
+     "text": "또한 디지털 광고 목적을 위해서도 개인 데이터를 공개합니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "outsourcing",
+   "field_label": "처리 위탁",
+   "level": "caution",
+   "rule_id": "R-OS-01",
+   "title": "업무를 맡은 업체가 내 정보를 다룰 수 있어요",
+   "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "또한 Microsoft는 본 개인정보처리방침에 설명된 목적을 위해 당사를 대신하여 업무를 수행하는 공급업체 또는 에이전트에게 개인 데이터를 제공합니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "caution",
+   "rule_id": "R-OT-02",
+   "title": "내 정보가 미국 등 해외 서버로 옮겨져요",
+   "reason": "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "Microsoft가 수집한 개인 데이터는 귀하가 거주하는 지역, 미국 및 Microsoft나 계열사, 자회사 또는 서비스 공급자가 시설을 운영하는 기타 관할권에서 저장되고 처리될 수 있습니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "ads_marketing",
+   "field_label": "맞춤형 광고 수신",
+   "level": "caution",
+   "rule_id": "R-AD-02",
+   "title": "내 활동을 바탕으로 맞춤 광고를 보여줘요",
+   "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
+   "evidence": [
+    {
+     "text": "Microsoft는 사용자의 활동을 바탕으로 신규 게임과 같이 관심을 가질 만한 제품 정보 및 제안을 제공하기 위해 데이터를 사용합니다.",
+     "article": null
+    },
+    {
+     "text": "Microsoft는 Microsoft 및 타사 서비스에서 광고를 제공하기 위해 데이터를 사용하며, 경우에 따라 자동화된 프로세스를 활용하여 광고의 관련성을 높입니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "normal",
+   "rule_id": "R-PU-90",
+   "title": "서비스 제공과 광고를 위해 정보를 받아서 써요",
+   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "Microsoft는 풍부한 대화형 환경을 제공하기 위해 수집된 데이터를 사용합니다.",
+     "article": null
+    },
+    {
+     "text": "구체적으로, Microsoft는 데이터를 다음과 같은 목적으로 사용하고 있습니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "retention",
+   "field_label": "보유 기간",
+   "level": "normal",
+   "rule_id": "R-RE-90",
+   "title": "탈퇴 후에도 보관한다는 내용은 없어요",
+   "reason": "탈퇴하면 정보를 바로 파기한다고 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "Microsoft는 회원이 사용하는 제품과 서비스를 제공하고 회원이 요청하는 거래를 이행하기 위해 필요한 기간 동안 개인 데이터를 보존합니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "location",
+   "field_label": "위치 정보",
+   "level": "normal",
+   "rule_id": "R-LO-90",
+   "title": "서비스 제공을 위해 위치 정보를 받아서 써요",
+   "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "위치 데이터. 사용자 디바이스 위치에 대한 데이터로, 정확한 위치 정보(일반적으로 GPS, 셀 타워, Wi-Fi 핫스팟 위치를 기반으로 함) 또는 정확하지 않은 대략적인 위치 정보",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "children_under_14",
+   "field_label": "만 14세 미만 아동",
+   "level": "normal",
+   "rule_id": "R-CH-90",
+   "title": "만 14세 미만은 보호자 동의가 필요해요",
+   "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "13세 미만의 사용자 또는 해당 사용자의 관할 지역 법률에 따라 정해진 연령 미만의 사용자에 대해서는, 일부 Microsoft 제품 및 서비스는 해당 연령 미만의 사용자를 차단하거나, 계정을 만들 때를 포함해 사용 전에 부모 또는 법정대리인의 동의 또는 승인을 요구합니다.",
+     "article": null
+    }
+   ]
+  }
+ ],
+ "optional_items": [],
+ "optional_count": 0,
+ "withdraw_guide": "Microsoft 개인 정보 보호 대시보드 및 개인 정보 지원 및 요청 페이지에서 동의를 취소해요.",
+ "metrics": {
+  "collected_item_count": 7,
+  "third_party_count": 2
+ },
+ "extracted": {
+  "schema_version": "1.0",
+  "app_name": "마인크래프트",
+  "category": "game",
+  "source_type": "text",
+  "fields": {
+   "collected_items": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "수집되는 데이터에는 다음 내용이 포함될 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "이름 및 연락처 세부 정보입니다. 이름과 성, 전자 메일 주소, 우편 주소, 전화 번호 및 기타 유사한 연락처 세부 정보",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "결제 데이터. 신용 카드 번호 및 보안 코드 등을 포함한 결제를 처리하는 데 필요한 세부 정보",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "name": "이름",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "전자 메일 주소",
+      "data_type": "contact",
+      "required": null
+     },
+     {
+      "name": "전화 번호",
+      "data_type": "contact",
+      "required": null
+     },
+     {
+      "name": "결제 정보",
+      "data_type": "payment",
+      "required": null
+     },
+     {
+      "name": "위치 데이터",
+      "data_type": "location",
+      "required": null
+     },
+     {
+      "name": "디바이스 및 사용량 현황 데이터",
+      "data_type": "device",
+      "required": null
+     },
+     {
+      "name": "생체 인식 데이터",
+      "data_type": "sensitive",
+      "required": null
+     }
+    ]
+   },
+   "purposes": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "Microsoft는 풍부한 대화형 환경을 제공하기 위해 수집된 데이터를 사용합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "구체적으로, Microsoft는 데이터를 다음과 같은 목적으로 사용하고 있습니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "purpose": "Microsoft 제품 제공",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "제품 개선 및 개발",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "마케팅 및 광고",
+      "purpose_type": "ads",
+      "required": null
+     },
+     {
+      "purpose": "보안 및 안전",
+      "purpose_type": "legal",
+      "required": null
+     }
+    ]
+   },
+   "retention": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "Microsoft는 회원이 사용하는 제품과 서비스를 제공하고 회원이 요청하는 거래를 이행하기 위해 필요한 기간 동안 개인 데이터를 보존합니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "data": "개인 데이터",
+      "period_text": "제품 및 서비스를 제공하고 거래를 이행하기 위해 필요한 기간",
+      "period_months": null,
+      "after_withdrawal": false,
+      "legal_basis": null
+     }
+    ]
+   },
+   "third_party": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "Microsoft는 사용자의 동의가 있거나, 거래를 완료하거나, 사용자가 요청 또는 승인한 제품을 제공하는 데 필요하거나, 개인 데이터 사용 방법 섹션에 설명된 다른 목적을 수행하는 데 필요한 경우, 사용자의 개인 데이터를 공개합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "또한 디지털 광고 목적을 위해서도 개인 데이터를 공개합니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "recipients": [
+     {
+      "name": "계열사 및 자회사",
+      "purpose": "본 개인정보처리방침에 설명된 목적",
+      "purpose_type": "service",
+      "data_items": [],
+      "data_types": [],
+      "required": null
+     },
+     {
+      "name": "광고 파트너",
+      "purpose": "디지털 광고",
+      "purpose_type": "ads",
+      "data_items": [],
+      "data_types": [],
+      "required": null
+     }
+    ],
+    "provides": true,
+    "has_legal_exception": true
+   },
+   "outsourcing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "또한 Microsoft는 본 개인정보처리방침에 설명된 목적을 위해 당사를 대신하여 업무를 수행하는 공급업체 또는 에이전트에게 개인 데이터를 제공합니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "contractors": [
+     {
+      "name": "공급업체 또는 에이전트",
+      "task": "고객 지원 서비스 등 업무 대행",
+      "task_type": "customer_service"
+     }
+    ]
+   },
+   "overseas_transfer": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "Microsoft가 수집한 개인 데이터는 귀하가 거주하는 지역, 미국 및 Microsoft나 계열사, 자회사 또는 서비스 공급자가 시설을 운영하는 기타 관할권에서 저장되고 처리될 수 있습니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "transfers": [
+     {
+      "recipient": "Microsoft 계열사, 자회사 및 서비스 공급자",
+      "country": "미국 등 전 세계",
+      "data_items": [],
+      "data_types": [],
+      "purpose": "서비스 운영 및 데이터 보관",
+      "purpose_type": "service",
+      "required": null
+     }
+    ]
+   },
+   "ads_marketing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "Microsoft는 사용자의 활동을 바탕으로 신규 게임과 같이 관심을 가질 만한 제품 정보 및 제안을 제공하기 위해 데이터를 사용합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "Microsoft는 Microsoft 및 타사 서비스에서 광고를 제공하기 위해 데이터를 사용하며, 경우에 따라 자동화된 프로세스를 활용하여 광고의 관련성을 높입니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "personalized_ads": {
+     "provided": true,
+     "required": false
+    },
+    "marketing_messages": {
+     "provided": true,
+     "required": false,
+     "channels": [
+      "email",
+      "sms"
+     ]
+    }
+   },
+   "location": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "위치 데이터. 사용자 디바이스 위치에 대한 데이터로, 정확한 위치 정보(일반적으로 GPS, 셀 타워, Wi-Fi 핫스팟 위치를 기반으로 함) 또는 정확하지 않은 대략적인 위치 정보",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "collected": true,
+    "purpose": "서비스 제공 및 개인 설정",
+    "required": null
+   },
+   "children_under_14": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "13세 미만의 사용자 또는 해당 사용자의 관할 지역 법률에 따라 정해진 연령 미만의 사용자에 대해서는, 일부 Microsoft 제품 및 서비스는 해당 연령 미만의 사용자를 차단하거나, 계정을 만들 때를 포함해 사용 전에 부모 또는 법정대리인의 동의 또는 승인을 요구합니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "accepts_children": true,
+    "guardian_consent": true,
+    "method": "부모 또는 법정대리인의 동의 또는 승인"
+   },
+   "withdrawal": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "Microsoft가 귀하의 개인 데이터 사용에 대한 동의를 얻은 경우 언제든지 해당 동의를 철회할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "Microsoft 개인 정보 보호 팀 또는 해당 지역의 데이터 보호 책임자에 대한 개인 정보 보호 문제, 불만 또는 질문이 있는 경우 개인 정보 지원 및 요청 페이지를 방문하여",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "methods": [
+     {
+      "channel": "web",
+      "detail": "Microsoft 개인 정보 보호 대시보드 및 개인 정보 지원 및 요청 페이지"
+     }
+    ]
+   }
+  },
+  "consent_items": []
+ },
+ "disclaimer": "이 결과는 법률 자문이 아니에요. 약관은 바뀔 수 있으니 분석 날짜를 함께 확인해 주세요."
+}

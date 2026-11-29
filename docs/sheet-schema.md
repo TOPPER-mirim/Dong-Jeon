@@ -57,8 +57,11 @@
 
 카테고리 조건은 `apps` 탭의 `category`를 `XLOOKUP`으로 붙인 보조 열로 건다. 규칙: 소수 첫째 자리 반올림, 해당 항목을 못 찾은 앱은 평균에서 뺀다 (`docs/compare-rules.md`).
 
-### `golden`, `accuracy`
-D 묶음(T11, T15)에서 정한다.
+### `golden` — 정답 (= `data/golden.csv`)
+열: `app_id, author, field, found, value, value2, count, evidence, article, memo`. 앱마다 10줄. 채우는 법 `docs/golden-guide.md`.
+
+### `accuracy` — 회차별 일치율
+`data/eval/rounds.md` 표를 붙여 넣는다 (`evaluate.py`가 회차마다 한 줄 추가). 기준 `docs/eval.md`.
 
 ## 앱 선정 기준 (2026-11-29, 31개)
 - 청소년이 많이 쓰는 앱, 카테고리마다 5개 이상.
