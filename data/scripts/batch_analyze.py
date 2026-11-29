@@ -32,6 +32,7 @@ APPS = os.path.join(ROOT, "data", "apps.csv")
 RESULTS_DIR = os.path.join(ROOT, "data", "results")
 RESULTS_CSV = os.path.join(ROOT, "data", "results.csv")
 POLICIES = os.path.join(ROOT, "data", "policies")
+SOURCES = os.path.join(ROOT, "data", "sources")  # local로 연 원문 (file은 data/policies 그대로)
 RESULT_COLUMNS = ["app_id", "analyzed_at", "status", "overall", "collected_item_count", "third_party_count",
                   "collected_found", "third_party_found", "error_code", "result_file"]
 
@@ -49,6 +50,13 @@ def write_apps(fields, apps):
         w.writerows(apps)
 
 
+def save_source(app_id, text):
+    """Dify에 보낸 원문을 data/sources/<app_id>.txt로 남긴다 (정답 작성·근거 확인용, T11)"""
+    os.makedirs(SOURCES, exist_ok=True)
+    with open(os.path.join(SOURCES, f"{app_id}.txt"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
 def prepare(app):
     """(inputs dict, 설명) 또는 (None, 실패 이유)"""
     name = app["app_name"]
@@ -61,6 +69,7 @@ def prepare(app):
     if mode == "local":
         text, info = pf.fetch(app["policy_url"])
         if info["ok"]:
+            save_source(app["app_id"], text)
             return {"text": text, "app_name": name}, f"이 컴퓨터에서 연 본문 {info['chars']}자"
         if not info.get("blocked"):
             return None, f"페이지 열기 실패: {info['why']}"
