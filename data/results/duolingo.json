@@ -8,7 +8,7 @@
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "광고를 위해 내 정보를 다른 회사에 줘요",
+  "맞춤형 광고를 위해 다른 회사에 정보를 줘요",
   "내 정보가 미국 서버로 옮겨져요",
   "앱 설정에서 광고 수신을 끌 수 있어요"
  ],
@@ -25,7 +25,7 @@
    "field_label": "제3자 제공",
    "level": "danger",
    "rule_id": "R-TP-01",
-   "title": "광고를 위해 내 정보를 다른 회사에 줘요",
+   "title": "맞춤형 광고를 위해 다른 회사에 정보를 줘요",
    "reason": "광고·마케팅 목적으로 정보를 다른 회사에 제공하면 '위험'으로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
@@ -131,7 +131,7 @@
    "field_label": "만 14세 미만 아동",
    "level": "normal",
    "rule_id": "R-CH-90",
-   "title": "아동은 보호자 동의를 받고 이용해요",
+   "title": "만 14세 미만은 보호자 동의가 필요해요",
    "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
@@ -144,7 +144,7 @@
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "설정 페이지 및 Duolingo Data Vault에서 탈퇴할 수 있어요. privacy@duolingo.com으로 요청해도 돼요.",
+ "withdraw_guide": "앱 내 설정 페이지 및 Duolingo Data Vault에서 동의를 끌 수 있어요. privacy@duolingo.com으로 요청해도 돼요.",
  "metrics": {
   "collected_item_count": 7,
   "third_party_count": 1

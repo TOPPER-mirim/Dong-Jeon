@@ -1,37 +1,98 @@
 {
  "schema_version": "1.0",
  "status": "ok",
- "analyzed_at": "2026-11-29",
+ "analyzed_at": "2026-11-30",
  "app_name": "리그 오브 레전드",
  "category": "game",
  "source_type": "url",
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "내 활동 기록을 광고 업체에 제공해요",
-  "광고 업체에 내 활동 기록을 제공해요",
-  "가입 전에 아래 카드를 하나씩 확인해 보세요"
+  "광고 파트너와 내 활동 기록을 공유해요",
+  "개인정보가 해외 여러 나라로 옮겨져요",
+  "가입 전 약관을 꼼꼼히 확인하세요"
  ],
  "level_counts": {
-  "danger": 1,
-  "caution": 4,
-  "normal": 3,
+  "danger": 2,
+  "caution": 6,
+  "normal": 1,
   "unknown": 0
  },
- "shown_count": 8,
+ "shown_count": 9,
  "cards": [
   {
    "field": "third_party",
    "field_label": "제3자 제공",
    "level": "danger",
    "rule_id": "R-TP-01",
-   "title": "광고 업체에 내 활동 기록을 제공해요",
+   "title": "광고 파트너와 내 활동 기록을 공유해요",
    "reason": "광고·마케팅 목적으로 정보를 다른 회사에 제공하면 '위험'으로 분류돼요.",
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
+   "evidence": [
+    {
+     "text": "Our privacy notice explains what info Riot Games collects when you visit or use the Riot services, as well as ways we might use or share it.",
+     "article": null
+    },
+    {
+     "text": "Third-Party Websites and Services).",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "danger",
+   "rule_id": "R-OT-01",
+   "title": "개인정보가 해외 여러 나라로 옮겨져요",
+   "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "We may process and store info we collect anywhere that we or our partners operate, including the U.S, Turkey, Romania, Russia, South-east Asia, South-America.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "collected_items",
+   "field_label": "수집 항목",
+   "level": "caution",
+   "rule_id": "R-CI-02",
+   "title": "위치 정보를 포함한 여러 정보를 받아서 써요",
+   "reason": "꼭 동의해야 하는 항목에 위치정보가 들어 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "Your email address, date of birth, in-game name (e.g. Summoner Name), and similar contact info (like when you register for an account);",
+     "article": null
+    },
+    {
+     "text": "Your name, billing address, telephone number, payment method, and other details we collect to help process purchases you make (like when you buy Riot Points or shop at our Merch Store);",
+     "article": null
+    },
+    {
+     "text": "Your computer or device (such as IP addresses, unique device IDs, processing capabilities, manufacturer and model, language and other regional settings, geographic location, and screen resolution and similar settings);",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "retention",
+   "field_label": "보유 기간",
+   "level": "caution",
+   "rule_id": "R-RE-02",
+   "title": "탈퇴 후에도 계정 정보를 보관해요",
+   "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
-     "text": "We also, for example, gather advertising and analytics info from third parties to help support our marketing initiatives, improve the Riot services, and better manage our ad campaigns.",
-     "article": "I. C."
+     "text": "As another example, chat logs/history data is retained for a period of two years from its creation.",
+     "article": null
+    },
+    {
+     "text": "When your account is deleted, Riot will delete the relevant information for that purpose (providing the service to you) but will keep some personal information (summoner name for instance) for other defined purposes such as security and fraud detection.",
+     "article": null
     }
    ]
   },
@@ -40,28 +101,13 @@
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-01",
-   "title": "결제와 고객 지원을 외부 업체에 맡겨요",
+   "title": "결제와 데이터 관리를 다른 업체에 맡겨요",
    "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "We also share info with service providers that operate on our behalf for the purposes discussed in this notice (see III. B. above).",
-     "article": "III. C."
-    }
-   ]
-  },
-  {
-   "field": "overseas_transfer",
-   "field_label": "국외 이전",
-   "level": "caution",
-   "rule_id": "R-OT-02",
-   "title": "정보가 미국 등 해외 서버로 옮겨져요",
-   "reason": "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.",
-   "note": null,
-   "evidence": [
-    {
-     "text": "We may process and store info we collect anywhere that we or our partners operate, including the U.S, Turkey, Romania, Russia, South-east Asia, South-America.",
-     "article": "V."
+     "article": null
     }
    ]
   },
@@ -70,13 +116,28 @@
    "field_label": "맞춤형 광고 수신",
    "level": "caution",
    "rule_id": "R-AD-02",
-   "title": "맞춤형 광고와 마케팅 정보를 이메일로 보내요",
+   "title": "맞춤형 광고와 마케팅 정보를 보내요",
    "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
-   "note": null,
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
      "text": "We also partner with ad companies to support our marketing efforts, including by serving you ads better tailored to your likely interests",
-     "article": "II. B."
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "location",
+   "field_label": "위치 정보",
+   "level": "caution",
+   "rule_id": "R-LO-01",
+   "title": "위치 정보를 서비스 운영에 써요",
+   "reason": "위치정보를 꼭 동의해야 한다면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "We collect info from third parties to help us identify from where you’re using the Riot services (like your approximate location based on your IP address).",
+     "article": null
     }
    ]
   },
@@ -90,8 +151,8 @@
    "note": null,
    "evidence": [
     {
-     "text": "To provide the Riot services to children below the age of legal capacity to enter a contract",
-     "article": "III. B."
+     "text": "We engage in these activities to manage our contractual relationship with you and, where relevant, to comply with a legal obligation (e.g. related to payment transactions) or based upon our legitimate interest in doing so (such as to provide the Riot services to children below the age of legal capacity to enter a contract);",
+     "article": null
     }
    ]
   },
@@ -100,51 +161,17 @@
    "field_label": "수집 목적",
    "level": "normal",
    "rule_id": "R-PU-90",
-   "title": "서비스 제공과 마케팅을 위해 정보를 써요",
+   "title": "정보를 서비스와 마케팅에 써요",
    "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "To provide the Riot services to you, respond to inquiries, fulfil requests, and process transactions (like helping you create an account, find a match, and resolve Player Support issues).",
-     "article": "III. B."
+     "article": null
     },
     {
      "text": "To promote products and services and measure the effectiveness of those campaigns.",
-     "article": "III. B."
-    }
-   ]
-  },
-  {
-   "field": "retention",
-   "field_label": "보유 기간",
-   "level": "normal",
-   "rule_id": "R-RE-90",
-   "title": "채팅 기록은 2년 동안 보관해요",
-   "reason": "탈퇴하면 정보를 바로 파기한다고 적혀 있으면 '보통'으로 분류돼요.",
-   "note": null,
-   "evidence": [
-    {
-     "text": "As another example, chat logs/history data is retained for a period of two years from its creation.",
-     "article": "VI."
-    },
-    {
-     "text": "For example, the retention period applicable for your personal data needed to provide the Riot service to you (such as accessing the games) is limited to your account life.",
-     "article": "VI."
-    }
-   ]
-  },
-  {
-   "field": "location",
-   "field_label": "위치 정보",
-   "level": "normal",
-   "rule_id": "R-LO-90",
-   "title": "위치 정보를 서비스 맞춤화에 써요",
-   "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
-   "note": null,
-   "evidence": [
-    {
-     "text": "Your computer or device (such as IP addresses, unique device IDs, processing capabilities, manufacturer and model, language and other regional settings, geographic location, and screen resolution and similar settings);",
-     "article": "I. B."
+     "article": null
     }
    ]
   }
@@ -153,7 +180,7 @@
  "optional_count": 0,
  "withdraw_guide": null,
  "metrics": {
-  "collected_item_count": 6,
+  "collected_item_count": 10,
   "third_party_count": 1
  },
  "extracted": {
@@ -167,17 +194,17 @@
     "evidence": [
      {
       "text": "Your email address, date of birth, in-game name (e.g. Summoner Name), and similar contact info (like when you register for an account);",
-      "article": "I. A.",
+      "article": null,
       "verified": true
      },
      {
       "text": "Your name, billing address, telephone number, payment method, and other details we collect to help process purchases you make (like when you buy Riot Points or shop at our Merch Store);",
-      "article": "I. A.",
+      "article": null,
       "verified": true
      },
      {
       "text": "Your computer or device (such as IP addresses, unique device IDs, processing capabilities, manufacturer and model, language and other regional settings, geographic location, and screen resolution and similar settings);",
-      "article": "I. B.",
+      "article": null,
       "verified": true
      }
     ],
@@ -185,32 +212,52 @@
      {
       "name": "이메일 주소",
       "data_type": "contact",
-      "required": null
+      "required": true
      },
      {
       "name": "생년월일",
       "data_type": "identity",
-      "required": null
+      "required": true
      },
      {
-      "name": "게임 내 이름(소환사명)",
+      "name": "소환사명(게임 내 이름)",
       "data_type": "identity",
-      "required": null
+      "required": true
      },
      {
-      "name": "비밀번호",
-      "data_type": "account",
-      "required": null
+      "name": "이름",
+      "data_type": "identity",
+      "required": true
      },
      {
-      "name": "결제 정보(이름, 주소, 전화번호, 결제 수단)",
+      "name": "청구지 주소",
+      "data_type": "contact",
+      "required": true
+     },
+     {
+      "name": "전화번호",
+      "data_type": "contact",
+      "required": true
+     },
+     {
+      "name": "결제 수단",
       "data_type": "payment",
-      "required": null
+      "required": true
      },
      {
-      "name": "기기 정보(IP, 기기 ID, 위치 등)",
+      "name": "IP 주소",
       "data_type": "device",
-      "required": null
+      "required": true
+     },
+     {
+      "name": "기기 식별자",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "위치 정보",
+      "data_type": "location",
+      "required": true
      }
     ]
    },
@@ -219,12 +266,12 @@
     "evidence": [
      {
       "text": "To provide the Riot services to you, respond to inquiries, fulfil requests, and process transactions (like helping you create an account, find a match, and resolve Player Support issues).",
-      "article": "III. B.",
+      "article": null,
       "verified": true
      },
      {
       "text": "To promote products and services and measure the effectiveness of those campaigns.",
-      "article": "III. B.",
+      "article": null,
       "verified": true
      }
     ],
@@ -232,12 +279,12 @@
      {
       "purpose": "서비스 제공 및 거래 처리",
       "purpose_type": "service",
-      "required": null
+      "required": true
      },
      {
-      "purpose": "마케팅 및 광고 캠페인",
+      "purpose": "마케팅 및 광고 캠페인 효과 측정",
       "purpose_type": "marketing",
-      "required": null
+      "required": false
      }
     ]
    },
@@ -246,12 +293,12 @@
     "evidence": [
      {
       "text": "As another example, chat logs/history data is retained for a period of two years from its creation.",
-      "article": "VI.",
+      "article": null,
       "verified": true
      },
      {
-      "text": "For example, the retention period applicable for your personal data needed to provide the Riot service to you (such as accessing the games) is limited to your account life.",
-      "article": "VI.",
+      "text": "When your account is deleted, Riot will delete the relevant information for that purpose (providing the service to you) but will keep some personal information (summoner name for instance) for other defined purposes such as security and fraud detection.",
+      "article": null,
       "verified": true
      }
     ],
@@ -264,10 +311,10 @@
       "legal_basis": null
      },
      {
-      "data": "서비스 제공을 위한 개인정보",
-      "period_text": "계정 유지 기간",
+      "data": "계정 정보(소환사명 등)",
+      "period_text": "탈퇴 후에도 보안 및 부정행위 탐지 목적 보관",
       "period_months": null,
-      "after_withdrawal": false,
+      "after_withdrawal": true,
       "legal_basis": null
      }
     ]
@@ -276,8 +323,13 @@
     "found": true,
     "evidence": [
      {
-      "text": "We also, for example, gather advertising and analytics info from third parties to help support our marketing initiatives, improve the Riot services, and better manage our ad campaigns.",
-      "article": "I. C.",
+      "text": "Our privacy notice explains what info Riot Games collects when you visit or use the Riot services, as well as ways we might use or share it.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "Third-Party Websites and Services).",
+      "article": null,
       "verified": true
      }
     ],
@@ -287,14 +339,12 @@
       "purpose": "마케팅 및 서비스 개선",
       "purpose_type": "ads",
       "data_items": [
-       "브라우징 활동",
-       "기기 정보"
+       "온라인 활동 정보"
       ],
       "data_types": [
-       "behavior",
-       "device"
+       "behavior"
       ],
-      "required": null
+      "required": false
      }
     ],
     "provides": true,
@@ -305,20 +355,20 @@
     "evidence": [
      {
       "text": "We also share info with service providers that operate on our behalf for the purposes discussed in this notice (see III. B. above).",
-      "article": "III. C.",
+      "article": null,
       "verified": true
      }
     ],
     "contractors": [
      {
       "name": "결제 처리 업체",
-      "task": "결제 처리 및 사기 방지",
+      "task": "결제 처리 및 금융 서비스",
       "task_type": "payment"
      },
      {
-      "name": "고객 지원 업체",
-      "task": "고객 지원 서비스",
-      "task_type": "customer_service"
+      "name": "데이터 저장 및 마케팅 이메일 발송 업체",
+      "task": "데이터 저장 및 마케팅",
+      "task_type": "infrastructure"
      }
     ]
    },
@@ -327,23 +377,28 @@
     "evidence": [
      {
       "text": "We may process and store info we collect anywhere that we or our partners operate, including the U.S, Turkey, Romania, Russia, South-east Asia, South-America.",
-      "article": "V.",
+      "article": null,
       "verified": true
      }
     ],
     "transfers": [
      {
       "recipient": "Riot Games 및 파트너사",
-      "country": "미국 등 해외",
+      "country": "미국, 터키, 루마니아, 러시아, 동남아시아, 남미",
       "data_items": [
-       "수집된 모든 정보"
+       "수집된 개인정보 전반"
       ],
       "data_types": [
-       "other"
+       "identity",
+       "contact",
+       "payment",
+       "device",
+       "behavior",
+       "location"
       ],
       "purpose": "서비스 운영 및 데이터 보관",
       "purpose_type": "service",
-      "required": null
+      "required": true
      }
     ]
    },
@@ -352,17 +407,17 @@
     "evidence": [
      {
       "text": "We also partner with ad companies to support our marketing efforts, including by serving you ads better tailored to your likely interests",
-      "article": "II. B.",
+      "article": null,
       "verified": true
      }
     ],
     "personalized_ads": {
      "provided": true,
-     "required": null
+     "required": false
     },
     "marketing_messages": {
      "provided": true,
-     "required": null,
+     "required": false,
      "channels": [
       "email"
      ]
@@ -372,21 +427,21 @@
     "found": true,
     "evidence": [
      {
-      "text": "Your computer or device (such as IP addresses, unique device IDs, processing capabilities, manufacturer and model, language and other regional settings, geographic location, and screen resolution and similar settings);",
-      "article": "I. B.",
+      "text": "We collect info from third parties to help us identify from where you’re using the Riot services (like your approximate location based on your IP address).",
+      "article": null,
       "verified": true
      }
     ],
     "collected": true,
-    "purpose": "구매 처리(세금 등), 사기 방지, 서비스 맞춤화",
-    "required": null
+    "purpose": "구매 처리(세금 산정), 부정행위 방지, 서비스 맞춤화",
+    "required": true
    },
    "children_under_14": {
     "found": true,
     "evidence": [
      {
-      "text": "To provide the Riot services to children below the age of legal capacity to enter a contract",
-      "article": "III. B.",
+      "text": "We engage in these activities to manage our contractual relationship with you and, where relevant, to comply with a legal obligation (e.g. related to payment transactions) or based upon our legitimate interest in doing so (such as to provide the Riot services to children below the age of legal capacity to enter a contract);",
+      "article": null,
       "verified": true
      }
     ],

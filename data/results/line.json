@@ -1,37 +1,64 @@
 {
  "schema_version": "1.0",
  "status": "ok",
- "analyzed_at": "2026-11-29",
+ "analyzed_at": "2026-11-30",
  "app_name": "라인",
  "category": "sns",
  "source_type": "text",
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "개인정보가 일본 서버로 옮겨져요",
-  "탈퇴 후에도 기록이 5년 보관돼요",
-  "서비스 이용을 위해 업무를 맡겨요"
+  "내 정보를 일본의 데이터센터로 옮겨요",
+  "탈퇴 후에도 결제 기록 등을 5년 보관해요",
+  "가입 전에 아래 카드를 하나씩 확인해 보세요"
  ],
  "level_counts": {
-  "danger": 0,
-  "caution": 5,
+  "danger": 1,
+  "caution": 4,
   "normal": 3,
   "unknown": 0
  },
  "shown_count": 8,
  "cards": [
   {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "danger",
+   "rule_id": "R-OT-01",
+   "title": "내 정보가 일본의 데이터센터로 옮겨져요",
+   "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "회사가 서비스 제공을 위해 수집한 고객의 모든 개인정보는 수집단계부터 안전한 암호화통신을 이용하여 일본에 위치한 데이터센터로 전송되며",
+     "article": "11.c."
+    },
+    {
+     "text": "LY Corporation 개인정보처리방침",
+     "article": null
+    }
+   ]
+  },
+  {
    "field": "retention",
    "field_label": "보유 기간",
    "level": "caution",
    "rule_id": "R-RE-01",
-   "title": "탈퇴해도 결제 기록은 5년 보관돼요",
+   "title": "탈퇴해도 결제 기록은 5년 보관해요",
    "reason": "탈퇴한 뒤에도 정보를 일정 기간 보관한다고 적혀 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 끌 수 없어요. 법에서 정한 보관이라 선택 항목이 아니에요.",
    "evidence": [
     {
-     "text": "계약 또는 청약철회 등에 관한 기록 | 5년 | 전자상거래 등에서의 소비자보호에 관한 법률",
+     "text": "계약 또는 청약철회 등에 관한 기록 5년 전자상거래 등에서의 소비자보호에 관한 법률",
      "article": "11.b."
+    },
+    {
+     "text": "웹사이트 및 앱 방문∙접속 기록 | 3개월 | 통신비밀보호법",
+     "article": null
+    },
+    {
+     "text": "대금결제 및 재화 등의 공급에 관한 기록 | 5년 | 소비자의 불만 또는 분쟁처리에 관한 기록",
+     "article": null
     },
     {
      "text": "회사는 고객의 요청에 따른 서비스를 제공하고, 본 방침에 기재되어 있는 이용목적을 달성하기 위하여, 또는 적용법을 준수하기 위하여 개인정보를 수집·보유합니다.",
@@ -44,7 +71,7 @@
    "field_label": "제3자 제공",
    "level": "caution",
    "rule_id": "R-TP-02",
-   "title": "동의 시 다른 회사에 정보를 줘요",
+   "title": "외부 제휴사에 내 정보를 제공할 수 있어요",
    "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
@@ -59,28 +86,21 @@
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-01",
-   "title": "서비스 운영을 외부 업체에 맡겨요",
+   "title": "서비스 운영 업무를 외부 업체에 맡겨요",
    "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "회사는 서비스 제공을 위하여 필요한 업무 중 일부를 아래와 같이 외부 협력회사(재위탁하는 경우를 포함)에 위탁하고 있으며",
      "article": "11.a.ii."
-    }
-   ]
-  },
-  {
-   "field": "overseas_transfer",
-   "field_label": "국외 이전",
-   "level": "caution",
-   "rule_id": "R-OT-02",
-   "title": "정보가 일본 서버로 옮겨져요",
-   "reason": "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.",
-   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
-   "evidence": [
+    },
     {
-     "text": "회사가 서비스 제공을 위해 수집한 고객의 모든 개인정보는 수집단계부터 안전한 암호화통신을 이용하여 일본에 위치한 데이터센터로 전송되며",
-     "article": "11.c."
+     "text": "인포뱅크 | 문자서비스 전송 시스템 운영 | 라인플러스(주)",
+     "article": null
+    },
+    {
+     "text": "(주)인컴즈 | 고객상담 | (주)KG모빌리언스",
+     "article": null
     }
    ]
   },
@@ -89,12 +109,12 @@
    "field_label": "맞춤형 광고 수신",
    "level": "caution",
    "rule_id": "R-AD-02",
-   "title": "맞춤형 광고를 위해 정보를 써요",
+   "title": "맞춤형 광고를 위해 정보를 이용해요",
    "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
-   "note": null,
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
-     "text": "고객의 성별, 구입이력 등으로부터 추천 상품이나 뉴스 기사의 소개 등, 고객에게 추천 정보 전송; 전송한 광고의 효과 측정;",
+     "text": "고객에게 최적화된 광고 등의 추천 콘텐츠를 전송할 목적으로 개인정보를 이용합니다.",
      "article": "4.d."
     }
    ]
@@ -104,7 +124,7 @@
    "field_label": "수집 목적",
    "level": "normal",
    "rule_id": "R-PU-90",
-   "title": "서비스 제공과 개선을 위해 써요",
+   "title": "서비스 제공과 개선을 위해 정보를 써요",
    "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
@@ -119,7 +139,7 @@
    "field_label": "위치 정보",
    "level": "normal",
    "rule_id": "R-LO-90",
-   "title": "위치 정보를 활용해 서비스를 제공해요",
+   "title": "위치정보를 수집해 콘텐츠를 제공해요",
    "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
@@ -139,15 +159,15 @@
    "note": null,
    "evidence": [
     {
-     "text": "아동 고객이 회사 서비스를 이용하여 개인정보를 제공하는 경우에는 법정대리인의 동의 하에 진행하여 주시기 바랍니다.",
-     "article": "9.a."
+     "text": "만 14세 미만 아동 고객의 경우, 법정대리인이 아동의 개인정보를 조회하거나 수정할 권리, 수집 및 이용 동의를 철회할 권리를 가집니다.",
+     "article": "11.d."
     }
    ]
   }
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "앱 내 설정의 LINE 탈퇴 메뉴에서 계정을 삭제하고 동의를 취소할 수 있어요.",
+ "withdraw_guide": "앱의 설정 > 프로필/계정 > LINE 탈퇴 메뉴에서 언제든 탈퇴하고 동의를 취소할 수 있어요.",
  "metrics": {
   "collected_item_count": 6,
   "third_party_count": 1
@@ -194,19 +214,19 @@
       "required": true
      },
      {
-      "name": "위치 정보",
+      "name": "위치정보",
       "data_type": "location",
-      "required": null
+      "required": false
      },
      {
-      "name": "단말 정보(광고식별자, Cookie ID, OS, 언어 설정 등)",
+      "name": "IP주소",
       "data_type": "device",
-      "required": null
+      "required": true
      },
      {
-      "name": "서비스 이용현황(이용 날짜, 시간, 검색 결과, 구입 서비스, 열람·클릭 콘텐츠 등)",
-      "data_type": "behavior",
-      "required": null
+      "name": "기기정보(광고식별자, OS, 브라우저 종류 등)",
+      "data_type": "device",
+      "required": true
      }
     ]
    },
@@ -221,24 +241,24 @@
     ],
     "items": [
      {
-      "purpose": "회사 서비스의 제공·유지",
+      "purpose": "서비스 제공 및 유지",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "회사 서비스의 개발·개선",
+      "purpose": "서비스 개발 및 개선",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "보안 및 부정이용 방지, 대응",
-      "purpose_type": "service",
+      "purpose": "보안 및 부정이용 방지",
+      "purpose_type": "legal",
       "required": true
      },
      {
-      "purpose": "회사 서비스의 고객에 대한 최적화(광고 포함)",
+      "purpose": "맞춤형 광고 및 콘텐츠 최적화",
       "purpose_type": "ads",
-      "required": null
+      "required": false
      }
     ]
    },
@@ -251,8 +271,18 @@
       "verified": true
      },
      {
-      "text": "계약 또는 청약철회 등에 관한 기록 | 5년 | 전자상거래 등에서의 소비자보호에 관한 법률",
+      "text": "계약 또는 청약철회 등에 관한 기록 5년 전자상거래 등에서의 소비자보호에 관한 법률",
       "article": "11.b.",
+      "verified": true
+     },
+     {
+      "text": "대금결제 및 재화 등의 공급에 관한 기록 | 5년 | 소비자의 불만 또는 분쟁처리에 관한 기록",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "웹사이트 및 앱 방문∙접속 기록 | 3개월 | 통신비밀보호법",
+      "article": null,
       "verified": true
      }
     ],
@@ -262,14 +292,14 @@
       "period_text": "5년",
       "period_months": 60,
       "after_withdrawal": true,
-      "legal_basis": "전자상거래법"
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률"
      },
      {
       "data": "대금결제 및 재화 등의 공급에 관한 기록",
       "period_text": "5년",
       "period_months": 60,
       "after_withdrawal": true,
-      "legal_basis": "전자상거래법"
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률"
      },
      {
       "data": "웹사이트 및 앱 방문∙접속 기록",
@@ -292,10 +322,13 @@
     "recipients": [
      {
       "name": "외부 제휴사",
-      "purpose": "외부 제휴사 서비스 이용",
+      "purpose": "외부 제휴 서비스 이용",
       "purpose_type": "service",
       "data_items": [],
-      "data_types": [],
+      "data_types": [
+       "identity",
+       "contact"
+      ],
       "required": false
      }
     ],
@@ -309,6 +342,16 @@
       "text": "회사는 서비스 제공을 위하여 필요한 업무 중 일부를 아래와 같이 외부 협력회사(재위탁하는 경우를 포함)에 위탁하고 있으며",
       "article": "11.a.ii.",
       "verified": true
+     },
+     {
+      "text": "인포뱅크 | 문자서비스 전송 시스템 운영 | 라인플러스(주)",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "(주)인컴즈 | 고객상담 | (주)KG모빌리언스",
+      "article": null,
+      "verified": true
      }
     ],
     "contractors": [
@@ -319,13 +362,18 @@
      },
      {
       "name": "라인플러스(주)",
-      "task": "서비스제공을 위한 시스템 개발 및 유지 보수",
+      "task": "시스템 개발 및 유지 보수",
       "task_type": "infrastructure"
      },
      {
       "name": "(주)인컴즈",
       "task": "고객상담",
       "task_type": "customer_service"
+     },
+     {
+      "name": "(주)KG모빌리언스",
+      "task": "본인확인, 결제처리",
+      "task_type": "payment"
      }
     ]
    },
@@ -335,6 +383,11 @@
      {
       "text": "회사가 서비스 제공을 위해 수집한 고객의 모든 개인정보는 수집단계부터 안전한 암호화통신을 이용하여 일본에 위치한 데이터센터로 전송되며",
       "article": "11.c.",
+      "verified": true
+     },
+     {
+      "text": "LY Corporation 개인정보처리방침",
+      "article": null,
       "verified": true
      }
     ],
@@ -346,7 +399,11 @@
        "수집, 보관하는 개인정보를 포함하는 데이터 일체"
       ],
       "data_types": [
-       "other"
+       "identity",
+       "contact",
+       "location",
+       "device",
+       "behavior"
       ],
       "purpose": "서비스 제공, CS 처리 등을 위한 시스템 개발∙분석 및 운영",
       "purpose_type": "service",
@@ -358,18 +415,18 @@
     "found": true,
     "evidence": [
      {
-      "text": "고객의 성별, 구입이력 등으로부터 추천 상품이나 뉴스 기사의 소개 등, 고객에게 추천 정보 전송; 전송한 광고의 효과 측정;",
+      "text": "고객에게 최적화된 광고 등의 추천 콘텐츠를 전송할 목적으로 개인정보를 이용합니다.",
       "article": "4.d.",
       "verified": true
      }
     ],
     "personalized_ads": {
      "provided": true,
-     "required": null
+     "required": false
     },
     "marketing_messages": {
      "provided": true,
-     "required": null,
+     "required": false,
      "channels": [
       "push",
       "email"
@@ -393,8 +450,8 @@
     "found": true,
     "evidence": [
      {
-      "text": "아동 고객이 회사 서비스를 이용하여 개인정보를 제공하는 경우에는 법정대리인의 동의 하에 진행하여 주시기 바랍니다.",
-      "article": "9.a.",
+      "text": "만 14세 미만 아동 고객의 경우, 법정대리인이 아동의 개인정보를 조회하거나 수정할 권리, 수집 및 이용 동의를 철회할 권리를 가집니다.",
+      "article": "11.d.",
       "verified": true
      }
     ],
@@ -414,7 +471,7 @@
     "methods": [
      {
       "channel": "in_app",
-      "detail": "LINE 탈퇴"
+      "detail": "설정 > 프로필/계정 > LINE 탈퇴"
      }
     ]
    }

@@ -8,9 +8,9 @@
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "탈퇴해도 아이디는 영구 보관돼요",
-  "일부 정보가 해외 서버로 옮겨져요",
-  "가입 전 약관을 꼼꼼히 확인하세요"
+  "탈퇴해도 계약 기록은 5년 보관돼요",
+  "일부 업무를 외부 업체에 맡겨요",
+  "내 정보를 해외 서버로 옮겨요"
  ],
  "level_counts": {
   "danger": 0,
@@ -24,21 +24,17 @@
    "field": "retention",
    "field_label": "보유 기간",
    "level": "caution",
-   "rule_id": "R-RE-02",
-   "title": "탈퇴해도 아이디는 영구 보관돼요",
-   "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
-   "note": null,
+   "rule_id": "R-RE-01",
+   "title": "탈퇴해도 계약 기록은 5년 보관해요",
+   "reason": "탈퇴한 뒤에도 정보를 일정 기간 보관한다고 적혀 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 끌 수 없어요. 법에서 정한 보관이라 선택 항목이 아니에요.",
    "evidence": [
-    {
-     "text": "- 회원 가입 및 관리 : 회원 탈퇴 시까지 (중복가입 방지를 위해 아이디는 영구보관)",
-     "article": "2. 개인정보의 보유 및 이용기간"
-    },
     {
      "text": "- 계약 또는 청약철회 등에 관한 기록 : 5년 (전자상거래 등에서의 소비자보호에 관한 법률 제6조)",
      "article": "2. 개인정보의 보유 및 이용기간"
     },
     {
-     "text": "- 마케팅 및 광고 : 회원탈퇴 시까지 또는 동의 철회 시까지",
+     "text": "- 회원 가입 및 관리 : 회원 탈퇴 시까지 (중복가입 방지를 위해 아이디는 영구보관)",
      "article": "2. 개인정보의 보유 및 이용기간"
     }
    ]
@@ -63,13 +59,25 @@
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-01",
-   "title": "업무를 외부 업체에 맡겨요",
+   "title": "배송과 결제 등 업무를 외부 업체에 맡겨요",
    "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "회사는 원활한 개인정보 업무 처리를 위하여 다음과 같이 개인정보 처리 업무를 위탁하고 있습니다",
      "article": "5. 개인정보 처리의 위탁"
+    },
+    {
+     "text": "주식회사 SLX(재위탁: 우정사업본부, 롯데글로벌로지스㈜, 에스엘엑스택배, CJ대한통운㈜)",
+     "article": null
+    },
+    {
+     "text": "㈜플레이디 | 마케팅대행",
+     "article": null
+    },
+    {
+     "text": "엔에이치엔한국사이버결제㈜ | 신용카드, 무통장, 계좌이체,",
+     "article": null
     }
    ]
   },
@@ -78,7 +86,7 @@
    "field_label": "국외 이전",
    "level": "caution",
    "rule_id": "R-OT-02",
-   "title": "정보가 해외 서버로 옮겨져요",
+   "title": "데이터 분석을 위해 해외로 정보를 옮겨요",
    "reason": "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
@@ -93,7 +101,7 @@
    "field_label": "맞춤형 광고 수신",
    "level": "caution",
    "rule_id": "R-AD-02",
-   "title": "광고성 정보를 받을 수 있어요",
+   "title": "광고성 정보를 문자나 메일로 보내요",
    "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
@@ -108,16 +116,12 @@
    "field_label": "수집 목적",
    "level": "normal",
    "rule_id": "R-PU-90",
-   "title": "수집 목적을 항목마다 알려줘요",
+   "title": "정보를 수집하는 목적을 분명히 알려줘요",
    "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
-     "text": "- 이용자 식별 및 회원서비스 제공\n- 가입의사 확인 및 가입 횟수 제한\n- 불법 및 부정 이용방지",
-     "article": "1. 개인정보의 처리 목적 및 수집 항목"
-    },
-    {
-     "text": "- 구매에 대한 콘텐츠 제공\n- 교재 구매 시 배송을 위한\n배송 정보 수집",
+     "text": "- 이용자 식별 및 회원서비스 제공\n- 가입의사 확인 및 가입 횟수 제한\n- 불법 및 부정 이용방지\n- 분쟁조정을 위한 기록보존\n- 통계자료 산출\n- 고지사항 전달",
      "article": "1. 개인정보의 처리 목적 및 수집 항목"
     },
     {
@@ -144,7 +148,7 @@
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "마이페이지 > 회원정보 > 회원탈퇴 메뉴에서 탈퇴할 수 있어요. 학습지원센터 전화 접수로도 가능해요.",
+ "withdraw_guide": "마이페이지 > 회원정보 > 회원탈퇴 메뉴에서 탈퇴할 수 있어요. 학습지원센터 전화 접수나 개인정보보호책임자에게 이메일을 보내도 돼요.",
  "metrics": {
   "collected_item_count": 9,
   "third_party_count": 0
@@ -164,12 +168,12 @@
       "verified": true
      },
      {
-      "text": "[콘텐츠 구매 시]\n이름, 아이디, 은행/카드사 정보, 승인번호, CI(즉시출금 등록 시 CI(연계정보) 수집)\n[교재 구매 시]\n배송 정보(수령인 이름, 전화번호, 휴대전화번호, 주소)",
+      "text": "[학부모회원]\n아이디, 이름, 비밀번호, 생년월일, 본인인증정보(휴대전화번호 또는 이메일주소 중 선택)",
       "article": "1. 개인정보의 처리 목적 및 수집 항목",
       "verified": true
      },
      {
-      "text": "서비스 이용기록, 접속로그, 쿠키,\n접속IP 정보, 접속기기 정보, 불량이용 기록",
+      "text": "성별, 학년, 학교명",
       "article": "1. 개인정보의 처리 목적 및 수집 항목",
       "verified": true
      }
@@ -206,19 +210,19 @@
       "required": true
      },
      {
-      "name": "주소",
-      "data_type": "contact",
-      "required": true
+      "name": "성별",
+      "data_type": "identity",
+      "required": false
      },
      {
-      "name": "은행/카드사 정보",
-      "data_type": "payment",
-      "required": true
+      "name": "학년",
+      "data_type": "identity",
+      "required": false
      },
      {
-      "name": "접속IP 정보",
-      "data_type": "device",
-      "required": true
+      "name": "학교명",
+      "data_type": "identity",
+      "required": false
      }
     ]
    },
@@ -226,12 +230,7 @@
     "found": true,
     "evidence": [
      {
-      "text": "- 이용자 식별 및 회원서비스 제공\n- 가입의사 확인 및 가입 횟수 제한\n- 불법 및 부정 이용방지",
-      "article": "1. 개인정보의 처리 목적 및 수집 항목",
-      "verified": true
-     },
-     {
-      "text": "- 구매에 대한 콘텐츠 제공\n- 교재 구매 시 배송을 위한\n배송 정보 수집",
+      "text": "- 이용자 식별 및 회원서비스 제공\n- 가입의사 확인 및 가입 횟수 제한\n- 불법 및 부정 이용방지\n- 분쟁조정을 위한 기록보존\n- 통계자료 산출\n- 고지사항 전달",
       "article": "1. 개인정보의 처리 목적 및 수집 항목",
       "verified": true
      },
@@ -243,17 +242,12 @@
     ],
     "items": [
      {
-      "purpose": "회원 서비스 제공 및 관리",
+      "purpose": "이용자 식별 및 회원서비스 제공",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "콘텐츠 제공 및 배송",
-      "purpose_type": "service",
-      "required": true
-     },
-     {
-      "purpose": "마케팅 및 광고성 정보 전달",
+      "purpose": "자회사 및 그룹사의 교육상품 홍보 및 이벤트 등 광고성 정보 전달",
       "purpose_type": "marketing",
       "required": false
      }
@@ -263,35 +257,30 @@
     "found": true,
     "evidence": [
      {
-      "text": "- 계약 또는 청약철회 등에 관한 기록 : 5년 (전자상거래 등에서의 소비자보호에 관한 법률 제6조)",
-      "article": "2. 개인정보의 보유 및 이용기간",
-      "verified": true
-     },
-     {
       "text": "- 회원 가입 및 관리 : 회원 탈퇴 시까지 (중복가입 방지를 위해 아이디는 영구보관)",
       "article": "2. 개인정보의 보유 및 이용기간",
       "verified": true
      },
      {
-      "text": "- 마케팅 및 광고 : 회원탈퇴 시까지 또는 동의 철회 시까지",
+      "text": "- 계약 또는 청약철회 등에 관한 기록 : 5년 (전자상거래 등에서의 소비자보호에 관한 법률 제6조)",
       "article": "2. 개인정보의 보유 및 이용기간",
       "verified": true
      }
     ],
     "items": [
      {
-      "data": "계약 또는 청약철회 기록",
+      "data": "회원 가입 및 관리 정보",
+      "period_text": "회원 탈퇴 시까지",
+      "period_months": null,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "계약 또는 청약철회 등에 관한 기록",
       "period_text": "5년",
       "period_months": 60,
       "after_withdrawal": true,
       "legal_basis": "전자상거래법"
-     },
-     {
-      "data": "회원 아이디",
-      "period_text": "영구보관",
-      "period_months": null,
-      "after_withdrawal": true,
-      "legal_basis": null
      }
     ]
    },
@@ -315,6 +304,21 @@
       "text": "회사는 원활한 개인정보 업무 처리를 위하여 다음과 같이 개인정보 처리 업무를 위탁하고 있습니다",
       "article": "5. 개인정보 처리의 위탁",
       "verified": true
+     },
+     {
+      "text": "주식회사 SLX(재위탁: 우정사업본부, 롯데글로벌로지스㈜, 에스엘엑스택배, CJ대한통운㈜)",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "㈜플레이디 | 마케팅대행",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "엔에이치엔한국사이버결제㈜ | 신용카드, 무통장, 계좌이체,",
+      "article": null,
+      "verified": true
      }
     ],
     "contractors": [
@@ -324,9 +328,19 @@
       "task_type": "delivery"
      },
      {
+      "name": "㈜플레이디",
+      "task": "마케팅대행",
+      "task_type": "marketing"
+     },
+     {
       "name": "엔에이치엔한국사이버결제㈜",
       "task": "결제수단 제공",
       "task_type": "payment"
+     },
+     {
+      "name": "㈜KTcs",
+      "task": "채팅 상담",
+      "task_type": "customer_service"
      },
      {
       "name": "Google LLC",
@@ -403,7 +417,7 @@
     "found": true,
     "evidence": [
      {
-      "text": "동의철회(회원탈퇴)는 회사 웹사이트의 [마이페이지]-[회원정보]-[회원탈퇴] 메뉴에서 본인 확인 절차를 거친 후\n직접 동의철회(회원탈퇴)를 하거나, 별도로 개인정보보호책임자에게 서면, 전화 또는 전자우편 등을 통하여 연락하면 지체없이\n이용자의 개인정보를 파기하는 등 필요한 조치를 취하겠습니다.",
+      "text": "동의철회(회원탈퇴)는 회사 웹사이트의 [마이페이지]-[회원정보]-[회원탈퇴] 메뉴에서 본인 확인 절차를 거친 후 직접 동의철회(회원탈퇴)를 하거나, 별도로 개인정보보호책임자에게 서면, 전화 또는 전자우편 등을 통하여 연락하면 지체없이 이용자의 개인정보를 파기하는 등 필요한 조치를 취하겠습니다.",
       "article": "7. 이용자와 법정대리인의 권리 및 행사방법",
       "verified": true
      }
@@ -416,6 +430,10 @@
      {
       "channel": "customer_center",
       "detail": "학습지원센터 전화 접수"
+     },
+     {
+      "channel": "email",
+      "detail": "개인정보보호책임자에게 전자우편 발송"
      }
     ]
    }

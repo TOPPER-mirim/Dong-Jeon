@@ -1,21 +1,21 @@
 {
  "schema_version": "1.0",
  "status": "ok",
- "analyzed_at": "2026-11-29",
+ "analyzed_at": "2026-11-30",
  "app_name": "X(트위터)",
  "category": "sns",
  "source_type": "text",
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "광고주가 내 활동 정보를 수집할 수 있어요",
-  "서비스를 위해 정보를 해외로 옮겨요",
-  "가입 전 설정 메뉴를 꼭 확인하세요"
+  "광고주에게 내 활동 기록을 제공해요",
+  "개인정보가 해외로 옮겨져요",
+  "가입 전 설정을 확인해 보세요"
  ],
  "level_counts": {
-  "danger": 1,
+  "danger": 2,
   "caution": 3,
-  "normal": 4,
+  "normal": 3,
   "unknown": 0
  },
  "shown_count": 8,
@@ -25,7 +25,7 @@
    "field_label": "제3자 제공",
    "level": "danger",
    "rule_id": "R-TP-01",
-   "title": "내 활동 정보가 광고주에게 제공돼요",
+   "title": "광고주에게 내 활동 기록을 제공해요",
    "reason": "광고·마케팅 목적으로 정보를 다른 회사에 제공하면 '위험'으로 분류돼요.",
    "note": null,
    "evidence": [
@@ -34,8 +34,50 @@
      "article": "3.2"
     },
     {
-     "text": "귀하가 옵트아웃하지 않더라도 어떤 경우에는 정보 수신자가 X의 개인정보 보호정책에 명시된 목적 외에도 자체적인 독립적인 목적을 위해 해당 정보를 사용할 수 있습니다.",
+     "text": "귀하의 설정에 따라 또는 귀하가 데이터를 공유하기로 결정한 경우, 당사는 귀하의 정보를 제3자와 공유하거나 공개할 수 있습니다.",
      "article": "3.2"
+    }
+   ]
+  },
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "danger",
+   "rule_id": "R-OT-01",
+   "title": "개인정보가 해외로 옮겨져요",
+   "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "X는 사용자들이 안전하고 신뢰할 수 있는 서비스를 이용할 수 있도록 국경을 넘어 전 세계 여러 국가로 정보를 전송해야만 합니다.",
+     "article": "6.2"
+    },
+    {
+     "text": "X는 유럽연합(EU)-미국 데이터 개인정보 보호 프레임워크(DPF), 스위스-미국 DPF 및 영국으로 확대한 EU-미국 DPF에 참여하고 있습니다.",
+     "article": "6.2"
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "caution",
+   "rule_id": "R-PU-01",
+   "title": "맞춤형 광고를 위해 정보를 써요",
+   "reason": "꼭 동의해야 하는 목적에 광고가 섞여 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "당사는 귀하의 설정에 따라 귀하에게 당사의 광고 및 후원 콘텐츠 서비스를 제공하기 위해 귀하의 정보를 이용하며, 이는 X에서 귀하에게 보다 관련성이 높은 광고를 게재하는 데 도움을 줍니다.",
+     "article": "2.1"
+    },
+    {
+     "text": "당사는 X 제품 및 서비스를 제공하고 운영하기 위해 당사가 수집한 정보를 이용합니다.",
+     "article": "2.1"
+    },
+    {
+     "text": "당사는 당사의 이용자, 당사의 제품과 서비스 및 귀하의 계정의 안전 및 보안을 위해 당사가 수집한 정보를 이용합니다.",
+     "article": "2.2"
     }
    ]
   },
@@ -44,32 +86,17 @@
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-01",
-   "title": "서비스 운영을 외부 업체에 맡겨요",
+   "title": "결제나 채용 업무를 외부 업체에 맡겨요",
    "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "당사는 당사를 대신하여 기능을 수행하고 서비스를 제공하는 당사의 서비스 제공자에게 귀하의 정보를 공유할 수 있습니다.",
      "article": "3.2"
-    }
-   ]
-  },
-  {
-   "field": "overseas_transfer",
-   "field_label": "국외 이전",
-   "level": "caution",
-   "rule_id": "R-OT-02",
-   "title": "정보가 해외 서버로 옮겨져요",
-   "reason": "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.",
-   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
-   "evidence": [
-    {
-     "text": "X는 사용자들이 안전하고 신뢰할 수 있는 서비스를 이용할 수 있도록 국경을 넘어 전 세계 여러 국가로 정보를 전송해야만 합니다.",
-     "article": "6.2"
     },
     {
-     "text": "국가 간에 데이터를 이동하기 전에 당사는 데이터에 발생할 수 있는 위험을 살펴보고, 해당되는 경우 표준 계약 조항(SCC)을 활용하여 귀하의 데이터 권리가 보호되도록 보장합니다.",
-     "article": "6.2"
+     "text": "이러한 서비스 제공자에는 결제를 중개하는 결제 서비스 제공자, 당사의 다양한 블로그 및 위키를 호스팅하는 서비스 제공자, 당사가 당사의 서비스 이용 현황을 파악할 수 있도록 하는 서비스 제공자, 잠재적 고용주에게 지원자 및 채용 정보 데이터를 송수신하기 위한 지원자 추적 시스템 제공자, 연령 확인 솔루션을 지원하는 서비스 제공자 및 사기 탐지 서비스 제공자가 포함됩니다.",
+     "article": null
     }
    ]
   },
@@ -80,7 +107,7 @@
    "rule_id": "R-AD-02",
    "title": "맞춤형 광고와 마케팅 메시지를 보내요",
    "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
-   "note": null,
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
      "text": "당사는 귀하의 설정에 따라 귀하에게 당사의 광고 및 후원 콘텐츠 서비스를 제공하기 위해 귀하의 정보를 이용하며, 이는 X에서 귀하에게 보다 관련성이 높은 광고를 게재하는 데 도움을 줍니다.",
@@ -93,34 +120,11 @@
    ]
   },
   {
-   "field": "purposes",
-   "field_label": "수집 목적",
-   "level": "normal",
-   "rule_id": "R-PU-90",
-   "title": "서비스 제공과 보안을 위해 정보를 써요",
-   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
-   "note": null,
-   "evidence": [
-    {
-     "text": "당사는 X 제품 및 서비스를 제공하고 운영하기 위해 당사가 수집한 정보를 이용합니다.",
-     "article": "2.1"
-    },
-    {
-     "text": "당사는 당사의 이용자, 당사의 제품과 서비스 및 귀하의 계정의 안전 및 보안을 위해 당사가 수집한 정보를 이용합니다.",
-     "article": "2.2"
-    },
-    {
-     "text": "귀하가 원하는 경우, 당사는 때때로 귀하에게 마케팅 메시지를 전송할 수도 있습니다.",
-     "article": "2.4"
-    }
-   ]
-  },
-  {
    "field": "retention",
    "field_label": "보유 기간",
    "level": "normal",
    "rule_id": "R-RE-90",
-   "title": "소통 정보는 최대 18개월 보관해요",
+   "title": "계정을 탈퇴하면 정보를 지워요",
    "reason": "탈퇴하면 정보를 바로 파기한다고 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
@@ -143,9 +147,9 @@
    "field_label": "위치 정보",
    "level": "normal",
    "rule_id": "R-LO-90",
-   "title": "서비스와 광고를 위해 위치를 확인해요",
+   "title": "서비스 제공을 위해 위치 정보를 써요",
    "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
-   "note": null,
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
      "text": "귀하가 X를 사용할 때, 당사는 관련성 있는 광고의 게재를 포함하여 귀하가 기대하는 서비스를 제공하기 위해 귀하의 대략적인 위치에 대한 일부 정보를 수집합니다.",
@@ -158,7 +162,7 @@
    "field_label": "만 14세 미만 아동",
    "level": "normal",
    "rule_id": "R-CH-90",
-   "title": "13세 미만은 서비스를 이용할 수 없어요",
+   "title": "만 13세 미만은 이용할 수 없어요",
    "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
@@ -171,9 +175,9 @@
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "앱의 계정 비활성화 및 개인정보 보호 설정 메뉴에서 취소해요.",
+ "withdraw_guide": "앱의 계정 설정 내 비활성화 메뉴에서 언제든 취소해요.",
  "metrics": {
-  "collected_item_count": 9,
+  "collected_item_count": 10,
   "third_party_count": 1
  },
  "extracted": {
@@ -196,7 +200,7 @@
       "verified": true
      },
      {
-      "text": "디바이스 정보 당사는 귀하가 X에 액세스하는 데 사용하는 디바이스에서 다음과 같은 정보를 수집합니다. IP 주소, 브라우저 유형 및 관련 정보 등 인터넷 연결에 관한 정보.",
+      "text": "IP 주소, 브라우저 유형 및 관련 정보 등 인터넷 연결에 관한 정보. 기기 및 광고 ID, 운영체제, 통신사, 언어, 메모리, 설치 앱, 배터리 잔량 등 기기 및 그 설정에 관한 정보.",
       "article": "1.2",
       "verified": true
      }
@@ -233,19 +237,24 @@
       "required": true
      },
      {
-      "name": "결제 정보",
+      "name": "결제 정보(카드번호 등)",
       "data_type": "payment",
       "required": true
      },
      {
       "name": "위치 정보",
       "data_type": "location",
-      "required": null
+      "required": false
      },
      {
-      "name": "IP 주소",
+      "name": "주소록",
+      "data_type": "contact",
+      "required": false
+     },
+     {
+      "name": "IP 주소 및 기기 정보",
       "data_type": "device",
-      "required": null
+      "required": true
      }
     ]
    },
@@ -258,13 +267,13 @@
       "verified": true
      },
      {
-      "text": "당사는 당사의 이용자, 당사의 제품과 서비스 및 귀하의 계정의 안전 및 보안을 위해 당사가 수집한 정보를 이용합니다.",
-      "article": "2.2",
+      "text": "당사는 귀하의 설정에 따라 귀하에게 당사의 광고 및 후원 콘텐츠 서비스를 제공하기 위해 귀하의 정보를 이용하며, 이는 X에서 귀하에게 보다 관련성이 높은 광고를 게재하는 데 도움을 줍니다.",
+      "article": "2.1",
       "verified": true
      },
      {
-      "text": "귀하가 원하는 경우, 당사는 때때로 귀하에게 마케팅 메시지를 전송할 수도 있습니다.",
-      "article": "2.4",
+      "text": "당사는 당사의 이용자, 당사의 제품과 서비스 및 귀하의 계정의 안전 및 보안을 위해 당사가 수집한 정보를 이용합니다.",
+      "article": "2.2",
       "verified": true
      }
     ],
@@ -275,14 +284,14 @@
       "required": true
      },
      {
-      "purpose": "안전 및 보안 강화",
-      "purpose_type": "service",
+      "purpose": "맞춤형 광고 게재",
+      "purpose_type": "ads",
       "required": true
      },
      {
-      "purpose": "마케팅 메시지 전송",
-      "purpose_type": "marketing",
-      "required": false
+      "purpose": "안전 및 보안 강화",
+      "purpose_type": "service",
+      "required": true
      }
     ]
    },
@@ -338,7 +347,7 @@
       "verified": true
      },
      {
-      "text": "귀하가 옵트아웃하지 않더라도 어떤 경우에는 정보 수신자가 X의 개인정보 보호정책에 명시된 목적 외에도 자체적인 독립적인 목적을 위해 해당 정보를 사용할 수 있습니다.",
+      "text": "귀하의 설정에 따라 또는 귀하가 데이터를 공유하기로 결정한 경우, 당사는 귀하의 정보를 제3자와 공유하거나 공개할 수 있습니다.",
       "article": "3.2",
       "verified": true
      }
@@ -346,21 +355,22 @@
     "recipients": [
      {
       "name": "광고주",
-      "purpose": "광고 참여 및 맞춤형 광고",
+      "purpose": "광고 참여 및 효과 측정",
       "purpose_type": "ads",
       "data_items": [
        "쿠키 식별자",
-       "IP 주소"
+       "IP 주소",
+       "광고 참여 정보"
       ],
       "data_types": [
-       "device"
+       "device",
+       "behavior"
       ],
-      "required": null,
-      "period_text": null
+      "required": null
      }
     ],
     "provides": true,
-    "has_legal_exception": false
+    "has_legal_exception": true
    },
    "outsourcing": {
     "found": true,
@@ -368,6 +378,11 @@
      {
       "text": "당사는 당사를 대신하여 기능을 수행하고 서비스를 제공하는 당사의 서비스 제공자에게 귀하의 정보를 공유할 수 있습니다.",
       "article": "3.2",
+      "verified": true
+     },
+     {
+      "text": "이러한 서비스 제공자에는 결제를 중개하는 결제 서비스 제공자, 당사의 다양한 블로그 및 위키를 호스팅하는 서비스 제공자, 당사가 당사의 서비스 이용 현황을 파악할 수 있도록 하는 서비스 제공자, 잠재적 고용주에게 지원자 및 채용 정보 데이터를 송수신하기 위한 지원자 추적 시스템 제공자, 연령 확인 솔루션을 지원하는 서비스 제공자 및 사기 탐지 서비스 제공자가 포함됩니다.",
+      "article": null,
       "verified": true
      }
     ],
@@ -378,9 +393,14 @@
       "task_type": "payment"
      },
      {
-      "name": "호스팅 서비스 제공자",
-      "task": "블로그 및 위키 호스팅",
-      "task_type": "infrastructure"
+      "name": "지원자 추적 시스템 제공자",
+      "task": "채용 정보 데이터 송수신",
+      "task_type": "other"
+     },
+     {
+      "name": "연령 확인 솔루션 제공자",
+      "task": "연령 확인",
+      "task_type": "other"
      }
     ]
    },
@@ -393,20 +413,24 @@
       "verified": true
      },
      {
-      "text": "국가 간에 데이터를 이동하기 전에 당사는 데이터에 발생할 수 있는 위험을 살펴보고, 해당되는 경우 표준 계약 조항(SCC)을 활용하여 귀하의 데이터 권리가 보호되도록 보장합니다.",
+      "text": "X는 유럽연합(EU)-미국 데이터 개인정보 보호 프레임워크(DPF), 스위스-미국 DPF 및 영국으로 확대한 EU-미국 DPF에 참여하고 있습니다.",
       "article": "6.2",
       "verified": true
      }
     ],
     "transfers": [
      {
-      "recipient": "전 세계 제휴사 및 서비스 제공자",
-      "country": null,
+      "recipient": "X Corp. 및 글로벌 제휴사/파트너",
+      "country": "미국 등 전 세계",
       "data_items": [
-       "이용자 정보 전반"
+       "개인정보 전반"
       ],
       "data_types": [
-       "other"
+       "identity",
+       "contact",
+       "device",
+       "behavior",
+       "payment"
       ],
       "purpose": "서비스 제공 및 운영",
       "purpose_type": "service",
@@ -430,7 +454,7 @@
     ],
     "personalized_ads": {
      "provided": true,
-     "required": null
+     "required": false
     },
     "marketing_messages": {
      "provided": true,
@@ -451,7 +475,7 @@
     ],
     "collected": true,
     "purpose": "관련성 있는 광고 게재 및 서비스 제공",
-    "required": null
+    "required": false
    },
    "children_under_14": {
     "found": true,
@@ -473,17 +497,12 @@
       "text": "귀하의 계정을 비활성화하려면 여기에 제시된 지침을 따르세요.",
       "article": "5.2",
       "verified": true
-     },
-     {
-      "text": "귀하는 여기에서 귀하의 개인정보 보호 설정 및 기타 계정 기능을 관리할 수 있습니다.",
-      "article": "5.3",
-      "verified": true
      }
     ],
     "methods": [
      {
       "channel": "in_app",
-      "detail": "계정 비활성화 및 개인정보 보호 설정 메뉴"
+      "detail": "계정 설정 내 비활성화 메뉴"
      }
     ]
    }

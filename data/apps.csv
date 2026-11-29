@@ -9,7 +9,7 @@ line,라인,sns,https://line.me/ko/terms/policy/,local,,2026-11-29,완료,
 instagram,인스타그램,sns,https://privacycenter.instagram.com/policy,file,,2026-11-29,완료,Meta 통합 처리방침 본문 (뒤쪽 '정보를 처리하는 이유 및 방법' 표·용어 설명은 6만 자 제한 때문에 뺌)
 tiktok,틱톡,sns,https://www.tiktok.com/legal/page/row/privacy-policy/ko,file,,2026-11-29,완료,Dify 실행 실패: None
 band,네이버 밴드,sns,https://band.us/policy/privacy,file,,2026-11-29,완료,본문 붙여 넣음 (PDF에서 복사해 문장 중간 줄바꿈 있음)
-coupang,쿠팡,shopping,https://privacy.coupang.com/ko/center/coupang/,local,,2026-11-29,완료,
+coupang,쿠팡,shopping,https://privacy.coupang.com/ko/center/coupang/,local,,2026-11-29,실패,페이지 열기 실패: HTTPError: HTTP Error 403: Forbidden
 daangn,당근,shopping,https://www.daangn.com/policy/privacy,local,,2026-11-29,완료,
 temu,테무,shopping,https://www.temu.com/kr/privacy-and-cookie-policy.html,local,,2026-11-29,완료,
 kream,크림,shopping,https://kream.co.kr/privacy,dify,,2026-11-29,실패,FETCH_FAILED: Dify가 URL을 직접 엶
@@ -18,7 +18,7 @@ aladin,알라딘,shopping,https://www.aladin.co.kr/account/waccount_provision.as
 musinsa,무신사,shopping,,file,,2026-11-29,완료,Dify 실행 실패: None
 brawlstars,브롤스타즈,game,https://supercell.com/en/privacy-policy/ko/,dify,,2026-11-29,완료,URL 미확인 (이 PC에서 게임 사이트 차단) → Dify가 직접 엶
 maplestory,메이플스토리,game,https://member.nexon.com/policy/privacy.aspx,file,,2026-11-29,보류,자바스크립트 페이지 (Dify에서 INSUFFICIENT_POLICY) → data/policies/maplestory.txt에 본문 붙여 넣기
-battlegrounds,배틀그라운드,game,https://pubg.com/ko/clause/privacy_policy,local,,2026-11-29,완료,2026-11-30 주소 고침 (전에 쓴 주소는 404)
+battlegrounds,배틀그라운드,game,https://pubg.com/ko/clause/privacy_policy,local,,2026-11-29,실패,"페이지 열기 실패: URLError: <urlopen error [WinError 10060] 연결된 구성원으로부터 응답이 없어 연결하지 못했거나, 호스트로부터 응답이 없어 연결이 "
 cookierun,쿠키런: 킹덤,game,https://policy.devsisters.com/ko/privacy/,file,,2026-11-29,보류,자바스크립트 페이지 → data/policies/cookierun.txt에 본문 붙여 넣기
 lol,리그 오브 레전드,game,https://www.riotgames.com/ko/privacy-notice,dify,,2026-11-29,완료,URL 미확인 (이 PC에서 게임 사이트 차단) → Dify가 직접 엶
 pokemongo,포켓몬 GO,game,https://nianticlabs.com/privacy/ko,dify,,2026-11-29,완료,URL 미확인 (이 PC에서 게임 사이트 차단) → Dify가 직접 엶

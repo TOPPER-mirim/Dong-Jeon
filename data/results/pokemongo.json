@@ -1,41 +1,79 @@
 {
  "schema_version": "1.0",
  "status": "ok",
- "analyzed_at": "2026-11-29",
+ "analyzed_at": "2026-11-30",
  "app_name": "포켓몬 GO",
  "category": "game",
  "source_type": "url",
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "광고 목적으로 내 정보를 다른 회사에 줘요",
-  "내 정보를 미국 등 해외 서버로 옮겨요",
-  "가입 전에 아래 카드를 하나씩 확인해 보세요"
+  "마케팅을 위해 내 정보를 다른 회사에 줘요",
+  "내 정보가 미국 등 해외로 옮겨져요",
+  "가입 전 위치 정보 수집 동의를 확인하세요"
  ],
  "level_counts": {
-  "danger": 1,
+  "danger": 2,
   "caution": 4,
   "normal": 3,
   "unknown": 0
  },
- "shown_count": 8,
+ "shown_count": 9,
  "cards": [
   {
    "field": "third_party",
    "field_label": "제3자 제공",
    "level": "danger",
    "rule_id": "R-TP-01",
-   "title": "광고 목적으로 내 정보를 다른 회사에 줘요",
+   "title": "마케팅 목적으로 정보를 다른 회사에 줘요",
    "reason": "광고·마케팅 목적으로 정보를 다른 회사에 제공하면 '위험'으로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
-     "text": "We may share Personal Data with our third-party publishing partners for their direct marketing purposes only if we have your express permission.",
-     "article": "3"
+     "text": "Our Privacy Policy and Terms of Service remain in effect, and there are no changes to how we use or share data.",
+     "article": null
     },
     {
-     "text": "We share de-identified data with third parties for performance, industry and market analysis.",
-     "article": "3"
+     "text": "We provide real-world augmented reality experiences, including mobile game applications, designed to enable you to interact in shared worlds, seamlessly blended with the real world.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "danger",
+   "rule_id": "R-OT-01",
+   "title": "내 정보가 미국 등 해외로 옮겨져요",
+   "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "Your Personal Data will likely be transferred and stored in a country outside of your home country, including in the USA, for the purposes outlined in this Privacy Policy to the extent permitted by applicable laws.",
+     "article": "4"
+    }
+   ]
+  },
+  {
+   "field": "collected_items",
+   "field_label": "수집 항목",
+   "level": "caution",
+   "rule_id": "R-CI-02",
+   "title": "기기 위치 정보를 꼭 받아서 써요",
+   "reason": "꼭 동의해야 하는 항목에 위치정보가 들어 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "Where this is the case, you provide us with Personal Data including your age and the in-app username that you choose to use on our Services.",
+     "article": "2"
+    },
+    {
+     "text": "We collect and use your device location information as you use our Services (and, if you elect to turn on background location tracking for participating Services, while you are not directly interacting with these Services), including how you move around and events that occur during in app activity or gameplay.",
+     "article": "2"
+    },
+    {
+     "text": "We also collect and use your in-game or in-app actions and achievements, as well as certain information about your mobile device (including device identifiers, device OS, model, configuration, settings, and information about third-party applications or software installed on your device), to operate the Services for you and to personalize your gameplay and user experience.",
+     "article": "2"
     }
    ]
   },
@@ -55,26 +93,11 @@
    ]
   },
   {
-   "field": "overseas_transfer",
-   "field_label": "국외 이전",
-   "level": "caution",
-   "rule_id": "R-OT-02",
-   "title": "내 정보가 미국 등 해외로 옮겨져요",
-   "reason": "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.",
-   "note": null,
-   "evidence": [
-    {
-     "text": "Your Personal Data will likely be transferred and stored in a country outside of your home country, including in the USA, for the purposes outlined in this Privacy Policy to the extent permitted by applicable laws.",
-     "article": "4"
-    }
-   ]
-  },
-  {
    "field": "ads_marketing",
    "field_label": "맞춤형 광고 수신",
    "level": "caution",
    "rule_id": "R-AD-02",
-   "title": "내 활동 기록으로 맞춤형 광고를 보여줘요",
+   "title": "맞춤형 광고를 위해 활동 기록을 써요",
    "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
@@ -83,7 +106,7 @@
      "article": "2"
     },
     {
-     "text": "To show advertising to our users, including advertising promoting Scopely Explore apps shown on other websites and online services (including targeted ads only outside the United States), and non-targeted ads (typically in the form of sponsored gifts) in our apps.",
+     "text": "Send you marketing materials by email or via in-app notifications. You can unsubscribe from these at any time in your device settings or in-app settings.",
      "article": "2"
     }
    ]
@@ -93,7 +116,7 @@
    "field_label": "위치 정보",
    "level": "caution",
    "rule_id": "R-LO-01",
-   "title": "게임 이용을 위해 위치 정보를 수집해요",
+   "title": "게임 플레이를 위해 위치를 수집해요",
    "reason": "위치정보를 꼭 동의해야 한다면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
@@ -108,20 +131,20 @@
    "field_label": "수집 목적",
    "level": "normal",
    "rule_id": "R-PU-90",
-   "title": "서비스 제공과 광고를 위해 정보를 써요",
+   "title": "정보를 수집하는 목적을 알려줘요",
    "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
-     "text": "We need to collect and use certain Personal Data to provide the Services to you and fulfill the promises we make to you in the Terms of Service:",
+     "text": "We collect and use this Personal Data in order to authenticate you when you register an account and use the Services, to make sure you are eligible and able to receive the Services, and so that you receive the correct version of the Services.",
+     "article": "2"
+    },
+    {
+     "text": "We also use the information above to show in-game sponsored locations that are in your vicinity as part of the gameplay experience.",
      "article": "2"
     },
     {
      "text": "Analyzing your in-game actions and achievements to show you rewards, promotions, or other offers about our Services that are tailored to your personal user experience.",
-     "article": "2"
-    },
-    {
-     "text": "To show advertising to our users, including advertising promoting Scopely Explore apps shown on other websites and online services (including targeted ads only outside the United States), and non-targeted ads (typically in the form of sponsored gifts) in our apps.",
      "article": "2"
     }
    ]
@@ -131,7 +154,7 @@
    "field_label": "보유 기간",
    "level": "normal",
    "rule_id": "R-RE-90",
-   "title": "서비스 제공이 끝나면 정보를 지워요",
+   "title": "탈퇴하면 정보를 바로 지워요",
    "reason": "탈퇴하면 정보를 바로 파기한다고 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
@@ -163,9 +186,9 @@
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "게임 내 도움말 메뉴를 이용하거나 privacy-explore@scopely.com으로 메일을 보내 탈퇴를 요청하세요.",
+ "withdraw_guide": "인앱 설정 메뉴, 고객 지원 웹사이트, 이메일(privacy-explore@scopely.com)로 동의를 취소해요.",
  "metrics": {
-  "collected_item_count": 6,
+  "collected_item_count": 9,
   "third_party_count": 1
  },
  "extracted": {
@@ -178,11 +201,6 @@
     "found": true,
     "evidence": [
      {
-      "text": "We need to collect and use certain Personal Data to provide the Services to you and fulfill the promises we make to you in the Terms of Service:",
-      "article": "2",
-      "verified": true
-     },
-     {
       "text": "Where this is the case, you provide us with Personal Data including your age and the in-app username that you choose to use on our Services.",
       "article": "2",
       "verified": true
@@ -191,38 +209,58 @@
       "text": "We collect and use your device location information as you use our Services (and, if you elect to turn on background location tracking for participating Services, while you are not directly interacting with these Services), including how you move around and events that occur during in app activity or gameplay.",
       "article": "2",
       "verified": true
+     },
+     {
+      "text": "We also collect and use your in-game or in-app actions and achievements, as well as certain information about your mobile device (including device identifiers, device OS, model, configuration, settings, and information about third-party applications or software installed on your device), to operate the Services for you and to personalize your gameplay and user experience.",
+      "article": "2",
+      "verified": true
      }
     ],
     "items": [
      {
-      "name": "age",
+      "name": "연령",
       "data_type": "identity",
-      "required": null
+      "required": true
      },
      {
-      "name": "in-app username",
+      "name": "인앱 사용자 이름",
       "data_type": "identity",
-      "required": null
+      "required": true
      },
      {
-      "name": "email address",
-      "data_type": "contact",
-      "required": null
-     },
-     {
-      "name": "device location",
+      "name": "기기 위치 정보",
       "data_type": "location",
-      "required": null
+      "required": true
      },
      {
-      "name": "in-game or in-app actions and achievements",
+      "name": "인게임/인앱 행동 및 성과",
       "data_type": "behavior",
-      "required": null
+      "required": true
      },
      {
-      "name": "device identifiers, device OS, model, configuration, settings",
+      "name": "기기 식별자, OS, 모델, 설정 등 기기 정보",
       "data_type": "device",
-      "required": null
+      "required": true
+     },
+     {
+      "name": "이메일 주소",
+      "data_type": "contact",
+      "required": true
+     },
+     {
+      "name": "연락처(주소록)",
+      "data_type": "contact",
+      "required": false
+     },
+     {
+      "name": "피트니스 활동 데이터(걸음 수, 칼로리 등)",
+      "data_type": "behavior",
+      "required": false
+     },
+     {
+      "name": "미디어(사진, 영상)",
+      "data_type": "media",
+      "required": false
      }
     ]
    },
@@ -230,7 +268,12 @@
     "found": true,
     "evidence": [
      {
-      "text": "We need to collect and use certain Personal Data to provide the Services to you and fulfill the promises we make to you in the Terms of Service:",
+      "text": "We collect and use this Personal Data in order to authenticate you when you register an account and use the Services, to make sure you are eligible and able to receive the Services, and so that you receive the correct version of the Services.",
+      "article": "2",
+      "verified": true
+     },
+     {
+      "text": "We also use the information above to show in-game sponsored locations that are in your vicinity as part of the gameplay experience.",
       "article": "2",
       "verified": true
      },
@@ -238,28 +281,28 @@
       "text": "Analyzing your in-game actions and achievements to show you rewards, promotions, or other offers about our Services that are tailored to your personal user experience.",
       "article": "2",
       "verified": true
-     },
-     {
-      "text": "To show advertising to our users, including advertising promoting Scopely Explore apps shown on other websites and online services (including targeted ads only outside the United States), and non-targeted ads (typically in the form of sponsored gifts) in our apps.",
-      "article": "2",
-      "verified": true
      }
     ],
     "items": [
      {
-      "purpose": "provide the Services",
+      "purpose": "서비스 제공 및 인증",
       "purpose_type": "service",
-      "required": null
+      "required": true
      },
      {
-      "purpose": "tailored rewards, promotions, and other offers",
-      "purpose_type": "marketing",
-      "required": null
-     },
-     {
-      "purpose": "show advertising",
+      "purpose": "맞춤형 게임 경험 제공 및 광고",
       "purpose_type": "ads",
-      "required": null
+      "required": false
+     },
+     {
+      "purpose": "기술 및 고객 지원",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "부정행위 방지 및 보안",
+      "purpose_type": "service",
+      "required": true
      }
     ]
    },
@@ -274,8 +317,8 @@
     ],
     "items": [
      {
-      "data": "Personal Data",
-      "period_text": "as long as we need to provide the Services to you and fulfill the purposes set out in this Privacy Policy",
+      "data": "개인정보 전반",
+      "period_text": "서비스 제공 및 목적 달성 시까지",
       "period_months": null,
       "after_withdrawal": false,
       "legal_basis": null
@@ -286,32 +329,33 @@
     "found": true,
     "evidence": [
      {
-      "text": "We share de-identified data with third parties for performance, industry and market analysis.",
-      "article": "3",
+      "text": "Our Privacy Policy and Terms of Service remain in effect, and there are no changes to how we use or share data.",
+      "article": null,
       "verified": true
      },
      {
-      "text": "We may share Personal Data with our third-party publishing partners for their direct marketing purposes only if we have your express permission.",
-      "article": "3",
+      "text": "We provide real-world augmented reality experiences, including mobile game applications, designed to enable you to interact in shared worlds, seamlessly blended with the real world.",
+      "article": null,
       "verified": true
      }
     ],
     "recipients": [
      {
-      "name": "third-party publishing partners",
-      "purpose": "direct marketing",
+      "name": "제3자 퍼블리싱 파트너",
+      "purpose": "직접 마케팅",
       "purpose_type": "marketing",
       "data_items": [
-       "Personal Data"
+       "개인정보"
       ],
       "data_types": [
-       "other"
+       "identity",
+       "contact"
       ],
       "required": false
      }
     ],
     "provides": true,
-    "has_legal_exception": false
+    "has_legal_exception": true
    },
    "outsourcing": {
     "found": true,
@@ -324,8 +368,8 @@
     ],
     "contractors": [
      {
-      "name": "external Service Providers",
-      "task": "administer and provide the Services",
+      "name": "외부 서비스 제공업체",
+      "task": "서비스 운영, 분석, 마케팅, 결제 처리 등",
       "task_type": "other"
      }
     ]
@@ -341,17 +385,21 @@
     ],
     "transfers": [
      {
-      "recipient": "unspecified",
-      "country": "USA",
+      "recipient": "미국 등 해외 서비스 제공업체",
+      "country": "미국",
       "data_items": [
-       "Personal Data"
+       "개인정보 전반"
       ],
       "data_types": [
-       "other"
+       "identity",
+       "contact",
+       "location",
+       "device",
+       "behavior"
       ],
-      "purpose": "purposes outlined in this Privacy Policy",
+      "purpose": "서비스 제공 및 운영",
       "purpose_type": "service",
-      "required": null
+      "required": true
      }
     ]
    },
@@ -364,7 +412,7 @@
       "verified": true
      },
      {
-      "text": "To show advertising to our users, including advertising promoting Scopely Explore apps shown on other websites and online services (including targeted ads only outside the United States), and non-targeted ads (typically in the form of sponsored gifts) in our apps.",
+      "text": "Send you marketing materials by email or via in-app notifications. You can unsubscribe from these at any time in your device settings or in-app settings.",
       "article": "2",
       "verified": true
      }
@@ -392,7 +440,7 @@
      }
     ],
     "collected": true,
-    "purpose": "operate these apps and games for you, and to plan the location of in-game or in-app resources",
+    "purpose": "게임 플레이 및 위치 기반 리소스 제공",
     "required": true
    },
    "children_under_14": {
@@ -411,18 +459,13 @@
     ],
     "accepts_children": true,
     "guardian_consent": true,
-    "method": "Parent Portal or through another authorized third-party provider"
+    "method": "부모 포털(Parent Portal) 또는 인증된 제3자 제공업체를 통한 확인"
    },
    "withdrawal": {
     "found": true,
     "evidence": [
      {
-      "text": "You can choose to opt out of this and certain other processing of your Personal Data by following the steps described in Section 7 (“Your rights and choices”).",
-      "article": "2",
-      "verified": true
-     },
-     {
-      "text": "Request access to the Personal Data we hold about you by submitting a request through the game’s in-app help menu.",
+      "text": "Delete or correct your Personal Data. The easiest way to update your account information is via your in-app settings. You can also submit a customer support request through our support website here or email us at privacy-explore@scopely.com.",
       "article": "7",
       "verified": true
      }
@@ -430,7 +473,11 @@
     "methods": [
      {
       "channel": "in_app",
-      "detail": "game’s in-app help menu"
+      "detail": "인앱 설정 메뉴"
+     },
+     {
+      "channel": "customer_center",
+      "detail": "고객 지원 웹사이트"
      },
      {
       "channel": "email",

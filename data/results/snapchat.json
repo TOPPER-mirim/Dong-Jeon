@@ -1,40 +1,78 @@
 {
  "schema_version": "1.0",
  "status": "ok",
- "analyzed_at": "2026-11-29",
+ "analyzed_at": "2026-11-30",
  "app_name": "스냅챗",
  "category": "sns",
  "source_type": "text",
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "다른 회사에 내 정보를 넘겨요",
-  "정보를 미국 등 해외 서버로 옮겨서 처리해요",
-  "맞춤형 광고를 위해 내 활동 기록을 활용해요"
+  "광고를 위해 내 정보를 다른 회사에 줘요",
+  "내 정보가 미국 등 해외로 옮겨져요",
+  "가입 전 약관을 꼼꼼히 확인해 보세요"
  ],
  "level_counts": {
-  "danger": 0,
-  "caution": 4,
+  "danger": 2,
+  "caution": 3,
   "normal": 3,
   "unknown": 0
  },
- "shown_count": 7,
+ "shown_count": 8,
  "cards": [
   {
    "field": "third_party",
    "field_label": "제3자 제공",
-   "level": "caution",
-   "rule_id": "R-TP-02",
-   "title": "다른 회사에 내 정보를 넘겨요",
-   "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
+   "level": "danger",
+   "rule_id": "R-TP-01",
+   "title": "맞춤형 광고를 위해 다른 회사에 정보를 줘요",
+   "reason": "광고·마케팅 목적으로 정보를 다른 회사에 제공하면 '위험'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
-     "text": "당사는 서비스를 제공하기 위해 비즈니스 및 통합 파트너와 귀하의 정보를 공유합니다.",
+     "text": "당사는 광고를 맞춤화, 타겟팅 및 측정하기 위해 수집하는 정보에서 사용자의 관심사와 선호도를 사용합니다.",
      "article": null
     },
     {
-     "text": "당사는 사기 방지를 위해 노력하는 업계 파트너와 기기 및 사용 정보와 같은 귀하의 정보를 공유합니다.",
+     "text": "당사는 서비스를 제공하기 위해 비즈니스 및 통합 파트너와 귀하의 정보를 공유합니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "danger",
+   "rule_id": "R-OT-01",
+   "title": "수집한 정보 전반이 미국 등 해외로 옮겨져요",
+   "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "이를 위해 사용자의 개인정보를 미국이나 사용자가 거주하는 국가가 아닌 다른 국가에서 수집, 이전하거나 저장 및 처리할 수 있습니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "caution",
+   "rule_id": "R-PU-01",
+   "title": "꼭 동의해야 하는 목적에 광고가 있어요",
+   "reason": "꼭 동의해야 하는 목적에 광고가 섞여 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "당사는 광고를 맞춤화, 타겟팅 및 측정하기 위해 수집하는 정보에서 사용자의 관심사와 선호도를 사용합니다.",
+     "article": null
+    },
+    {
+     "text": "당사는 서비스를 운영, 제공 및 유지하기 위해 수집하는 정보를 사용합니다.",
+     "article": null
+    },
+    {
+     "text": "당사는 사용자의 정보를 사용하여 서비스의 안전과 보안을 강화하고, Snapchat 사용자의 신원 또는 나이를 확인하며, 사기 또는 기타 무단 또는 불법 활동을 방지합니다.",
      "article": null
     }
    ]
@@ -44,27 +82,12 @@
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-01",
-   "title": "결제와 광고 업무를 외부 업체에 맡겨요",
+   "title": "결제와 광고 성과 측정을 외부 업체에 맡겨요",
    "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
-     "text": "당사는 당사를 대신하여 해당 정보를 처리하는 서비스 제공자와 정보를 공유합니다.",
-     "article": null
-    }
-   ]
-  },
-  {
-   "field": "overseas_transfer",
-   "field_label": "국외 이전",
-   "level": "caution",
-   "rule_id": "R-OT-02",
-   "title": "정보를 미국 등 해외 서버로 옮겨서 처리해요",
-   "reason": "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.",
-   "note": null,
-   "evidence": [
-    {
-     "text": "이를 위해 사용자의 개인정보를 미국이나 사용자가 거주하는 국가가 아닌 다른 국가에서 수집, 이전하거나 저장 및 처리할 수 있습니다.",
+     "text": "당사는 당사를 대신하여 해당 정보를 처리하는 서비스 제공자와 정보를 공유합니다. 예를 들어, 결제 처리, 광고 성과 측정 및 최적화, 서비스 보호를 위해 이러한 서비스 제공업체에 의존합니다.",
      "article": null
     }
    ]
@@ -74,7 +97,7 @@
    "field_label": "맞춤형 광고 수신",
    "level": "caution",
    "rule_id": "R-AD-02",
-   "title": "관심사를 분석해 맞춤형 광고를 보여줘요",
+   "title": "맞춤형 광고를 수신하고 활용해요",
    "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
@@ -89,34 +112,11 @@
    ]
   },
   {
-   "field": "purposes",
-   "field_label": "수집 목적",
-   "level": "normal",
-   "rule_id": "R-PU-90",
-   "title": "서비스 운영과 맞춤형 광고를 위해 정보를 써요",
-   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
-   "note": null,
-   "evidence": [
-    {
-     "text": "당사는 서비스를 운영, 제공 및 유지하기 위해 수집하는 정보를 사용합니다.",
-     "article": null
-    },
-    {
-     "text": "당사는 광고를 맞춤화, 타겟팅 및 측정하기 위해 수집하는 정보에서 사용자의 관심사와 선호도를 사용합니다.",
-     "article": null
-    },
-    {
-     "text": "당사는 사용자의 정보를 사용하여 서비스의 안전과 보안을 강화하고, Snapchat 사용자의 신원 또는 나이를 확인하며, 사기 또는 기타 무단 또는 불법 활동을 방지합니다.",
-     "article": null
-    }
-   ]
-  },
-  {
    "field": "retention",
    "field_label": "보유 기간",
    "level": "normal",
    "rule_id": "R-RE-90",
-   "title": "채팅은 확인 후 24시간 안에 서버에서 지워요",
+   "title": "채팅은 읽은 후 24시간 안에 지워요",
    "reason": "탈퇴하면 정보를 바로 파기한다고 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
@@ -125,7 +125,22 @@
      "article": null
     },
     {
-     "text": "Snapchat에서 보낸 Snap과 채팅은 모든 수신자가 열었거나 만료되었다고 감지한 후 24시간 이내에 당사의 서버에서 기본적으로 삭제되며, 사용자가 기본 설정을 변경하거나 무언가를 저장하기로 결정한 경우라면 사용자의 선택을 존중합니다.",
+     "text": "친구와 채팅할 때, 당사의 시스템은 친구가 읽은 후 24시간 이내(기본 설정을 변경하거나 저장을 선택한 경우를 제외하고)에 사용자가 보낸 채팅을 삭제하도록 설계되었습니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "location",
+   "field_label": "위치 정보",
+   "level": "normal",
+   "rule_id": "R-LO-90",
+   "title": "위치 정보는 선택해서 제공할 수 있어요",
+   "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
+   "evidence": [
+    {
+     "text": "사용자가 기기 수준 권한을 명시적으로 부여한 경우, 기기 정보에는 기기 전화번호부에 대한 정보(연락처 및 관련 정보), 기기 카메라, 사진 및 마이크에서 나온 이미지 및 기타 정보(사진 촬영, 동영상 촬영, 저장된 사진 및 비디오 확인, 동영상 녹화 중 오디오를 녹음하기 위해 마이크에 액세스하는 기능 등), 정확한 위치 정보(GPS 신호와 같은 방법을 통한 정확한 위치)도 포함될 수 있습니다.",
      "article": null
     }
    ]
@@ -135,16 +150,12 @@
    "field_label": "만 14세 미만 아동",
    "level": "normal",
    "rule_id": "R-CH-90",
-   "title": "13세 미만은 서비스 이용이 어려워요",
+   "title": "만 13세 미만은 가입할 수 없어요",
    "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
-     "text": "당사의 서비스는 13세 이상의 개인을 대상으로 합니다.",
-     "article": null
-    },
-    {
-     "text": "사용자가 13세 미만(또는 사용자의 주, 도, 또는 국가에서 부모의 동의 없이 서비스를 사용할 수 있는 최소 연령)이라는 사실을 알게 된 경우, 사용자에게 서비스 제공을 중단하고 사용자의 계정 및 데이터를 삭제합니다.",
+     "text": "당사 서비스는 13세 미만의 아동을 대상으로 하지 않으며, 계정을 생성 및 사용하려면 13세 이상임을 확인해야 합니다.",
      "article": null
     }
    ]
@@ -152,9 +163,9 @@
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "앱의 설정 메뉴 내 정보 관리 및 계정 삭제 기능에서 탈퇴할 수 있어요.",
+ "withdraw_guide": "앱의 설정 메뉴에서 정보 수정 및 계정 삭제를 통해 탈퇴할 수 있어요.",
  "metrics": {
-  "collected_item_count": 10,
+  "collected_item_count": 6,
   "third_party_count": 2
  },
  "extracted": {
@@ -167,12 +178,12 @@
     "found": true,
     "evidence": [
      {
-      "text": "본 섹션에서는 사용자가 제공하는 정보, Snapchat을 사용할 때 수집하는 정보, Snapchat 계정에 연결된 다른 회사 또는 앱으로부터 받은 정보에 대한 자세한 정보가 제공됩니다.",
+      "text": "사용자가 최신 스니커즈와 같은 제품을 구매하기 위해 상거래 제품을 사용하는 경우, 당사는 결제 및 관련 정보(제품을 배송하기 위한 실제 주소, 결제 처리를 위한 결제 정보, 거래 내역 등)를 요청할 수 있습니다.",
       "article": null,
       "verified": true
      },
      {
-      "text": "사용자가 최신 스니커즈와 같은 제품을 구매하기 위해 상거래 제품을 사용하는 경우, 당사는 결제 및 관련 정보(제품을 배송하기 위한 실제 주소, 결제 처리를 위한 결제 정보, 거래 내역 등)를 요청할 수 있습니다.",
+      "text": "여기에는 사용 정보와(서비스와 상호작용하는 방법에 대한 정보: 예를 들어, 사용자가 보고 적용하는 렌즈, 프리미엄 구독, 시청한 스토리 그리고 사용자가 다른 Snapchat 사용자와 상호작용하는 빈도)와 콘텐츠 정보(사용자가 생성하거나 제공하는 콘텐츠, 카메라 및 크리에이티브 툴과의 상호 작용, My AI와의 상호 작용, 메타데이터: 예를 들어, 콘텐츠 자체에 대한 정보, 게시된 날짜와 시간, 누가 콘텐츠를 봤는지에 대한 정보)도 포함됩니다.",
       "article": null,
       "verified": true
      },
@@ -184,54 +195,34 @@
     ],
     "items": [
      {
-      "name": "이름",
+      "name": "이름, 아이디, 이메일 주소, 생일, 전화번호",
       "data_type": "identity",
-      "required": null
+      "required": true
      },
      {
-      "name": "아이디",
-      "data_type": "identity",
-      "required": null
-     },
-     {
-      "name": "이메일 주소",
-      "data_type": "contact",
-      "required": null
-     },
-     {
-      "name": "생일",
-      "data_type": "identity",
-      "required": null
-     },
-     {
-      "name": "전화번호",
-      "data_type": "contact",
-      "required": null
-     },
-     {
-      "name": "배송지 주소",
-      "data_type": "contact",
-      "required": null
-     },
-     {
-      "name": "결제 정보",
+      "name": "결제 정보, 배송 주소, 거래 내역",
       "data_type": "payment",
-      "required": null
+      "required": true
      },
      {
-      "name": "위치 정보",
+      "name": "정확한 위치 정보(GPS)",
       "data_type": "location",
-      "required": null
-     },
-     {
-      "name": "기기 정보",
-      "data_type": "device",
-      "required": null
+      "required": false
      },
      {
       "name": "연락처 정보",
       "data_type": "contact",
-      "required": null
+      "required": false
+     },
+     {
+      "name": "기기 정보(광고 식별자, IP 주소, 센서 정보 등)",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "콘텐츠 정보(텍스트, 이미지, 영상, 오디오 등)",
+      "data_type": "media",
+      "required": true
      }
     ]
    },
@@ -258,22 +249,22 @@
      {
       "purpose": "서비스 운영, 제공 및 유지",
       "purpose_type": "service",
-      "required": null
-     },
-     {
-      "purpose": "사용자 경험 맞춤화 및 콘텐츠 추천",
-      "purpose_type": "service",
-      "required": null
+      "required": true
      },
      {
       "purpose": "맞춤형 광고 게재",
       "purpose_type": "ads",
-      "required": null
+      "required": true
      },
      {
       "purpose": "서비스 안전 및 보안 강화",
       "purpose_type": "service",
-      "required": null
+      "required": true
+     },
+     {
+      "purpose": "사용자 경험 맞춤화 및 맥락 제공",
+      "purpose_type": "service",
+      "required": true
      }
     ]
    },
@@ -286,15 +277,15 @@
       "verified": true
      },
      {
-      "text": "Snapchat에서 보낸 Snap과 채팅은 모든 수신자가 열었거나 만료되었다고 감지한 후 24시간 이내에 당사의 서버에서 기본적으로 삭제되며, 사용자가 기본 설정을 변경하거나 무언가를 저장하기로 결정한 경우라면 사용자의 선택을 존중합니다.",
+      "text": "친구와 채팅할 때, 당사의 시스템은 친구가 읽은 후 24시간 이내(기본 설정을 변경하거나 저장을 선택한 경우를 제외하고)에 사용자가 보낸 채팅을 삭제하도록 설계되었습니다.",
       "article": null,
       "verified": true
      }
     ],
     "items": [
      {
-      "data": "Snap 및 채팅",
-      "period_text": "수신자가 열었거나 만료 후 24시간 이내",
+      "data": "채팅 메시지",
+      "period_text": "읽은 후 24시간 이내",
       "period_months": null,
       "after_withdrawal": false,
       "legal_basis": null
@@ -312,12 +303,12 @@
     "found": true,
     "evidence": [
      {
-      "text": "당사는 서비스를 제공하기 위해 비즈니스 및 통합 파트너와 귀하의 정보를 공유합니다.",
+      "text": "당사는 광고를 맞춤화, 타겟팅 및 측정하기 위해 수집하는 정보에서 사용자의 관심사와 선호도를 사용합니다.",
       "article": null,
       "verified": true
      },
      {
-      "text": "당사는 사기 방지를 위해 노력하는 업계 파트너와 기기 및 사용 정보와 같은 귀하의 정보를 공유합니다.",
+      "text": "당사는 서비스를 제공하기 위해 비즈니스 및 통합 파트너와 귀하의 정보를 공유합니다.",
       "article": null,
       "verified": true
      }
@@ -325,23 +316,22 @@
     "recipients": [
      {
       "name": "비즈니스 및 통합 파트너",
-      "purpose": "서비스 제공 및 기능 통합",
+      "purpose": "서비스 제공 및 통합 기능",
       "purpose_type": "service",
       "data_items": [],
-      "data_types": [],
+      "data_types": [
+       "other"
+      ],
       "required": null
      },
      {
-      "name": "사기 방지 파트너",
-      "purpose": "사기 방지",
-      "purpose_type": "service",
-      "data_items": [
-       "기기 정보",
-       "사용 정보"
-      ],
+      "name": "광고주 및 광고 파트너",
+      "purpose": "맞춤형 광고",
+      "purpose_type": "ads",
+      "data_items": [],
       "data_types": [
-       "device",
-       "behavior"
+       "behavior",
+       "device"
       ],
       "required": null
      }
@@ -353,16 +343,21 @@
     "found": true,
     "evidence": [
      {
-      "text": "당사는 당사를 대신하여 해당 정보를 처리하는 서비스 제공자와 정보를 공유합니다.",
+      "text": "당사는 당사를 대신하여 해당 정보를 처리하는 서비스 제공자와 정보를 공유합니다. 예를 들어, 결제 처리, 광고 성과 측정 및 최적화, 서비스 보호를 위해 이러한 서비스 제공업체에 의존합니다.",
       "article": null,
       "verified": true
      }
     ],
     "contractors": [
      {
-      "name": "서비스 제공자",
-      "task": "결제 처리, 광고 성과 측정 및 최적화, 서비스 보호",
-      "task_type": "other"
+      "name": "결제 처리 업체",
+      "task": "결제 처리",
+      "task_type": "payment"
+     },
+     {
+      "name": "광고 성과 측정 업체",
+      "task": "광고 성과 측정 및 최적화",
+      "task_type": "analytics"
      }
     ]
    },
@@ -380,14 +375,20 @@
       "recipient": "Snap Inc. 및 계열사",
       "country": "미국 등",
       "data_items": [
-       "전체 수집 정보"
+       "수집된 정보 전반"
       ],
       "data_types": [
-       "other"
+       "identity",
+       "contact",
+       "location",
+       "payment",
+       "device",
+       "behavior",
+       "media"
       ],
       "purpose": "서비스 운영 및 데이터 보관",
       "purpose_type": "service",
-      "required": null
+      "required": true
      }
     ]
    },
@@ -420,22 +421,23 @@
     }
    },
    "location": {
-    "found": false,
-    "evidence": [],
-    "collected": null,
-    "purpose": null,
-    "required": null
+    "found": true,
+    "evidence": [
+     {
+      "text": "사용자가 기기 수준 권한을 명시적으로 부여한 경우, 기기 정보에는 기기 전화번호부에 대한 정보(연락처 및 관련 정보), 기기 카메라, 사진 및 마이크에서 나온 이미지 및 기타 정보(사진 촬영, 동영상 촬영, 저장된 사진 및 비디오 확인, 동영상 녹화 중 오디오를 녹음하기 위해 마이크에 액세스하는 기능 등), 정확한 위치 정보(GPS 신호와 같은 방법을 통한 정확한 위치)도 포함될 수 있습니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "collected": true,
+    "purpose": "서비스 운영, 위치 기반 기능 제공(Snap 지도 등), 맞춤형 콘텐츠 및 광고 제공",
+    "required": false
    },
    "children_under_14": {
     "found": true,
     "evidence": [
      {
-      "text": "당사의 서비스는 13세 이상의 개인을 대상으로 합니다.",
-      "article": null,
-      "verified": true
-     },
-     {
-      "text": "사용자가 13세 미만(또는 사용자의 주, 도, 또는 국가에서 부모의 동의 없이 서비스를 사용할 수 있는 최소 연령)이라는 사실을 알게 된 경우, 사용자에게 서비스 제공을 중단하고 사용자의 계정 및 데이터를 삭제합니다.",
+      "text": "당사 서비스는 13세 미만의 아동을 대상으로 하지 않으며, 계정을 생성 및 사용하려면 13세 이상임을 확인해야 합니다.",
       "article": null,
       "verified": true
      }
@@ -461,7 +463,7 @@
     "methods": [
      {
       "channel": "in_app",
-      "detail": "설정 메뉴 내 정보 관리 및 계정 삭제 기능"
+      "detail": "설정 메뉴에서 정보 수정 및 계정 삭제 가능"
      }
     ]
    }

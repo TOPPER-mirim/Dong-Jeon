@@ -1,51 +1,32 @@
 {
  "schema_version": "1.0",
  "status": "ok",
- "analyzed_at": "2026-11-29",
+ "analyzed_at": "2026-11-30",
  "app_name": "디스코드",
  "category": "sns",
  "source_type": "text",
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "내 정보를 해외 서버로 옮겨요",
-  "기술과 결제 업무를 외부 업체에 맡겨요",
-  "위치와 IP 주소를 수집해 지역을 확인해요"
+  "모든 개인정보가 미국 서버로 옮겨져요",
+  "연동된 앱이나 봇에 정보를 제공해요",
+  "앱 설정에서 계정을 삭제해 동의를 취소하세요"
  ],
  "level_counts": {
-  "danger": 0,
+  "danger": 1,
   "caution": 5,
   "normal": 2,
-  "unknown": 1
+  "unknown": 0
  },
  "shown_count": 8,
  "cards": [
   {
-   "field": "outsourcing",
-   "field_label": "처리 위탁",
-   "level": "caution",
-   "rule_id": "R-OS-01",
-   "title": "기술과 결제 업무를 외부 업체에 맡겨요",
-   "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
-   "note": null,
-   "evidence": [
-    {
-     "text": "Vendors who support our technical infrastructure may sometimes process or host your information.",
-     "article": "5."
-    },
-    {
-     "text": "We may also provide information to vendors who carry out specific work for us, such as to verify your email address or phone number and process payments.",
-     "article": "5."
-    }
-   ]
-  },
-  {
    "field": "overseas_transfer",
    "field_label": "국외 이전",
-   "level": "caution",
-   "rule_id": "R-OT-02",
-   "title": "내 정보를 미국 서버로 옮겨요",
-   "reason": "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.",
+   "level": "danger",
+   "rule_id": "R-OT-01",
+   "title": "모든 개인정보가 미국 서버로 옮겨져요",
+   "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
@@ -55,17 +36,51 @@
    ]
   },
   {
+   "field": "third_party",
+   "field_label": "제3자 제공",
+   "level": "caution",
+   "rule_id": "R-TP-02",
+   "title": "연동된 앱이나 봇에 정보를 제공해요",
+   "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "This Privacy Policy explains how we collect, use, store, protect, and share your personal information through our services.",
+     "article": null
+    },
+    {
+     "text": "Our business is funded through subscriptions, paid products, and sponsored content, not based on selling your personal information to third parties.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "outsourcing",
+   "field_label": "처리 위탁",
+   "level": "caution",
+   "rule_id": "R-OS-01",
+   "title": "기술 인프라 및 결제 업체에 업무를 맡겨요",
+   "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "Vendors who support our technical infrastructure may sometimes process or host your information. Similarly vendors who help secure the service may have access to some of your information.",
+     "article": "5."
+    }
+   ]
+  },
+  {
    "field": "ads_marketing",
    "field_label": "맞춤형 광고 수신",
    "level": "caution",
    "rule_id": "R-AD-02",
-   "title": "맞춤형 광고와 스폰서 콘텐츠를 보여줘요",
+   "title": "맞춤형 광고와 마케팅 정보를 보내요",
    "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
-   "note": null,
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
-     "text": "We may use information to help us surface sponsored content (like Quests or other sponsored content formats) that may be of interest to you.",
-     "article": "4."
+     "text": "We offer certain sponsored content settings that allow you to control your experience with sponsored content on Discord, including to limit how we use your information to deliver relevant sponsored content to you on Discord.",
+     "article": "8."
     }
    ]
   },
@@ -74,7 +89,7 @@
    "field_label": "위치 정보",
    "level": "caution",
    "rule_id": "R-LO-01",
-   "title": "IP 주소로 내가 있는 지역을 확인해요",
+   "title": "IP 주소로 대략적인 위치를 확인해요",
    "reason": "위치정보를 꼭 동의해야 한다면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
@@ -89,7 +104,7 @@
    "field_label": "만 14세 미만 아동",
    "level": "caution",
    "rule_id": "R-CH-01",
-   "title": "만 14세 미만은 연령 확인 절차를 거쳐요",
+   "title": "만 14세 미만도 가입할 수 있어요",
    "reason": "만 14세 미만도 가입할 수 있는데 보호자 동의 방법이 없으면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
@@ -104,20 +119,20 @@
    "field_label": "수집 목적",
    "level": "normal",
    "rule_id": "R-PU-90",
-   "title": "서비스 제공과 보안을 위해 정보를 써요",
+   "title": "서비스 제공을 위해 정보를 써요",
    "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
-     "text": "We use your information to provide you with the Discord services.",
+     "text": "To provide you with the services. We use your information to provide you with the Discord services.",
      "article": "4."
     },
     {
-     "text": "We use your information to keep our services secure, to prevent misuse, and to enforce our Terms of Service and other policies against users who violate them.",
+     "text": "To personalize the product. We use your information to personalize our services.",
      "article": "4."
     },
     {
-     "text": "We may use information to help us surface sponsored content (like Quests or other sponsored content formats) that may be of interest to you.",
+     "text": "To deliver relevant sponsored content. We may use information to help us surface sponsored content (like Quests or other sponsored content formats) that may be of interest to you.",
      "article": "4."
     }
    ]
@@ -136,24 +151,14 @@
      "article": "6."
     }
    ]
-  },
-  {
-   "field": "third_party",
-   "field_label": "제3자 제공",
-   "level": "unknown",
-   "rule_id": "R-XX-00",
-   "title": "다른 회사에 주는지 약관에서 찾을 수 없어요",
-   "reason": "약관에서 이 내용을 찾을 수 없어서 판단하지 않았어요. 가입 화면에서 직접 확인해 보세요.",
-   "note": null,
-   "evidence": []
   }
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "앱의 설정 > 계정(Account) 메뉴에서 탈퇴할 수 있어요.",
+ "withdraw_guide": "설정 > 계정(Account) 메뉴에서 비활성화 또는 삭제를 통해 동의를 취소해요.",
  "metrics": {
-  "collected_item_count": 7,
-  "third_party_count": 0
+  "collected_item_count": 9,
+  "third_party_count": 1
  },
  "extracted": {
   "schema_version": "1.0",
@@ -165,17 +170,17 @@
     "found": true,
     "evidence": [
      {
-      "text": "When you create a Discord account, you can come up with a username and password, and provide a way of contacting you (such as an email address and/or phone number).",
+      "text": "Account information. When you create a Discord account, you can come up with a username and password, and provide a way of contacting you (such as an email address and/or phone number).",
       "article": "3.",
       "verified": true
      },
      {
-      "text": "We also collect your IP address and limited device information to help us determine the region you’re in when you’re using Discord.",
+      "text": "Payment information. If you buy any paid services through Discord, you may need to submit a valid payment method and associated billing information, including your full name, billing address, and in some cases tax information.",
       "article": "3.",
       "verified": true
      },
      {
-      "text": "If you buy any paid services through Discord, you may need to submit a valid payment method and associated billing information, including your full name, billing address, and in some cases tax information.",
+      "text": "Information about your device. We collect information about the device you are using to access the services. For example, this includes information like your IP address, operating system information, browser information, and information about your device settings, such as your microphone and/or camera.",
       "article": "3.",
       "verified": true
      }
@@ -207,14 +212,24 @@
       "required": true
      },
      {
+      "name": "결제 정보(이름, 주소, 카드 정보 등)",
+      "data_type": "payment",
+      "required": false
+     },
+     {
       "name": "IP 주소",
       "data_type": "device",
       "required": true
      },
      {
-      "name": "결제 정보",
-      "data_type": "payment",
-      "required": null
+      "name": "기기 정보(OS, 브라우저, 설정 등)",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "활동 기록(메시지, 서버 참여, 구매 내역 등)",
+      "data_type": "behavior",
+      "required": true
      }
     ]
    },
@@ -222,17 +237,17 @@
     "found": true,
     "evidence": [
      {
-      "text": "We use your information to provide you with the Discord services.",
+      "text": "To provide you with the services. We use your information to provide you with the Discord services.",
       "article": "4.",
       "verified": true
      },
      {
-      "text": "We use your information to keep our services secure, to prevent misuse, and to enforce our Terms of Service and other policies against users who violate them.",
+      "text": "To personalize the product. We use your information to personalize our services.",
       "article": "4.",
       "verified": true
      },
      {
-      "text": "We may use information to help us surface sponsored content (like Quests or other sponsored content formats) that may be of interest to you.",
+      "text": "To deliver relevant sponsored content. We may use information to help us surface sponsored content (like Quests or other sponsored content formats) that may be of interest to you.",
       "article": "4.",
       "verified": true
      }
@@ -244,14 +259,19 @@
       "required": true
      },
      {
-      "purpose": "서비스 보안 및 정책 위반 방지",
+      "purpose": "서비스 개선 및 안전 유지",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "맞춤형 광고 및 스폰서 콘텐츠 제공",
+      "purpose": "맞춤형 서비스 및 광고 제공",
       "purpose_type": "ads",
-      "required": null
+      "required": false
+     },
+     {
+      "purpose": "마케팅 및 커뮤니케이션",
+      "purpose_type": "marketing",
+      "required": false
      }
     ]
    },
@@ -266,7 +286,7 @@
     ],
     "items": [
      {
-      "data": "개인정보",
+      "data": "개인정보 전반",
       "period_text": "처리 목적 달성 시까지 또는 법적 준수 필요 시까지",
       "period_months": null,
       "after_withdrawal": false,
@@ -275,22 +295,43 @@
     ]
    },
    "third_party": {
-    "found": false,
-    "evidence": [],
-    "recipients": [],
-    "provides": null,
-    "has_legal_exception": false
+    "found": true,
+    "evidence": [
+     {
+      "text": "This Privacy Policy explains how we collect, use, store, protect, and share your personal information through our services.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "Our business is funded through subscriptions, paid products, and sponsored content, not based on selling your personal information to third parties.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "recipients": [
+     {
+      "name": "제3자 서비스(연동된 앱, 봇, 게임 플랫폼 등)",
+      "purpose": "서비스 기능 제공 및 연동",
+      "purpose_type": "service",
+      "data_items": [
+       "계정 정보",
+       "활동 정보"
+      ],
+      "data_types": [
+       "identity",
+       "behavior"
+      ],
+      "required": null
+     }
+    ],
+    "provides": true,
+    "has_legal_exception": true
    },
    "outsourcing": {
     "found": true,
     "evidence": [
      {
-      "text": "Vendors who support our technical infrastructure may sometimes process or host your information.",
-      "article": "5.",
-      "verified": true
-     },
-     {
-      "text": "We may also provide information to vendors who carry out specific work for us, such as to verify your email address or phone number and process payments.",
+      "text": "Vendors who support our technical infrastructure may sometimes process or host your information. Similarly vendors who help secure the service may have access to some of your information.",
       "article": "5.",
       "verified": true
      }
@@ -302,7 +343,7 @@
       "task_type": "infrastructure"
      },
      {
-      "name": "결제 처리 업체",
+      "name": "결제 처리 업체(Stripe, PayPal 등)",
       "task": "결제 처리",
       "task_type": "payment"
      }
@@ -322,10 +363,14 @@
       "recipient": "Discord Inc. 및 관련 자회사",
       "country": "미국",
       "data_items": [
-       "모든 수집 정보"
+       "수집된 모든 개인정보"
       ],
       "data_types": [
-       "other"
+       "identity",
+       "contact",
+       "payment",
+       "device",
+       "behavior"
       ],
       "purpose": "서비스 제공 및 데이터 처리",
       "purpose_type": "service",
@@ -337,18 +382,18 @@
     "found": true,
     "evidence": [
      {
-      "text": "We may use information to help us surface sponsored content (like Quests or other sponsored content formats) that may be of interest to you.",
-      "article": "4.",
+      "text": "We offer certain sponsored content settings that allow you to control your experience with sponsored content on Discord, including to limit how we use your information to deliver relevant sponsored content to you on Discord.",
+      "article": "8.",
       "verified": true
      }
     ],
     "personalized_ads": {
      "provided": true,
-     "required": null
+     "required": false
     },
     "marketing_messages": {
      "provided": true,
-     "required": null,
+     "required": false,
      "channels": [
       "email",
       "push"
@@ -379,7 +424,7 @@
     ],
     "accepts_children": true,
     "guardian_consent": null,
-    "method": "연령 확인 절차 수행"
+    "method": "연령 확인 절차(Age assurance method)"
    },
    "withdrawal": {
     "found": true,
@@ -393,7 +438,7 @@
     "methods": [
      {
       "channel": "in_app",
-      "detail": "설정 > 계정(Account) 메뉴"
+      "detail": "설정 > 계정(Account) 메뉴에서 비활성화 또는 삭제"
      }
     ]
    }
