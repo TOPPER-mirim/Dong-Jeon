@@ -10,15 +10,15 @@
  "summary": [
   "광고 파트너와 내 활동 기록을 공유해요",
   "수집된 정보가 미국 등 해외로 옮겨져요",
-  "가입 전 보호자와 함께 약관을 확인하세요"
+  "가입 전 개인정보 약관을 꼼꼼히 확인하세요"
  ],
  "level_counts": {
   "danger": 2,
-  "caution": 2,
-  "normal": 4,
+  "caution": 4,
+  "normal": 3,
   "unknown": 0
  },
- "shown_count": 8,
+ "shown_count": 9,
  "cards": [
   {
    "field": "third_party",
@@ -44,7 +44,7 @@
    "field_label": "국외 이전",
    "level": "danger",
    "rule_id": "R-OT-01",
-   "title": "내 정보가 미국 등 해외로 옮겨져요",
+   "title": "수집한 정보를 미국 등 해외로 옮겨요",
    "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
@@ -55,11 +55,34 @@
    ]
   },
   {
+   "field": "collected_items",
+   "field_label": "수집 항목",
+   "level": "caution",
+   "rule_id": "R-CI-02",
+   "title": "IP 주소로 대략적인 위치를 확인해요",
+   "reason": "꼭 동의해야 하는 항목에 위치정보가 들어 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "수집되는 데이터에는 다음 내용이 포함될 수 있습니다.",
+     "article": null
+    },
+    {
+     "text": "이름 및 연락처 세부 정보입니다. 이름과 성, 전자 메일 주소, 우편 주소, 전화 번호 및 기타 유사한 연락처 세부 정보",
+     "article": null
+    },
+    {
+     "text": "결제 데이터. 신용 카드 번호 및 보안 코드 등을 포함한 결제를 처리하는 데 필요한 세부 정보",
+     "article": null
+    }
+   ]
+  },
+  {
    "field": "outsourcing",
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-01",
-   "title": "업무를 외부 업체에 맡겨요",
+   "title": "외부 업체에 고객 지원 업무를 맡겨요",
    "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
@@ -89,11 +112,30 @@
    ]
   },
   {
+   "field": "location",
+   "field_label": "위치 정보",
+   "level": "caution",
+   "rule_id": "R-LO-01",
+   "title": "서비스 제공을 위해 위치 정보를 써요",
+   "reason": "위치정보를 꼭 동의해야 한다면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "사용자 디바이스 위치에 대한 데이터로, 정확한 위치 정보(일반적으로 GPS, 셀 타워, Wi-Fi 핫스팟 위치를 기반으로 함) 또는 정확하지 않은 대략적인 위치 정보(예: IP 주소나 계정 프로필에 등록된 도시 또는 우편 번호를 통해 추론된 정보)일 수 있습니다.",
+     "article": null
+    },
+    {
+     "text": "위치 데이터. 사용자 디바이스 위치에 대한 데이터로, 정확한 위치 정보(일반적으로 GPS, 셀 타워, Wi-Fi 핫스팟 위치를 기반으로 함) 또는 정확하지 않은 대략적인 위치 정보",
+     "article": null
+    }
+   ]
+  },
+  {
    "field": "purposes",
    "field_label": "수집 목적",
    "level": "normal",
    "rule_id": "R-PU-90",
-   "title": "정보를 쓰는 목적을 알려줘요",
+   "title": "수집 목적을 항목마다 분명히 알려줘요",
    "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
@@ -108,27 +150,12 @@
    "field_label": "보유 기간",
    "level": "normal",
    "rule_id": "R-RE-90",
-   "title": "서비스 이용에 필요한 기간만 보관해요",
+   "title": "서비스 제공에 필요한 기간만 정보를 보관해요",
    "reason": "탈퇴하면 정보를 바로 파기한다고 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "Microsoft는 회원이 사용하는 제품과 서비스를 제공하고 회원이 요청하는 거래를 이행하기 위해 필요한 기간 동안 개인 데이터를 보존합니다.",
-     "article": null
-    }
-   ]
-  },
-  {
-   "field": "location",
-   "field_label": "위치 정보",
-   "level": "normal",
-   "rule_id": "R-LO-90",
-   "title": "위치 정보를 서비스 제공에 써요",
-   "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
-   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
-   "evidence": [
-    {
-     "text": "위치 데이터. 사용자 디바이스 위치에 대한 데이터로, 정확한 위치 정보(일반적으로 GPS, 셀 타워, Wi-Fi 핫스팟 위치를 기반으로 함) 또는 정확하지 않은 대략적인 위치 정보",
      "article": null
     }
    ]
@@ -151,9 +178,9 @@
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "Microsoft 개인 정보 보호 지원 및 요청 페이지나 앱 내 개인 정보 대시보드에서 동의를 취소해요.",
+ "withdraw_guide": "Microsoft 개인 정보 보호 지원 및 요청 페이지나 앱 내 개인 정보 대시보드에서 동의를 취소할 수 있어요.",
  "metrics": {
-  "collected_item_count": 7,
+  "collected_item_count": 8,
   "third_party_count": 2
  },
  "extracted": {
@@ -216,6 +243,11 @@
       "name": "게임 플레이 통계 및 활동 데이터",
       "data_type": "behavior",
       "required": null
+     },
+     {
+      "name": "대략적인 위치 (IP 주소 등으로 추정)",
+      "data_type": "location",
+      "required": true
      }
     ]
    },
@@ -393,6 +425,11 @@
     "found": true,
     "evidence": [
      {
+      "text": "사용자 디바이스 위치에 대한 데이터로, 정확한 위치 정보(일반적으로 GPS, 셀 타워, Wi-Fi 핫스팟 위치를 기반으로 함) 또는 정확하지 않은 대략적인 위치 정보(예: IP 주소나 계정 프로필에 등록된 도시 또는 우편 번호를 통해 추론된 정보)일 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
       "text": "위치 데이터. 사용자 디바이스 위치에 대한 데이터로, 정확한 위치 정보(일반적으로 GPS, 셀 타워, Wi-Fi 핫스팟 위치를 기반으로 함) 또는 정확하지 않은 대략적인 위치 정보",
       "article": null,
       "verified": true
@@ -400,7 +437,7 @@
     ],
     "collected": true,
     "purpose": "서비스 제공 및 개인 설정",
-    "required": false
+    "required": true
    },
    "children_under_14": {
     "found": true,

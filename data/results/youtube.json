@@ -8,24 +8,24 @@
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "수집한 정보를 해외 서버로 옮겨요",
-  "맞춤형 광고를 위해 정보를 써요",
-  "탈퇴 후에도 법적 목적은 정보를 보관해요"
+  "수집한 정보가 전 세계 서버로 옮겨져요",
+  "위치와 광고 기록을 필수 정보로 받아요",
+  "가입 전 내 활동 기록 설정을 확인하세요"
  ],
  "level_counts": {
   "danger": 1,
-  "caution": 5,
-  "normal": 2,
+  "caution": 7,
+  "normal": 1,
   "unknown": 0
  },
- "shown_count": 8,
+ "shown_count": 9,
  "cards": [
   {
    "field": "overseas_transfer",
    "field_label": "국외 이전",
    "level": "danger",
    "rule_id": "R-OT-01",
-   "title": "수집한 정보를 해외 서버로 옮겨요",
+   "title": "정보가 전 세계 서버로 옮겨져요",
    "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
@@ -36,11 +36,34 @@
    ]
   },
   {
+   "field": "collected_items",
+   "field_label": "수집 항목",
+   "level": "caution",
+   "rule_id": "R-CI-02",
+   "title": "대략적인 위치를 필수 정보로 받아요",
+   "reason": "꼭 동의해야 하는 항목에 위치정보가 들어 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "사용자는 Google 계정을 만들 때 이름과 비밀번호를 포함한 개인 정보를 Google에 제공합니다. 또한 계정에 전화번호나 결제 정보를 추가하도록 선택할 수도 있습니다.",
+     "article": null
+    },
+    {
+     "text": "수집하는 정보에는 고유 식별자, 브라우저 유형 및 설정, 기기 유형 및 설정, 운영체제, 통신사명과 전화번호를 포함한 모바일 네트워크 정보, 애플리케이션 버전 번호가 포함됩니다.",
+     "article": null
+    },
+    {
+     "text": "또한 IP 주소, 비정상 종료 보고서, 시스템 활동, 요청 날짜와 시간, 리퍼러 URL 등 사용자의 앱, 브라우저, 기기와 Google 서비스의 상호작용에 대한 정보를 수집합니다.",
+     "article": null
+    }
+   ]
+  },
+  {
    "field": "purposes",
    "field_label": "수집 목적",
    "level": "caution",
    "rule_id": "R-PU-01",
-   "title": "맞춤형 광고를 위해 정보를 써요",
+   "title": "맞춤형 광고 제공을 위해 정보를 써요",
    "reason": "꼭 동의해야 하는 목적에 광고가 섞여 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
@@ -74,7 +97,7 @@
    "field_label": "제3자 제공",
    "level": "caution",
    "rule_id": "R-TP-02",
-   "title": "사용자가 동의하면 다른 회사에 정보를 줘요",
+   "title": "동의하면 다른 회사에 정보를 줘요",
    "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
@@ -121,12 +144,16 @@
   {
    "field": "location",
    "field_label": "위치 정보",
-   "level": "normal",
-   "rule_id": "R-LO-90",
-   "title": "위치 정보를 수집해 서비스를 제공해요",
-   "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
-   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
+   "level": "caution",
+   "rule_id": "R-LO-01",
+   "title": "위치 정보를 수집해 광고에 써요",
+   "reason": "위치정보를 꼭 동의해야 한다면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
+    {
+     "text": "또한 Google은 IP 주소를 사용하여 사용자의 대략적인 위치를 파악한 후 사용자가 '피자'를 검색할 때 근처의 피자 배달 서비스 광고를 게재할 수 있습니다.",
+     "article": null
+    },
     {
      "text": "서비스를 이용할 때 위치 정보를 수집하여 운전 경로, 주변 장소 검색 결과, 위치를 기반으로 하는 광고 기능 등을 제공할 수 있습니다.",
      "article": null
@@ -153,7 +180,7 @@
  "optional_count": 0,
  "withdraw_guide": "Google 계정 설정 및 내 활동 페이지에서 동의를 취소해요.",
  "metrics": {
-  "collected_item_count": 9,
+  "collected_item_count": 10,
   "third_party_count": 1
  },
  "extracted": {
@@ -225,6 +252,11 @@
      {
       "name": "활동 정보(검색어, 시청 동영상 등)",
       "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "대략적인 위치 (IP 주소 등으로 추정)",
+      "data_type": "location",
       "required": true
      }
     ]
@@ -396,6 +428,11 @@
     "found": true,
     "evidence": [
      {
+      "text": "또한 Google은 IP 주소를 사용하여 사용자의 대략적인 위치를 파악한 후 사용자가 '피자'를 검색할 때 근처의 피자 배달 서비스 광고를 게재할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
       "text": "서비스를 이용할 때 위치 정보를 수집하여 운전 경로, 주변 장소 검색 결과, 위치를 기반으로 하는 광고 기능 등을 제공할 수 있습니다.",
       "article": null,
       "verified": true
@@ -403,7 +440,7 @@
     ],
     "collected": true,
     "purpose": "운전 경로, 주변 장소 검색, 위치 기반 광고 제공",
-    "required": false
+    "required": true
    },
    "children_under_14": {
     "found": true,

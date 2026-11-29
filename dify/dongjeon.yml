@@ -4219,13 +4219,14 @@ workflow:
           \ (이미지 입력일 때만 값이 있음)\n# 출력 변수: extracted (String, prompts/schema.json 형식\
           \ JSON), error_code (String), retry_hint (String)\n#\n# LLM 출력을 파싱한 뒤 prompts/schema.json에\
           \ 맞게 다듬는다. JSON으로 읽히기만 하면 결과는 항상 스키마를 통과한다.\n#   - 빠진 항목은 \"찾지 못함\" 기본값으로\
-          \ 채운다\n#   - 허용값이 아닌 값은 other/null로 바꾸고, 필수 칸이 빠진 원소는 버린다\n#   - found가\
-          \ true인데 근거가 없으면 확인할 수 없으므로 \"찾지 못함\"으로 되돌린다 (환각 방지)\n#   - app_name·source_type은\
-          \ 입력값이 있으면 입력값을 쓴다 (LLM 값보다 우선)\n#   - consent_ui(캡처 체크박스)가 있으면 consent_items의\
-          \ label·required·순서는 consent_ui를 따른다\n# JSON으로 읽을 수 없으면 error_code = EXTRACT_FAILED,\
-          \ retry_hint에 이유 (재시도 LLM에 전달)\nimport json\nimport re\n\nFIELDS = [\"collected_items\"\
-          , \"purposes\", \"retention\", \"third_party\", \"outsourcing\",\n     \
-          \     \"overseas_transfer\", \"ads_marketing\", \"location\", \"children_under_14\"\
+          \ 채운다\n#   - 허용값이 아닌 값은 other/null로 바꾸고, 필수 칸이 빠진 원소는 버린다\n# - found가 true인데\
+          \ 근거가 없으면 값은 남기고 evidence []로 넘긴다. [3] 근거 검증이 원문에서 근거를 찾고, 못 찾으면 찾지 못함으로\
+          \ 내린다 (환각 방지)\n#   - app_name·source_type은 입력값이 있으면 입력값을 쓴다 (LLM 값보다 우선)\n\
+          #   - consent_ui(캡처 체크박스)가 있으면 consent_items의 label·required·순서는 consent_ui를\
+          \ 따른다\n# JSON으로 읽을 수 없으면 error_code = EXTRACT_FAILED, retry_hint에 이유 (재시도\
+          \ LLM에 전달)\nimport json\nimport re\n\nFIELDS = [\"collected_items\", \"\
+          purposes\", \"retention\", \"third_party\", \"outsourcing\",\n         \
+          \ \"overseas_transfer\", \"ads_marketing\", \"location\", \"children_under_14\"\
           , \"withdrawal\"]\nENUMS = {\n    \"data_type\": [\"identity\", \"contact\"\
           , \"location\", \"payment\", \"account\", \"device\", \"behavior\", \"media\"\
           , \"sensitive\", \"other\"],\n    \"purpose_type\": [\"service\", \"marketing\"\
@@ -4400,7 +4401,7 @@ workflow:
           retry_hint:
             children: null
             type: string
-        selected: true
+        selected: false
         title: '[2] 추출 정리 - 재시도'
         type: code
         variables:
@@ -4432,7 +4433,7 @@ workflow:
       positionAbsolute:
         x: 380.0035832651741
         y: 1322.7447362694484
-      selected: true
+      selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -4518,24 +4519,36 @@ workflow:
           #   2-1. 그래도 없으면 원문 한 문장에서 중간만 생략한 인용인지 본다 (생략 부분에 부정어가 없을 때만) → 원문 문장으로\
           \ 바꿈\n#   3-1. LLM이 근거를 아예 빠뜨린 항목(found true, evidence [])은 값에 나온 이름(제공받는\
           \ 자 등)으로 원문 문장을 찾아 근거로 쓴다\n#   3-2. 항목(탈퇴 후 보관 기록, 제공받는 자, 수탁자, 해외로 받는 곳)마다\
-          \ 근거가 하나는 있게, 이름이 든 원문 줄을 더한다\n#   4. 조항 번호(article)의 각 부분이 원문에 없으면 null\n\
-          #   5. 앱에 보일 근거는 앞뒤 표 구분자(|)를 떼고 칸 사이를 \" | \"로 맞춘다 (비교에는 영향 없음)\n# 같은 코드를\
-          \ data/scripts/verify_evidence.py가 불러 쓴다 (로컬 검사용).\nimport json\nimport\
-          \ re\nimport unicodedata\nfrom difflib import SequenceMatcher\n\n# 유사도 임계값.\
-          \ 0.9: 긴 문장에서 한두 글자 틀린 것(\"해상도\"→\"해수도\")은 통과, 단어가 바뀐 것은 탈락.\n# 근거와 바꾼 기록은\
-          \ verify_report에 남으니 실제 결과를 보며 조정한다 (docs/dify-nodes.md T07)\nSIMILARITY\
-          \ = 0.9\nMAX_WINDOW = 4  # 연속 문장 몇 개까지 이어서 비교할지\nABRIDGED_MIN = 20  # 중간\
-          \ 생략 인용으로 인정할 최소 글자 수 (정규화 후)\nAUTO_EVIDENCE_MAX = 600  # 근거를 자동으로 찾을 때\
-          \ 이보다 긴 문장(표 한 덩어리 등)은 쓰지 않음\nAUTO_EVIDENCE_MIN = 20  # 이보다 짧은 줄(소제목 등)도\
-          \ 쓰지 않음\nNEGATIONS = [\"않\", \"없\", \"아니\", \"금지\", \"불가\", \"못하\", \"not\"\
-          , \"never\", \"neither\", \"nor\"]\nQUOTES = str.maketrans({\"“\": '\"',\
-          \ \"”\": '\"', \"„\": '\"', \"‟\": '\"', \"″\": '\"', \"‘\": \"'\", \"’\"\
-          : \"'\", \"‚\": \"'\", \"′\": \"'\",\n                        \"「\": '\"\
-          ', \"」\": '\"', \"『\": '\"', \"』\": '\"'})\nSTRIP = re.compile(r\"[\\s|•·◦▪▫●○■□◆◇※\\\
-          -–—_*]+\")\n\nFIELDS = [\"collected_items\", \"purposes\", \"retention\"\
-          , \"third_party\", \"outsourcing\",\n          \"overseas_transfer\", \"\
-          ads_marketing\", \"location\", \"children_under_14\", \"withdrawal\"]\n\n\
-          \ndef norm(s):\n    \"\"\"비교용: NFKC(전각→반각, 합자 ﬁ→fi), 따옴표 통일, 소문자, 공백·글머리·표\
+          \ 근거가 하나는 있게, 이름이 든 원문 줄을 더한다\n#   3-3. 원문에 \"IP·SIM으로 대략적 위치\", \"위치 서비스를\
+          \ 꺼도 수집\", \"자동 수집 목록에 위치정보\"가 있으면\n#        위치정보를 필수로 고친다 (동의 없이 자동 수집\
+          \ = 필수, docs/golden-guide.md 필수 판단 기준. LLM이 계속 놓쳐서 코드로)\n#   4. 조항 번호(article)의\
+          \ 각 부분이 원문에 없으면 null\n#   5. 앱에 보일 근거는 앞뒤 표 구분자(|)를 떼고 칸 사이를 \" | \"로 맞춘다\
+          \ (비교에는 영향 없음)\n# 같은 코드를 data/scripts/verify_evidence.py가 불러 쓴다 (로컬 검사용).\n\
+          import json\nimport re\nimport unicodedata\nfrom difflib import SequenceMatcher\n\
+          \n# 유사도 임계값. 0.9: 긴 문장에서 한두 글자 틀린 것(\"해상도\"→\"해수도\")은 통과, 단어가 바뀐 것은 탈락.\n\
+          # 근거와 바꾼 기록은 verify_report에 남으니 실제 결과를 보며 조정한다 (docs/dify-nodes.md T07)\n\
+          SIMILARITY = 0.9\nMAX_WINDOW = 4  # 연속 문장 몇 개까지 이어서 비교할지\nABRIDGED_MIN =\
+          \ 20  # 중간 생략 인용으로 인정할 최소 글자 수 (정규화 후)\nAUTO_EVIDENCE_MAX = 600  # 근거를 자동으로\
+          \ 찾을 때 이보다 긴 문장(표 한 덩어리 등)은 쓰지 않음\nAUTO_EVIDENCE_MIN = 20  # 이보다 짧은 줄(소제목\
+          \ 등)도 쓰지 않음\nNEGATIONS = [\"않\", \"없\", \"아니\", \"금지\", \"불가\", \"못하\",\
+          \ \"not\", \"never\", \"neither\", \"nor\"]\nQUOTES = str.maketrans({\"\
+          “\": '\"', \"”\": '\"', \"„\": '\"', \"‟\": '\"', \"″\": '\"', \"‘\": \"\
+          '\", \"’\": \"'\", \"‚\": \"'\", \"′\": \"'\",\n                       \
+          \ \"「\": '\"', \"」\": '\"', \"『\": '\"', \"』\": '\"'})\nSTRIP = re.compile(r\"\
+          [\\s|•·◦▪▫●○■□◆◇※\\-–—_*]+\")\n\n# 3-3 자동 수집 위치. 한 문장 안에서 찾는다. [^.,]: 쉼표로\
+          \ 나열된 목록(\"IP주소, 쿠키, 서비스 이용 기록, 위치정보\")에 우연히 걸리지 않게\nAUTO_LOCATION = [\n\
+          \    r\"(IP|SIM)[^.,]{0,40}(기반|이용|사용|통해|추정|추측|추론)[^.,]{0,30}(대략|위치)\", \
+          \ # IP 주소를 이용해 대략적인 위치를 추측\n    r\"대략적?인?\\s*(위치|지역)[^.]{0,40}(IP|SIM)\"\
+          ,  # 대략적인 위치 정보(예: IP 주소 …)\n    r\"위치[^.]{0,40}(꺼져\\s*있는\\s*경우에도|해제된\\\
+          s*경우에도|허가하고\\s*있지\\s*않은\\s*경우에\\s*(있어서\\s*)?도|끄더라도|끈\\s*경우에도)\",\n    r\"\
+          (서비스\\s*이용\\s*(내역|과정)|자동으로\\s*(수집|생성|기록))[^.]{0,300}IP\\s*주소[^.]{0,300}위치\\\
+          s*정보\",  # 자동 수집 목록에 위치정보\n]\n# 걸려도 자동 수집이 아닌 문장: 다른 회사에서 받는 정보, 맞춤형 광고\
+          \ 설정(선택), 보관 기간 설명, IP 설명 문장\nAUTO_LOCATION_EXCLUDE = r\"파트너로부터|제휴사로부터|\\\
+          [맞춤형|광고\\s*설정|보관합니다|보관하며|식별하기 위해\"\nAUTO_LOCATION_ITEM = \"대략적인 위치 (IP 주소\
+          \ 등으로 추정)\"\nMAX_EVIDENCE = 3\n\nFIELDS = [\"collected_items\", \"purposes\"\
+          , \"retention\", \"third_party\", \"outsourcing\",\n          \"overseas_transfer\"\
+          , \"ads_marketing\", \"location\", \"children_under_14\", \"withdrawal\"\
+          ]\n\n\ndef norm(s):\n    \"\"\"비교용: NFKC(전각→반각, 합자 ﬁ→fi), 따옴표 통일, 소문자, 공백·글머리·표\
           \ 구분자 제거\"\"\"\n    s = unicodedata.normalize(\"NFKC\", s or \"\").translate(QUOTES).lower()\n\
           \    return STRIP.sub(\"\", s)\n\n\ndef _units(source):\n    \"\"\"원문을 비교\
           \ 단위(문장)로 나눈다. 줄 단위로 먼저, 긴 줄은 문장 끝(. ! ? 다.)에서 다시 나눈다\"\"\"\n    out = []\n\
@@ -4647,34 +4660,59 @@ workflow:
           \ \"article\": None, \"verified\": True}\n                if all(norm(k[\"\
           text\"]) != norm(ev[\"text\"]) for k in kept + added):\n               \
           \     added.append(ev)\n                    have += \" \" + norm(ev[\"text\"\
-          ])\n                break\n    return added\n\n\ndef verify(extracted, source_text):\n\
-          \    \"\"\"검증한 extracted와 보고서(dict)를 돌려준다\"\"\"\n    source_norm = norm(source_text)\n\
-          \    units = _units(source_text)\n    units_norm = [norm(u) for u in units]\n\
-          \    report = {\"exact\": 0, \"fuzzy\": 0, \"abridged\": 0, \"dropped\"\
-          : 0, \"article_removed\": 0, \"auto_evidence\": [], \"item_evidence\": [],\n\
-          \              \"downgraded\": [], \"replaced\": [], \"dropped_texts\":\
-          \ []}\n    fields = extracted.get(\"fields\") or {}\n    for name in FIELDS:\n\
-          \        f = fields.get(name)\n        if not isinstance(f, dict):\n   \
-          \         continue\n        kept = []\n        for ev in f.get(\"evidence\"\
-          ) or []:\n            text = ev.get(\"text\") or \"\"\n            ev_norm\
-          \ = norm(text)\n            item = None\n            if ev_norm and ev_norm\
-          \ in source_norm:\n                item = {\"text\": _display(text), \"\
-          article\": ev.get(\"article\")}\n                report[\"exact\"] += 1\n\
-          \            elif ev_norm:\n                ratio, orig = _fuzzy(ev_norm,\
-          \ units, units_norm)\n                if orig is not None and ratio >= SIMILARITY:\n\
-          \                    item = {\"text\": _display(orig), \"article\": ev.get(\"\
-          article\")}\n                    report[\"fuzzy\"] += 1\n              \
-          \      report[\"replaced\"].append({\"field\": name, \"llm\": text[:80],\
-          \ \"source\": _display(orig)[:80], \"ratio\": round(ratio, 3)})\n      \
-          \          else:\n                    orig = _abridged(ev_norm, units, units_norm)\n\
-          \                    if orig is not None:\n                        item\
-          \ = {\"text\": _display(orig), \"article\": ev.get(\"article\")}\n     \
-          \                   report[\"abridged\"] += 1\n                        report[\"\
+          ])\n                break\n    return added\n\n\ndef _auto_location_sentence(units):\n\
+          \    for u in units:\n        if AUTO_EVIDENCE_MIN <= len(u) <= AUTO_EVIDENCE_MAX\
+          \ and not re.search(AUTO_LOCATION_EXCLUDE, u) \\\n                and any(re.search(p,\
+          \ u, re.I) for p in AUTO_LOCATION):\n            return u\n    return None\n\
+          \n\ndef _add_evidence(f, text):\n    ev = [e for e in f.get(\"evidence\"\
+          ) or [] if norm(e.get(\"text\")) != norm(text)]\n    f[\"evidence\"] = ([{\"\
+          text\": _display(text), \"article\": None, \"verified\": True}] + ev)[:MAX_EVIDENCE]\n\
+          \n\ndef _auto_location(fields, units):\n    \"\"\"3-3. 자동으로 수집하는 위치가 원문에\
+          \ 있으면 location.required와 collected_items의 위치 항목을 필수로. 고친 문장을 돌려준다\"\"\"\n\
+          \    sent = _auto_location_sentence(units)\n    if sent is None:\n     \
+          \   return None\n    loc = fields.get(\"location\")\n    if not isinstance(loc,\
+          \ dict) or not loc.get(\"found\"):\n        loc = _default_field(\"location\"\
+          )\n        fields[\"location\"] = loc\n    changed = not (loc.get(\"found\"\
+          ) and loc.get(\"collected\") is True and loc.get(\"required\") is True)\n\
+          \    loc.update(found=True, collected=True, required=True)\n    _add_evidence(loc,\
+          \ sent)\n    ci = fields.get(\"collected_items\")\n    if isinstance(ci,\
+          \ dict) and ci.get(\"found\"):\n        items = [i for i in ci.get(\"items\"\
+          ) or [] if isinstance(i, dict)]\n        if not any(i.get(\"data_type\"\
+          ) == \"location\" and i.get(\"required\") is True for i in items):\n   \
+          \         # 선택으로 받는 GPS 항목을 필수로 바꾸지 않고, 자동 수집 위치를 따로 더한다\n            ci[\"\
+          items\"] = items + [{\"name\": AUTO_LOCATION_ITEM, \"data_type\": \"location\"\
+          , \"required\": True}]\n            changed = True\n            if len(ci.get(\"\
+          evidence\") or []) < MAX_EVIDENCE:\n                ci[\"evidence\"] = (ci.get(\"\
+          evidence\") or []) + [{\"text\": _display(sent), \"article\": None, \"verified\"\
+          : True}]\n    return _display(sent)[:80] if changed else None\n\n\ndef verify(extracted,\
+          \ source_text):\n    \"\"\"검증한 extracted와 보고서(dict)를 돌려준다\"\"\"\n    source_norm\
+          \ = norm(source_text)\n    units = _units(source_text)\n    units_norm =\
+          \ [norm(u) for u in units]\n    report = {\"exact\": 0, \"fuzzy\": 0, \"\
+          abridged\": 0, \"dropped\": 0, \"article_removed\": 0, \"auto_evidence\"\
+          : [], \"item_evidence\": [],\n              \"downgraded\": [], \"replaced\"\
+          : [], \"dropped_texts\": [], \"auto_location\": None}\n    fields = extracted.get(\"\
+          fields\") or {}\n    for name in FIELDS:\n        f = fields.get(name)\n\
+          \        if not isinstance(f, dict):\n            continue\n        kept\
+          \ = []\n        for ev in f.get(\"evidence\") or []:\n            text =\
+          \ ev.get(\"text\") or \"\"\n            ev_norm = norm(text)\n         \
+          \   item = None\n            if ev_norm and ev_norm in source_norm:\n  \
+          \              item = {\"text\": _display(text), \"article\": ev.get(\"\
+          article\")}\n                report[\"exact\"] += 1\n            elif ev_norm:\n\
+          \                ratio, orig = _fuzzy(ev_norm, units, units_norm)\n    \
+          \            if orig is not None and ratio >= SIMILARITY:\n            \
+          \        item = {\"text\": _display(orig), \"article\": ev.get(\"article\"\
+          )}\n                    report[\"fuzzy\"] += 1\n                    report[\"\
           replaced\"].append({\"field\": name, \"llm\": text[:80], \"source\": _display(orig)[:80],\
-          \ \"ratio\": \"생략\"})\n            if item is None:\n                report[\"\
-          dropped\"] += 1\n                report[\"dropped_texts\"].append({\"field\"\
-          : name, \"text\": text[:80]})\n                continue\n            if\
-          \ item[\"article\"] is not None and not _article_ok(item[\"article\"], source_norm):\n\
+          \ \"ratio\": round(ratio, 3)})\n                else:\n                \
+          \    orig = _abridged(ev_norm, units, units_norm)\n                    if\
+          \ orig is not None:\n                        item = {\"text\": _display(orig),\
+          \ \"article\": ev.get(\"article\")}\n                        report[\"abridged\"\
+          ] += 1\n                        report[\"replaced\"].append({\"field\":\
+          \ name, \"llm\": text[:80], \"source\": _display(orig)[:80], \"ratio\":\
+          \ \"생략\"})\n            if item is None:\n                report[\"dropped\"\
+          ] += 1\n                report[\"dropped_texts\"].append({\"field\": name,\
+          \ \"text\": text[:80]})\n                continue\n            if item[\"\
+          article\"] is not None and not _article_ok(item[\"article\"], source_norm):\n\
           \                item[\"article\"] = None\n                report[\"article_removed\"\
           ] += 1\n            item[\"verified\"] = True\n            if all(norm(k[\"\
           text\"]) != norm(item[\"text\"]) for k in kept):\n                kept.append(item)\n\
@@ -4688,10 +4726,12 @@ workflow:
           : name, \"added\": len(added)})\n        if f.get(\"found\") and not kept:\n\
           \            fields[name] = _default_field(name)\n            report[\"\
           downgraded\"].append(name)\n        else:\n            f[\"evidence\"] =\
-          \ kept\n    return extracted, report\n\n\ndef main(extracted: str, source_text:\
-          \ str) -> dict:\n    d = json.loads(extracted)\n    d, report = verify(d,\
-          \ source_text)\n    return {\"extracted\": json.dumps(d, ensure_ascii=False),\
-          \ \"verify_report\": json.dumps(report, ensure_ascii=False)}\n"
+          \ kept\n    if isinstance(extracted.get(\"fields\"), dict):\n        report[\"\
+          auto_location\"] = _auto_location(extracted[\"fields\"], units)\n    return\
+          \ extracted, report\n\n\ndef main(extracted: str, source_text: str) -> dict:\n\
+          \    d = json.loads(extracted)\n    d, report = verify(d, source_text)\n\
+          \    return {\"extracted\": json.dumps(d, ensure_ascii=False), \"verify_report\"\
+          : json.dumps(report, ensure_ascii=False)}\n"
         code_language: python3
         outputs:
           extracted:
@@ -4700,7 +4740,7 @@ workflow:
           verify_report:
             children: null
             type: string
-        selected: false
+        selected: true
         title: '[3] 근거 검증'
         type: code
         variables:
@@ -4723,7 +4763,7 @@ workflow:
       positionAbsolute:
         x: 1251.1122903878477
         y: 1118.3557411140564
-      selected: false
+      selected: true
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -5595,7 +5635,7 @@ workflow:
       width: 242
       zIndex: 0
     viewport:
-      x: 259.8375718109446
-      y: -237.61088780922205
+      x: -103.16242818905539
+      y: -204.61088780922205
       zoom: 0.5000000000000002
   rag_pipeline_variables: []

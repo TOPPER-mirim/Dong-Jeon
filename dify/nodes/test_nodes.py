@@ -444,6 +444,39 @@ case("근거 검증: 탈퇴 후 보관 항목의 근거가 없으면 그 이름�
      and rep["item_evidence"] == [{"field": "retention", "added": 1}])
 x, rep = ver(copy.deepcopy(filled), policy)
 case("근거 검증: OO마켓처럼 항목마다 근거가 이미 있으면 더하지 않음", rep["item_evidence"] == [])
+case("근거 검증: OO마켓은 자동 수집 위치가 없어 위치 보정 안 함", rep["auto_location"] is None)
+
+# 자동 수집 위치 = 필수 (틱톡·인스타그램 2026-11-30: LLM이 IP·SIM 기반 위치를 계속 선택으로 냄)
+TT = "당사는 SIM 카드 및/또는 IP 주소에 기반한 위치 정보를 포함하여 귀하의 대략적인 위치에 대한 정보를 수집합니다."
+TT_SRC = "자동으로 수집되는 정보\n" + TT + "\n정확한 위치 정보는 귀하의 동의를 받아 수집합니다."
+GPS = "정확한 위치 정보는 귀하의 동의를 받아 수집합니다."
+x, rep = ver({"location": {"found": True, "evidence": [{"text": GPS, "article": None}], "collected": True,
+                           "purpose": "맞춤 콘텐츠", "required": False},
+              "collected_items": {"found": True, "evidence": [{"text": GPS, "article": None}],
+                                  "items": [{"name": "정확한 위치", "data_type": "location", "required": False}]}}, TT_SRC)
+lo, ci = x["fields"]["location"], x["fields"]["collected_items"]
+case("근거 검증: IP·SIM 기반 대략적 위치가 원문에 있으면 위치정보를 필수로, 그 문장을 첫 근거로",
+     lo["required"] is True and lo["evidence"][0]["text"] == TT and lo["evidence"][0]["verified"] and len(lo["evidence"]) == 2
+     and rep["auto_location"])
+case("근거 검증: 자동 수집 위치는 수집 항목에 필수로 따로 더하고, 선택 GPS 항목은 그대로 둠",
+     ci["items"][0]["required"] is False and ci["items"][1] == {"name": ver_n.AUTO_LOCATION_ITEM, "data_type": "location", "required": True}
+     and any(e["text"] == TT for e in ci["evidence"]))
+x, rep = ver(copy.deepcopy(filled), policy + "\n" + TT)
+case("근거 검증: OO마켓 원문에 자동 수집 위치 문장을 더하면 보정되고, 보정 후에도 스키마 통과",
+     rep["auto_location"] and x["fields"]["location"]["required"] is True and valid(x))
+x, rep = ver({}, "또한 저희는 위치 서비스 기능이 해제된 경우에도 일부 위치 관련 정보를 수신하고 이용합니다.")
+case("근거 검증: LLM이 위치를 못 찾았어도 '위치 서비스를 꺼도 수집' 문장이 있으면 위치정보 찾음·필수",
+     x["fields"]["location"]["found"] is True and x["fields"]["location"]["required"] is True)
+KK = ("서비스 이용 내역에는 단말기정보(단말기 종류 및 기기 식별값, OS 정보), IP주소, 쿠키, 방문 및 접속기록, "
+      "이용자가 입력한 검색어, 위치정보 등이 포함될 수 있습니다.")
+x, rep = ver({}, KK)
+case("근거 검증: 자동 수집 목록(서비스 이용 내역)에 위치정보가 있으면 필수 (카카오톡)", x["fields"]["location"]["required"] is True)
+for src, why in [("서비스 이용 시\nIP주소, 쿠키, 서비스 이용 기록, 기기정보, 위치정보, 이미지 및 음성 정보", "쉼표로 나열된 표 칸"),
+                 ("파트너로부터 수집하는 정보로서는 식별자, IP주소, 기기정보 일부 및 위치정보를 포함하는 고객에 관한 행동 내역 등이 있습니다.",
+                  "파트너에게 받는 정보"),
+                 ("서비스 이용 과정에서 IP 주소, 쿠키, 방문 일시가 자동으로 생성되어 수집될 수 있습니다.", "위치 언급 없는 IP")]:
+    x, rep = ver({}, src)
+    case(f"근거 검증: {why}는 자동 수집 위치로 보지 않음", rep["auto_location"] is None and "location" not in x["fields"])
 
 x, rep = ver(copy.deepcopy(filled), policy)
 case(f"근거 검증: OO마켓 정답 예시는 근거 {len(evidence)}개 모두 그대로 인정, 내려가는 항목 없음",

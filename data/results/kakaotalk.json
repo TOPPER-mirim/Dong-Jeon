@@ -8,18 +8,41 @@
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
+  "위치와 연락처 등 많은 정보를 수집해요",
   "탈퇴해도 일부 기록을 최대 5년 보관해요",
-  "외부 제휴사 서비스 이용 시 정보를 제공해요",
-  "가입 전에 아래 카드를 하나씩 확인해 보세요"
+  "가입 전 약관을 꼼꼼히 확인하세요"
  ],
  "level_counts": {
   "danger": 0,
-  "caution": 5,
-  "normal": 3,
+  "caution": 7,
+  "normal": 2,
   "unknown": 0
  },
- "shown_count": 8,
+ "shown_count": 9,
  "cards": [
+  {
+   "field": "collected_items",
+   "field_label": "수집 항목",
+   "level": "caution",
+   "rule_id": "R-CI-02",
+   "title": "위치와 주소록 등 많은 정보를 수집해요",
+   "reason": "꼭 동의해야 하는 항목에 위치정보가 들어 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "카카오계정 가입 시\n이메일(카카오 또는 타사 이메일), 비밀번호, 연락처(이메일, 전화번호 중 최소 1개는 필수), 닉네임, 프로필사진",
+     "article": null
+    },
+    {
+     "text": "카카오톡 가입 시\n카카오톡 전화번호(국가번호포함), 닉네임, 프로필사진, 스마트폰 등 단말기 주소록 내에 저장된 연락처 정보(전화번호, 이름)",
+     "article": null
+    },
+    {
+     "text": "서비스 이용 시\n친구 목록, 카카오톡 ID, 서비스 이용 내역, 서비스 내 구매 및 결제 내역",
+     "article": null
+    }
+   ]
+  },
   {
    "field": "retention",
    "field_label": "보유 기간",
@@ -44,7 +67,7 @@
    "field_label": "제3자 제공",
    "level": "caution",
    "rule_id": "R-TP-02",
-   "title": "외부 제휴사 서비스 이용 시 정보를 제공해요",
+   "title": "외부 제휴사에 정보를 제공해요",
    "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
@@ -59,7 +82,7 @@
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-01",
-   "title": "서비스 제공을 위해 외부 업체에 업무를 맡겨요",
+   "title": "서비스 업무를 외부 업체에 맡겨요",
    "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
@@ -93,7 +116,7 @@
    "field_label": "맞춤형 광고 수신",
    "level": "caution",
    "rule_id": "R-AD-02",
-   "title": "관심사에 맞는 맞춤형 광고를 보여줘요",
+   "title": "관심사를 분석해 맞춤형 광고를 보여줘요",
    "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
@@ -104,11 +127,30 @@
    ]
   },
   {
+   "field": "location",
+   "field_label": "위치 정보",
+   "level": "caution",
+   "rule_id": "R-LO-01",
+   "title": "위치기반 서비스 제공을 위해 위치를 수집해요",
+   "reason": "위치정보를 꼭 동의해야 한다면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "서비스 이용 내역에는 단말기정보(단말기 종류 및 기기 식별값, 광고 식별자, OS 정보, 버전 정보, 통신사 정보, 언어/시간 설정 정보, 네트워크 상태 정보 등), IP주소, 쿠키, 방문 및 접속기록, 서비스 부정이용 기록, 이용자 간 입력 및 공유한 콘텐츠, 이용자가 입력한 검색어, 위치정보, 카카오톡 채널 추가 상태 및 내역 등이 포함될 수 있습니다.",
+     "article": null
+    },
+    {
+     "text": "카카오의 위치기반 서비스 제공을 위해 개인위치정보가 수집될 수 있습니다.",
+     "article": null
+    }
+   ]
+  },
+  {
    "field": "purposes",
    "field_label": "수집 목적",
    "level": "normal",
    "rule_id": "R-PU-90",
-   "title": "수집 목적을 항목마다 분명히 알려줘요",
+   "title": "수집 목적을 항목마다 알려줘요",
    "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
@@ -123,26 +165,11 @@
    ]
   },
   {
-   "field": "location",
-   "field_label": "위치 정보",
-   "level": "normal",
-   "rule_id": "R-LO-90",
-   "title": "위치기반 서비스 제공을 위해 위치 정보를 써요",
-   "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
-   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
-   "evidence": [
-    {
-     "text": "카카오의 위치기반 서비스 제공을 위해 개인위치정보가 수집될 수 있습니다.",
-     "article": null
-    }
-   ]
-  },
-  {
    "field": "children_under_14",
    "field_label": "만 14세 미만 아동",
    "level": "normal",
    "rule_id": "R-CH-90",
-   "title": "14세 미만은 보호자 동의를 받고 가입해요",
+   "title": "14세 미만은 보호자 동의가 필요해요",
    "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
@@ -157,7 +184,7 @@
  "optional_count": 0,
  "withdraw_guide": "서비스 내 설정 및 관리 기능에서 탈퇴할 수 있어요. 고객센터 문의하기를 통해서도 가능해요.",
  "metrics": {
-  "collected_item_count": 11,
+  "collected_item_count": 12,
   "third_party_count": 1
  },
  "extracted": {
@@ -239,6 +266,11 @@
      {
       "name": "서비스 내 구매 및 결제 내역",
       "data_type": "payment",
+      "required": true
+     },
+     {
+      "name": "대략적인 위치 (IP 주소 등으로 추정)",
+      "data_type": "location",
       "required": true
      }
     ]
@@ -396,6 +428,11 @@
     "found": true,
     "evidence": [
      {
+      "text": "서비스 이용 내역에는 단말기정보(단말기 종류 및 기기 식별값, 광고 식별자, OS 정보, 버전 정보, 통신사 정보, 언어/시간 설정 정보, 네트워크 상태 정보 등), IP주소, 쿠키, 방문 및 접속기록, 서비스 부정이용 기록, 이용자 간 입력 및 공유한 콘텐츠, 이용자가 입력한 검색어, 위치정보, 카카오톡 채널 추가 상태 및 내역 등이 포함될 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
       "text": "카카오의 위치기반 서비스 제공을 위해 개인위치정보가 수집될 수 있습니다.",
       "article": null,
       "verified": true
@@ -403,7 +440,7 @@
     ],
     "collected": true,
     "purpose": "위치기반 서비스 제공",
-    "required": false
+    "required": true
    },
    "children_under_14": {
     "found": true,

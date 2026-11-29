@@ -8,24 +8,24 @@
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "개인정보 전반을 싱가포르 등 해외로 옮겨요",
-  "탈퇴해도 결제 기록 등은 법에 따라 보관해요",
-  "가입 전에 아래 카드를 하나씩 확인해 보세요"
+  "내 정보를 싱가포르 등 해외로 옮겨요",
+  "대략적인 위치 정보를 꼭 받아서 써요",
+  "탈퇴해도 결제 기록 등은 5년 보관해요"
  ],
  "level_counts": {
   "danger": 1,
-  "caution": 4,
-  "normal": 3,
+  "caution": 6,
+  "normal": 2,
   "unknown": 0
  },
- "shown_count": 8,
+ "shown_count": 9,
  "cards": [
   {
    "field": "overseas_transfer",
    "field_label": "국외 이전",
    "level": "danger",
    "rule_id": "R-OT-01",
-   "title": "개인정보 전반을 싱가포르 등 해외로 옮겨요",
+   "title": "내 정보를 싱가포르 등 해외로 옮겨요",
    "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
@@ -40,11 +40,34 @@
    ]
   },
   {
+   "field": "collected_items",
+   "field_label": "수집 항목",
+   "level": "caution",
+   "rule_id": "R-CI-02",
+   "title": "대략적인 위치 정보를 꼭 받아서 써요",
+   "reason": "꼭 동의해야 하는 항목에 위치정보가 들어 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "귀하의 프로필 정보. 귀하는 플랫폼에 등록할 때 사용자 이름, 비밀번호, 생년월일(해당되는 경우), 이메일 주소 및/또는 전화번호, 사용자 프로필에 공개한 정보, 사진 또는 프로필 동영상을 포함한 정보를 당사에 제공합니다.",
+     "article": null
+    },
+    {
+     "text": "구매 정보. 귀하가 TikTok 코인을 구매하거나 당사의 쇼핑 기능을 통해 상품을 구매하는 경우를 포함하여 플랫폼에서 또는 플랫폼을 통해 구매 또는 결제하는 경우, 당사는 결제 카드 정보, 청구, 배송 및 연락처 정보, 및 귀하가 구매한 품목과 같은 구매 또는 결제 거래에 대한 정보를 수집합니다.",
+     "article": null
+    },
+    {
+     "text": "당사가 귀하에 대해 수집하는 기술 정보. 당사는 귀하의 IP 주소, 사용자 에이전트, 이동통신사, 시간대 설정, 광고 목적의 식별자, 장치 모델, 장치 시스템, 네트워크 유형, 장치 ID, 화면 해상도 및 운영 체제, 앱 및 파일 이름과 유형, 키 입력 패턴 또는 리듬, 배터리 상태, 오디오 설정 및 연결된 오디오 기기 등 귀하가 플랫폼에 액세스하기 위해 사용하는 장치에 대한 특정 정보를 수집합니다.",
+     "article": null
+    }
+   ]
+  },
+  {
    "field": "retention",
    "field_label": "보유 기간",
    "level": "caution",
    "rule_id": "R-RE-01",
-   "title": "탈퇴해도 결제 기록은 5년까지 보관해요",
+   "title": "탈퇴해도 결제 기록은 5년 보관해요",
    "reason": "탈퇴한 뒤에도 정보를 일정 기간 보관한다고 적혀 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 끌 수 없어요. 법에서 정한 보관이라 선택 항목이 아니에요.",
    "evidence": [
@@ -63,7 +86,7 @@
    "field_label": "제3자 제공",
    "level": "caution",
    "rule_id": "R-TP-02",
-   "title": "다른 회사에 내 정보를 넘겨요",
+   "title": "포인트 출금을 위해 다른 회사에 정보를 줘요",
    "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
@@ -82,7 +105,7 @@
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-01",
-   "title": "서비스 운영을 위해 외부 업체에 정보를 맡겨요",
+   "title": "서비스 운영을 외부 업체에 맡겨요",
    "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
@@ -112,6 +135,21 @@
    ]
   },
   {
+   "field": "location",
+   "field_label": "위치 정보",
+   "level": "caution",
+   "rule_id": "R-LO-01",
+   "title": "대략적인 위치 정보를 수집해요",
+   "reason": "위치정보를 꼭 동의해야 한다면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "당사는 SIM 카드 및/또는 IP 주소에 기반한 위치 정보를 포함하여 귀하의 대략적인 위치에 대한 정보를 수집합니다.",
+     "article": null
+    }
+   ]
+  },
+  {
    "field": "purposes",
    "field_label": "수집 목적",
    "level": "normal",
@@ -130,21 +168,6 @@
     },
     {
      "text": "당사가 귀하 및 다른 사람들에게 제공하는 광고 및 기타 콘텐츠의 효과를 측정 및 이해하고, 타겟 광고를 포함한 광고를 플랫폼에서 귀하에게 제공하기 위해.",
-     "article": null
-    }
-   ]
-  },
-  {
-   "field": "location",
-   "field_label": "위치 정보",
-   "level": "normal",
-   "rule_id": "R-LO-90",
-   "title": "IP 주소 등으로 대략적인 위치를 알아요",
-   "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
-   "note": null,
-   "evidence": [
-    {
-     "text": "당사는 SIM 카드 및/또는 IP 주소에 기반한 위치 정보를 포함하여 귀하의 대략적인 위치에 대한 정보를 수집합니다.",
      "article": null
     }
    ]
@@ -169,7 +192,7 @@
  "optional_count": 0,
  "withdraw_guide": "앱의 설정 메뉴에서 계정 삭제를 통해 탈퇴할 수 있어요.",
  "metrics": {
-  "collected_item_count": 8,
+  "collected_item_count": 9,
   "third_party_count": 1
  },
  "extracted": {
@@ -237,6 +260,11 @@
       "name": "위치 정보",
       "data_type": "location",
       "required": null
+     },
+     {
+      "name": "대략적인 위치 (IP 주소 등으로 추정)",
+      "data_type": "location",
+      "required": true
      }
     ]
    },
@@ -438,7 +466,7 @@
     ],
     "collected": true,
     "purpose": "서비스 제공 및 맞춤형 콘텐츠 제공",
-    "required": null
+    "required": true
    },
    "children_under_14": {
     "found": true,

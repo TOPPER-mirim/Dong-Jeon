@@ -13,6 +13,8 @@
 #   2-1. 그래도 없으면 원문 한 문장에서 중간만 생략한 인용인지 본다 (생략 부분에 부정어가 없을 때만) → 원문 문장으로 바꿈
 #   3-1. LLM이 근거를 아예 빠뜨린 항목(found true, evidence [])은 값에 나온 이름(제공받는 자 등)으로 원문 문장을 찾아 근거로 쓴다
 #   3-2. 항목(탈퇴 후 보관 기록, 제공받는 자, 수탁자, 해외로 받는 곳)마다 근거가 하나는 있게, 이름이 든 원문 줄을 더한다
+#   3-3. 원문에 "IP·SIM으로 대략적 위치", "위치 서비스를 꺼도 수집", "자동 수집 목록에 위치정보"가 있으면
+#        위치정보를 필수로 고친다 (동의 없이 자동 수집 = 필수, docs/golden-guide.md 필수 판단 기준. LLM이 계속 놓쳐서 코드로)
 #   4. 조항 번호(article)의 각 부분이 원문에 없으면 null
 #   5. 앱에 보일 근거는 앞뒤 표 구분자(|)를 떼고 칸 사이를 " | "로 맞춘다 (비교에는 영향 없음)
 # 같은 코드를 data/scripts/verify_evidence.py가 불러 쓴다 (로컬 검사용).
@@ -32,6 +34,18 @@ NEGATIONS = ["않", "없", "아니", "금지", "불가", "못하", "not", "never
 QUOTES = str.maketrans({"“": '"', "”": '"', "„": '"', "‟": '"', "″": '"', "‘": "'", "’": "'", "‚": "'", "′": "'",
                         "「": '"', "」": '"', "『": '"', "』": '"'})
 STRIP = re.compile(r"[\s|•·◦▪▫●○■□◆◇※\-–—_*]+")
+
+# 3-3 자동 수집 위치. 한 문장 안에서 찾는다. [^.,]: 쉼표로 나열된 목록("IP주소, 쿠키, 서비스 이용 기록, 위치정보")에 우연히 걸리지 않게
+AUTO_LOCATION = [
+    r"(IP|SIM)[^.,]{0,40}(기반|이용|사용|통해|추정|추측|추론)[^.,]{0,30}(대략|위치)",  # IP 주소를 이용해 대략적인 위치를 추측
+    r"대략적?인?\s*(위치|지역)[^.]{0,40}(IP|SIM)",  # 대략적인 위치 정보(예: IP 주소 …)
+    r"위치[^.]{0,40}(꺼져\s*있는\s*경우에도|해제된\s*경우에도|허가하고\s*있지\s*않은\s*경우에\s*(있어서\s*)?도|끄더라도|끈\s*경우에도)",
+    r"(서비스\s*이용\s*(내역|과정)|자동으로\s*(수집|생성|기록))[^.]{0,300}IP\s*주소[^.]{0,300}위치\s*정보",  # 자동 수집 목록에 위치정보
+]
+# 걸려도 자동 수집이 아닌 문장: 다른 회사에서 받는 정보, 맞춤형 광고 설정(선택), 보관 기간 설명, IP 설명 문장
+AUTO_LOCATION_EXCLUDE = r"파트너로부터|제휴사로부터|\[맞춤형|광고\s*설정|보관합니다|보관하며|식별하기 위해"
+AUTO_LOCATION_ITEM = "대략적인 위치 (IP 주소 등으로 추정)"
+MAX_EVIDENCE = 3
 
 FIELDS = ["collected_items", "purposes", "retention", "third_party", "outsourcing",
           "overseas_transfer", "ads_marketing", "location", "children_under_14", "withdrawal"]
@@ -224,13 +238,50 @@ def _item_evidence(name, f, kept, units, units_norm):
     return added
 
 
+def _auto_location_sentence(units):
+    for u in units:
+        if AUTO_EVIDENCE_MIN <= len(u) <= AUTO_EVIDENCE_MAX and not re.search(AUTO_LOCATION_EXCLUDE, u) \
+                and any(re.search(p, u, re.I) for p in AUTO_LOCATION):
+            return u
+    return None
+
+
+def _add_evidence(f, text):
+    ev = [e for e in f.get("evidence") or [] if norm(e.get("text")) != norm(text)]
+    f["evidence"] = ([{"text": _display(text), "article": None, "verified": True}] + ev)[:MAX_EVIDENCE]
+
+
+def _auto_location(fields, units):
+    """3-3. 자동으로 수집하는 위치가 원문에 있으면 location.required와 collected_items의 위치 항목을 필수로. 고친 문장을 돌려준다"""
+    sent = _auto_location_sentence(units)
+    if sent is None:
+        return None
+    loc = fields.get("location")
+    if not isinstance(loc, dict) or not loc.get("found"):
+        loc = _default_field("location")
+        fields["location"] = loc
+    changed = not (loc.get("found") and loc.get("collected") is True and loc.get("required") is True)
+    loc.update(found=True, collected=True, required=True)
+    _add_evidence(loc, sent)
+    ci = fields.get("collected_items")
+    if isinstance(ci, dict) and ci.get("found"):
+        items = [i for i in ci.get("items") or [] if isinstance(i, dict)]
+        if not any(i.get("data_type") == "location" and i.get("required") is True for i in items):
+            # 선택으로 받는 GPS 항목을 필수로 바꾸지 않고, 자동 수집 위치를 따로 더한다
+            ci["items"] = items + [{"name": AUTO_LOCATION_ITEM, "data_type": "location", "required": True}]
+            changed = True
+            if len(ci.get("evidence") or []) < MAX_EVIDENCE:
+                ci["evidence"] = (ci.get("evidence") or []) + [{"text": _display(sent), "article": None, "verified": True}]
+    return _display(sent)[:80] if changed else None
+
+
 def verify(extracted, source_text):
     """검증한 extracted와 보고서(dict)를 돌려준다"""
     source_norm = norm(source_text)
     units = _units(source_text)
     units_norm = [norm(u) for u in units]
     report = {"exact": 0, "fuzzy": 0, "abridged": 0, "dropped": 0, "article_removed": 0, "auto_evidence": [], "item_evidence": [],
-              "downgraded": [], "replaced": [], "dropped_texts": []}
+              "downgraded": [], "replaced": [], "dropped_texts": [], "auto_location": None}
     fields = extracted.get("fields") or {}
     for name in FIELDS:
         f = fields.get(name)
@@ -281,6 +332,8 @@ def verify(extracted, source_text):
             report["downgraded"].append(name)
         else:
             f["evidence"] = kept
+    if isinstance(extracted.get("fields"), dict):
+        report["auto_location"] = _auto_location(extracted["fields"], units)
     return extracted, report
 
 
