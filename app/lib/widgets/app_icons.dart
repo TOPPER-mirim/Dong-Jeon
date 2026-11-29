@@ -13,6 +13,9 @@ abstract final class AppIconAssets {
   static const tabExploreOn = '$_dir/tab_explore_on.svg';
   static const tabExploreOff = '$_dir/tab_explore_off.svg';
   static const arrowRight = '$_dir/arrow_right.svg';
+
+  /// 아래를 향한 모양이라 시계 방향으로 90도 돌려서 뒤로가기로 써요.
+  static const arrowLeft = '$_dir/arrow_left.svg';
   static const search = '$_dir/search.svg';
   static const searchTyping = '$_dir/search_typing.svg';
   static const searchResult = '$_dir/search_result.svg';

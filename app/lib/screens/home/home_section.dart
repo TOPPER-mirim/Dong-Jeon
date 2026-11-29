@@ -4,13 +4,14 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_metrics.dart';
 import '../../theme/app_text.dart';
 
-/// 홈의 한 구역: 하늘색 제목표 + 내용
+/// 하늘색 제목표 + 내용. 홈과 결과 요약 탭에서 써요.
 class HomeSection extends StatelessWidget {
   const HomeSection({
     super.key,
     required this.title,
     required this.child,
     this.leading,
+    this.gap = AppSpacing.screen,
   });
 
   final String title;
@@ -19,6 +20,9 @@ class HomeSection extends StatelessWidget {
   final Widget? leading;
 
   final Widget child;
+
+  /// 제목표와 내용 사이 간격
+  final double gap;
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +57,7 @@ class HomeSection extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: AppSpacing.screen),
+        SizedBox(height: gap),
         child,
       ],
     );

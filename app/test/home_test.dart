@@ -94,7 +94,7 @@ Future<void> expectLoadingThenResult(WidgetTester tester) async {
   await tester.pumpAndSettle();
   expect(find.byType(ResultScreen), findsOneWidget);
   expect(find.byType(AnalysisScreen), findsNothing);
-  expect(find.textContaining('· 분석 날짜'), findsOneWidget);
+  expect(find.text('쇼핑 · 2026.11.27'), findsOneWidget);
   expect(find.textContaining('법률 자문'), findsOneWidget);
 }
 
