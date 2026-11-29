@@ -33,6 +33,8 @@ NODE_FILES = {
     "[2] 추출 정리 - 재시도": "n2_extract_parse.py",
     "[3] 근거 검증": "n3_verify.py",
     "[3] 신호등 판정": "n3_judge.py",
+    "[4] 요약 준비": "n4_summary_input.py",
+    "[4] 결과 조립": "n4_assemble.py",
     "[4] 에러 응답": "n4_error.py",
 }
 SECRET_PATTERNS = [
@@ -111,12 +113,15 @@ def main():
                 else:
                     print("✅ '[4] 에러 합치기' 변수 순서 OK")
 
-    # 끝 노드는 계약(docs/api.md)대로 result 하나만 내보내야 한다. T09 전까지는 끝(임시)만 예외
-    for n in all_nodes:
-        if n.get("type") == "end":
-            outs = [o.get("variable") for o in n.get("outputs", [])]
-            if outs != ["result"]:
-                print(f"   ℹ️ 끝 노드 '{n.get('title')}' 출력: {outs} (계약은 result 하나. 임시 끝 노드가 아니면 확인)")
+    # 끝 노드는 계약(docs/api.md)대로 하나만, 출력은 result 하나 (T09부터 정상·에러를 [4] 결과 합치기로 모음)
+    ends = [n for n in all_nodes if n.get("type") == "end"]
+    bad_ends = [n for n in ends if [o.get("variable") for o in n.get("outputs", [])] != ["result"]]
+    if len(ends) == 1 and not bad_ends:
+        print("✅ 끝 노드 하나, 출력 result")
+    else:
+        print(f"⚠️ 끝 노드 {len(ends)}개: " + ", ".join(
+            f"'{n.get('title')}' {[o.get('variable') for o in n.get('outputs', [])]}" for n in ends)
+            + " → 끝 노드 하나에 result만 (docs/dify-nodes.md T09)")
 
     for n in all_nodes:
         if n.get("type") == "llm":

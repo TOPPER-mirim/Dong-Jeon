@@ -58,12 +58,14 @@ prompts/               [A] 추출 스키마·항목 정의·용어·few-shot·�
   rules.md, rules_cases.json  T04 판정 규칙·테스트 케이스
   transcribe_prompt.md   T05 캡처 화면 옮겨 적기 프롬프트
   extract_rules.md       T06 항목 추출 지시문 (사람이 고치는 원본)
+  summary_prompt.md      T09 요약·카드 제목·끄기 설명 프롬프트 (용어 표·글자 수는 dify/nodes/n4_assemble.py와 같아야 함)
   extract_prompt.md      T06 붙여 넣기용 전체 프롬프트 (자동 생성: build_extract_prompt.py, 직접 고치지 않음)
   examples/              OO마켓 예시 약관 원문 + 손으로 채운 추출 결과
 data/                  앱 목록·정답·정확도 결과(CSV), 사전 분석 JSON (C·D 묶음)
   scripts/               judge.py(규칙 판정, 로직은 dify/nodes/n3_judge.py), test_judge.py, build_mocks.py(목업 생성), check_contract.py(계약 검사),
                          build_extract_prompt.py(T06 프롬프트 생성), validate_extracted.py(Dify 추출 결과 검사),
-                         verify_evidence.py(T07 근거 검증을 로컬에서, 로직은 dify/nodes/n3_verify.py)
+                         verify_evidence.py(T07 근거 검증을 로컬에서, 로직은 dify/nodes/n3_verify.py),
+                         check_result.py(T09 Dify 최종 결과 계약 검사)
 docs/                  [A] API 계약, 디자인 매핑, 묶음 안내
   api.md, result.schema.json  T02 결과 계약
   mock/                  T02 목업 (ok / unknown / error / 스트리밍 이벤트)
