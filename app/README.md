@@ -18,7 +18,7 @@ flutter analyze
 flutter test
 ```
 
-- `USE_MOCK=true`: 실제 Dify 호출 없이 `assets/mock/`의 목업을 써요. 결과는 `--dart-define=MOCK_RESULT=ok`(기본)`|unknown|error`로 골라요. 입력 화면은 T19에서 연결해요.
+- `USE_MOCK=true`: 실제 Dify 호출 없이 `assets/mock/`의 목업을 써요. 결과는 `--dart-define=MOCK_RESULT=ok`(기본)`|unknown|error`로 골라요. 홈에서 파일·링크·텍스트로 분석을 시작하면 목업 결과까지 볼 수 있어요.
 - API 키와 엔드포인트는 코드에 적지 않고 `--dart-define`으로만 넣어요 (아래 "분석 서비스").
 - 디버그 빌드의 홈에는 **공통 위젯 미리보기** 버튼이 있어요. 릴리스 빌드에는 `--dart-define=SHOW_PREVIEW=true`를 넣었을 때만 나와요.
 
@@ -63,10 +63,10 @@ lib/
   api/                  분석 서비스, 결과 모델 (T18)
   theme/                색, 간격·모서리, 글자 스타일, 신호등 등급(RiskLevel)
   widgets/              공통 위젯
-  screens/              화면 (main_shell: GNB + 탭 3개, dev/: 개발용)
+  screens/              화면 (main_shell: GNB + 탭 3개, home/: 홈 구역, analysis/: 임시 로딩·결과, dev/: 개발용)
   data/                 목업 읽기
 assets/
-  icons/ characters/ splash/   Figma에서 내보낸 이미지
+  icons/ characters/ splash/ home/   Figma에서 내보낸 이미지
   fonts/                       글꼴과 라이선스
   mock/                        docs/mock/ 복사본
 test/
@@ -94,14 +94,25 @@ test/
 | `SignalRow` | signal_row.dart | `53:4257` | 결과 요약 |
 | `LevelDot`, `ArrowRightIcon` | level_dot.dart, app_icons.dart | - | 위 위젯 내부 |
 
-홈의 입력 탭(`37:356`)과 아코디언(`47:1527`), 끄기 항목 행(`53:4857`), 로딩 단계(`21:316`),
-플로팅 버튼은 아직 없어요. 각 화면 이슈에서 만들어요.
+홈의 입력 탭(`37:356`)과 아코디언(`47:1527`)은 홈에서만 써서 `screens/home/`에 있어요.
+끄기 항목 행(`53:4857`), 로딩 단계(`21:316`), 플로팅 버튼은 아직 없어요. 각 화면 이슈에서 만들어요.
+
+## 홈 (T19)
+
+- 10가지 항목과 신호등 문구는 `screens/home/home_texts.dart`에 있어요. 원본은 `prompts/fields.md`이고, 다르면 `flutter test`가 실패해요.
+- 고른 캡처·영상은 메모리에만 들고 있어요. Android에서 선택 도구가 앱 캐시에 만든 사본은 읽은 뒤 지워요.
+- `screens/analysis/`의 로딩·결과 화면은 **임시**예요. 로딩은 T20, 결과는 T21~T23에서 바꿔요.
+- 갤러리에서 실제로 고르는 동작과 사본 삭제는 Android 기기에서 아직 확인하지 못했어요.
 
 ## 디자인과 다른 점·남은 것
 
 - **탭 위치:** 이슈 제목은 "하단 탭"이지만 Figma의 GNB는 화면 위에 있어서 Figma를 따랐어요.
 - **터치 영역:** GNB 아이콘의 터치 영역을 48로 넓혔어요. 아이콘 위치와 간격은 디자인과 같아요.
 - **앱 아이콘:** 런처 아이콘과 웹 파비콘은 Flutter 기본값이에요.
+- **홈의 링크·텍스트 탭, 파일을 고른 상태:** 디자인에 없어서 파일 첨부 영역과 같은 높이로 만들었어요.
+- **개인정보 가리기 안내:** 디자인에 없어서 입력 카드 안, 입력 영역 바로 아래에 넣었어요 (파일 첨부·텍스트 탭).
+- **입력 탭 글꼴:** Figma는 Noto Sans KR이지만 앱 글꼴인 Pretendard를 썼어요.
+- **아코디언 문구:** Figma의 펼침 예시 대신 `prompts/fields.md`의 문구를 써요.
 
 ## 글꼴
 

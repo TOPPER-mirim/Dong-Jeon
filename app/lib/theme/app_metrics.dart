@@ -16,8 +16,17 @@ abstract final class AppSpacing {
 
 /// 모서리 토큰
 abstract final class AppRadius {
+  /// 홈의 제목표, 입력 탭의 선택 칸
+  static const double s = 8;
+
   /// 버튼, 앱 아이콘, 원문 상자
   static const double m = 12;
+
+  /// 홈의 아코디언
+  static const double l = 16;
+
+  /// 홈의 검사 입력 카드
+  static const double xl = 20;
 
   /// 바텀시트 위쪽
   static const double sheet = 20;

@@ -12,7 +12,7 @@
 | 묶음 | 이슈 | 상태 |
 |---|---|---|
 | A. 분석 기준 | T01–T04 | 산출물 반영 완료 (계약 검사 통과) |
-| B. Dify 워크플로우 | T05–T09 | T05 완료 (입력 판별·원문 확보, 확인표 10/10), T06 진행 중 (프롬프트·정리 코드 완료, Dify 조립 대기) |
+| B. Dify 워크플로우 | T05–T09 | T05 완료 (입력 판별·원문 확보, 확인표 10/10), T05·T06 완료, T07 진행 중 (검증 코드·테스트 완료, Dify 조립 대기) |
 | C. 데이터 파이프라인 | T10, T12–T14 | 대기 |
 | D. 정확도 평가 | T11, T15, T16 | 대기 |
 | E–K | T17–T33 | 대기 |
@@ -41,5 +41,6 @@ python dify/nodes/test_nodes.py         # Dify 코드 노드 테스트
 python dify/sync_dsl.py                 # Dify에서 내보낸 .ifpkg → dify/dongjeon.yml (비밀 정보·코드 일치 검사)
 python data/scripts/build_extract_prompt.py               # T06 추출 프롬프트 다시 만들기
 python data/scripts/validate_extracted.py 결과.json [원문.txt]  # Dify 추출 결과 스키마 검사·요약
+python data/scripts/verify_evidence.py 결과.json 원문.txt     # T07 근거 검증 (Dify 노드와 같은 코드)
 ./issues/create_issues.sh OWNER/REPO    # issues/*.md 를 GitHub 이슈로 등록 (gh CLI 필요)
 ```

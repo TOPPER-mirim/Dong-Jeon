@@ -31,6 +31,7 @@ NODE_FILES = {
     "[1] 입력 검사": "n1_check.py",
     "[2] 추출 정리": "n2_extract_parse.py",
     "[2] 추출 정리 - 재시도": "n2_extract_parse.py",
+    "[3] 근거 검증": "n3_verify.py",
     "[4] 에러 응답": "n4_error.py",
 }
 SECRET_PATTERNS = [

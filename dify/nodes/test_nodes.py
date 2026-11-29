@@ -297,6 +297,84 @@ fuzz = [ext(mutate(copy.deepcopy(filled)))[1] for _ in range(300)]
 case(f"추출: 무작위로 망가뜨린 출력 {len(fuzz)}개 모두 스키마 통과",
      EXT_V is not None and all(x is None or valid(x) for x in fuzz) and sum(x is not None for x in fuzz) > 200)
 
+# --- T07 [3] 근거 검증 ---
+ver_n = load("n3_verify")
+
+
+def ver(fields_or_doc, source):
+    doc = fields_or_doc if "fields" in fields_or_doc else {"schema_version": "1.0", "app_name": None, "category": "etc",
+                                                           "source_type": "text", "fields": fields_or_doc,
+                                                           "consent_items": []}
+    o = ver_n.main(json.dumps(doc, ensure_ascii=False), source)
+    return json.loads(o["extracted"]), json.loads(o["verify_report"])
+
+
+def loc(evs, **kw):
+    base = {"found": True, "evidence": evs, "collected": True, "purpose": "매장 안내", "required": False}
+    base.update(kw)
+    return {"location": base}
+
+
+SRC = "제9조 (위치정보의 처리)\n① 회사는 이용자가 선택 동의한 경우 주변 매장 안내를 위하여 위치정보를 수집합니다.\n② 위치정보는 1년간 보관합니다."
+E = "회사는 이용자가 선택 동의한 경우 주변 매장 안내를 위하여 위치정보를 수집합니다."
+# 이슈 완료 조건 4가지
+x, rep = ver(loc([{"text": E, "article": "제9조 ①"}]), SRC)
+case("근거 검증: ① 원문 그대로 → 인정, verified true, 조항 유지",
+     x["fields"]["location"]["evidence"] == [{"text": E, "article": "제9조 ①", "verified": True}] and rep["exact"] == 1)
+x, rep = ver(loc([{"text": "회사는  이용자가 선택동의한 경우\n주변 매장 안내를 위하여 위치정보를 수집합니다.", "article": None}]), SRC)
+case("근거 검증: ② 공백·줄바꿈만 다름 → 인정", x["fields"]["location"]["found"] and rep["exact"] == 1)
+x, rep = ver(loc([{"text": "회사는 이용자가 선택 동의한 경우 근처 가게 소개를 위하여 위치를 모읍니다.", "article": None}]), SRC)
+case("근거 검증: ③ 일부 단어가 바뀜 → 인정하지 않고 찾지 못함으로 내림",
+     x["fields"]["location"] == ver_n._default_field("location") and rep["dropped"] == 1 and rep["downgraded"] == ["location"])
+x, rep = ver(loc([{"text": "회사는 이용자의 위치정보를 광고 업체에 판매합니다.", "article": "제9조 ①"}]), SRC)
+case("근거 검증: ④ 원문에 없는 문장 → found false, 값도 비움",
+     x["fields"]["location"]["found"] is False and x["fields"]["location"]["collected"] is None and rep["dropped"] == 1)
+
+# 실제로 만난 경우들
+TECH = ("기술 정보. 이용자가 서비스를 이용할 때 당사는 특정 기기, 브라우저 및 네트워크 정보를 자동으로 수집합니다. "
+        "이러한 정보에는 이용자의 IP 주소, 고유 기기 식별자, 광고 식별자, 네트워크 유형 및 연결, 기기 모델, 기기 제조업체, "
+        "운영 체제, 기기 해상도, 시스템 언어 및 지역, 그리고 배터리 정보가 포함됩니다.")
+typo = ("이러한 정보에는 이용자의 IP 주소, 고유 기기 식별자, 광고 식별자, 네트워크 유형 및 연결, 기기 모델, 기기 제조업체, "
+        "운영 체제, 기기 해수도, 시스템 언어 및 지역, 그리고 배터리 정보가 포함됩니다.")
+x, rep = ver({"collected_items": {"found": True, "items": [], "evidence": [{"text": typo, "article": None}]}}, TECH)
+ev0 = x["fields"]["collected_items"]["evidence"][0]["text"]
+case("근거 검증: 한 글자 틀린 근거(해상도→해수도, CapCut)는 인정하고 원문 문장으로 바꿈",
+     "기기 해상도" in ev0 and "해수도" not in ev0 and rep["fuzzy"] == 1 and rep["replaced"][0]["ratio"] >= 0.9)
+NEG_SRC = "제5조 (개인정보의 제3자 제공)\n① 회사는 이용자의 개인정보를 원칙적으로 외부 업체에 제공하지 않습니다. 다만 법령에 따른 경우는 예외로 합니다."
+x, rep = ver({"third_party": {"found": True, "provides": True, "has_legal_exception": True, "recipients": [],
+                              "evidence": [{"text": "회사는 이용자의 개인정보를 원칙적으로 외부 업체에 제공합니다.", "article": "제5조 ①"}]}},
+             NEG_SRC)
+case("근거 검증: 부정어만 다른 근거(제공하지 않습니다↔제공합니다)는 비슷해도 인정하지 않음",
+     x["fields"]["third_party"]["found"] is False and rep["dropped"] == 1)
+TABLE_SRC = ("| 보관 정보\n| 보관 기간\n| 보관 사유(법령 및 조문)\n| 계약 또는 청약철회 등에 관한 기록\n| 5년\n"
+             "| 전자상거래 등에서의 소비자보호에 관한 법률 제6조 및 같은 법 시행령 제6조 제1항 제2호\n제4조 [개인정보의 보유 및 이용 기간]")
+x, rep = ver({"retention": {"found": True, "items": [], "evidence": [
+    {"text": "계약 또는 청약철회 등에 관한 기록 | 5년 | 전자상거래 등에서의 소비자보호에 관한 법률 제6조 및 같은 법 시행령 제6조 제1항 제2호",
+     "article": "제4조"}]}}, TABLE_SRC)
+case("근거 검증: 표 칸을 | 로 이어 붙인 근거(프로그래머스)도 인정", x["fields"]["retention"]["found"] and rep["exact"] == 1)
+TWO = "당사는 다음과 같은 목적으로 이용자의 정보를 사용합니다.\n• 이용자가 이용자 콘텐츠를 생성, 수정, 공유할 수 있도록 하는 등 서비스를 운영,"
+x, rep = ver({"purposes": {"found": True, "items": [], "evidence": [
+    {"text": "당사는 다음과 같은 목적으로 이용자의 정보를 사용합니다. • 이용자가 이용자 콘텐츠를 생성, 수정, 공유할 수 있도록 하는 등 서비스를 운영",
+     "article": "2."}]}}, TWO)
+case("근거 검증: 두 줄에 걸친 근거·글머리 기호(CapCut)도 인정", x["fields"]["purposes"]["found"] and rep["dropped"] == 0)
+x, rep = ver(loc([{"text": "Account Information. Such information may include your “date of birth” and your user proﬁle.", "article": None}]),
+             "1. Information We Collect\nAccount Information. Such information may include your \"date of birth\" and your user profile.")
+case("근거 검증: 따옴표 모양·합자(ﬁ)·대소문자 차이는 같은 글자로 봄", x["fields"]["location"]["found"] and rep["exact"] == 1)
+x, rep = ver(loc([{"text": E, "article": "제19조 ③"}, {"text": E, "article": "제9조 ①"}]), SRC)
+evs = x["fields"]["location"]["evidence"]
+case("근거 검증: 원문에 없는 조항 번호는 null, 같은 근거가 두 번이면 한 번만",
+     len(evs) == 1 and evs[0]["article"] is None and rep["article_removed"] == 1)
+x, rep = ver(loc([{"text": "없는 문장입니다 정말로 없는 문장.", "article": None}, {"text": E, "article": "제9조 ①"}]), SRC)
+case("근거 검증: 일부 근거만 검증되면 그것만 남기고 found 유지",
+     x["fields"]["location"]["found"] and len(x["fields"]["location"]["evidence"]) == 1 and rep["dropped"] == 1)
+
+x, rep = ver(copy.deepcopy(filled), policy)
+case(f"근거 검증: OO마켓 정답 예시는 근거 {len(evidence)}개 모두 그대로 인정, 내려가는 항목 없음",
+     rep["exact"] == len(evidence) and rep["dropped"] == 0 and not rep["downgraded"]
+     and all(e.get("verified") for f in x["fields"].values() for e in f["evidence"]))
+fz = [ver(d, policy)[0] for d in fuzz if d is not None]
+case(f"근거 검증: 추출 정리를 거친 무작위 출력 {len(fz)}개도 검증 후 모두 스키마 통과", all(valid(d) for d in fz))
+
 # --- 영상·빈 입력 ---
 case("영상: 준비 중 코드", run(video_n.main())["error_code"] == "VIDEO_NOT_READY")
 case("빈 입력: EMPTY_INPUT", run(empty_n.main())["error_code"] == "EMPTY_INPUT")
