@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 
-import '../theme/app_colors.dart';
 import '../theme/risk_level.dart';
 
 /// 신호등 캐릭터.
@@ -17,29 +16,20 @@ class DongjeonCharacter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final asset = level.characterAsset;
     return Semantics(
       label: '${level.label} 신호등',
       image: true,
       child: SizedBox.square(
         dimension: size,
-        child: asset == null
-            // "확인 불가" 캐릭터는 디자인에 없어서 회색 원으로만 표시해요.
-            ? const DecoratedBox(
-                decoration: BoxDecoration(
-                  color: AppColors.gray,
-                  shape: BoxShape.circle,
-                ),
-              )
-            : OverflowBox(
-                maxWidth: size * _glowRatio,
-                maxHeight: size * _glowRatio,
-                child: Image.asset(
-                  asset,
-                  width: size * _glowRatio,
-                  height: size * _glowRatio,
-                ),
-              ),
+        child: OverflowBox(
+          maxWidth: size * _glowRatio,
+          maxHeight: size * _glowRatio,
+          child: Image.asset(
+            level.characterAsset,
+            width: size * _glowRatio,
+            height: size * _glowRatio,
+          ),
+        ),
       ),
     );
   }

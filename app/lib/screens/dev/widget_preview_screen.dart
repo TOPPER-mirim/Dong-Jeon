@@ -55,10 +55,10 @@ class _WidgetPreviewScreenState extends State<WidgetPreviewScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                DongjeonCharacter(RiskLevel.normal, size: 80),
-                DongjeonCharacter(RiskLevel.caution, size: 80),
-                DongjeonCharacter(RiskLevel.danger, size: 80),
-                DongjeonCharacter(RiskLevel.unknown, size: 40),
+                DongjeonCharacter(RiskLevel.normal, size: 64),
+                DongjeonCharacter(RiskLevel.caution, size: 64),
+                DongjeonCharacter(RiskLevel.danger, size: 64),
+                DongjeonCharacter(RiskLevel.unknown, size: 64),
               ],
             ),
           ),

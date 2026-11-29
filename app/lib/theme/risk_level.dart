@@ -25,12 +25,11 @@ enum RiskLevel {
     characterAsset: 'assets/characters/danger.png',
   ),
 
-  /// 디자인에 "확인 불가" 캐릭터는 없어요.
   unknown(
     label: '확인 불가',
     color: AppColors.gray,
     textColor: AppColors.gray,
-    characterAsset: null,
+    characterAsset: 'assets/characters/unknown.png',
   );
 
   const RiskLevel({
@@ -48,7 +47,7 @@ enum RiskLevel {
   /// 목록 행의 작은 등급 글자 색
   final Color textColor;
 
-  final String? characterAsset;
+  final String characterAsset;
 
   /// 모르는 값은 지어내지 않고 "확인 불가"로 처리해요.
   static RiskLevel fromCode(String? code) {
