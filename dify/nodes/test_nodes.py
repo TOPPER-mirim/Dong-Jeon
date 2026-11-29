@@ -418,6 +418,65 @@ pg["fields"]["overseas_transfer"] = {"found": True, "transfers": [], "evidence":
 j, _ = jmain(pg)
 case("신호등 판정: 국외 이전 대상 없이 '옮길 수 있다'만 있으면 주의 R-OT-03 (프로그래머스)",
      j["field_results"]["overseas_transfer"] == {"level": "caution", "rule_id": "R-OT-03"})
+
+def first_evidence(field, value, texts):
+    """value를 field에 넣고 판정한 카드의 (rule_id, 근거 문장 목록)"""
+    doc = copy.deepcopy(filled)
+    doc["fields"][field] = dict(value, found=True,
+                                evidence=[{"text": t, "article": None, "verified": True} for t in texts])
+    card = next(c for c in jmain(doc)[0]["cards"] if c["field"] == field)
+    return card["rule_id"], [e["text"] for e in card["evidence"]]
+
+
+def kept(data, period_text, months, basis, after=True):
+    return {"data": data, "period_text": period_text, "period_months": months, "after_withdrawal": after,
+            "legal_basis": basis}
+
+
+# 실제 사례 (2026-11-30 가상 약관): 접속 기록 3개월 '주의' 카드의 근거로 "탈퇴 시 지체 없이 파기"가 보였음
+GONE = "회사는 회원 탈퇴 시 개인정보를 지체 없이 파기합니다."
+LOG = "다만 접속 기록은 「통신비밀보호법」에 따라 회원 탈퇴 후에도 3개월간 보관한 뒤 파기합니다."
+ret = {"items": [kept("개인정보", "지체 없이", None, None, after=False), kept("접속 기록", "3개월", 3, "통신비밀보호법")]}
+case("근거 순서: 보유 기간 주의(R-RE-01)는 탈퇴 후 보관 문장(제4조 ②)이 첫 번째",
+     first_evidence("retention", ret, [GONE, LOG]) == ("R-RE-01", [LOG, GONE]))
+case("근거 순서: 이미 맞는 순서면 그대로", first_evidence("retention", ret, [LOG, GONE])[1] == [LOG, GONE])
+case("근거 순서: 겹치는 내용이 없으면 원래 순서", first_evidence("retention", ret, ["가나다라.", GONE])[1] == ["가나다라.", GONE])
+# data/results/megastudy: 법정 보관(5년)이 아니라 규칙에 걸린 대상(아이디 영구보관)의 문장이 먼저
+LAW5 = "계약 또는 청약철회 등에 관한 기록 : 5년 (전자상거래 등에서의 소비자보호에 관한 법률 제6조)"
+FOREVER = "회원 가입 및 관리 : 회원 탈퇴 시까지 (중복가입 방지를 위해 아이디는 영구보관)"
+case("근거 순서: R-RE-02는 근거 없이·상한을 넘겨 보관하는 대상의 문장이 먼저",
+     first_evidence("retention", {"items": [kept("계약 또는 청약철회 기록", "5년", 60, "전자상거래법"),
+                                            kept("회원 아이디", "영구보관", None, None)]},
+                    [LAW5, FOREVER]) == ("R-RE-02", [FOREVER, LAW5]))
+# data/results/band: "5 년"처럼 띄어 쓰고, "전자상거래법"이 긴 법령명으로 적힘
+BAND = "전자상거래 등에서의 소비자보호에 관한 법률 제 6 조 계약 또는 청약철회 등에 관한 기록 5 년"
+case("근거 순서: 띄어 쓴 기간(5 년)과 긴 법령명도 같은 것으로 봄",
+     first_evidence("retention", {"items": [kept("계약 또는 청약철회 등에 관한 기록", "5년", 60, "전자상거래법")]},
+                    [GONE, BAND])[1] == [BAND, GONE])
+case("근거 순서: 기간 1년은 11년에 걸리지 않음",
+     first_evidence("retention", {"items": [kept("가입 정보", "1년", 12, None)]},
+                    ["11년 동안 운영했어요.", "탈퇴 후 1년간 보관합니다."])[1][0] == "탈퇴 후 1년간 보관합니다.")
+# data/results/elice, naver, youtube, pokemongo
+BASIC, RRN = "처리 항목: 이름, 로그인 ID, 이메일", "처리 항목: 휴대전화번호, 주민등록번호(디지털융합훈련 과정)"
+case("근거 순서: 민감정보 위험(R-CI-01)은 그 정보가 적힌 문장이 먼저",
+     first_evidence("collected_items", {"items": [{"name": "주민등록번호", "data_type": "sensitive", "required": True}]},
+                    [BASIC, RRN]) == ("R-CI-01", [RRN, BASIC]))
+MEMBER = "이용자 식별 등 회원관리를 위하여 개인정보를 이용합니다."
+ADS = "콘텐츠와 광고를 포함한 맞춤 서비스 제공을 위하여 개인정보를 이용합니다."
+case("근거 순서: 필수 광고 목적(R-PU-01)은 광고 문장이 먼저",
+     first_evidence("purposes", {"items": [{"purpose": "맞춤 서비스 및 광고 제공", "purpose_type": "ads", "required": True}]},
+                    [MEMBER, ADS]) == ("R-PU-01", [ADS, MEMBER]))
+NOSHARE = "Google은 다음 경우를 제외하고 사용자 개인정보를 공유하지 않습니다."
+PARTNER = "개인 식별이 불가능한 정보를 파트너(예: 게시자, 광고주)와 공유할 수 있습니다."
+case("근거 순서: 광고 목적 제공(R-TP-01)은 광고 상대와 공유하는 문장이 먼저",
+     first_evidence("third_party", {"provides": True, "has_legal_exception": True, "recipients": [
+         {"name": "제휴 파트너(광고주, 게시자 등)", "purpose": "광고 및 측정", "purpose_type": "ads"}]},
+                    [NOSHARE, PARTNER]) == ("R-TP-01", [PARTNER, NOSHARE]))
+KID, PARENT = "Residents of the Republic of Korea, anyone under 14 years old.", "Verifiable parental consent is required."
+case("근거 순서: 보호자 동의(R-CH-90)는 동의를 받는다는 문장이 먼저",
+     first_evidence("children_under_14", {"accepts_children": True, "guardian_consent": True, "method": None},
+                    [KID, PARENT]) == ("R-CH-90", [PARENT, KID]))
+
 outs = [jmain(ver(d, policy)[0]) for d in fuzz if d is not None]
 case(f"신호등 판정: 추출 정리·근거 검증을 거친 무작위 출력 {len(outs)}개도 멈추지 않고 판정 (JUDGE_FAILED 없음)",
      all(c in ("", "INSUFFICIENT_POLICY") for _, c in outs)
