@@ -428,19 +428,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        sourceType: variable-aggregator
-        targetType: end
-      id: 1795884526889-source-1795885334181-target
-      selected: false
-      source: '1795884526889'
-      sourceHandle: source
-      target: '1795885334181'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: false
-        isInLoop: false
         sourceType: if-else
         targetType: variable-aggregator
       id: 1795874991225-false-1795885136779-target
@@ -463,6 +450,7 @@ workflow:
       type: custom
       zIndex: 0
     - data:
+        isInIteration: false
         isInLoop: false
         sourceType: code
         targetType: end
@@ -470,6 +458,30 @@ workflow:
       source: '1795875072463'
       sourceHandle: source
       target: '1795875785601'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: code
+      id: 1795884526889-source-1795954525685-target
+      source: '1795884526889'
+      sourceHandle: source
+      target: '1795954525685'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1795954525685-source-1795885334181-target
+      source: '1795954525685'
+      sourceHandle: source
+      target: '1795885334181'
       targetHandle: target
       type: custom
       zIndex: 0
@@ -531,7 +543,7 @@ workflow:
           required: false
           type: file
           variable: media
-      height: 213
+      height: 211
       id: '1795867438461'
       position:
         x: -422.6621108639541
@@ -594,7 +606,7 @@ workflow:
         selected: false
         title: '[1] 입력 판별'
         type: if-else
-      height: 268
+      height: 266
       id: '1795867514620'
       position:
         x: -130.08278555953746
@@ -606,7 +618,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "# Dify 코드 노드: [1] 원문 확보 - 이미지 정리\n# 입력 변수: pages (Array[String]) ←\
@@ -717,7 +729,7 @@ workflow:
           - output
           value_type: array[string]
           variable: pages
-      height: 80
+      height: 78
       id: '1795873630554'
       position:
         x: 891.1744754358461
@@ -729,7 +741,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "# Dify 코드 노드: [1] 원문 확보 - 영상 (임시)\n# 영상 분석 방식은 T29에서 정한다. 그 전까지는 \"\
@@ -757,7 +769,7 @@ workflow:
         title: '[1] 원문 확보 - 영상'
         type: code
         variables: []
-      height: 80
+      height: 78
       id: '1795873755910'
       position:
         x: 138.09292376762227
@@ -769,7 +781,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         authorization:
@@ -812,7 +824,7 @@ workflow:
         type: http-request
         url: '{{#1795867438461.url#}}'
         variables: []
-      height: 187
+      height: 185
       id: '1795873804568'
       position:
         x: 138.09292376762227
@@ -824,7 +836,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "# Dify 코드 노드: [1] 원문 확보 - URL 정리\n# 입력 변수: body (HTTP 요청 노드의 body),\
@@ -891,7 +903,7 @@ workflow:
           - status_code
           value_type: number
           variable: status_code
-      height: 112
+      height: 110
       id: '1795874047176'
       position:
         x: 407.9409142877437
@@ -903,7 +915,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "# Dify 코드 노드: [1] 원문 확보 - 텍스트\n# 입력 변수: text (Start.text)\n# 출력 변수:\
@@ -935,7 +947,7 @@ workflow:
           - text
           value_type: string
           variable: text
-      height: 52
+      height: 50
       id: '1795874180539'
       position:
         x: 138.09292376762227
@@ -947,7 +959,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "# Dify 코드 노드: [1] 입력 없음\n# [1] 입력 판별의 ELSE 갈래 (file·url·text가 모두 비어\
@@ -973,7 +985,7 @@ workflow:
         title: '[1] 입력 없음'
         type: code
         variables: []
-      height: 52
+      height: 50
       id: '1795874272104'
       position:
         x: 138.09292376762227
@@ -985,7 +997,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         advanced_settings:
@@ -1092,7 +1104,7 @@ workflow:
           - error_code
         - - '1795873755910'
           - source_type
-      height: 700
+      height: 692
       id: '1795874453115'
       position:
         x: 891.1744754358461
@@ -1104,7 +1116,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "# Dify 코드 노드: [1] 입력 검사\n# 입력 변수: source_text, consent_ui, error_code,\
@@ -1181,7 +1193,7 @@ workflow:
           - output
           value_type: object
           variable: source_type
-      height: 52
+      height: 50
       id: '1795874699801'
       position:
         x: 1160.1511392461096
@@ -1193,7 +1205,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         cases:
@@ -1210,7 +1222,7 @@ workflow:
         selected: false
         title: IF/ELSE 2
         type: if-else
-      height: 140
+      height: 138
       id: '1795874991225'
       position:
         x: 1440.3816735230662
@@ -1222,7 +1234,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "# Dify 코드 노드: [4] 에러 응답\n# 입력 변수: error_code ([1] 입력 검사의 error_code)\n\
@@ -1258,7 +1270,7 @@ workflow:
           - output
           value_type: object
           variable: error_code
-      height: 52
+      height: 50
       id: '1795875072463'
       position:
         x: 1633.5079445807353
@@ -1270,7 +1282,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         outputs:
@@ -1279,10 +1291,10 @@ workflow:
           - result
           value_type: string
           variable: result
-        selected: true
+        selected: false
         title: 출력 2
         type: end
-      height: 89
+      height: 87
       id: '1795875785601'
       position:
         x: 1919.7239059534704
@@ -1290,11 +1302,11 @@ workflow:
       positionAbsolute:
         x: 1919.7239059534704
         y: 860.9679975606409
-      selected: true
+      selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         error_handle_mode: terminated
@@ -1500,7 +1512,7 @@ workflow:
             - '1795878641435'
             - item
           enabled: true
-      height: 145
+      height: 143
       id: '17958786626820'
       parentId: '1795878641435'
       position:
@@ -1513,7 +1525,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 1001
     - data:
         isInIteration: true
@@ -1522,7 +1534,7 @@ workflow:
         selected: false
         title: 루프 종료
         type: loop-end
-      height: 54
+      height: 52
       id: '1795878916282'
       parentId: '1795878641435'
       position:
@@ -1535,7 +1547,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom-simple
-      width: 244
+      width: 243
       zIndex: 1001
     - data:
         context:
@@ -2635,7 +2647,7 @@ workflow:
         type: llm
         vision:
           enabled: false
-      height: 117
+      height: 115
       id: '1795883693305'
       position:
         x: -434.91007518525083
@@ -2647,7 +2659,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "# Dify 코드 노드: [2] 추출 정리  (재시도 갈래의 [2] 추출 정리 - 재시도 도 같은 코드)\n# 입력 변수:\
@@ -2859,7 +2871,7 @@ workflow:
           - consent_ui
           value_type: string
           variable: consent_ui
-      height: 52
+      height: 50
       id: '1795884067358'
       position:
         x: -168.60970343113573
@@ -2871,7 +2883,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         cases:
@@ -2888,7 +2900,7 @@ workflow:
         selected: false
         title: '[2] 추출 확인'
         type: if-else
-      height: 140
+      height: 138
       id: '1795884488375'
       position:
         x: 101.5723974369574
@@ -2900,7 +2912,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         advanced_settings:
@@ -2919,7 +2931,7 @@ workflow:
         title: '[2] 추출 합치기'
         type: variable-aggregator
         variables: []
-      height: 136
+      height: 133
       id: '1795884526889'
       position:
         x: 918.1804826383859
@@ -2931,7 +2943,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         context:
@@ -4034,7 +4046,7 @@ workflow:
         type: llm
         vision:
           enabled: false
-      height: 117
+      height: 115
       id: '17958848747770'
       position:
         x: 101.5723974369574
@@ -4046,7 +4058,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         code: "# Dify 코드 노드: [2] 추출 정리  (재시도 갈래의 [2] 추출 정리 - 재시도 도 같은 코드)\n# 입력 변수:\
@@ -4261,7 +4273,7 @@ workflow:
           - consent_ui
           value_type: string
           variable: consent_ui
-      height: 52
+      height: 50
       id: '17958849923890'
       position:
         x: 380.0035832651741
@@ -4273,7 +4285,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         cases:
@@ -4293,7 +4305,7 @@ workflow:
         selected: false
         title: '[2] 재시도 확인'
         type: if-else
-      height: 140
+      height: 138
       id: '17958850780840'
       position:
         x: 663.1598630963582
@@ -4305,7 +4317,7 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         advanced_settings:
@@ -4326,7 +4338,7 @@ workflow:
         title: '[4] 에러 합치기'
         type: variable-aggregator
         variables: []
-      height: 163
+      height: 159
       id: '1795885136779'
       position:
         x: 1343.1988739872884
@@ -4338,10 +4350,147 @@ workflow:
       sourcePosition: right
       targetPosition: left
       type: custom
-      width: 242
+      width: 241
       zIndex: 0
     - data:
         outputs:
+        - value_selector:
+          - '1795954525685'
+          - extracted
+          value_type: string
+          variable: extracted
+        - value_selector:
+          - '1795874699801'
+          - source_text
+          value_type: string
+          variable: source_text
+        - value_selector:
+          - '1795954525685'
+          - verify_report
+          value_type: string
+          variable: verify_report
+        selected: false
+        title: 출력 3
+        type: end
+      height: 142
+      id: '1795885334181'
+      position:
+        x: 1584.4132350991893
+        y: 1118.3557411140564
+      positionAbsolute:
+        x: 1584.4132350991893
+        y: 1118.3557411140564
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "# Dify 코드 노드: [3] 근거 검증  (T07)\n# 입력 변수: extracted   (String) ← [2]\
+          \ 추출 합치기 › output\n#            source_text (String) ← [1] 입력 검사 › source_text\n\
+          # 출력 변수: extracted (String, 검증한 JSON), verify_report (String, 검증 요약 JSON)\n\
+          #\n# LLM 판단 없이 코드로만, 근거 문장이 원문에 정말 있는지 확인한다 (환각 방지).\n#   1. 정규화해서 비교: 공백·줄바꿈\
+          \ 제거, 전각/반각(NFKC), 따옴표, 글머리 기호, 표 구분자(|)\n#      → 띄어쓰기만 다르거나 표 칸을 이어 붙인\
+          \ 근거도 같은 문장으로 본다\n#   2. 정확히 없으면 유사도 비교: 원문의 연속 문장 1~4개와 SequenceMatcher\
+          \ 비율이 SIMILARITY 이상이면 인정하고,\n#      근거를 **실제 원문 문장으로 바꾼다** (앱 근거 시트에는 원문이\
+          \ 보여야 하므로)\n#      단, 부정어(않·없·아니·not …) 개수가 다르면 뜻이 뒤집힌 것이라 인정하지 않는다\n# \
+          \  3. 검증된 근거만 남기고 verified: true. 검증된 근거가 없는 항목은 found: false로 내리고 값도 비운다\n\
+          #   4. 조항 번호(article)의 각 부분이 원문에 없으면 null\n#   5. 앱에 보일 근거는 앞뒤 표 구분자(|)를\
+          \ 떼고 칸 사이를 \" | \"로 맞춘다 (비교에는 영향 없음)\n# 같은 코드를 data/scripts/verify_evidence.py가\
+          \ 불러 쓴다 (로컬 검사용).\nimport json\nimport re\nimport unicodedata\nfrom difflib\
+          \ import SequenceMatcher\n\n# 유사도 임계값. 0.9: 긴 문장에서 한두 글자 틀린 것(\"해상도\"→\"\
+          해수도\")은 통과, 단어가 바뀐 것은 탈락.\n# 근거와 바꾼 기록은 verify_report에 남으니 실제 결과를 보며 조정한다\
+          \ (docs/dify-nodes.md T07)\nSIMILARITY = 0.9\nMAX_WINDOW = 4  # 연속 문장 몇\
+          \ 개까지 이어서 비교할지\nNEGATIONS = [\"않\", \"없\", \"아니\", \"금지\", \"불가\", \"못하\"\
+          , \"not\", \"never\", \"neither\", \"nor\"]\nQUOTES = str.maketrans({\"\
+          “\": '\"', \"”\": '\"', \"„\": '\"', \"‟\": '\"', \"″\": '\"', \"‘\": \"\
+          '\", \"’\": \"'\", \"‚\": \"'\", \"′\": \"'\",\n                       \
+          \ \"「\": '\"', \"」\": '\"', \"『\": '\"', \"』\": '\"'})\nSTRIP = re.compile(r\"\
+          [\\s|•·◦▪▫●○■□◆◇※\\-–—_*]+\")\n\nFIELDS = [\"collected_items\", \"purposes\"\
+          , \"retention\", \"third_party\", \"outsourcing\",\n          \"overseas_transfer\"\
+          , \"ads_marketing\", \"location\", \"children_under_14\", \"withdrawal\"\
+          ]\n\n\ndef norm(s):\n    \"\"\"비교용: NFKC(전각→반각, 합자 ﬁ→fi), 따옴표 통일, 소문자, 공백·글머리·표\
+          \ 구분자 제거\"\"\"\n    s = unicodedata.normalize(\"NFKC\", s or \"\").translate(QUOTES).lower()\n\
+          \    return STRIP.sub(\"\", s)\n\n\ndef _units(source):\n    \"\"\"원문을 비교\
+          \ 단위(문장)로 나눈다. 줄 단위로 먼저, 긴 줄은 문장 끝(. ! ? 다.)에서 다시 나눈다\"\"\"\n    out = []\n\
+          \    for line in (source or \"\").split(\"\\n\"):\n        line = line.strip()\n\
+          \        if not line:\n            continue\n        for sent in re.split(r\"\
+          (?<=[.!?。])\\s+\", line):\n            if sent.strip():\n              \
+          \  out.append(sent.strip())\n    return out\n\n\ndef _display(s):\n    \"\
+          \"\"앱에 보여 줄 근거: 앞뒤의 표 구분자(|)·공백을 떼고, 칸 사이 구분자는 \" | \" 하나로 맞춘다\"\"\"\n \
+          \   s = re.sub(r\"\\s*\\|\\s*\", \" | \", s or \"\")\n    return re.sub(r\"\
+          [ \\t]{2,}\", \" \", s).strip(\" |\\t\\n\")\n\n\ndef _negations(s):\n  \
+          \  return [s.count(n) for n in NEGATIONS]\n\n\ndef _fuzzy(ev_norm, units,\
+          \ units_norm):\n    \"\"\"연속 문장 1~MAX_WINDOW개와 비교해 가장 비슷한 (비율, 원문 문장)을 돌려준다\"\
+          \"\"\n    L = len(ev_norm)\n    best = (0.0, None)\n    for i in range(len(units)):\n\
+          \        acc = \"\"\n        for k in range(i, min(i + MAX_WINDOW, len(units))):\n\
+          \            acc += units_norm[k]\n            if len(acc) > L * 1.3:\n\
+          \                break\n            if len(acc) < L * 0.7:\n           \
+          \     continue\n            sm = SequenceMatcher(None, ev_norm, acc, autojunk=False)\n\
+          \            if sm.real_quick_ratio() < SIMILARITY or sm.quick_ratio() <\
+          \ SIMILARITY:\n                continue\n            r = sm.ratio()\n  \
+          \          if r > best[0] and _negations(ev_norm) == _negations(acc):\n\
+          \                best = (r, \" \".join(units[i:k + 1]))\n    return best\n\
+          \n\ndef _default_field(name):\n    f = {\"found\": False, \"evidence\":\
+          \ []}\n    lists = {\"collected_items\": \"items\", \"purposes\": \"items\"\
+          , \"retention\": \"items\", \"third_party\": \"recipients\",\n         \
+          \    \"outsourcing\": \"contractors\", \"overseas_transfer\": \"transfers\"\
+          , \"withdrawal\": \"methods\"}\n    if name in lists:\n        f[lists[name]]\
+          \ = []\n    if name == \"third_party\":\n        f.update({\"provides\"\
+          : None, \"has_legal_exception\": False})\n    if name == \"location\":\n\
+          \        f.update({\"collected\": None, \"purpose\": None, \"required\"\
+          : None})\n    if name == \"children_under_14\":\n        f.update({\"accepts_children\"\
+          : None, \"guardian_consent\": None, \"method\": None})\n    if name == \"\
+          ads_marketing\":\n        f.update({\"personalized_ads\": {\"provided\"\
+          : None, \"required\": None},\n                  \"marketing_messages\":\
+          \ {\"provided\": None, \"required\": None, \"channels\": []}})\n    return\
+          \ f\n\n\ndef _article_ok(article, source_norm):\n    parts = [norm(p) for\
+          \ p in str(article).split()]\n    parts = [p for p in parts if p]\n    return\
+          \ bool(parts) and all(p in source_norm for p in parts)\n\n\ndef verify(extracted,\
+          \ source_text):\n    \"\"\"검증한 extracted와 보고서(dict)를 돌려준다\"\"\"\n    source_norm\
+          \ = norm(source_text)\n    units = _units(source_text)\n    units_norm =\
+          \ [norm(u) for u in units]\n    report = {\"exact\": 0, \"fuzzy\": 0, \"\
+          dropped\": 0, \"article_removed\": 0, \"downgraded\": [], \"replaced\":\
+          \ [], \"dropped_texts\": []}\n    fields = extracted.get(\"fields\") or\
+          \ {}\n    for name in FIELDS:\n        f = fields.get(name)\n        if\
+          \ not isinstance(f, dict):\n            continue\n        kept = []\n  \
+          \      for ev in f.get(\"evidence\") or []:\n            text = ev.get(\"\
+          text\") or \"\"\n            ev_norm = norm(text)\n            item = None\n\
+          \            if ev_norm and ev_norm in source_norm:\n                item\
+          \ = {\"text\": _display(text), \"article\": ev.get(\"article\")}\n     \
+          \           report[\"exact\"] += 1\n            elif ev_norm:\n        \
+          \        ratio, orig = _fuzzy(ev_norm, units, units_norm)\n            \
+          \    if orig is not None and ratio >= SIMILARITY:\n                    item\
+          \ = {\"text\": _display(orig), \"article\": ev.get(\"article\")}\n     \
+          \               report[\"fuzzy\"] += 1\n                    report[\"replaced\"\
+          ].append({\"field\": name, \"llm\": text[:80], \"source\": _display(orig)[:80],\
+          \ \"ratio\": round(ratio, 3)})\n            if item is None:\n         \
+          \       report[\"dropped\"] += 1\n                report[\"dropped_texts\"\
+          ].append({\"field\": name, \"text\": text[:80]})\n                continue\n\
+          \            if item[\"article\"] is not None and not _article_ok(item[\"\
+          article\"], source_norm):\n                item[\"article\"] = None\n  \
+          \              report[\"article_removed\"] += 1\n            item[\"verified\"\
+          ] = True\n            if all(norm(k[\"text\"]) != norm(item[\"text\"]) for\
+          \ k in kept):\n                kept.append(item)\n        if f.get(\"found\"\
+          ) and not kept:\n            fields[name] = _default_field(name)\n     \
+          \       report[\"downgraded\"].append(name)\n        else:\n           \
+          \ f[\"evidence\"] = kept\n    return extracted, report\n\n\ndef main(extracted:\
+          \ str, source_text: str) -> dict:\n    d = json.loads(extracted)\n    d,\
+          \ report = verify(d, source_text)\n    return {\"extracted\": json.dumps(d,\
+          \ ensure_ascii=False), \"verify_report\": json.dumps(report, ensure_ascii=False)}\n"
+        code_language: python3
+        outputs:
+          extracted:
+            children: null
+            type: string
+          verify_report:
+            children: null
+            type: string
+        selected: true
+        title: '[3] 근거 검증'
+        type: code
+        variables:
         - value_selector:
           - '1795884526889'
           - extracted
@@ -4353,25 +4502,22 @@ workflow:
           - source_text
           value_type: string
           variable: source_text
-        selected: false
-        title: 출력 3
-        type: end
-      height: 115
-      id: '1795885334181'
+      height: 52
+      id: '1795954525685'
       position:
-        x: 1172.6781978505617
+        x: 1251.1122903878477
         y: 1118.3557411140564
       positionAbsolute:
-        x: 1172.6781978505617
+        x: 1251.1122903878477
         y: 1118.3557411140564
-      selected: false
+      selected: true
       sourcePosition: right
       targetPosition: left
       type: custom
       width: 242
       zIndex: 0
     viewport:
-      x: -144.3951316004667
-      y: -101.30335388774193
-      zoom: 0.43527528164806273
+      x: 357.2387602748187
+      y: -312.3575556677989
+      zoom: 0.5077612583240441
   rag_pipeline_variables: []

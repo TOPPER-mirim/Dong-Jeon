@@ -352,6 +352,18 @@ x, rep = ver({"retention": {"found": True, "items": [], "evidence": [
     {"text": "계약 또는 청약철회 등에 관한 기록 | 5년 | 전자상거래 등에서의 소비자보호에 관한 법률 제6조 및 같은 법 시행령 제6조 제1항 제2호",
      "article": "제4조"}]}}, TABLE_SRC)
 case("근거 검증: 표 칸을 | 로 이어 붙인 근거(프로그래머스)도 인정", x["fields"]["retention"]["found"] and rep["exact"] == 1)
+PG_SRC = ("| 제공받는 자\n| 제공 목적\n| 제공 정보\n| 보유 및\n이용기간\n|\n시험 주관 및 참여 기관\n| 응시자 감독\n"
+          "| 컴퓨터 화면 기록, 웹캠 또는 휴대전화 카메라로 촬영된 영상\n| 시험 종료 후 30일까지\n|\n"
+          "| 접속로그, 인터넷 등 이용기록\n| 3개월\n| 통신비밀보호법 제15조의2")
+x, rep = ver({"third_party": {"found": True, "provides": True, "has_legal_exception": False, "recipients": [], "evidence": [
+    {"text": "시험 주관 및 참여 기관: 응시자 감독, 컴퓨터 화면 기록, 웹캠 또는 휴대전화 카메라로 촬영된 영상, 시험 종료 후 30일까지",
+     "article": None}]},
+    "retention": {"found": True, "items": [], "evidence": [{"text": "| 접속로그, 인터넷 등 이용기록 | 3개월", "article": None}]}}, PG_SRC)
+t3 = x["fields"]["third_party"]["evidence"][0]["text"]
+r3 = x["fields"]["retention"]["evidence"][0]["text"]
+case("근거 검증: 표 칸을 : , 로 바꾼 근거(프로그래머스 실제)는 원문으로 바꾸고, 앞뒤 | 는 뗌",
+     rep["fuzzy"] == 1 and t3 == "시험 주관 및 참여 기관 | 응시자 감독 | 컴퓨터 화면 기록, 웹캠 또는 휴대전화 카메라로 촬영된 영상 | 시험 종료 후 30일까지"
+     and r3 == "접속로그, 인터넷 등 이용기록 | 3개월")
 TWO = "당사는 다음과 같은 목적으로 이용자의 정보를 사용합니다.\n• 이용자가 이용자 콘텐츠를 생성, 수정, 공유할 수 있도록 하는 등 서비스를 운영,"
 x, rep = ver({"purposes": {"found": True, "items": [], "evidence": [
     {"text": "당사는 다음과 같은 목적으로 이용자의 정보를 사용합니다. • 이용자가 이용자 콘텐츠를 생성, 수정, 공유할 수 있도록 하는 등 서비스를 운영",

@@ -11,6 +11,7 @@
 #      단, 부정어(않·없·아니·not …) 개수가 다르면 뜻이 뒤집힌 것이라 인정하지 않는다
 #   3. 검증된 근거만 남기고 verified: true. 검증된 근거가 없는 항목은 found: false로 내리고 값도 비운다
 #   4. 조항 번호(article)의 각 부분이 원문에 없으면 null
+#   5. 앱에 보일 근거는 앞뒤 표 구분자(|)를 떼고 칸 사이를 " | "로 맞춘다 (비교에는 영향 없음)
 # 같은 코드를 data/scripts/verify_evidence.py가 불러 쓴다 (로컬 검사용).
 import json
 import re
@@ -47,6 +48,12 @@ def _units(source):
             if sent.strip():
                 out.append(sent.strip())
     return out
+
+
+def _display(s):
+    """앱에 보여 줄 근거: 앞뒤의 표 구분자(|)·공백을 떼고, 칸 사이 구분자는 " | " 하나로 맞춘다"""
+    s = re.sub(r"\s*\|\s*", " | ", s or "")
+    return re.sub(r"[ \t]{2,}", " ", s).strip(" |\t\n")
 
 
 def _negations(s):
@@ -115,14 +122,14 @@ def verify(extracted, source_text):
             ev_norm = norm(text)
             item = None
             if ev_norm and ev_norm in source_norm:
-                item = {"text": text, "article": ev.get("article")}
+                item = {"text": _display(text), "article": ev.get("article")}
                 report["exact"] += 1
             elif ev_norm:
                 ratio, orig = _fuzzy(ev_norm, units, units_norm)
                 if orig is not None and ratio >= SIMILARITY:
-                    item = {"text": orig, "article": ev.get("article")}
+                    item = {"text": _display(orig), "article": ev.get("article")}
                     report["fuzzy"] += 1
-                    report["replaced"].append({"field": name, "llm": text[:80], "source": orig[:80], "ratio": round(ratio, 3)})
+                    report["replaced"].append({"field": name, "llm": text[:80], "source": _display(orig)[:80], "ratio": round(ratio, 3)})
             if item is None:
                 report["dropped"] += 1
                 report["dropped_texts"].append({"field": name, "text": text[:80]})
