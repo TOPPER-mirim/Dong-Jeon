@@ -32,3 +32,6 @@ Thumbs.db
 
 # Dify 앱 패키지(zip). 레포에는 안의 app.yaml을 dify/dongjeon.yml로 저장한다 (docs/dify-nodes.md)
 dify/*.ifpkg
+
+# 일괄 분석 진단용 중간 결과 (batch_analyze.py)
+data/results_debug/

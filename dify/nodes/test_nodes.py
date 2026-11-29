@@ -230,7 +230,9 @@ case("추출: 일부 항목만 와도 나머지를 '찾지 못함'으로 채워 
      valid(x) and x["fields"]["third_party"] == filled["fields"]["third_party"]
      and x["fields"]["location"] == {"found": False, "evidence": [], "collected": None, "purpose": None, "required": None})
 o, x = ext({"fields": {"location": {"found": True, "evidence": [], "collected": True, "purpose": "매장 안내", "required": False}}})
-case("추출: found true인데 근거가 없으면 찾지 못함으로 되돌림 (환각 방지)", x["fields"]["location"]["found"] is False and x["fields"]["location"]["collected"] is None)
+case("추출: found true인데 근거가 없으면 값은 남기고 evidence []로 넘김 (근거 검증이 원문에서 찾거나 찾지 못함으로 내림)",
+     x["fields"]["location"]["found"] is True and x["fields"]["location"]["evidence"] == []
+     and x["fields"]["location"]["collected"] is True)
 o, x = ext({"fields": {"location": {"found": False, "evidence": [], "collected": True, "purpose": "x", "required": True}}})
 case("추출: found false면 값도 비움", x["fields"]["location"]["collected"] is None)
 bad = {"category": "music", "source_type": "pdf", "app_name": "  ", "fields": {
@@ -294,9 +296,18 @@ def mutate(v, depth=0):
     return v
 
 
+def valid_before_verify(x):
+    """[2] 추출 정리 출력 검사: 근거를 빠뜨린 항목(found true, evidence [])은 다음 노드가 처리하므로 허용"""
+    y = copy.deepcopy(x)
+    for f in y["fields"].values():
+        if f.get("found") and not f.get("evidence"):
+            f["evidence"] = [{"text": "(근거 검증이 채움)", "article": None}]
+    return valid(y)
+
+
 fuzz = [ext(mutate(copy.deepcopy(filled)))[1] for _ in range(300)]
-case(f"추출: 무작위로 망가뜨린 출력 {len(fuzz)}개 모두 스키마 통과",
-     EXT_V is not None and all(x is None or valid(x) for x in fuzz) and sum(x is not None for x in fuzz) > 200)
+case(f"추출: 무작위로 망가뜨린 출력 {len(fuzz)}개 모두 스키마 통과 (근거 빠진 항목은 근거 검증 몫)",
+     EXT_V is not None and all(x is None or valid_before_verify(x) for x in fuzz) and sum(x is not None for x in fuzz) > 200)
 
 # --- T07 [3] 근거 검증 ---
 ver_n = load("n3_verify")
@@ -380,6 +391,42 @@ case("근거 검증: 원문에 없는 조항 번호는 null, 같은 근거가 �
 x, rep = ver(loc([{"text": "없는 문장입니다 정말로 없는 문장.", "article": None}, {"text": E, "article": "제9조 ①"}]), SRC)
 case("근거 검증: 일부 근거만 검증되면 그것만 남기고 found 유지",
      x["fields"]["location"]["found"] and len(x["fields"]["location"]["evidence"]) == 1 and rep["dropped"] == 1)
+
+# 중간 생략 인용 (무신사 2026-11-30 실제 사례)
+WD_SRC = ("7.2 권리 행사방법\n정보주체는 언제든지 서비스에서 직접 자신의 개인정보를 열람하거나 정정, 삭제할 수 있으며, "
+          "\"회원탈퇴\"를 통해 개인정보의 처리에 대한 동의를 철회할 수 있습니다.\n1. 무신사: 마이 > 설정 > 회원탈퇴")
+WD_FULL = WD_SRC.split("\n")[1]
+x, rep = ver({"withdrawal": {"found": True, "methods": [{"channel": "in_app", "detail": "회원탈퇴"}], "evidence": [
+    {"text": "정보주체는 \"회원탈퇴\"를 통해 개인정보의 처리에 대한 동의를 철회할 수 있습니다.", "article": "7.2"}]}}, WD_SRC)
+case("근거 검증: 문장 중간만 생략한 인용은 인정하고 원문 전체 문장으로 바꿈 (소제목은 붙이지 않음)",
+     rep["abridged"] == 1 and x["fields"]["withdrawal"]["evidence"][0]["text"] == WD_FULL)
+NEG_ABR = "회사는 이용자의 개인정보를 광고 업체에 제공하지 않으며, 배송 업체에는 주소를 제공합니다."
+x, rep = ver({"third_party": {"found": True, "provides": True, "has_legal_exception": False, "recipients": [], "evidence": [
+    {"text": "회사는 이용자의 개인정보를 광고 업체에 제공합니다.", "article": None}]}}, NEG_ABR)
+case("근거 검증: 생략한 부분에 부정어(않)가 있으면 인정하지 않음 (\"제공하지 않으며\"를 빼서 뜻이 뒤집힌 인용)",
+     rep["abridged"] == 0 and x["fields"]["third_party"]["found"] is False)
+
+# 근거를 빠뜨린 항목: 원문에서 근거를 찾아 채움 (무신사 2026-11-30: 제3자 제공 근거만 빠뜨림)
+TP_SRC = ("2. 개인정보의 제3자 제공\n회사는 다음의 하나에 해당되는 경우 개인정보를 제3자에게 제공합니다.\n"
+          "2.1 정보주체의 동의를 받아 개인정보를 제3자 제공하는 경우\n(주)무신사페이먼츠\n무신사머니 서비스 제공")
+x, rep = ver({"third_party": {"found": True, "provides": True, "has_legal_exception": False, "evidence": [],
+                              "recipients": [{"name": "(주)무신사페이먼츠", "purpose": "무신사머니", "purpose_type": "service",
+                                              "data_items": [], "data_types": [], "required": True}]}}, TP_SRC)
+ev_tp = x["fields"]["third_party"]["evidence"]
+case("근거 검증: 근거를 빠뜨린 항목은 원문에서 근거 문장을 찾아 채움 (완전한 문장 우선, 소제목·짧은 줄 제외)",
+     rep["auto_evidence"] == ["third_party"] and ev_tp and ev_tp[0]["text"] == "회사는 다음의 하나에 해당되는 경우 개인정보를 제3자에게 제공합니다."
+     and all(e["verified"] for e in ev_tp))
+x, rep = ver({"third_party": {"found": True, "provides": True, "has_legal_exception": False, "evidence": [],
+                              "recipients": [{"name": "가나다광고", "purpose": "광고", "purpose_type": "ads",
+                                              "data_items": [], "data_types": [], "required": False}]}}, SRC)
+case("근거 검증: 근거를 빠뜨렸고 원문에서도 못 찾으면 찾지 못함으로 내림",
+     x["fields"]["third_party"]["found"] is False and rep["downgraded"] == ["third_party"] and not rep["auto_evidence"])
+x, rep = ver({"third_party": {"found": True, "provides": True, "has_legal_exception": False,
+                              "evidence": [{"text": "광고 업체에 판매합니다.", "article": None}],
+                              "recipients": [{"name": "(주)무신사페이먼츠", "purpose": "x", "purpose_type": "ads",
+                                              "data_items": [], "data_types": [], "required": False}]}}, TP_SRC)
+case("근거 검증: 근거를 냈는데 모두 원문에 없으면(지어냄) 자동으로 찾지 않고 찾지 못함으로 내림",
+     x["fields"]["third_party"]["found"] is False and not rep["auto_evidence"])
 
 x, rep = ver(copy.deepcopy(filled), policy)
 case(f"근거 검증: OO마켓 정답 예시는 근거 {len(evidence)}개 모두 그대로 인정, 내려가는 항목 없음",

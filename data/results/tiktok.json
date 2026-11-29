@@ -8,18 +8,37 @@
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "정보가 싱가포르 등 해외 서버로 옮겨져요",
-  "탈퇴 후에도 기록을 최대 5년까지 보관해요",
-  "가입 전 약관을 꼼꼼히 확인해 보세요"
+  "내 정보가 싱가포르 등 해외 서버로 옮겨져요",
+  "탈퇴해도 결제 기록은 5년 동안 보관돼요",
+  "가입 전에 아래 카드를 하나씩 확인해 보세요"
  ],
  "level_counts": {
-  "danger": 0,
-  "caution": 5,
+  "danger": 1,
+  "caution": 4,
   "normal": 3,
   "unknown": 0
  },
  "shown_count": 8,
  "cards": [
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "danger",
+   "rule_id": "R-OT-01",
+   "title": "내 정보가 해외 서버로 옮겨져요",
+   "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "당사는 귀하에게 당사의 서비스를 제공하기 위하여 국외인 싱가포르에서 귀하의 개인 정보를 직접 수집하여 처리합니다.",
+     "article": null
+    },
+    {
+     "text": "귀하의 정보는 싱가포르, 말레이시아, 아일랜드 및 미국과 같이 귀하가 거주하는 국가 외부에 위치한 서버에 저장될 수 있습니다.",
+     "article": null
+    }
+   ]
+  },
   {
    "field": "retention",
    "field_label": "보유 기간",
@@ -44,12 +63,12 @@
    "field_label": "제3자 제공",
    "level": "caution",
    "rule_id": "R-TP-02",
-   "title": "네이버파이낸셜에 정보를 제공해요",
+   "title": "필요한 경우 다른 회사에 정보를 줘요",
    "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
-   "note": null,
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
-     "text": "TikTok은 관련 법령에 따라 다음의 경우에 필요한 범위 내에서 개인정보를 제3자에게 제공합니다. 수신사:Naver Financial Corporation(국내 법인)",
+     "text": "개인정보의 제3자 제공. TikTok은 관련 법령에 따라 다음의 경우에 필요한 범위 내에서 개인정보를 제3자에게 제공합니다.",
      "article": null
     }
    ]
@@ -65,25 +84,6 @@
    "evidence": [
     {
      "text": "당사는 경우에 따라 귀하의 동의를 받거나 귀하에게 통지하여 귀하의 정보를 당사의 계열사, 클라우드 서비스 제공업체 및 IT 서비스 제공업체에 처리위탁하며, 수탁사 중 일부는 국외에 소재합니다",
-     "article": null
-    }
-   ]
-  },
-  {
-   "field": "overseas_transfer",
-   "field_label": "국외 이전",
-   "level": "caution",
-   "rule_id": "R-OT-02",
-   "title": "정보가 해외 서버로 옮겨져요",
-   "reason": "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.",
-   "note": null,
-   "evidence": [
-    {
-     "text": "당사는 귀하에게 당사의 서비스를 제공하기 위하여 국외인 싱가포르에서 귀하의 개인 정보를 직접 수집하여 처리합니다.",
-     "article": null
-    },
-    {
-     "text": "귀하의 정보는 싱가포르, 말레이시아, 아일랜드 및 미국과 같이 귀하가 거주하는 국가 외부에 위치한 서버에 저장될 수 있습니다.",
      "article": null
     }
    ]
@@ -112,7 +112,7 @@
    "field_label": "수집 목적",
    "level": "normal",
    "rule_id": "R-PU-90",
-   "title": "서비스 제공과 광고를 위해 정보를 써요",
+   "title": "서비스 운영을 위해 정보를 받아서 써요",
    "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
@@ -135,9 +135,9 @@
    "field_label": "위치 정보",
    "level": "normal",
    "rule_id": "R-LO-90",
-   "title": "대략적인 위치 정보를 수집해요",
+   "title": "위치 정보를 받아 서비스에 써요",
    "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
-   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
+   "note": null,
    "evidence": [
     {
      "text": "당사는 SIM 카드 및/또는 IP 주소에 기반한 위치 정보를 포함하여 귀하의 대략적인 위치에 대한 정보를 수집합니다. 또한 귀하의 동의를 받은 경우 당사는 정밀 위치 데이터(GPS 등)를 수집할 수 있습니다.",
@@ -163,7 +163,7 @@
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "앱의 설정 메뉴에서 계정 삭제를 선택하세요. 웹사이트(https://www.tiktok.com/legal/report/privacy)를 통해서도 요청할 수 있어요.",
+ "withdraw_guide": "앱의 설정 메뉴에서 계정 삭제를 선택해 탈퇴할 수 있어요. 웹사이트(https://www.tiktok.com/legal/report/privacy)를 통해 요청해도 돼요.",
  "metrics": {
   "collected_item_count": 8,
   "third_party_count": 1
@@ -178,17 +178,17 @@
     "found": true,
     "evidence": [
      {
-      "text": "귀하는 플랫폼에 등록할 때 사용자 이름, 비밀번호, 생년월일(해당되는 경우), 이메일 주소 및/또는 전화번호, 사용자 프로필에 공개한 정보, 사진 또는 프로필 동영상을 포함한 정보를 당사에 제공합니다.",
+      "text": "귀하의 프로필 정보. 귀하는 플랫폼에 등록할 때 사용자 이름, 비밀번호, 생년월일(해당되는 경우), 이메일 주소 및/또는 전화번호, 사용자 프로필에 공개한 정보, 사진 또는 프로필 동영상을 포함한 정보를 당사에 제공합니다.",
       "article": null,
       "verified": true
      },
      {
-      "text": "당사는 귀하의 IP 주소, 사용자 에이전트, 이동통신사, 시간대 설정, 광고 목적의 식별자, 장치 모델, 장치 시스템, 네트워크 유형, 장치 ID, 화면 해상도 및 운영 체제, 앱 및 파일 이름과 유형, 키 입력 패턴 또는 리듬, 배터리 상태, 오디오 설정 및 연결된 오디오 기기 등 귀하가 플랫폼에 액세스하기 위해 사용하는 장치에 대한 특정 정보를 수집합니다.",
+      "text": "구매 정보. 귀하가 TikTok 코인을 구매하거나 당사의 쇼핑 기능을 통해 상품을 구매하는 경우를 포함하여 플랫폼에서 또는 플랫폼을 통해 구매 또는 결제하는 경우, 당사는 결제 카드 정보, 청구, 배송 및 연락처 정보, 및 귀하가 구매한 품목과 같은 구매 또는 결제 거래에 대한 정보를 수집합니다.",
       "article": null,
       "verified": true
      },
      {
-      "text": "귀하가 전화 연락처 목록을 동기화하기로 선택하는 경우, 당사는 이름, 전화번호, 및 이메일 주소 등의 정보에 액세스하고 이를 수집하며, 해당 정보를 플랫폼의 기존 사용자와 대조합니다.",
+      "text": "당사가 귀하에 대해 수집하는 기술 정보. 당사는 귀하의 IP 주소, 사용자 에이전트, 이동통신사, 시간대 설정, 광고 목적의 식별자, 장치 모델, 장치 시스템, 네트워크 유형, 장치 ID, 화면 해상도 및 운영 체제, 앱 및 파일 이름과 유형, 키 입력 패턴 또는 리듬, 배터리 상태, 오디오 설정 및 연결된 오디오 기기 등 귀하가 플랫폼에 액세스하기 위해 사용하는 장치에 대한 특정 정보를 수집합니다.",
       "article": null,
       "verified": true
      }
@@ -197,12 +197,12 @@
      {
       "name": "사용자 이름",
       "data_type": "identity",
-      "required": null
+      "required": true
      },
      {
       "name": "비밀번호",
       "data_type": "account",
-      "required": null
+      "required": true
      },
      {
       "name": "생년월일",
@@ -220,14 +220,14 @@
       "required": null
      },
      {
-      "name": "IP 주소",
-      "data_type": "device",
+      "name": "결제 카드 정보",
+      "data_type": "payment",
       "required": null
      },
      {
-      "name": "장치 ID",
+      "name": "IP 주소",
       "data_type": "device",
-      "required": null
+      "required": true
      },
      {
       "name": "위치 정보",
@@ -259,7 +259,7 @@
      {
       "purpose": "서비스 제공 및 관리",
       "purpose_type": "service",
-      "required": null
+      "required": true
      },
      {
       "purpose": "홍보 자료 발송",
@@ -289,7 +289,7 @@
     ],
     "items": [
      {
-      "data": "주문취소, 구매 지불, 상품/서비스 공급 기록",
+      "data": "주문취소 기록, 구매 아이템 지불 기록, 상품/서비스 공급 기록",
       "period_text": "5년",
       "period_months": 60,
       "after_withdrawal": true,
@@ -315,7 +315,7 @@
     "found": true,
     "evidence": [
      {
-      "text": "TikTok은 관련 법령에 따라 다음의 경우에 필요한 범위 내에서 개인정보를 제3자에게 제공합니다. 수신사:Naver Financial Corporation(국내 법인)",
+      "text": "개인정보의 제3자 제공. TikTok은 관련 법령에 따라 다음의 경우에 필요한 범위 내에서 개인정보를 제3자에게 제공합니다.",
       "article": null,
       "verified": true
      }
@@ -330,11 +330,10 @@
        "암호화된 거래 금액"
       ],
       "data_types": [
-       "account",
+       "identity",
        "payment"
       ],
-      "required": null,
-      "period_text": "서비스 이용 기간"
+      "required": true
      }
     ],
     "provides": true,
@@ -357,13 +356,13 @@
      },
      {
       "name": "클라우드 서비스 제공업체",
-      "task": "데이터 저장 및 처리",
+      "task": "데이터 저장 및 서버 운영",
       "task_type": "infrastructure"
      },
      {
       "name": "IT 서비스 제공업체",
-      "task": "서비스 운영 지원",
-      "task_type": "infrastructure"
+      "task": "IT 서비스 지원",
+      "task_type": "other"
      }
     ]
    },
@@ -386,14 +385,19 @@
       "recipient": "TikTok Pte. Ltd. 및 계열사",
       "country": "싱가포르, 말레이시아, 아일랜드, 미국",
       "data_items": [
-       "수집된 모든 개인정보"
+       "수집된 개인정보 전반"
       ],
       "data_types": [
-       "other"
+       "identity",
+       "contact",
+       "payment",
+       "device",
+       "location",
+       "behavior"
       ],
-      "purpose": "서비스 제공 및 데이터 저장",
+      "purpose": "서비스 제공 및 데이터 처리",
       "purpose_type": "service",
-      "required": null
+      "required": true
      }
     ]
    },
@@ -435,7 +439,7 @@
     ],
     "collected": true,
     "purpose": "서비스 제공 및 맞춤형 콘텐츠 제공",
-    "required": false
+    "required": null
    },
    "children_under_14": {
     "found": true,
@@ -454,12 +458,12 @@
     "found": true,
     "evidence": [
      {
-      "text": "귀하는 https://www.tiktok.com/legal/report/privacy으로 해당 법률에 따른 귀하의 권리 행사를 요청할 수 있습니다.",
+      "text": "귀하의 선택에 따라, 설정에서 귀하의 전체 계정을 삭제할 수 있습니다.",
       "article": null,
       "verified": true
      },
      {
-      "text": "귀하의 선택에 따라, 설정에서 귀하의 전체 계정을 삭제할 수 있습니다.",
+      "text": "귀하는 https://www.tiktok.com/legal/report/privacy으로 해당 법률에 따른 귀하의 권리 행사를 요청할 수 있습니다.",
       "article": null,
       "verified": true
      }
@@ -471,7 +475,7 @@
      },
      {
       "channel": "web",
-      "detail": "https://www.tiktok.com/legal/report/privacy"
+      "detail": "https://www.tiktok.com/legal/report/privacy를 통한 요청"
      }
     ]
    }
