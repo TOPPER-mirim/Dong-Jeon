@@ -35,7 +35,7 @@ class AnalysisScreen extends StatefulWidget {
   static const slowAfter = Duration(seconds: 20);
 
   /// 체크 4개가 모두 켜진 것을 보여주고 결과로 넘어가기까지의 시간
-  static const doneHold = Duration(milliseconds: 600);
+  static const doneHold = Duration(milliseconds: 1100);
 
   static const title = '동전이 확인하고 있어요...';
   static const errorTitle = '분석하지 못했어요';

@@ -15,6 +15,10 @@ class LoadingStep extends StatelessWidget {
     this.current = false,
   });
 
+  /// 체크가 켜질 때 상자 색·아이콘·글자 색이 서서히 바뀌는 시간
+  static const fadeDuration = Duration(milliseconds: 500);
+  static const _fadeCurve = Curves.easeInOut;
+
   final String message;
   final bool done;
 
@@ -34,7 +38,9 @@ class LoadingStep extends StatelessWidget {
           : '기다리는 중',
       child: CustomPaint(
         foregroundPainter: const _InnerShadowPainter(),
-        child: Container(
+        child: AnimatedContainer(
+          duration: fadeDuration,
+          curve: _fadeCurve,
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 20),
           decoration: BoxDecoration(
@@ -43,13 +49,21 @@ class LoadingStep extends StatelessWidget {
           ),
           child: Row(
             children: [
-              SvgPicture.asset(
-                done ? AnalysisAssets.stepDone : AnalysisAssets.stepPending,
+              // 빈 동그라미 위로 체크가 서서히 나타나요.
+              AnimatedSwitcher(
+                duration: fadeDuration,
+                switchInCurve: _fadeCurve,
+                switchOutCurve: _fadeCurve,
+                child: SvgPicture.asset(
+                  done ? AnalysisAssets.stepDone : AnalysisAssets.stepPending,
+                  key: ValueKey(done),
+                ),
               ),
               const SizedBox(width: AppSpacing.l),
               Expanded(
-                child: Text(
-                  message,
+                child: AnimatedDefaultTextStyle(
+                  duration: fadeDuration,
+                  curve: _fadeCurve,
                   style: AppText.of(
                     18,
                     weight: AppText.medium,
@@ -57,6 +71,7 @@ class LoadingStep extends StatelessWidget {
                         ? AppColors.inputTitle
                         : AppColors.accordionTitle,
                   ),
+                  child: Text(message),
                 ),
               ),
             ],

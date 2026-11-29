@@ -6,6 +6,7 @@ import 'package:dongjeon/api/dify_stream.dart';
 import 'package:dongjeon/screens/analysis/analysis_screen.dart';
 import 'package:dongjeon/screens/analysis/loading_step.dart';
 import 'package:dongjeon/screens/analysis/result_screen.dart';
+import 'package:dongjeon/theme/app_colors.dart';
 import 'package:dongjeon/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -103,6 +104,30 @@ void main() {
     expect(find.byType(ResultScreen), findsOneWidget);
     expect(find.byType(AnalysisScreen), findsNothing);
     expect(saved, hasLength(1));
+  });
+
+  testWidgets('체크가 켜질 때 상자 색이 서서히 바뀌어요', (tester) async {
+    final (service, _) = await open(tester);
+    Color boxColor() {
+      final box = tester.widget<DecoratedBox>(
+        find
+            .descendant(
+              of: find.byKey(const ValueKey('loading-step-1')),
+              matching: find.byType(DecoratedBox),
+            )
+            .first,
+      );
+      return (box.decoration as BoxDecoration).color!;
+    }
+
+    expect(boxColor(), AppColors.loadingStepOff);
+    service.send(const AnalysisProgress(AnalysisStage.extracting));
+    await tester.pump();
+    await tester.pump(LoadingStep.fadeDuration ~/ 2);
+    expect(boxColor().a, greaterThan(AppColors.loadingStepOff.a));
+    expect(boxColor().a, lessThan(AppColors.surface.a));
+    await tester.pump(LoadingStep.fadeDuration);
+    expect(boxColor(), AppColors.surface);
   });
 
   testWidgets('기록 저장에 실패해도 결과는 보여줘요', (tester) async {
