@@ -1,16 +1,20 @@
-# 일괄 분석 (T12) — Zapier 대신 스크립트
+# 일괄 분석 (T12)
 
-기획서에는 "구글 시트 + Zapier로 앱 30여 개 일괄 분석"이라고 적혀 있지만, **Zapier 무료 플랜으로는 만들 수 없어서**
-`data/scripts/batch_analyze.py`로 대신한다 (2026-11-29 결정).
+앱 30여 개를 `data/scripts/batch_analyze.py`로 일괄 분석한다.
+기획서에는 "구글 시트 + Zapier로 일괄 분석"이라고 적혀 있었지만 **Zapier는 쓰지 않기로 했다** (2026-11-29 검토, 2026-11-30 확정). 발표에서 기획서와 다른 점으로 설명한다.
 
 ## Zapier를 쓰지 않는 이유
-| 필요한 것 | Zapier 무료 플랜 (2026-11-29 확인) |
+| 필요한 것 | Zapier 무료 플랜 (2026-11-29·30 확인) |
 |---|---|
+| Dify API 호출 | Dify를 부르는 **Webhooks by Zapier가 유료 전용(Premium) 앱** |
 | 시트 행 트리거 → Dify 호출 → 결과 파싱 → `results` 행 추가 → `apps` 상태 갱신 (최소 4단계) | **2단계 Zap만** (트리거 1 + 동작 1). 여러 단계는 유료(Professional, 월 $19.99부터) |
 | 앱 30여 개 × 단계 수만큼 실행 | 월 100 task |
 | 원문을 한국에서 가져오기 (해외 접속 시 영어판·차단 문제, T06 CapCut) | Zapier 서버는 해외 |
 
-출처: [Zapier 요금제](https://zapier.com/pricing), [Zapier 도움말: 무료 플랜](https://help.zapier.com/hc/en-us/articles/32337438839565)
+출처: [Zapier 요금제](https://zapier.com/pricing), [Zapier 도움말: 무료 플랜](https://help.zapier.com/hc/en-us/articles/32337438839565),
+[Webhooks by Zapier](https://zapier.com/apps/webhook), [커뮤니티: 무료 플랜의 웹훅](https://community.zapier.com/code-webhooks-52/are-webhooks-available-in-the-free-version-31842)
+
+검토했지만 고르지 않은 것: 14일 체험판(기간이 끝나면 멈춤), 유료 Professional(월 $19.99부터).
 
 스크립트로 하면 좋은 점
 - 처리방침 페이지를 **이 컴퓨터(한국)에서 열어** 글자만 Dify에 보낸다 → 영어판이 오는 문제가 없다. 글자 뽑는 코드는 Dify 노드와 같다 (`n1_url_clean.py`).

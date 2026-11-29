@@ -20,12 +20,15 @@
         ▼
 [Dify 워크플로우 (Gemini)] ──▶ 결과 JSON (docs/api.md 계약)
         ▲
-[구글 시트] ◀─▶ [Zapier] : 앱 30여 개 일괄 분석 → 카테고리 평균 → 앱에 JSON으로 배포
+[일괄 분석 스크립트] data/scripts/batch_analyze.py : 앱 30여 개 일괄 분석 → 카테고리 평균 → 앱에 JSON으로 배포
+        ▲ CSV 주고받기
+[구글 시트] : 앱 목록·결과·정답을 보고 공유하는 곳
 ```
 
 - **Dify** = 백엔드. 단계: 입력 판별 → 원문 확보 → 항목 추출 → 근거 검증 → 신호등 판정 → 요약 생성
 - **Flutter** = 모든 화면 + 플로팅 버튼. 같은 코드를 **웹으로도 빌드해 서비스 URL 제공** (T31)
-- **구글 시트 + Zapier** = 사전 분석 데이터, 카테고리 평균, 정답 데이터
+- **일괄 분석 스크립트** = 앱 30여 개 사전 분석 (`batch_analyze.py`), 카테고리 평균·catalog (`export_catalog.py`). 원본 데이터는 레포 `data/`
+- **구글 시트** = 앱 목록·결과·카테고리 평균·정답을 사람이 보고 채우는 곳. 레포와 CSV로 주고받는다 (`docs/sheet-schema.md`)
 - **Softr** = (선택) 사전 분석 앱 공개 페이지만 (T33). 기획서와 달리 메인 화면은 Softr로 만들지 않음
 
 ## 결정 사항 (기획서와 달라진 점)
@@ -33,6 +36,7 @@
 - **Figma가 최종 기준.** 시스템 구성도 등 다른 자료와 다르면 Figma를 따른다 (예: 보통 = 파랑).
 - **남은 작업은 모두 개발 2인이 진행.** 화면도 개발이 Flutter로 구현한다.
 - 플로팅 메뉴의 **화면 녹화 + 영상 분석**을 범위에 포함 (T28, T29).
+- **Zapier는 쓰지 않는다** (2026-11-30). 무료 플랜은 2단계 Zap까지이고 Dify 호출에 필요한 Webhooks가 유료라, 일괄 분석을 스크립트로 한다. 이유와 출처는 `docs/batch-analyze.md`.
 
 ## 디자인
 
@@ -80,7 +84,7 @@ docs/                  [A] API 계약, 디자인 매핑, 묶음 안내
   api.md, result.schema.json  T02 결과 계약
   mock/                  T02 목업 (ok / unknown / error / 스트리밍 이벤트) + T14 catalog 목업
   catalog.schema.json    T14 catalog 형식
-  sheet-schema.md, zapier.md, compare-rules.md  C 묶음 (시트 구조, 일괄 분석, 비교 문구 규칙)
+  sheet-schema.md, batch-analyze.md, compare-rules.md  C 묶음 (시트 구조, 일괄 분석, 비교 문구 규칙)
   golden-guide.md, eval.md                       D 묶음 (정답 작성 가이드, 평가 기준)
   dify-nodes.md          B 묶음 노드 구성 (Dify에서 이대로 만듦)
   bundles.md, design-map.md
@@ -115,7 +119,7 @@ Dify 코드 노드는 레포의 `dify/nodes/*.py`를 먼저 고치고 `python di
 
 ## 비밀 정보
 
-- Dify API 키, Gemini 키, Zapier 웹훅 URL, 앱 서명 키는 **절대 커밋하지 않는다.** 빌드 시 `--dart-define`으로 주입.
+- Dify API 키, Gemini 키, 앱 서명 키는 **절대 커밋하지 않는다.** 빌드 시 `--dart-define`으로 주입.
 - 레포는 private 유지. 대회 종료 후 키 재발급.
 
 ## 서비스 원칙 (기능 구현 시 지킬 것)

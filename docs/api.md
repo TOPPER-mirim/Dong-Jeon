@@ -68,7 +68,7 @@ curl -N -X POST "$DIFY_BASE/workflows/run" \
 - 입력 계약 변경 이력: 2026-11-28 `file`(단일) → `images`(여러 장) + `video`. 결과 JSON 형식은 그대로라 `schema_version`은 1.0 유지.
 
 - 앱은 `response_mode: "streaming"`을 쓴다 (로딩 4단계 표시 + 오래 걸려도 연결이 덜 끊김).
-- 일괄 분석 스크립트·Zapier(C 묶음)는 `"blocking"`을 써도 된다. 단, 응답이 오래 걸리면 중간에 끊길 수 있으니 실패 시 재시도.
+- 일괄 분석 스크립트(C 묶음, `batch_analyze.py`)도 `streaming`을 쓴다 (`blocking`은 오래 걸리면 중간에 끊길 수 있음).
 - 이 문서의 요청·응답 모양은 Dify 공개 문서 기준이다. T05에서 실제로 호출해 보고 다른 점이 있으면 이 문서를 고친다.
 
 ### 1-4. 결과 받기

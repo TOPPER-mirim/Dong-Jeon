@@ -1,4 +1,4 @@
-"""앱 목록(data/apps.csv)을 Dify 워크플로우로 일괄 분석한다 (T12, Zapier 대신. 이유는 docs/zapier.md).
+"""앱 목록(data/apps.csv)을 Dify 워크플로우로 일괄 분석한다 (T12. Zapier를 쓰지 않는 이유는 docs/batch-analyze.md).
 
 레포 루트에서 (키는 환경 변수로만, 레포·명령 기록에 남기지 않기):
   PowerShell: $env:DIFY_API_KEY = "app-..."      Git Bash: export DIFY_API_KEY=app-...
