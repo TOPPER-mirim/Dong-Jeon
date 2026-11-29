@@ -11,6 +11,8 @@
 | `docs/mock/result_unknown.json` | 확인 불가가 많은 결과 (짧은 처리방침) |
 | `docs/mock/result_error.json` | 에러 결과 |
 | `docs/mock/stream_events.txt` | 로딩 화면용 스트리밍 이벤트 예시 |
+| `docs/catalog.schema.json`, `docs/mock/catalog.json` | 사전 분석 catalog 형식과 목업 (7절, T14) |
+| `docs/compare-rules.md` | 동종 앱 비교 탭 배지·한 줄 요약 규칙 (T13) |
 
 목업을 다시 만들려면 `python data/scripts/build_mocks.py`.
 
@@ -202,3 +204,35 @@ Dify 노드 **제목 앞에 `[1]`~`[4]`를 붙이는 것이 약속**이다. 앱�
 ## 6. 바꿀 때
 - 필드를 추가·변경하면 `schema_version`을 올리고, `docs/result.schema.json`, `data/scripts/build_mocks.py`를 고쳐 목업을 다시 만든다.
 - 함께 고칠 곳은 `docs/bundles.md`의 "묶음 사이에 같이 고쳐야 하는 연결" 표.
+
+## 7. 사전 분석 catalog (`data/catalog.json`, T14)
+둘러보기(Figma `43:486`)의 앱 목록과 비교 탭(`56:1398`)의 카테고리 평균. 형식 `docs/catalog.schema.json`, 목업 `docs/mock/catalog.json`.
+```json
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-05",
+  "category_avg": {
+    "shopping": { "app_count": 6, "collected_item_count": 9.0, "third_party_count": 1.2 },
+    "sns": { … }, "game": { … }, "study": { … }
+  },
+  "apps": [
+    { "app_id": "oomarket", "app_name": "OO마켓", "category": "shopping", "overall": "caution",
+      "analyzed_at": "2026-11-27", "icon": null, "policy_url": "https://…",
+      "result": { "...": "3절 결과 형식 그대로" } }
+  ]
+}
+```
+| 필드 | 화면 | 설명 |
+|---|---|---|
+| `updated_at` | (선택) 둘러보기 "○월 ○일 기준" | catalog를 만든 날 |
+| `category_avg.<카테고리>` | 비교 탭 "평균 9개" | `sns` `shopping` `game` `study` 네 개 항상 있음. 계산 규칙 `docs/compare-rules.md` 1절 |
+| `…app_count` | | 평균에 들어간 앱 수. **3개 미만이면 비교 탭은 "비교할 앱이 없어요"** |
+| `…collected_item_count`, `…third_party_count` | | 소수 첫째 자리. 평균 낼 앱이 없으면 `null` |
+| `apps[]` | 둘러보기 목록 | `apps.csv` 순서. 카테고리 칩(전체/SNS/쇼핑/게임/학습)은 `category`로 거른다 |
+| `apps[].icon` | 목록 아이콘 | `null`이면 카테고리 아이콘 |
+| `apps[].result` | 누르면 결과 화면 | 3절 결과 그대로 → **분석 없이 결과 화면을 바로 연다**. `app_name`·`category`는 이 행 값과 같다 |
+
+**배포 방식: 앱 assets에 넣어 빌드 (2026-11-29 결정)**
+- `python data/scripts/export_catalog.py --copy-to app/assets/catalog.json`으로 만든 파일을 앱이 `assets/catalog.json`으로 읽는다 (`pubspec.yaml`의 assets에 등록, T25).
+- 이유: 가장 단순하고 오프라인에서도 된다. 30여 개 결과라 수백 KB. 사전 분석은 대회 기간에 몇 번만 갱신하므로 다시 빌드해도 된다.
+- 원격 URL(시트 "웹에 게시" 등)은 인증·캐시·실패 처리가 늘어나서 쓰지 않는다. 갱신이 잦아지면 다시 검토.

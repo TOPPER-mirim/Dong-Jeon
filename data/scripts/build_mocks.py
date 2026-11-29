@@ -92,6 +92,23 @@ def main():
     err = {"schema_version": "1.0", "status": "error",
            "error": {"code": "NOT_A_POLICY", "message": "약관이나 동의 화면을 찾지 못했어요. 가입 동의 화면이 보이게 다시 캡처해 주세요."}}
     json.dump(err, open(os.path.join(out, "result_error.json"), "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=2)
+    # 4) catalog (T14): 앱 2개 + 디자인 비교 탭 값(쇼핑 평균 9.0·1.2)에 맞춘 평균. 평균은 목업용 고정값
+    import export_catalog  # noqa: E402
+    apps = [{"app_id": "oomarket", "app_name": "OO마켓", "category": "shopping", "status": "완료", "icon": "",
+             "policy_url": "https://example.com/oomarket/privacy"},
+            {"app_id": "ddstudy", "app_name": "△△스터디", "category": "study", "status": "완료", "icon": "",
+             "policy_url": "https://example.com/ddstudy/privacy"}]
+    cat = export_catalog.build(apps, {"oomarket": ok, "ddstudy": unk}, updated_at="2026-11-27")
+    cat["category_avg"] = {
+        "sns": {"app_count": 7, "collected_item_count": 14.3, "third_party_count": 2.1},
+        "shopping": {"app_count": 6, "collected_item_count": 9.0, "third_party_count": 1.2},
+        "game": {"app_count": 7, "collected_item_count": 11.4, "third_party_count": 1.7},
+        "study": {"app_count": 7, "collected_item_count": 8.6, "third_party_count": 0.9},
+    }
+    probs = export_catalog.problems(cat)
+    if probs:
+        raise SystemExit("catalog 목업이 형식에 맞지 않음: " + "; ".join(probs))
+    json.dump(cat, open(os.path.join(out, "catalog.json"), "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=2)
     print("docs/mock/ 생성 완료")
 
 

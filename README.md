@@ -13,7 +13,7 @@
 |---|---|---|
 | A. 분석 기준 | T01–T04 | 산출물 반영 완료 (계약 검사 통과) |
 | B. Dify 워크플로우 | T05–T09 | 완료 (T05–T09, 텍스트·URL·이미지 정상 결과 확인) |
-| C. 데이터 파이프라인 | T10, T12–T14 | 대기 |
+| C. 데이터 파이프라인 | T10, T12–T14 | 진행 중 (앱 34개 목록·스크립트·규칙·catalog 형식 완료, 일괄 분석 실행 대기) |
 | D. 정확도 평가 | T11, T15, T16 | 대기 |
 | E–K | T17–T33 | 대기 |
 
@@ -44,5 +44,9 @@ python data/scripts/build_extract_prompt.py               # T06 추출 프롬프
 python data/scripts/validate_extracted.py 결과.json [원문.txt]  # Dify 추출 결과 스키마 검사·요약
 python data/scripts/verify_evidence.py 결과.json 원문.txt     # T07 근거 검증 (Dify 노드와 같은 코드)
 python data/scripts/check_result.py 결과.json              # T09 최종 결과가 계약에 맞는지 (스키마·용어·글자 수)
+python data/scripts/check_apps.py                         # T10 apps.csv 처리방침 URL 확인
+python data/scripts/batch_analyze.py --dry-run            # T12 일괄 분석 (DIFY_API_KEY 환경 변수 필요)
+python data/scripts/test_compare.py                       # T13 비교 문구 규칙 테스트
+python data/scripts/export_catalog.py                     # T14 data/catalog.json 만들기
 ./issues/create_issues.sh OWNER/REPO    # issues/*.md 를 GitHub 이슈로 등록 (gh CLI 필요)
 ```

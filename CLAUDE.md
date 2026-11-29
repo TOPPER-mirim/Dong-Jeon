@@ -62,13 +62,21 @@ prompts/               [A] 추출 스키마·항목 정의·용어·few-shot·�
   extract_prompt.md      T06 붙여 넣기용 전체 프롬프트 (자동 생성: build_extract_prompt.py, 직접 고치지 않음)
   examples/              OO마켓 예시 약관 원문 + 손으로 채운 추출 결과
 data/                  앱 목록·정답·정확도 결과(CSV), 사전 분석 JSON (C·D 묶음)
+  apps.csv               T10 분석할 앱 목록 (구글 시트 apps 탭 스냅샷, 열 정의 docs/sheet-schema.md)
+  policies/              URL로 못 읽는 앱의 처리방침 본문 (<app_id>.txt, fetch=file)
+  results/, results.csv  T12 일괄 분석 결과 (batch_analyze.py가 씀)
+  catalog.json           T14 앱에 넣는 사전 분석 데이터 (export_catalog.py가 만듦)
   scripts/               judge.py(규칙 판정, 로직은 dify/nodes/n3_judge.py), test_judge.py, build_mocks.py(목업 생성), check_contract.py(계약 검사),
                          build_extract_prompt.py(T06 프롬프트 생성), validate_extracted.py(Dify 추출 결과 검사),
                          verify_evidence.py(T07 근거 검증을 로컬에서, 로직은 dify/nodes/n3_verify.py),
-                         check_result.py(T09 Dify 최종 결과 계약 검사)
+                         check_result.py(T09 Dify 최종 결과 계약 검사),
+                         policy_fetch.py·check_apps.py(T10 처리방침 URL 확인), batch_analyze.py(T12 일괄 분석),
+                         compare.py·test_compare.py(T13 비교 문구 규칙), export_catalog.py(T14 catalog 만들기)
 docs/                  [A] API 계약, 디자인 매핑, 묶음 안내
   api.md, result.schema.json  T02 결과 계약
-  mock/                  T02 목업 (ok / unknown / error / 스트리밍 이벤트)
+  mock/                  T02 목업 (ok / unknown / error / 스트리밍 이벤트) + T14 catalog 목업
+  catalog.schema.json    T14 catalog 형식
+  sheet-schema.md, zapier.md, compare-rules.md  C 묶음 (시트 구조, 일괄 분석, 비교 문구 규칙)
   dify-nodes.md          B 묶음 노드 구성 (Dify에서 이대로 만듦)
   bundles.md, design-map.md
 ```

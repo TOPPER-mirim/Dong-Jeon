@@ -111,5 +111,16 @@ for name in ("result_ok", "result_unknown"):
         if why:
             problems.append(f"{name}: '{t}' → {why}")
 
+# 8) catalog(T14): 목업과 (있으면) 실제 data/catalog.json이 catalog.schema.json + 결과 형식에 맞는지
+import export_catalog  # noqa: E402
+for path in (P("docs", "mock", "catalog.json"), P("data", "catalog.json")):
+    if os.path.exists(path):
+        problems += [f"{os.path.relpath(path, ROOT)}: {p}" for p in export_catalog.problems(json.load(open(path, encoding="utf-8")))]
+# 9) 비교 문구 규칙(T13) 테스트
+r = subprocess.run([sys.executable, P("data", "scripts", "test_compare.py")], capture_output=True, text=True,
+                   encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+if r.returncode != 0:
+    problems.append("test_compare 실패:\n" + "\n".join(x for x in r.stdout.splitlines() if x.startswith("실패")))
+
 print("\n".join(problems) if problems else "계약 검사 통과")
 sys.exit(1 if problems else 0)
