@@ -13,6 +13,9 @@ abstract final class AppColors {
   // 글자
   static const textPrimary = Color(0xFF3A3A3A);
   static const textBody = Color(0xFF787878);
+
+  /// 끄기 항목 행의 설명
+  static const textDesc = Color(0xFF5D5D5D);
   static const textLabel = Color(0xFF838383);
   static const textMuted = Color(0xFF999999);
   static const textCaption = Color(0xFFB2B2B2);
