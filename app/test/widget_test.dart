@@ -121,7 +121,7 @@ void main() {
     ];
     final all = [
       ...paths,
-      for (final level in RiskLevel.values) ?level.characterAsset,
+      for (final level in RiskLevel.values) level.characterAsset,
     ];
     await tester.runAsync(() async {
       for (final path in all) {
