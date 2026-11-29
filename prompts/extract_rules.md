@@ -45,6 +45,9 @@
    - overseas_transfer.transfers[].data_types: 옮기는 항목이 따로 적혀 있으면 그 항목만. "개인정보 전반", "수집한 정보", "귀하의 정보"를
      통째로 해외 서버에 저장·이전한다고 하면 수집 항목의 data_type을 모두 넣는다(연락처 contact 포함, 위치를 수집하면 location도).
    - children_under_14: 만 14세 미만 가입을 받지 않으면 accepts_children: false, guardian_consent: null.
+   - retention.items[].legal_basis: 표에서 "근거 법령" 칸이 여러 줄에 걸쳐 합쳐져 있어 아래 줄이 비어 보이면 **위 줄의 법령을 그대로** 쓴다.
+     표 바로 위에 "법령에 의해 보존해야 하는 경우"처럼 적혀 있으면 그 표의 항목은 모두 법 근거가 있다 (모르면 "관계 법령").
+     법 근거 없이 회사 방침·이용약관으로만 보관하는 것만 null.
 
 # 출력
 - 아래 "출력 틀"과 **같은 키**를 가진 JSON 하나만 출력한다. 설명 문장이나 ``` 를 붙이지 않는다.

@@ -12,6 +12,7 @@
 #   3. 검증된 근거만 남기고 verified: true. 검증된 근거가 없는 항목은 found: false로 내리고 값도 비운다
 #   2-1. 그래도 없으면 원문 한 문장에서 중간만 생략한 인용인지 본다 (생략 부분에 부정어가 없을 때만) → 원문 문장으로 바꿈
 #   3-1. LLM이 근거를 아예 빠뜨린 항목(found true, evidence [])은 값에 나온 이름(제공받는 자 등)으로 원문 문장을 찾아 근거로 쓴다
+#   3-2. 항목(탈퇴 후 보관 기록, 제공받는 자, 수탁자, 해외로 받는 곳)마다 근거가 하나는 있게, 이름이 든 원문 줄을 더한다
 #   4. 조항 번호(article)의 각 부분이 원문에 없으면 null
 #   5. 앱에 보일 근거는 앞뒤 표 구분자(|)를 떼고 칸 사이를 " | "로 맞춘다 (비교에는 영향 없음)
 # 같은 코드를 data/scripts/verify_evidence.py가 불러 쓴다 (로컬 검사용).
@@ -187,12 +188,48 @@ def _find_evidence(name, f, units, units_norm):
     return [{"text": _display(units[i]), "article": None, "verified": True} for _, _, i in scored[:2]]
 
 
+# 항목(보관 대상·제공받는 자 등)마다 근거가 하나는 있게 할 때 보는 칸. 보유 기간은 탈퇴 후 보관 항목만
+ITEM_EVIDENCE = {"retention": ("items", "data"), "third_party": ("recipients", "name"),
+                 "outsourcing": ("contractors", "name"), "overseas_transfer": ("transfers", "recipient")}
+MAX_ITEM_EVIDENCE = 3  # 항목별로 더하는 근거는 이만큼까지 (카드 근거가 너무 길어지지 않게)
+
+
+def _item_evidence(name, f, kept, units, units_norm):
+    """근거 중에 이름이 한 번도 안 나오는 항목이 있으면, 그 이름이 든 원문 줄을 근거로 더한다.
+    판정에 걸린 항목(예: 탈퇴 후 보관하는 기록)의 근거가 카드에 보이게 하려는 것 (콴다 2026-11-30:
+    근거가 일반 원칙 문장 하나뿐이고 '결제 기록 5년'을 받치는 표 줄이 없었음). 원문 그대로라 환각이 아니다."""
+    spec = ITEM_EVIDENCE.get(name)
+    if not spec:
+        return []
+    lst, key = spec
+    have = " ".join(norm(k["text"]) for k in kept)
+    added = []
+    for x in f.get(lst) or []:
+        if len(added) >= MAX_ITEM_EVIDENCE or not isinstance(x, dict):
+            break
+        if name == "retention" and not x.get("after_withdrawal"):
+            continue
+        label = norm(x.get(key) or "")
+        if len(label) < 2 or label in have:
+            continue
+        for i, u in enumerate(units_norm):
+            if label in u and len(u) <= AUTO_EVIDENCE_MAX:
+                # 표의 한 칸만 있는 줄이면 바로 뒤 줄(기간·법령 칸)까지 붙여 읽을 수 있게
+                text = units[i] if len(u) >= AUTO_EVIDENCE_MIN else " ".join(units[i:i + 3])
+                ev = {"text": _display(text), "article": None, "verified": True}
+                if all(norm(k["text"]) != norm(ev["text"]) for k in kept + added):
+                    added.append(ev)
+                    have += " " + norm(ev["text"])
+                break
+    return added
+
+
 def verify(extracted, source_text):
     """검증한 extracted와 보고서(dict)를 돌려준다"""
     source_norm = norm(source_text)
     units = _units(source_text)
     units_norm = [norm(u) for u in units]
-    report = {"exact": 0, "fuzzy": 0, "abridged": 0, "dropped": 0, "article_removed": 0, "auto_evidence": [],
+    report = {"exact": 0, "fuzzy": 0, "abridged": 0, "dropped": 0, "article_removed": 0, "auto_evidence": [], "item_evidence": [],
               "downgraded": [], "replaced": [], "dropped_texts": []}
     fields = extracted.get("fields") or {}
     for name in FIELDS:
@@ -234,6 +271,11 @@ def verify(extracted, source_text):
             kept = _find_evidence(name, f, units, units_norm)
             if kept:
                 report["auto_evidence"].append(name)
+        if f.get("found") and kept:
+            added = _item_evidence(name, f, kept, units, units_norm)
+            if added:
+                kept += added
+                report["item_evidence"].append({"field": name, "added": len(added)})
         if f.get("found") and not kept:
             fields[name] = _default_field(name)
             report["downgraded"].append(name)

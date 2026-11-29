@@ -59,6 +59,9 @@ LLM은 **문장만** 만든다. 등급을 바꾸거나 새 사실을 지어내�
   summary_last_line이 있으면 그 줄은 앱이 마지막에 붙이므로 만들지 않는다.
   summary_lines_needed가 3이면 마지막 줄은 가입 전에 할 일(행동 안내)로 쓴다.
 - card_titles: cards에 있는 field마다 한 문장. 그 카드의 facts와 evidence에 있는 사실로.
+  **trigger가 있으면 제목은 trigger에 적힌 항목에 대해 쓴다** (그 항목 때문에 이 등급이 나왔음).
+  예: trigger "탈퇴 후에도 보관: 회원 가입 정보 — 회원탈퇴 시 90일, 법 근거 없음" → "탈퇴해도 가입 정보를 90일 보관해요" (O),
+  "결제 기록은 5년 보관돼요" (X, 법정 보관이라 이 등급의 이유가 아님)
   unknown_fields(약관에서 못 찾은 항목)는 제목을 만들지 않는다.
 - optional: optional_items의 id마다 {"title", "desc"}. title은 동의 항목을 짧게, desc는 동의하면 무엇이 되는지.
 - withdraw_guide: withdrawal이 있으면 동의를 끄는 방법을 한두 문장으로. withdrawal이 null이면 null.

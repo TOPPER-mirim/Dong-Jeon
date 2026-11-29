@@ -428,6 +428,23 @@ x, rep = ver({"third_party": {"found": True, "provides": True, "has_legal_except
 case("근거 검증: 근거를 냈는데 모두 원문에 없으면(지어냄) 자동으로 찾지 않고 찾지 못함으로 내림",
      x["fields"]["third_party"]["found"] is False and not rep["auto_evidence"])
 
+# 항목마다 근거 (콴다 2026-11-30: 근거가 일반 원칙 문장뿐, '탈퇴 후 보관' 표 줄이 없었음)
+QANDA_RET = ("가. 개인정보의 보유 및 이용기간\n콴다팀은 원칙적으로 동의를 받은 기간의 범위에서 개인정보를 보관하고, 목적이 달성되면 지체 없이 파기합니다.\n"
+             "| 보존항목\n| 근거법령\n| 보존기간\n| 계약 또는 청약철회 등에 관한 기록\n| 전자상거래 등에서의 소비자보호에 관한 법률\n| 5년\n"
+             "| 서비스 방문기록, 접속로그, 접속 IP\n| 통신비밀보호법\n| 3개월")
+x, rep = ver({"retention": {"found": True, "evidence": [
+    {"text": "콴다팀은 원칙적으로 동의를 받은 기간의 범위에서 개인정보를 보관하고, 목적이 달성되면 지체 없이 파기합니다.", "article": None}],
+    "items": [{"data": "계약 또는 청약철회 등에 관한 기록", "period_text": "5년", "period_months": 60, "after_withdrawal": True,
+               "legal_basis": "전자상거래법"},
+              {"data": "서비스 방문기록, 접속로그, 접속 IP", "period_text": "3개월", "period_months": 3, "after_withdrawal": False,
+               "legal_basis": "통신비밀보호법"}]}}, QANDA_RET)
+ev_r = [e["text"] for e in x["fields"]["retention"]["evidence"]]
+case("근거 검증: 탈퇴 후 보관 항목의 근거가 없으면 그 이름이 든 원문 표 줄(이름·법령·기간)을 근거에 더함",
+     len(ev_r) == 2 and ev_r[1].startswith("계약 또는 청약철회 등에 관한 기록") and "5년" in ev_r[1]
+     and rep["item_evidence"] == [{"field": "retention", "added": 1}])
+x, rep = ver(copy.deepcopy(filled), policy)
+case("근거 검증: OO마켓처럼 항목마다 근거가 이미 있으면 더하지 않음", rep["item_evidence"] == [])
+
 x, rep = ver(copy.deepcopy(filled), policy)
 case(f"근거 검증: OO마켓 정답 예시는 근거 {len(evidence)}개 모두 그대로 인정, 내려가는 항목 없음",
      rep["exact"] == len(evidence) and rep["dropped"] == 0 and not rep["downgraded"]
@@ -489,6 +506,18 @@ case("요약 준비: 원문 전체는 넣지 않음 (근거는 카드마다 앞�
 case("요약 준비: 확인 불가 카드는 제목을 만들지 않게 따로, 마지막 줄 규칙 문구 전달",
      li["unknown_fields"] == ["만 14세 미만 아동"] and li["summary_lines_needed"] == 2
      and li["summary_last_line"] == "선택 항목 4개는 꺼도 가입할 수 있어요")
+trig = {c["field"]: c["trigger"] for c in li["cards"]}
+case("요약 준비: 카드마다 판정에 걸린 항목(trigger)을 넘김 (OO마켓: 광고 업체 3곳, 미국 카타클라우드)",
+     "마바애드" in (trig.get("third_party") or "") and "카타클라우드" in (trig.get("overseas_transfer") or "")
+     and "결제 및 재화 공급 기록" in (trig.get("retention") or ""))
+COUPANG_RET = {"found": True, "items": [
+    {"data": "회원 가입 정보", "period_text": "회원탈퇴 시 90일", "period_months": 3, "after_withdrawal": True, "legal_basis": None},
+    {"data": "대금결제 및 재화 공급 기록", "period_text": "5년", "period_months": 60, "after_withdrawal": True,
+     "legal_basis": "전자상거래법"}]}
+t = prep_n.trigger_of(judge_n.judge_field("retention", {**COUPANG_RET, "evidence": [{"text": "x"}]})[0], COUPANG_RET)
+case("요약 준비: 쿠팡 보유 기간 trigger는 '회원 가입 정보 90일, 법 근거 없음'만 (법정 보관인 결제 기록 5년은 빠짐)",
+     t is not None and "회원 가입 정보" in t and "90일" in t and "대금결제" not in t)
+case("요약 준비: 법정 보존 기간 표가 판정 노드(n3_judge)와 같음", prep_n.LEGAL_MAX_MONTHS == judge_n.LEGAL_MAX_MONTHS)
 
 mock_ok = json.load(open(os.path.join(ROOT, "docs", "mock", "result_ok.json"), encoding="utf-8"))
 good = {"summary": mock_ok["summary"][:2],
