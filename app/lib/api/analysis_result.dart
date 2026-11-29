@@ -44,6 +44,7 @@ class AnalysisResult {
     required this.metrics,
     required this.extracted,
     required this.disclaimer,
+    this.json = const {},
   });
 
   /// `status: "ok"`인 결과 JSON을 읽어요.
@@ -69,6 +70,7 @@ class AnalysisResult {
       metrics: ResultMetrics.fromJson(_object(json, 'metrics')),
       extracted: _object(json, 'extracted'),
       disclaimer: _value(json, 'disclaimer'),
+      json: Map<String, dynamic>.unmodifiable(json),
     );
   }
 
@@ -107,6 +109,10 @@ class AnalysisResult {
 
   /// 법률 자문이 아니라는 안내. 항상 보여줘요.
   final String disclaimer;
+
+  /// [AnalysisResult.fromJson]에 넘긴 원본 JSON. 기록(T24)에 저장했다가 다시 열 때 써요.
+  /// 직접 만든 결과는 비어 있어요.
+  final Map<String, dynamic> json;
 
   String get displayName => appName ?? '이름 모를 앱';
 }
