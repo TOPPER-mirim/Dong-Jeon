@@ -1658,6 +1658,8 @@ workflow:
 
                  문장 단위로 복사하고(문장 중간을 자르지 않음), 판단에 가장 중요한 문장을 맨 앞에 둔다.
 
+                 **문장 가운데를 생략하거나 두 문장을 이어 붙이지 않는다.** 문장이 길어도 그 문장 전체를 복사한다.
+
                - 항목마다 근거는 **최대 3개**.
 
                - article: 그 문장이 속한 조항 번호 (예: "제5조 ②"). 원문에 번호가 없으면 null. 지어내지 않는다.
@@ -1666,7 +1668,8 @@ workflow:
 
                - 원문에 그 항목 내용이 있으면 true. "제공하지 않습니다"처럼 하지 않는다고 적힌 것도 true다.
 
-               - true면 evidence가 1개 이상 있어야 한다.
+               - true면 evidence가 1개 이상 있어야 한다. **evidence를 빠뜨리지 않는다** (표만 있는 항목은 표
+            바로 위의 설명 문장이나 표의 한 줄을 그대로 복사).
 
                - 원문에 없으면 false로 두고, evidence는 [], 나머지 값은 아래 "출력 틀"의 기본값(null, [],
             false) 그대로 둔다.
@@ -1703,6 +1706,44 @@ workflow:
             7. 헷갈리는 용어(제3자 제공 / 처리 위탁 / 국외 이전)는 아래 "용어 구분"을 따른다.
 
                원문이 쓴 단어가 아니라 **실제로 무슨 일이 일어나는지**로 분류한다.
+
+            8. required (필수 여부)는 모든 칸에서 아래 기준으로 정한다.
+
+               - true: 꼭 동의해야 하는 것, 그리고 **동의를 받지 않고 자동으로 수집·처리한다**고 적힌 것.
+
+                 예: "서비스 이용 과정에서 자동으로 수집되는 정보"에 위치정보가 있음, "IP 주소·SIM으로 대략적인 위치를 수집"
+            → 위치정보 required: true.
+
+               - false: "(선택)" 동의, "동의하지 않아도 가입할 수 있음", **설정에서 끄거나 거부할 수 있는 것**(예:
+            앱 설정에서 맞춤형 광고 거부 가능),
+
+                 **특정 상황에만 받는 것**(예: 경품 당첨자에게만 받는 주민등록번호, 특정 기능을 쓸 때만 받는 정보).
+
+               - null: 필수인지 선택인지 원문에 적혀 있지 않은 것. 추측해서 true로 하지 않는다.
+
+            9. 자주 틀리는 칸
+
+               - third_party.recipients[].purpose_type: 받는 쪽이 광고주, 광고 네트워크, 광고 파트너,
+            제휴 광고(리워드 광고 포함)이면 "ads",
+
+                 이벤트·마케팅 정보 발송이면 "marketing". "서비스 운영"으로 뭉뚱그리지 않는다.
+
+               - overseas_transfer.transfers[].data_types: 옮기는 항목이 따로 적혀 있으면 그 항목만.
+            "개인정보 전반", "수집한 정보", "귀하의 정보"를
+
+                 통째로 해외 서버에 저장·이전한다고 하면 수집 항목의 data_type을 모두 넣는다(연락처 contact 포함, 위치를
+            수집하면 location도).
+
+               - children_under_14: 만 14세 미만 가입을 받지 않으면 accepts_children: false, guardian_consent:
+            null.
+
+               - retention.items[].legal_basis: 표에서 "근거 법령" 칸이 여러 줄에 걸쳐 합쳐져 있어 아래
+            줄이 비어 보이면 **위 줄의 법령을 그대로** 쓴다.
+
+                 표 바로 위에 "법령에 의해 보존해야 하는 경우"처럼 적혀 있으면 그 표의 항목은 모두 법 근거가 있다 (모르면 "관계
+            법령").
+
+                 법 근거 없이 회사 방침·이용약관으로만 보관하는 것만 null.
 
 
 
@@ -2738,10 +2779,11 @@ workflow:
           \ JSON), error_code (String), retry_hint (String)\n#\n# LLM 출력을 파싱한 뒤 prompts/schema.json에\
           \ 맞게 다듬는다. JSON으로 읽히기만 하면 결과는 항상 스키마를 통과한다.\n#   - 빠진 항목은 \"찾지 못함\" 기본값으로\
           \ 채운다\n#   - 허용값이 아닌 값은 other/null로 바꾸고, 필수 칸이 빠진 원소는 버린다\n#   - found가\
-          \ true인데 근거가 없으면 확인할 수 없으므로 \"찾지 못함\"으로 되돌린다 (환각 방지)\n#   - app_name·source_type은\
-          \ 입력값이 있으면 입력값을 쓴다 (LLM 값보다 우선)\n#   - consent_ui(캡처 체크박스)가 있으면 consent_items의\
-          \ label·required·순서는 consent_ui를 따른다\n# JSON으로 읽을 수 없으면 error_code = EXTRACT_FAILED,\
-          \ retry_hint에 이유 (재시도 LLM에 전달)\nimport json\nimport re\n\nFIELDS = [\"collected_items\"\
+          \ true인데 근거가 없으면 값은 남기고 evidence []로 넘긴다. [3] 근거 검증이 원문에서 근거를 찾고, 못 찾으면\
+          \ 찾지 못함으로 내린다 (환각 방지)\n#   - app_name·source_type은 입력값이 있으면 입력값을 쓴다 (LLM\
+          \ 값보다 우선)\n#   - consent_ui(캡처 체크박스)가 있으면 consent_items의 label·required·순서는\
+          \ consent_ui를 따른다\n# JSON으로 읽을 수 없으면 error_code = EXTRACT_FAILED, retry_hint에\
+          \ 이유 (재시도 LLM에 전달)\nimport json\nimport re\n\nFIELDS = [\"collected_items\"\
           , \"purposes\", \"retention\", \"third_party\", \"outsourcing\",\n     \
           \     \"overseas_transfer\", \"ads_marketing\", \"location\", \"children_under_14\"\
           , \"withdrawal\"]\nENUMS = {\n    \"data_type\": [\"identity\", \"contact\"\
@@ -2846,11 +2888,11 @@ workflow:
           marketing_messages\") if isinstance(raw.get(\"marketing_messages\"), dict)\
           \ else {}\n        f[\"marketing_messages\"][\"channels\"] = _coerce(msgs.get(\"\
           channels\"), \"[enum:msg_channel]\")\n    evidence = _clean_evidence(raw.get(\"\
-          evidence\"))\n    if raw.get(\"found\") is True and evidence:\n        f[\"\
-          found\"] = True\n        f[\"evidence\"] = evidence\n    elif raw.get(\"\
-          found\") is True:\n        # 근거 없이 \"찾았다\"고 한 항목은 확인할 수 없으므로 찾지 못함으로 되돌린다\n\
-          \        return _default_field(name)\n    else:\n        # found false면\
-          \ 근거·값을 비운다 (LLM이 값만 채워 둔 경우 판정이 엇갈리지 않게)\n        return _default_field(name)\n\
+          evidence\"))\n    if raw.get(\"found\") is True:\n        # 근거를 빠뜨렸어도(evidence\
+          \ []) 값은 남겨 둔다. [3] 근거 검증이 원문에서 근거 문장을 찾아 채우고,\n        # 못 찾으면 그때 찾지 못함으로\
+          \ 내린다 (무신사 2026-11-30: LLM이 제3자 제공 근거만 빠뜨림)\n        f[\"found\"] = True\n\
+          \        f[\"evidence\"] = evidence\n    else:\n        # found false면 근거·값을\
+          \ 비운다 (LLM이 값만 채워 둔 경우 판정이 엇갈리지 않게)\n        return _default_field(name)\n\
           \    return f\n\n\ndef _key(s):\n    return \" \".join(str(s).split())\n\
           \n\ndef _consent_items(llm_items, consent_ui):\n    llm_items = [x for x\
           \ in (llm_items if isinstance(llm_items, list) else []) if isinstance(x,\
@@ -3057,6 +3099,8 @@ workflow:
 
                  문장 단위로 복사하고(문장 중간을 자르지 않음), 판단에 가장 중요한 문장을 맨 앞에 둔다.
 
+                 **문장 가운데를 생략하거나 두 문장을 이어 붙이지 않는다.** 문장이 길어도 그 문장 전체를 복사한다.
+
                - 항목마다 근거는 **최대 3개**.
 
                - article: 그 문장이 속한 조항 번호 (예: "제5조 ②"). 원문에 번호가 없으면 null. 지어내지 않는다.
@@ -3065,7 +3109,8 @@ workflow:
 
                - 원문에 그 항목 내용이 있으면 true. "제공하지 않습니다"처럼 하지 않는다고 적힌 것도 true다.
 
-               - true면 evidence가 1개 이상 있어야 한다.
+               - true면 evidence가 1개 이상 있어야 한다. **evidence를 빠뜨리지 않는다** (표만 있는 항목은 표
+            바로 위의 설명 문장이나 표의 한 줄을 그대로 복사).
 
                - 원문에 없으면 false로 두고, evidence는 [], 나머지 값은 아래 "출력 틀"의 기본값(null, [],
             false) 그대로 둔다.
@@ -3102,6 +3147,44 @@ workflow:
             7. 헷갈리는 용어(제3자 제공 / 처리 위탁 / 국외 이전)는 아래 "용어 구분"을 따른다.
 
                원문이 쓴 단어가 아니라 **실제로 무슨 일이 일어나는지**로 분류한다.
+
+            8. required (필수 여부)는 모든 칸에서 아래 기준으로 정한다.
+
+               - true: 꼭 동의해야 하는 것, 그리고 **동의를 받지 않고 자동으로 수집·처리한다**고 적힌 것.
+
+                 예: "서비스 이용 과정에서 자동으로 수집되는 정보"에 위치정보가 있음, "IP 주소·SIM으로 대략적인 위치를 수집"
+            → 위치정보 required: true.
+
+               - false: "(선택)" 동의, "동의하지 않아도 가입할 수 있음", **설정에서 끄거나 거부할 수 있는 것**(예:
+            앱 설정에서 맞춤형 광고 거부 가능),
+
+                 **특정 상황에만 받는 것**(예: 경품 당첨자에게만 받는 주민등록번호, 특정 기능을 쓸 때만 받는 정보).
+
+               - null: 필수인지 선택인지 원문에 적혀 있지 않은 것. 추측해서 true로 하지 않는다.
+
+            9. 자주 틀리는 칸
+
+               - third_party.recipients[].purpose_type: 받는 쪽이 광고주, 광고 네트워크, 광고 파트너,
+            제휴 광고(리워드 광고 포함)이면 "ads",
+
+                 이벤트·마케팅 정보 발송이면 "marketing". "서비스 운영"으로 뭉뚱그리지 않는다.
+
+               - overseas_transfer.transfers[].data_types: 옮기는 항목이 따로 적혀 있으면 그 항목만.
+            "개인정보 전반", "수집한 정보", "귀하의 정보"를
+
+                 통째로 해외 서버에 저장·이전한다고 하면 수집 항목의 data_type을 모두 넣는다(연락처 contact 포함, 위치를
+            수집하면 location도).
+
+               - children_under_14: 만 14세 미만 가입을 받지 않으면 accepts_children: false, guardian_consent:
+            null.
+
+               - retention.items[].legal_basis: 표에서 "근거 법령" 칸이 여러 줄에 걸쳐 합쳐져 있어 아래
+            줄이 비어 보이면 **위 줄의 법령을 그대로** 쓴다.
+
+                 표 바로 위에 "법령에 의해 보존해야 하는 경우"처럼 적혀 있으면 그 표의 항목은 모두 법 근거가 있다 (모르면 "관계
+            법령").
+
+                 법 근거 없이 회사 방침·이용약관으로만 보관하는 것만 null.
 
 
 
@@ -4245,11 +4328,11 @@ workflow:
           marketing_messages\") if isinstance(raw.get(\"marketing_messages\"), dict)\
           \ else {}\n        f[\"marketing_messages\"][\"channels\"] = _coerce(msgs.get(\"\
           channels\"), \"[enum:msg_channel]\")\n    evidence = _clean_evidence(raw.get(\"\
-          evidence\"))\n    if raw.get(\"found\") is True and evidence:\n        f[\"\
-          found\"] = True\n        f[\"evidence\"] = evidence\n    elif raw.get(\"\
-          found\") is True:\n        # 근거 없이 \"찾았다\"고 한 항목은 확인할 수 없으므로 찾지 못함으로 되돌린다\n\
-          \        return _default_field(name)\n    else:\n        # found false면\
-          \ 근거·값을 비운다 (LLM이 값만 채워 둔 경우 판정이 엇갈리지 않게)\n        return _default_field(name)\n\
+          evidence\"))\n    if raw.get(\"found\") is True:\n        # 근거를 빠뜨렸어도(evidence\
+          \ []) 값은 남겨 둔다. [3] 근거 검증이 원문에서 근거 문장을 찾아 채우고,\n        # 못 찾으면 그때 찾지 못함으로\
+          \ 내린다 (무신사 2026-11-30: LLM이 제3자 제공 근거만 빠뜨림)\n        f[\"found\"] = True\n\
+          \        f[\"evidence\"] = evidence\n    else:\n        # found false면 근거·값을\
+          \ 비운다 (LLM이 값만 채워 둔 경우 판정이 엇갈리지 않게)\n        return _default_field(name)\n\
           \    return f\n\n\ndef _key(s):\n    return \" \".join(str(s).split())\n\
           \n\ndef _consent_items(llm_items, consent_ui):\n    llm_items = [x for x\
           \ in (llm_items if isinstance(llm_items, list) else []) if isinstance(x,\
@@ -4317,7 +4400,7 @@ workflow:
           retry_hint:
             children: null
             type: string
-        selected: false
+        selected: true
         title: '[2] 추출 정리 - 재시도'
         type: code
         variables:
@@ -4349,7 +4432,7 @@ workflow:
       positionAbsolute:
         x: 380.0035832651741
         y: 1322.7447362694484
-      selected: false
+      selected: true
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -4432,21 +4515,27 @@ workflow:
           \ 비율이 SIMILARITY 이상이면 인정하고,\n#      근거를 **실제 원문 문장으로 바꾼다** (앱 근거 시트에는 원문이\
           \ 보여야 하므로)\n#      단, 부정어(않·없·아니·not …) 개수가 다르면 뜻이 뒤집힌 것이라 인정하지 않는다\n# \
           \  3. 검증된 근거만 남기고 verified: true. 검증된 근거가 없는 항목은 found: false로 내리고 값도 비운다\n\
-          #   4. 조항 번호(article)의 각 부분이 원문에 없으면 null\n#   5. 앱에 보일 근거는 앞뒤 표 구분자(|)를\
-          \ 떼고 칸 사이를 \" | \"로 맞춘다 (비교에는 영향 없음)\n# 같은 코드를 data/scripts/verify_evidence.py가\
-          \ 불러 쓴다 (로컬 검사용).\nimport json\nimport re\nimport unicodedata\nfrom difflib\
-          \ import SequenceMatcher\n\n# 유사도 임계값. 0.9: 긴 문장에서 한두 글자 틀린 것(\"해상도\"→\"\
-          해수도\")은 통과, 단어가 바뀐 것은 탈락.\n# 근거와 바꾼 기록은 verify_report에 남으니 실제 결과를 보며 조정한다\
-          \ (docs/dify-nodes.md T07)\nSIMILARITY = 0.9\nMAX_WINDOW = 4  # 연속 문장 몇\
-          \ 개까지 이어서 비교할지\nNEGATIONS = [\"않\", \"없\", \"아니\", \"금지\", \"불가\", \"못하\"\
-          , \"not\", \"never\", \"neither\", \"nor\"]\nQUOTES = str.maketrans({\"\
-          “\": '\"', \"”\": '\"', \"„\": '\"', \"‟\": '\"', \"″\": '\"', \"‘\": \"\
-          '\", \"’\": \"'\", \"‚\": \"'\", \"′\": \"'\",\n                       \
-          \ \"「\": '\"', \"」\": '\"', \"『\": '\"', \"』\": '\"'})\nSTRIP = re.compile(r\"\
-          [\\s|•·◦▪▫●○■□◆◇※\\-–—_*]+\")\n\nFIELDS = [\"collected_items\", \"purposes\"\
-          , \"retention\", \"third_party\", \"outsourcing\",\n          \"overseas_transfer\"\
-          , \"ads_marketing\", \"location\", \"children_under_14\", \"withdrawal\"\
-          ]\n\n\ndef norm(s):\n    \"\"\"비교용: NFKC(전각→반각, 합자 ﬁ→fi), 따옴표 통일, 소문자, 공백·글머리·표\
+          #   2-1. 그래도 없으면 원문 한 문장에서 중간만 생략한 인용인지 본다 (생략 부분에 부정어가 없을 때만) → 원문 문장으로\
+          \ 바꿈\n#   3-1. LLM이 근거를 아예 빠뜨린 항목(found true, evidence [])은 값에 나온 이름(제공받는\
+          \ 자 등)으로 원문 문장을 찾아 근거로 쓴다\n#   3-2. 항목(탈퇴 후 보관 기록, 제공받는 자, 수탁자, 해외로 받는 곳)마다\
+          \ 근거가 하나는 있게, 이름이 든 원문 줄을 더한다\n#   4. 조항 번호(article)의 각 부분이 원문에 없으면 null\n\
+          #   5. 앱에 보일 근거는 앞뒤 표 구분자(|)를 떼고 칸 사이를 \" | \"로 맞춘다 (비교에는 영향 없음)\n# 같은 코드를\
+          \ data/scripts/verify_evidence.py가 불러 쓴다 (로컬 검사용).\nimport json\nimport\
+          \ re\nimport unicodedata\nfrom difflib import SequenceMatcher\n\n# 유사도 임계값.\
+          \ 0.9: 긴 문장에서 한두 글자 틀린 것(\"해상도\"→\"해수도\")은 통과, 단어가 바뀐 것은 탈락.\n# 근거와 바꾼 기록은\
+          \ verify_report에 남으니 실제 결과를 보며 조정한다 (docs/dify-nodes.md T07)\nSIMILARITY\
+          \ = 0.9\nMAX_WINDOW = 4  # 연속 문장 몇 개까지 이어서 비교할지\nABRIDGED_MIN = 20  # 중간\
+          \ 생략 인용으로 인정할 최소 글자 수 (정규화 후)\nAUTO_EVIDENCE_MAX = 600  # 근거를 자동으로 찾을 때\
+          \ 이보다 긴 문장(표 한 덩어리 등)은 쓰지 않음\nAUTO_EVIDENCE_MIN = 20  # 이보다 짧은 줄(소제목 등)도\
+          \ 쓰지 않음\nNEGATIONS = [\"않\", \"없\", \"아니\", \"금지\", \"불가\", \"못하\", \"not\"\
+          , \"never\", \"neither\", \"nor\"]\nQUOTES = str.maketrans({\"“\": '\"',\
+          \ \"”\": '\"', \"„\": '\"', \"‟\": '\"', \"″\": '\"', \"‘\": \"'\", \"’\"\
+          : \"'\", \"‚\": \"'\", \"′\": \"'\",\n                        \"「\": '\"\
+          ', \"」\": '\"', \"『\": '\"', \"』\": '\"'})\nSTRIP = re.compile(r\"[\\s|•·◦▪▫●○■□◆◇※\\\
+          -–—_*]+\")\n\nFIELDS = [\"collected_items\", \"purposes\", \"retention\"\
+          , \"third_party\", \"outsourcing\",\n          \"overseas_transfer\", \"\
+          ads_marketing\", \"location\", \"children_under_14\", \"withdrawal\"]\n\n\
+          \ndef norm(s):\n    \"\"\"비교용: NFKC(전각→반각, 합자 ﬁ→fi), 따옴표 통일, 소문자, 공백·글머리·표\
           \ 구분자 제거\"\"\"\n    s = unicodedata.normalize(\"NFKC\", s or \"\").translate(QUOTES).lower()\n\
           \    return STRIP.sub(\"\", s)\n\n\ndef _units(source):\n    \"\"\"원문을 비교\
           \ 단위(문장)로 나눈다. 줄 단위로 먼저, 긴 줄은 문장 끝(. ! ? 다.)에서 다시 나눈다\"\"\"\n    out = []\n\
@@ -4483,38 +4572,126 @@ workflow:
           \ {\"provided\": None, \"required\": None, \"channels\": []}})\n    return\
           \ f\n\n\ndef _article_ok(article, source_norm):\n    parts = [norm(p) for\
           \ p in str(article).split()]\n    parts = [p for p in parts if p]\n    return\
-          \ bool(parts) and all(p in source_norm for p in parts)\n\n\ndef verify(extracted,\
-          \ source_text):\n    \"\"\"검증한 extracted와 보고서(dict)를 돌려준다\"\"\"\n    source_norm\
-          \ = norm(source_text)\n    units = _units(source_text)\n    units_norm =\
-          \ [norm(u) for u in units]\n    report = {\"exact\": 0, \"fuzzy\": 0, \"\
-          dropped\": 0, \"article_removed\": 0, \"downgraded\": [], \"replaced\":\
-          \ [], \"dropped_texts\": []}\n    fields = extracted.get(\"fields\") or\
-          \ {}\n    for name in FIELDS:\n        f = fields.get(name)\n        if\
-          \ not isinstance(f, dict):\n            continue\n        kept = []\n  \
-          \      for ev in f.get(\"evidence\") or []:\n            text = ev.get(\"\
-          text\") or \"\"\n            ev_norm = norm(text)\n            item = None\n\
-          \            if ev_norm and ev_norm in source_norm:\n                item\
-          \ = {\"text\": _display(text), \"article\": ev.get(\"article\")}\n     \
-          \           report[\"exact\"] += 1\n            elif ev_norm:\n        \
-          \        ratio, orig = _fuzzy(ev_norm, units, units_norm)\n            \
-          \    if orig is not None and ratio >= SIMILARITY:\n                    item\
+          \ bool(parts) and all(p in source_norm for p in parts)\n\n\ndef _abridged(ev_norm,\
+          \ units, units_norm):\n    \"\"\"원문 한 문장(또는 이어진 두 문장)에서 **중간만 생략한** 인용인지.\
+          \ 맞으면 원문 문장을, 아니면 None.\n    - 근거 글자의 95% 이상이 그 문장 안에 순서대로 있고, 이어진 덩어리가\
+          \ 3개 이하\n    - 생략된 부분에 부정어가 있으면 인정하지 않는다 (뜻이 뒤집힐 수 있음)\n    무신사 2026-11-30:\
+          \ \"정보주체는 (언제든지 … 삭제할 수 있으며,) \"회원탈퇴\"를 통해 … 철회할 수 있습니다.\" \"\"\"\n    if\
+          \ len(ev_norm) < ABRIDGED_MIN:\n        return None\n    head, tail = ev_norm[:4],\
+          \ ev_norm[-4:]\n    for width in (1, 2):  # 한 문장 안에서 먼저 찾고, 없으면 이어진 두 문장\n\
+          \        for i in range(len(units) - width + 1):\n            k = i + width\
+          \ - 1\n            cand = \"\".join(units_norm[i:k + 1])\n            if\
+          \ head not in cand or tail not in cand or len(cand) > len(ev_norm) * 4:\n\
+          \                continue\n            blocks = [b for b in SequenceMatcher(None,\
+          \ ev_norm, cand, autojunk=False).get_matching_blocks() if b.size]\n    \
+          \        big = [b for b in blocks if b.size >= 5]\n            covered =\
+          \ sum(b.size for b in big)\n            if covered < len(ev_norm) * 0.95\
+          \ or len(big) > 3:\n                continue\n            kept_mask = [False]\
+          \ * len(cand)\n            for b in big:\n                for j in range(b.b,\
+          \ b.b + b.size):\n                    kept_mask[j] = True\n            first,\
+          \ last = big[0].b, big[-1].b + big[-1].size\n            omitted = \"\"\
+          .join(c for j, c in enumerate(cand[first:last], first) if not kept_mask[j])\n\
+          \            if any(n in omitted for n in NEGATIONS):\n                continue\n\
+          \            return \" \".join(units[i:k + 1])\n    return None\n\n\n# 근거를\
+          \ 빠뜨린 항목(found true, evidence [])에서 원문 근거를 찾을 때 쓰는 단서\nFIELD_KEYWORDS =\
+          \ {\n    \"collected_items\": [\"수집\", \"collect\"], \"purposes\": [\"목적\"\
+          , \"purpose\"], \"retention\": [\"보유\", \"보관\", \"파기\", \"retain\"],\n \
+          \   \"third_party\": [\"제3자\", \"제 3자\", \"제공받는\", \"third part\", \"share\"\
+          ], \"outsourcing\": [\"위탁\", \"수탁\", \"service provider\"],\n    \"overseas_transfer\"\
+          : [\"국외\", \"해외\", \"transfer\"], \"ads_marketing\": [\"맞춤형 광고\", \"광고성\
+          \ 정보\", \"advertis\"],\n    \"location\": [\"위치\", \"location\"], \"children_under_14\"\
+          : [\"14세\", \"아동\", \"children\"], \"withdrawal\": [\"철회\", \"탈퇴\", \"withdraw\"\
+          ],\n}\nNAME_KEYS = {\"third_party\": (\"recipients\", \"name\"), \"outsourcing\"\
+          : (\"contractors\", \"name\"),\n             \"overseas_transfer\": (\"\
+          transfers\", \"recipient\"), \"withdrawal\": (\"methods\", \"detail\"),\n\
+          \             \"collected_items\": (\"items\", \"name\"), \"purposes\":\
+          \ (\"items\", \"purpose\"), \"retention\": (\"items\", \"data\")}\n\n\n\
+          def _names(name, f):\n    \"\"\"항목 값에서 원문에 그대로 나올 법한 이름들 (제공받는 자, 수탁자, 메뉴\
+          \ 경로 등)\"\"\"\n    lst, key = NAME_KEYS.get(name, (None, None))\n    out\
+          \ = []\n    for x in (f.get(lst) or []) if lst else []:\n        v = x.get(key)\
+          \ if isinstance(x, dict) else None\n        if isinstance(v, str):\n   \
+          \         for part in re.split(r\"[,·/>()]| 및 \", v):\n                p\
+          \ = norm(part)\n                if len(p) >= 2 and p not in out:\n     \
+          \               out.append(p)\n    return out\n\n\ndef _find_evidence(name,\
+          \ f, units, units_norm):\n    \"\"\"LLM이 근거를 빠뜨린 항목의 근거를 원문에서 찾는다 (최대 2문장).\
+          \ 원문 문장 그대로라 환각이 아니다.\n    값에 나온 이름(제공받는 자 등)이 들어 있는 문장을 고르고, 같으면 항목 단서어(제3자·위탁\
+          \ …)가 있는 문장을 앞에 둔다.\n    이름이 없는 항목은 단서어가 있는 첫 문장.\"\"\"\n    names = _names(name,\
+          \ f)\n    keys = [norm(k) for k in FIELD_KEYWORDS.get(name, [])]\n    scored\
+          \ = []\n    for i, u in enumerate(units_norm):\n        if len(u) > AUTO_EVIDENCE_MAX\
+          \ or len(u) < AUTO_EVIDENCE_MIN:\n            continue  # 표 한 덩어리처럼 너무 긴\
+          \ 줄, 소제목처럼 너무 짧은 줄은 근거로 쓰지 않음\n        hits = sum(1 for n in names if n\
+          \ in u)\n        kw = any(k in u for k in keys)\n        sentence = units[i].rstrip().endswith((\"\
+          다.\", \"다\", \".\"))\n        if hits or kw:\n            # 이름이 든 완전한 문장\
+          \ > 단서어가 든 완전한 문장 > 소제목·표 칸\n            scored.append((hits * 2 + kw *\
+          \ 2 + sentence * 3, -i, i))\n    scored.sort(reverse=True)\n    return [{\"\
+          text\": _display(units[i]), \"article\": None, \"verified\": True} for _,\
+          \ _, i in scored[:2]]\n\n\n# 항목(보관 대상·제공받는 자 등)마다 근거가 하나는 있게 할 때 보는 칸. 보유\
+          \ 기간은 탈퇴 후 보관 항목만\nITEM_EVIDENCE = {\"retention\": (\"items\", \"data\"\
+          ), \"third_party\": (\"recipients\", \"name\"),\n                 \"outsourcing\"\
+          : (\"contractors\", \"name\"), \"overseas_transfer\": (\"transfers\", \"\
+          recipient\")}\nMAX_ITEM_EVIDENCE = 3  # 항목별로 더하는 근거는 이만큼까지 (카드 근거가 너무 길어지지\
+          \ 않게)\n\n\ndef _item_evidence(name, f, kept, units, units_norm):\n    \"\
+          \"\"근거 중에 이름이 한 번도 안 나오는 항목이 있으면, 그 이름이 든 원문 줄을 근거로 더한다.\n    판정에 걸린 항목(예:\
+          \ 탈퇴 후 보관하는 기록)의 근거가 카드에 보이게 하려는 것 (콴다 2026-11-30:\n    근거가 일반 원칙 문장 하나뿐이고\
+          \ '결제 기록 5년'을 받치는 표 줄이 없었음). 원문 그대로라 환각이 아니다.\"\"\"\n    spec = ITEM_EVIDENCE.get(name)\n\
+          \    if not spec:\n        return []\n    lst, key = spec\n    have = \"\
+          \ \".join(norm(k[\"text\"]) for k in kept)\n    added = []\n    for x in\
+          \ f.get(lst) or []:\n        if len(added) >= MAX_ITEM_EVIDENCE or not isinstance(x,\
+          \ dict):\n            break\n        if name == \"retention\" and not x.get(\"\
+          after_withdrawal\"):\n            continue\n        label = norm(x.get(key)\
+          \ or \"\")\n        if len(label) < 2 or label in have:\n            continue\n\
+          \        for i, u in enumerate(units_norm):\n            if label in u and\
+          \ len(u) <= AUTO_EVIDENCE_MAX:\n                # 표의 한 칸만 있는 줄이면 바로 뒤 줄(기간·법령\
+          \ 칸)까지 붙여 읽을 수 있게\n                text = units[i] if len(u) >= AUTO_EVIDENCE_MIN\
+          \ else \" \".join(units[i:i + 3])\n                ev = {\"text\": _display(text),\
+          \ \"article\": None, \"verified\": True}\n                if all(norm(k[\"\
+          text\"]) != norm(ev[\"text\"]) for k in kept + added):\n               \
+          \     added.append(ev)\n                    have += \" \" + norm(ev[\"text\"\
+          ])\n                break\n    return added\n\n\ndef verify(extracted, source_text):\n\
+          \    \"\"\"검증한 extracted와 보고서(dict)를 돌려준다\"\"\"\n    source_norm = norm(source_text)\n\
+          \    units = _units(source_text)\n    units_norm = [norm(u) for u in units]\n\
+          \    report = {\"exact\": 0, \"fuzzy\": 0, \"abridged\": 0, \"dropped\"\
+          : 0, \"article_removed\": 0, \"auto_evidence\": [], \"item_evidence\": [],\n\
+          \              \"downgraded\": [], \"replaced\": [], \"dropped_texts\":\
+          \ []}\n    fields = extracted.get(\"fields\") or {}\n    for name in FIELDS:\n\
+          \        f = fields.get(name)\n        if not isinstance(f, dict):\n   \
+          \         continue\n        kept = []\n        for ev in f.get(\"evidence\"\
+          ) or []:\n            text = ev.get(\"text\") or \"\"\n            ev_norm\
+          \ = norm(text)\n            item = None\n            if ev_norm and ev_norm\
+          \ in source_norm:\n                item = {\"text\": _display(text), \"\
+          article\": ev.get(\"article\")}\n                report[\"exact\"] += 1\n\
+          \            elif ev_norm:\n                ratio, orig = _fuzzy(ev_norm,\
+          \ units, units_norm)\n                if orig is not None and ratio >= SIMILARITY:\n\
+          \                    item = {\"text\": _display(orig), \"article\": ev.get(\"\
+          article\")}\n                    report[\"fuzzy\"] += 1\n              \
+          \      report[\"replaced\"].append({\"field\": name, \"llm\": text[:80],\
+          \ \"source\": _display(orig)[:80], \"ratio\": round(ratio, 3)})\n      \
+          \          else:\n                    orig = _abridged(ev_norm, units, units_norm)\n\
+          \                    if orig is not None:\n                        item\
           \ = {\"text\": _display(orig), \"article\": ev.get(\"article\")}\n     \
-          \               report[\"fuzzy\"] += 1\n                    report[\"replaced\"\
-          ].append({\"field\": name, \"llm\": text[:80], \"source\": _display(orig)[:80],\
-          \ \"ratio\": round(ratio, 3)})\n            if item is None:\n         \
-          \       report[\"dropped\"] += 1\n                report[\"dropped_texts\"\
-          ].append({\"field\": name, \"text\": text[:80]})\n                continue\n\
-          \            if item[\"article\"] is not None and not _article_ok(item[\"\
-          article\"], source_norm):\n                item[\"article\"] = None\n  \
-          \              report[\"article_removed\"] += 1\n            item[\"verified\"\
-          ] = True\n            if all(norm(k[\"text\"]) != norm(item[\"text\"]) for\
-          \ k in kept):\n                kept.append(item)\n        if f.get(\"found\"\
-          ) and not kept:\n            fields[name] = _default_field(name)\n     \
-          \       report[\"downgraded\"].append(name)\n        else:\n           \
-          \ f[\"evidence\"] = kept\n    return extracted, report\n\n\ndef main(extracted:\
-          \ str, source_text: str) -> dict:\n    d = json.loads(extracted)\n    d,\
-          \ report = verify(d, source_text)\n    return {\"extracted\": json.dumps(d,\
-          \ ensure_ascii=False), \"verify_report\": json.dumps(report, ensure_ascii=False)}\n"
+          \                   report[\"abridged\"] += 1\n                        report[\"\
+          replaced\"].append({\"field\": name, \"llm\": text[:80], \"source\": _display(orig)[:80],\
+          \ \"ratio\": \"생략\"})\n            if item is None:\n                report[\"\
+          dropped\"] += 1\n                report[\"dropped_texts\"].append({\"field\"\
+          : name, \"text\": text[:80]})\n                continue\n            if\
+          \ item[\"article\"] is not None and not _article_ok(item[\"article\"], source_norm):\n\
+          \                item[\"article\"] = None\n                report[\"article_removed\"\
+          ] += 1\n            item[\"verified\"] = True\n            if all(norm(k[\"\
+          text\"]) != norm(item[\"text\"]) for k in kept):\n                kept.append(item)\n\
+          \        if f.get(\"found\") and not kept and not (f.get(\"evidence\") or\
+          \ []):\n            # LLM이 근거를 아예 빠뜨린 경우만 원문에서 찾아 채운다 (근거를 냈는데 다 틀렸으면 값도\
+          \ 믿지 않음)\n            kept = _find_evidence(name, f, units, units_norm)\n\
+          \            if kept:\n                report[\"auto_evidence\"].append(name)\n\
+          \        if f.get(\"found\") and kept:\n            added = _item_evidence(name,\
+          \ f, kept, units, units_norm)\n            if added:\n                kept\
+          \ += added\n                report[\"item_evidence\"].append({\"field\"\
+          : name, \"added\": len(added)})\n        if f.get(\"found\") and not kept:\n\
+          \            fields[name] = _default_field(name)\n            report[\"\
+          downgraded\"].append(name)\n        else:\n            f[\"evidence\"] =\
+          \ kept\n    return extracted, report\n\n\ndef main(extracted: str, source_text:\
+          \ str) -> dict:\n    d = json.loads(extracted)\n    d, report = verify(d,\
+          \ source_text)\n    return {\"extracted\": json.dumps(d, ensure_ascii=False),\
+          \ \"verify_report\": json.dumps(report, ensure_ascii=False)}\n"
         code_language: python3
         outputs:
           extracted:
@@ -4818,17 +4995,59 @@ workflow:
           # 출력 변수: llm_input (String) → [4] 요약 생성(LLM) USER의 {{llm_input}}\n#\n# 요약\
           \ LLM에 줄 재료만 골라 짧게 만든다. 약관 원문 전체는 넣지 않는다 (판정 결과 + 검증된 추출 값 + 근거 앞부분만).\n\
           # 등급·이유는 이미 정해졌으니 LLM은 문장만 만든다 (prompts/summary_prompt.md).\nimport json\n\
-          \nEVIDENCE_CHARS = 150  # 카드마다 근거 앞부분 몇 글자까지 줄지\nEVIDENCE_COUNT = 2\n\n\n\
-          def build(judged, extracted):\n    fields = extracted.get(\"fields\") or\
-          \ {}\n    facts = {}\n    for k, f in fields.items():\n        if isinstance(f,\
-          \ dict) and f.get(\"found\"):\n            facts[k] = {kk: vv for kk, vv\
-          \ in f.items() if kk not in (\"found\", \"evidence\")}\n    cards = []\n\
-          \    unknown = []\n    for c in judged.get(\"cards\") or []:\n        if\
-          \ c.get(\"level\") == \"unknown\":\n            unknown.append(c.get(\"\
-          field_label\"))\n            continue\n        cards.append({\n        \
-          \    \"field\": c.get(\"field\"), \"field_label\": c.get(\"field_label\"\
-          ), \"level\": c.get(\"level\"),\n            \"reason\": c.get(\"reason\"\
-          ),\n            \"evidence\": [str(e.get(\"text\") or \"\")[:EVIDENCE_CHARS]\
+          import re\n\nEVIDENCE_CHARS = 150  # 카드마다 근거 앞부분 몇 글자까지 줄지\nEVIDENCE_COUNT\
+          \ = 2\n\n# 법정 보존 기간 상한 (개월). n3_judge.py의 LEGAL_MAX_MONTHS와 같아야 한다 (test_nodes.py가\
+          \ 확인)\nLEGAL_MAX_MONTHS = [\n    (r\"표시|광고\", 6),\n    (r\"계약|청약\", 60),\n\
+          \    (r\"결제|대금|재화|공급\", 60),\n    (r\"불만|분쟁\", 36),\n    (r\"접속\\s*기록|로그|접속\\\
+          s*로그|IP\", 3),\n]\n\n\ndef _legal_max(data):\n    for pattern, months in\
+          \ LEGAL_MAX_MONTHS:\n        if re.search(pattern, data or \"\"):\n    \
+          \        return months\n    return None\n\n\ndef _ret(i):\n    basis = i.get(\"\
+          legal_basis\") or \"법 근거 없음\"\n    return f\"{i.get('data')} — {i.get('period_text')\
+          \ or '기간 미상'}, {basis}\"\n\n\ndef trigger_of(rule_id, f):\n    \"\"\"판정\
+          \ 규칙을 일으킨 항목을 한 줄로 (요약 LLM이 카드 제목을 이 항목에 대해 쓰게).\n    쿠팡 2026-11-30: '탈퇴\
+          \ 후 90일, 법 근거 없음'으로 주의인데 제목은 '결제 기록 5년'(법정 보관)으로 나와 이유와 어긋났음.\"\"\"\n  \
+          \  f = f if isinstance(f, dict) else {}\n    lst = lambda k: [x for x in\
+          \ (f.get(k) or []) if isinstance(x, dict)]  # noqa: E731\n    items = lst(\"\
+          items\")\n    if rule_id == \"R-RE-02\":\n        hot = [i for i in items\
+          \ if i.get(\"after_withdrawal\") and (\n            i.get(\"legal_basis\"\
+          ) is None or (_legal_max(i.get(\"data\")) is not None and (\n          \
+          \      not isinstance(i.get(\"period_months\"), (int, float)) or i[\"period_months\"\
+          ] > _legal_max(i.get(\"data\")))))]\n        return \"탈퇴 후에도 보관: \" + \"\
+          ; \".join(_ret(i) for i in hot[:3]) if hot else None\n    if rule_id ==\
+          \ \"R-RE-01\":\n        hot = [i for i in items if i.get(\"after_withdrawal\"\
+          )]\n        return \"탈퇴 후에도 법에 따라 보관: \" + \"; \".join(_ret(i) for i in\
+          \ hot[:3]) if hot else None\n    if rule_id in (\"R-TP-01\", \"R-TP-02\"\
+          ):\n        rec = lst(\"recipients\")\n        if rule_id == \"R-TP-01\"\
+          :\n            rec = [r for r in rec if r.get(\"purpose_type\") in (\"ads\"\
+          , \"marketing\")]\n        return \"받는 곳: \" + \"; \".join(f\"{r.get('name')}({r.get('purpose')})\"\
+          \ for r in rec[:3]) if rec else None\n    if rule_id == \"R-OS-01\":\n \
+          \       con = lst(\"contractors\")\n        return \"맡는 업체: \" + \", \"\
+          .join(str(c.get(\"name\")) for c in con[:4]) if con else None\n    if rule_id\
+          \ in (\"R-OT-01\", \"R-OT-02\"):\n        tr = lst(\"transfers\")\n    \
+          \    if rule_id == \"R-OT-01\":\n            tr = [t for t in tr if {\"\
+          contact\", \"location\"} & set(t.get(\"data_types\") or [])]\n        return\
+          \ \"해외로: \" + \"; \".join(f\"{t.get('recipient')}({t.get('country')}) {',\
+          \ '.join(t.get('data_items') or [])}\"\n                               \
+          \        for t in tr[:3]) if tr else None\n    if rule_id in (\"R-CI-01\"\
+          , \"R-CI-02\"):\n        want = \"sensitive\" if rule_id == \"R-CI-01\"\
+          \ else \"location\"\n        hot = [i.get(\"name\") for i in items if i.get(\"\
+          required\") is True and i.get(\"data_type\") == want]\n        return \"\
+          꼭 내야 하는 정보: \" + \", \".join(map(str, hot[:4])) if hot else None\n    if\
+          \ rule_id == \"R-PU-01\":\n        hot = [i.get(\"purpose\") for i in items\
+          \ if i.get(\"required\") is True and i.get(\"purpose_type\") in (\"ads\"\
+          , \"marketing\")]\n        return \"꼭 동의해야 하는 목적: \" + \", \".join(map(str,\
+          \ hot[:3])) if hot else None\n    return None\n\n\ndef build(judged, extracted):\n\
+          \    fields = extracted.get(\"fields\") or {}\n    facts = {}\n    for k,\
+          \ f in fields.items():\n        if isinstance(f, dict) and f.get(\"found\"\
+          ):\n            facts[k] = {kk: vv for kk, vv in f.items() if kk not in\
+          \ (\"found\", \"evidence\")}\n    cards = []\n    unknown = []\n    for\
+          \ c in judged.get(\"cards\") or []:\n        if c.get(\"level\") == \"unknown\"\
+          :\n            unknown.append(c.get(\"field_label\"))\n            continue\n\
+          \        cards.append({\n            \"field\": c.get(\"field\"), \"field_label\"\
+          : c.get(\"field_label\"), \"level\": c.get(\"level\"),\n            \"reason\"\
+          : c.get(\"reason\"),\n            # 판정에 걸린 항목. 카드 제목은 이것에 대해 쓴다 (summary_prompt.md)\n\
+          \            \"trigger\": trigger_of(c.get(\"rule_id\"), fields.get(c.get(\"\
+          field\"))),\n            \"evidence\": [str(e.get(\"text\") or \"\")[:EVIDENCE_CHARS]\
           \ for e in (c.get(\"evidence\") or [])[:EVIDENCE_COUNT]],\n        })\n\
           \    action = judged.get(\"summary_action_line\")\n    return {\n      \
           \  \"app_name\": extracted.get(\"app_name\"),\n        \"overall\": judged.get(\"\
@@ -4983,6 +5202,13 @@ workflow:
               summary_lines_needed가 3이면 마지막 줄은 가입 전에 할 일(행동 안내)로 쓴다.
 
             - card_titles: cards에 있는 field마다 한 문장. 그 카드의 facts와 evidence에 있는 사실로.
+
+              **trigger가 있으면 제목은 trigger에 적힌 항목에 대해 쓴다** (그 항목 때문에 이 등급이 나왔음).
+
+              예: trigger "탈퇴 후에도 보관: 회원 가입 정보 — 회원탈퇴 시 90일, 법 근거 없음" → "탈퇴해도 가입 정보를
+            90일 보관해요" (O),
+
+              "결제 기록은 5년 보관돼요" (X, 법정 보관이라 이 등급의 이유가 아님)
 
               unknown_fields(약관에서 못 찾은 항목)는 제목을 만들지 않는다.
 
@@ -5230,7 +5456,7 @@ workflow:
           result:
             children: null
             type: string
-        selected: true
+        selected: false
         title: '[4] 결과 조립'
         type: code
         variables:
@@ -5257,7 +5483,7 @@ workflow:
       positionAbsolute:
         x: 2554.652076969894
         y: 1118.3557411140564
-      selected: true
+      selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -5312,7 +5538,7 @@ workflow:
       width: 242
       zIndex: 0
     viewport:
-      x: -2208.8690580158072
-      y: -860.9470252349608
-      zoom: 1.0000000000000018
+      x: 338.8375718109446
+      y: -244.61088780922205
+      zoom: 0.5000000000000002
   rag_pipeline_variables: []

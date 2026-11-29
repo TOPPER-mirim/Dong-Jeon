@@ -8,9 +8,9 @@
  "overall": "danger",
  "overall_rule_id": "R-OV-01",
  "summary": [
-  "내 정보를 광고주와 다른 회사에 제공해요",
-  "내 정보가 미국 등 해외 서버로 옮겨져요",
-  "가입 전에 아래 카드를 하나씩 확인해 보세요"
+  "광고주에게 내 활동 정보를 제공해요",
+  "내 정보가 미국 등 전 세계로 옮겨져요",
+  "탈퇴 후에도 정보를 최대 90일 보관해요"
  ],
  "level_counts": {
   "danger": 3,
@@ -25,7 +25,7 @@
    "field_label": "제3자 제공",
    "level": "danger",
    "rule_id": "R-TP-01",
-   "title": "내 정보를 광고주와 다른 회사에 제공해요",
+   "title": "광고주에게 내 활동 정보를 제공해요",
    "reason": "광고·마케팅 목적으로 정보를 다른 회사에 제공하면 '위험'으로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
@@ -34,7 +34,7 @@
      "article": null
     },
     {
-     "text": "회원님이 거래[55]하거나 다른 방식으로 판매자, 크리에이터, 기부 캠페인, 자선 단체, 결제 서비스 제공업체 또는 커머스 서비스 플랫폼[56]에 정보를 공유하기로 선택하는 경우 저희는 정보를 제공받는 당사자 및 이들을 대행하는 제공업체와 정보를 공유합니다.",
+     "text": "저희는 회원님의 정보를 판매하지 않으며 앞으로도 판매하지 않을 것입니다.",
      "article": null
     }
    ]
@@ -44,16 +44,12 @@
    "field_label": "국외 이전",
    "level": "danger",
    "rule_id": "R-OT-01",
-   "title": "내 정보가 미국 등 해외 서버로 옮겨져요",
+   "title": "내 정보가 미국 등 전 세계로 옮겨져요",
    "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
      "text": "저희는 수집하는 정보를 내부적으로는 저희 사무실과 데이터 센터, 외부적으로는 저희의 파트너[72], 측정 벤더[73], 서비스 제공업체[74], 기타 제3자[75]와 전 세계적으로 공유합니다.",
-     "article": null
-    },
-    {
-     "text": "회원님의 정보는 다음 위치로 이전 또는 전송되거나 다음 위치에서 저장 및 처리됩니다. 미국, 아일랜드, 덴마크, 스웨덴 등을 비롯하여 저희가 인프라 또는 데이터 센터를 가지고 있는 장소.",
      "article": null
     }
    ]
@@ -63,7 +59,7 @@
    "field_label": "맞춤형 광고 수신",
    "level": "danger",
    "rule_id": "R-AD-01",
-   "title": "내 활동을 분석해 맞춤형 광고를 보여줘요",
+   "title": "맞춤형 광고를 필수로 보여줘요",
    "reason": "광고를 받는 것이 꼭 동의해야 하는 항목에 들어 있으면 '위험'으로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
@@ -82,12 +78,12 @@
    "field_label": "수집 목적",
    "level": "caution",
    "rule_id": "R-PU-01",
-   "title": "서비스 제공과 광고를 위해 정보를 써요",
+   "title": "광고 표시를 위해 내 정보를 써요",
    "reason": "꼭 동의해야 하는 목적에 광고가 섞여 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
-     "text": "저희는 보유한 정보를 이용하여 저희 제품[29]을 제공하고 개선합니다.",
+     "text": "시청할 릴스 또는 참여할 커뮤니티를 추천하거나 Meta에서 제공하는 AI 솔루션의 기능에서 더 관련성 높은 응답을 제공하는 등 사용자 경험을 개인 맞춤화합니다.",
      "article": null
     },
     {
@@ -95,7 +91,7 @@
      "article": null
     },
     {
-     "text": "저희는 수집하는 정보를 이용하여 사람들을 피해로부터 보호하고 안전한 제품을 제공합니다.",
+     "text": "저희 제품에서 유해한 행동을 방지하고 사람들을 안전하게 보호하기 위해 노력",
      "article": null
     }
    ]
@@ -105,7 +101,7 @@
    "field_label": "보유 기간",
    "level": "caution",
    "rule_id": "R-RE-02",
-   "title": "탈퇴 후에도 정보를 최대 90일간 보관해요",
+   "title": "탈퇴해도 정보를 최대 90일 보관해요",
    "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
@@ -124,7 +120,7 @@
    "field_label": "위치 정보",
    "level": "normal",
    "rule_id": "R-LO-90",
-   "title": "위치 정보와 IP 주소를 수집해요",
+   "title": "기기 설정에 따라 위치 정보를 써요",
    "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
@@ -161,10 +157,10 @@
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "앱의 설정 > 개인정보 관리 및 계정 삭제에서 계정을 삭제할 수 있어요.",
+ "withdraw_guide": "앱의 설정 > 정보 확인 및 관리 > 계정 삭제 메뉴에서 탈퇴할 수 있어요.",
  "metrics": {
-  "collected_item_count": 9,
-  "third_party_count": 2
+  "collected_item_count": 8,
+  "third_party_count": 1
  },
  "extracted": {
   "schema_version": "1.0",
@@ -208,19 +204,14 @@
       "required": true
      },
      {
-      "name": "게시물, 댓글, 오디오",
+      "name": "게시물 및 사진",
       "data_type": "media",
       "required": true
      },
      {
-      "name": "메시지 콘텐츠",
+      "name": "메시지 내용",
       "data_type": "media",
       "required": true
-     },
-     {
-      "name": "신용카드 정보",
-      "data_type": "payment",
-      "required": false
      },
      {
       "name": "기기 정보(기종, 버전 등)",
@@ -233,8 +224,8 @@
       "required": true
      },
      {
-      "name": "위치 정보",
-      "data_type": "location",
+      "name": "결제 정보",
+      "data_type": "payment",
       "required": false
      }
     ]
@@ -243,7 +234,7 @@
     "found": true,
     "evidence": [
      {
-      "text": "저희는 보유한 정보를 이용하여 저희 제품[29]을 제공하고 개선합니다.",
+      "text": "시청할 릴스 또는 참여할 커뮤니티를 추천하거나 Meta에서 제공하는 AI 솔루션의 기능에서 더 관련성 높은 응답을 제공하는 등 사용자 경험을 개인 맞춤화합니다.",
       "article": null,
       "verified": true
      },
@@ -253,25 +244,25 @@
       "verified": true
      },
      {
-      "text": "저희는 수집하는 정보를 이용하여 사람들을 피해로부터 보호하고 안전한 제품을 제공합니다.",
+      "text": "저희 제품에서 유해한 행동을 방지하고 사람들을 안전하게 보호하기 위해 노력",
       "article": null,
       "verified": true
      }
     ],
     "items": [
      {
-      "purpose": "제품 제공 및 개선",
+      "purpose": "사용자 경험 개인 맞춤화",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "맞춤형 광고 표시",
+      "purpose": "광고 표시",
       "purpose_type": "ads",
       "required": true
      },
      {
-      "purpose": "안전, 보안 및 무결성 향상",
-      "purpose_type": "service",
+      "purpose": "안전 및 보안 유지",
+      "purpose_type": "legal",
       "required": true
      }
     ]
@@ -293,7 +284,7 @@
     "items": [
      {
       "data": "회원 정보",
-      "period_text": "필요한 동안",
+      "period_text": "계정 존재 기간 동안",
       "period_months": null,
       "after_withdrawal": false,
       "legal_basis": null
@@ -316,7 +307,7 @@
       "verified": true
      },
      {
-      "text": "회원님이 거래[55]하거나 다른 방식으로 판매자, 크리에이터, 기부 캠페인, 자선 단체, 결제 서비스 제공업체 또는 커머스 서비스 플랫폼[56]에 정보를 공유하기로 선택하는 경우 저희는 정보를 제공받는 당사자 및 이들을 대행하는 제공업체와 정보를 공유합니다.",
+      "text": "저희는 회원님의 정보를 판매하지 않으며 앞으로도 판매하지 않을 것입니다.",
       "article": null,
       "verified": true
      }
@@ -332,22 +323,6 @@
       ],
       "data_types": [
        "behavior"
-      ],
-      "required": true
-     },
-     {
-      "name": "판매자, 결제 서비스 제공업체 등",
-      "purpose": "거래 완료 및 결제 처리",
-      "purpose_type": "service",
-      "data_items": [
-       "주문 정보",
-       "연락처",
-       "배송 정보",
-       "결제 정보"
-      ],
-      "data_types": [
-       "contact",
-       "payment"
       ],
       "required": true
      }
@@ -367,28 +342,21 @@
       "text": "저희는 수집하는 정보를 내부적으로는 저희 사무실과 데이터 센터, 외부적으로는 저희의 파트너[72], 측정 벤더[73], 서비스 제공업체[74], 기타 제3자[75]와 전 세계적으로 공유합니다.",
       "article": null,
       "verified": true
-     },
-     {
-      "text": "회원님의 정보는 다음 위치로 이전 또는 전송되거나 다음 위치에서 저장 및 처리됩니다. 미국, 아일랜드, 덴마크, 스웨덴 등을 비롯하여 저희가 인프라 또는 데이터 센터를 가지고 있는 장소.",
-      "article": null,
-      "verified": true
      }
     ],
     "transfers": [
      {
       "recipient": "Meta Platforms, Inc. 및 파트너/벤더",
-      "country": "미국, 아일랜드, 덴마크, 스웨덴 등",
+      "country": "미국 등 전 세계",
       "data_items": [
-       "수집된 정보 전반"
+       "수집한 정보 전반"
       ],
       "data_types": [
        "identity",
        "contact",
-       "media",
        "device",
-       "payment",
        "behavior",
-       "location"
+       "media"
       ],
       "purpose": "서비스 운영 및 제공",
       "purpose_type": "service",
@@ -452,7 +420,7 @@
     "found": true,
     "evidence": [
      {
-      "text": "회원님은 이 섹션의 설정을 사용하여 회원님의 개인정보 보호를 관리할 수 있습니다. 회원님은 또한 원할 경우 회원님의 계정 또는 특정한 계정 정보를 삭제할 수 있습니다.",
+      "text": "회원님은 또한 원할 경우 회원님의 계정 또는 특정한 계정 정보를 삭제할 수 있습니다.",
       "article": null,
       "verified": true
      }
@@ -460,7 +428,7 @@
     "methods": [
      {
       "channel": "in_app",
-      "detail": "설정 > 개인정보 관리 및 계정 삭제"
+      "detail": "설정 > 정보 확인 및 관리 > 계정 삭제"
      }
     ]
    }

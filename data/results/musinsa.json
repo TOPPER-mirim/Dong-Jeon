@@ -9,8 +9,8 @@
  "overall_rule_id": "R-OV-02",
  "summary": [
   "결제 기록은 탈퇴 후에도 5년 보관돼요",
-  "일부 정보가 해외 업체로 옮겨져요",
-  "가입 전 약관을 꼼꼼히 읽어보세요"
+  "일부 정보가 미국 서버로 옮겨져요",
+  "가입 전 약관을 꼼꼼히 확인하세요"
  ],
  "level_counts": {
   "danger": 0,
@@ -30,12 +30,12 @@
    "note": "이 항목은 끌 수 없어요. 법에서 정한 보관이라 선택 항목이 아니에요.",
    "evidence": [
     {
-     "text": "보유 및 이용기간 : 탈퇴 요청 5일 후 지체없이 파기",
-     "article": "1.1 가."
+     "text": "회사는 원칙적으로 개인정보의 수집 및 이용 목적의 달성, 보유기간의 경과 또는 회원 탈퇴 시 지체없이 파기하고 있습니다.",
+     "article": "5."
     },
     {
      "text": "「전자상거래 등에서의 소비자보호에 관한 법률」 제6조에 따라 계약 또는 청약철회 등에 관한 기록 5년, 대금결제 및 재화등의 공급에 관한 기록 5년",
-     "article": "1.2 가."
+     "article": "1.1 라."
     }
    ]
   },
@@ -44,16 +44,24 @@
    "field_label": "제3자 제공",
    "level": "caution",
    "rule_id": "R-TP-02",
-   "title": "다른 회사에 정보를 제공해요",
+   "title": "결제와 배송을 위해 다른 회사에 정보를 줘요",
    "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
-     "text": "회사는 다음의 하나에 해당되는 경우 개인정보를 제3자에게 제공합니다.",
+     "text": "회사가 정보주체의 동의를 받아 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
+     "article": "2.1"
+    },
+    {
+     "text": "수집 목적과 합리적으로 관련된 범위 내에서 정보주체의 개인정보 제공이 예측 가능하고, 정보주체의 이익을 부당하게 침해하지 않으며, 안전성 확보에 필요한 조치를 하여 회사가 정보주체의 동의 없이 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
+     "article": "2.2"
+    },
+    {
+     "text": "㈜무신사페이먼츠·제휴사(동의), 판매자·배송 목적 제공(동의 없이, 합리적 관련 범위)",
      "article": null
     },
     {
-     "text": "회사가 정보주체의 동의를 받아 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
+     "text": "배송 상품 판매자 목록 보기 ↗ 구매상품 및 서비스의 제공 고객 상담 및 민원 사무 처리",
      "article": null
     }
    ]
@@ -63,13 +71,25 @@
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-01",
-   "title": "배송 등 업무를 다른 업체에 맡겨요",
+   "title": "배송과 결제 업무를 외부 업체에 맡겨요",
    "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "회사는 원활한 서비스 제공을 위하여 개인정보 처리업무를 위탁하는 경우는 다음과 같습니다.",
      "article": "4."
+    },
+    {
+     "text": "(주)무신사로지스틱스(재수탁자 : CJ대한통운(주), (주)한진, 중앙일보엠앤피 주식회사, (주)LX판토스, 플렉스포트코리아)",
+     "article": null
+    },
+    {
+     "text": "NHN한국사이버결제(주), 현대카드(주)",
+     "article": null
+    },
+    {
+     "text": "나이스평가정보 한국모바일인증 ㈜비바리퍼블리카",
+     "article": null
     }
    ]
   },
@@ -78,13 +98,21 @@
    "field_label": "국외 이전",
    "level": "caution",
    "rule_id": "R-OT-02",
-   "title": "일부 정보가 해외로 옮겨져요",
+   "title": "일부 정보가 미국 서버로 옮겨져요",
    "reason": "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "회사는 원활한 서비스 제공을 위하여 국외에 일부 개인정보 처리업무를 위탁하고 있습니다.",
      "article": "4."
+    },
+    {
+     "text": "CRM 데이터 보관 Braze, Inc.·AI 상담·후기 요약 OpenAI·이용 분석 Amplitude (미국) 등, 거부 가능",
+     "article": null
+    },
+    {
+     "text": "Amplitude, Inc. 서비스 이용 통계 분석 및 서비스 개선을 위한 이용 행태 분석 SotaTek Co., Ltd.",
+     "article": null
     }
    ]
   },
@@ -93,12 +121,16 @@
    "field_label": "맞춤형 광고 수신",
    "level": "caution",
    "rule_id": "R-AD-02",
-   "title": "맞춤형 광고를 위해 정보를 써요",
+   "title": "맞춤형 광고와 마케팅 정보를 보내요",
    "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
-     "text": "맞춤형 광고를 위한 행태정보의 처리는 \"10. 행태정보의 수집·이용·제공 및 거부방법\"에서 안내합니다.",
+     "text": "맞춤형 콘텐츠 추천 서비스(구매에 참고할 수 있는 정보 및 상품·옵션·리뷰 추천)의 제공",
+     "article": "1.5 가."
+    },
+    {
+     "text": "마케팅 및 광고성 정보 제공 (선택)",
      "article": "1.5 나."
     }
    ]
@@ -108,7 +140,7 @@
    "field_label": "수집 목적",
    "level": "normal",
    "rule_id": "R-PU-90",
-   "title": "정보를 수집하는 목적이 분명해요",
+   "title": "목적에 맞게 정보를 받아서 써요",
    "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
@@ -157,7 +189,7 @@
  "optional_count": 0,
  "withdraw_guide": "앱의 마이 > 설정 > 회원정보 변경에서 탈퇴할 수 있어요.",
  "metrics": {
-  "collected_item_count": 10,
+  "collected_item_count": 9,
   "third_party_count": 2
  },
  "extracted": {
@@ -227,14 +259,9 @@
       "required": true
      },
      {
-      "name": "쿠키",
-      "data_type": "device",
-      "required": true
-     },
-     {
-      "name": "광고 식별자",
-      "data_type": "device",
-      "required": true
+      "name": "환불계좌 정보",
+      "data_type": "payment",
+      "required": false
      }
     ]
    },
@@ -259,7 +286,7 @@
       "required": true
      },
      {
-      "purpose": "맞춤형 상품 및 혜택 정보 제공",
+      "purpose": "맞춤형 상품∙서비스 및 혜택 정보 제공",
       "purpose_type": "marketing",
       "required": false
      },
@@ -274,35 +301,35 @@
     "found": true,
     "evidence": [
      {
-      "text": "보유 및 이용기간 : 탈퇴 요청 5일 후 지체없이 파기",
-      "article": "1.1 가.",
+      "text": "회사는 원칙적으로 개인정보의 수집 및 이용 목적의 달성, 보유기간의 경과 또는 회원 탈퇴 시 지체없이 파기하고 있습니다.",
+      "article": "5.",
       "verified": true
      },
      {
       "text": "「전자상거래 등에서의 소비자보호에 관한 법률」 제6조에 따라 계약 또는 청약철회 등에 관한 기록 5년, 대금결제 및 재화등의 공급에 관한 기록 5년",
-      "article": "1.2 가.",
+      "article": "1.1 라.",
       "verified": true
      }
     ],
     "items": [
      {
       "data": "회원 정보",
-      "period_text": "탈퇴 요청 5일 후",
+      "period_text": "탈퇴 요청 5일 후 파기",
       "period_months": null,
       "after_withdrawal": false,
       "legal_basis": null
      },
      {
-      "data": "계약 또는 청약철회 기록",
+      "data": "대금결제 및 재화 공급 기록",
       "period_text": "5년",
       "period_months": 60,
       "after_withdrawal": true,
       "legal_basis": "전자상거래법"
      },
      {
-      "data": "대금결제 및 재화 공급 기록",
-      "period_text": "5년",
-      "period_months": 60,
+      "data": "소비자 불만 또는 분쟁 처리 기록",
+      "period_text": "3년",
+      "period_months": 36,
       "after_withdrawal": true,
       "legal_basis": "전자상거래법"
      }
@@ -312,12 +339,22 @@
     "found": true,
     "evidence": [
      {
-      "text": "회사는 다음의 하나에 해당되는 경우 개인정보를 제3자에게 제공합니다.",
+      "text": "회사가 정보주체의 동의를 받아 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
+      "article": "2.1",
+      "verified": true
+     },
+     {
+      "text": "수집 목적과 합리적으로 관련된 범위 내에서 정보주체의 개인정보 제공이 예측 가능하고, 정보주체의 이익을 부당하게 침해하지 않으며, 안전성 확보에 필요한 조치를 하여 회사가 정보주체의 동의 없이 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
+      "article": "2.2",
+      "verified": true
+     },
+     {
+      "text": "㈜무신사페이먼츠·제휴사(동의), 판매자·배송 목적 제공(동의 없이, 합리적 관련 범위)",
       "article": null,
       "verified": true
      },
      {
-      "text": "회사가 정보주체의 동의를 받아 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
+      "text": "배송 상품 판매자 목록 보기 ↗ 구매상품 및 서비스의 제공 고객 상담 및 민원 사무 처리",
       "article": null,
       "verified": true
      }
@@ -328,10 +365,15 @@
       "purpose": "무신사머니/상품권 서비스 제공 등",
       "purpose_type": "service",
       "data_items": [
-       "통합서비스 회원정보",
-       "무신사머니 이용내역"
+       "고객관리번호",
+       "CI",
+       "휴대폰번호",
+       "이름"
       ],
-      "data_types": [],
+      "data_types": [
+       "identity",
+       "contact"
+      ],
       "required": true
      },
      {
@@ -342,7 +384,10 @@
        "구매자 정보",
        "수령자 정보"
       ],
-      "data_types": [],
+      "data_types": [
+       "identity",
+       "contact"
+      ],
       "required": true
      }
     ],
@@ -356,6 +401,21 @@
       "text": "회사는 원활한 서비스 제공을 위하여 개인정보 처리업무를 위탁하는 경우는 다음과 같습니다.",
       "article": "4.",
       "verified": true
+     },
+     {
+      "text": "(주)무신사로지스틱스(재수탁자 : CJ대한통운(주), (주)한진, 중앙일보엠앤피 주식회사, (주)LX판토스, 플렉스포트코리아)",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "NHN한국사이버결제(주), 현대카드(주)",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "나이스평가정보 한국모바일인증 ㈜비바리퍼블리카",
+      "article": null,
+      "verified": true
      }
     ],
     "contractors": [
@@ -365,14 +425,14 @@
       "task_type": "delivery"
      },
      {
+      "name": "NHN한국사이버결제(주)",
+      "task": "결제 대행 서비스",
+      "task_type": "payment"
+     },
+     {
       "name": "나이스평가정보",
       "task": "본인인증",
       "task_type": "other"
-     },
-     {
-      "name": "엔에이치엔클라우드㈜",
-      "task": "SMS 및 카카오 비즈 메시지, 이메일 발송",
-      "task_type": "messaging"
      }
     ]
    },
@@ -383,32 +443,63 @@
       "text": "회사는 원활한 서비스 제공을 위하여 국외에 일부 개인정보 처리업무를 위탁하고 있습니다.",
       "article": "4.",
       "verified": true
+     },
+     {
+      "text": "CRM 데이터 보관 Braze, Inc.·AI 상담·후기 요약 OpenAI·이용 분석 Amplitude (미국) 등, 거부 가능",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "Amplitude, Inc. 서비스 이용 통계 분석 및 서비스 개선을 위한 이용 행태 분석 SotaTek Co., Ltd.",
+      "article": null,
+      "verified": true
      }
     ],
     "transfers": [
      {
       "recipient": "Braze, Inc.",
       "country": "미국",
-      "data_items": [],
-      "data_types": [],
+      "data_items": [
+       "아이디",
+       "성별",
+       "나이",
+       "회원등급",
+       "이름"
+      ],
+      "data_types": [
+       "identity",
+       "behavior"
+      ],
       "purpose": "고객 CRM 서비스 지원",
-      "purpose_type": "marketing",
+      "purpose_type": "service",
       "required": null
      },
      {
       "recipient": "OpenAI",
       "country": "미국",
-      "data_items": [],
-      "data_types": [],
-      "purpose": "AI 상담 및 후기 요약",
+      "data_items": [
+       "상담 대화 내용",
+       "주문 및 배송상태"
+      ],
+      "data_types": [
+       "behavior"
+      ],
+      "purpose": "AI 상담 응답 생성 및 요약",
       "purpose_type": "service",
       "required": null
      },
      {
       "recipient": "Amplitude, Inc.",
       "country": "미국",
-      "data_items": [],
-      "data_types": [],
+      "data_items": [
+       "회원 식별값",
+       "기기 식별값",
+       "서비스 이용기록"
+      ],
+      "data_types": [
+       "device",
+       "behavior"
+      ],
       "purpose": "서비스 이용 통계 분석",
       "purpose_type": "analytics",
       "required": null
@@ -419,7 +510,12 @@
     "found": true,
     "evidence": [
      {
-      "text": "맞춤형 광고를 위한 행태정보의 처리는 \"10. 행태정보의 수집·이용·제공 및 거부방법\"에서 안내합니다.",
+      "text": "맞춤형 콘텐츠 추천 서비스(구매에 참고할 수 있는 정보 및 상품·옵션·리뷰 추천)의 제공",
+      "article": "1.5 가.",
+      "verified": true
+     },
+     {
+      "text": "마케팅 및 광고성 정보 제공 (선택)",
       "article": "1.5 나.",
       "verified": true
      }
