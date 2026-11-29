@@ -12,7 +12,7 @@
 | 묶음 | 이슈 | 상태 |
 |---|---|---|
 | A. 분석 기준 | T01–T04 | 산출물 반영 완료 (계약 검사 통과) |
-| B. Dify 워크플로우 | T05–T09 | T05·T06·T07 완료 (입력 판별·원문 확보·항목 추출·근거 검증), T08 대기 |
+| B. Dify 워크플로우 | T05–T09 | T05·T06·T07 완료, T08 진행 중 (판정 코드·테스트 완료, Dify 조립 대기) |
 | C. 데이터 파이프라인 | T10, T12–T14 | 대기 |
 | D. 정확도 평가 | T11, T15, T16 | 대기 |
 | E–K | T17–T33 | 대기 |
@@ -35,7 +35,8 @@ docs/      API 계약, 목업, 디자인 매핑, 묶음 안내
 ```bash
 pip install -r requirements.txt
 python data/scripts/check_contract.py   # 계약 파일끼리 맞는지 검사 (스키마·목업·규칙)
-python data/scripts/test_judge.py       # 신호등 판정 규칙 테스트
+python data/scripts/test_judge.py       # 신호등 판정 규칙 테스트 (rules_cases.json)
+python data/scripts/judge.py 결과.json  # 추출 결과 하나를 판정 (Dify 노드와 같은 코드)
 python data/scripts/build_mocks.py      # docs/mock/ 목업 다시 만들기
 python dify/nodes/test_nodes.py         # Dify 코드 노드 테스트
 python dify/sync_dsl.py                 # Dify에서 내보낸 .ifpkg → dify/dongjeon.yml (비밀 정보·코드 일치 검사)

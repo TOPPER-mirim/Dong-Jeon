@@ -387,6 +387,41 @@ case(f"근거 검증: OO마켓 정답 예시는 근거 {len(evidence)}개 모두
 fz = [ver(d, policy)[0] for d in fuzz if d is not None]
 case(f"근거 검증: 추출 정리를 거친 무작위 출력 {len(fz)}개도 검증 후 모두 스키마 통과", all(valid(d) for d in fz))
 
+# --- T08 [3] 신호등 판정 (규칙 자체 테스트는 data/scripts/test_judge.py + prompts/rules_cases.json) ---
+judge_n = load("n3_judge")
+
+
+def jmain(doc):
+    o = judge_n.main(doc if isinstance(doc, str) else json.dumps(doc, ensure_ascii=False))
+    return (json.loads(o["judged"]) if o["judged"] else None), o["error_code"]
+
+
+j, code = jmain(ver(copy.deepcopy(filled), policy)[0])
+case("신호등 판정: OO마켓(근거 검증 후) → 정상, 종합 주의, 카드 6개",
+     code == "" and j["overall"] == "caution" and j["shown_count"] == 6)
+case("신호등 판정: 모든 카드·항목 결과에 규칙 ID가 붙음",
+     all(c["rule_id"] in judge_n.RULES for c in j["cards"])
+     and all(v["rule_id"] in judge_n.RULES for v in j["field_results"].values()) and j["overall_rule_id"].startswith("R-OV-"))
+consent_only = {"schema_version": "1.0", "app_name": None, "category": "etc", "source_type": "image",
+                "fields": {k: ver_n._default_field(k) for k in ver_n.FIELDS},
+                "consent_items": [{"id": "c1", "label": "마케팅 정보 수신 동의", "required": False,
+                                   "checked_by_default": None, "related_fields": ["ads_marketing"]}]}
+j, code = jmain(consent_only)
+case("신호등 판정: 동의 화면만(10개 항목 모두 못 찾음) → INSUFFICIENT_POLICY", j is None and code == "INSUFFICIENT_POLICY")
+j, code = jmain("{망가진 JSON")
+case("신호등 판정: 읽을 수 없는 입력 → JUDGE_FAILED, 에러 응답에서 INTERNAL",
+     code == "JUDGE_FAILED" and json.loads(err_n.main(code)["result"])["error"]["code"] == "INTERNAL")
+pg = copy.deepcopy(filled)
+pg["fields"]["overseas_transfer"] = {"found": True, "transfers": [], "evidence": [
+    {"text": "해외 서비스를 이용하는 경우 별도로 동의를 받아 국외로 개인정보를 위탁하고 있습니다.", "article": "제6조 ①", "verified": True}]}
+j, _ = jmain(pg)
+case("신호등 판정: 국외 이전 대상 없이 '옮길 수 있다'만 있으면 주의 R-OT-03 (프로그래머스)",
+     j["field_results"]["overseas_transfer"] == {"level": "caution", "rule_id": "R-OT-03"})
+outs = [jmain(ver(d, policy)[0]) for d in fuzz if d is not None]
+case(f"신호등 판정: 추출 정리·근거 검증을 거친 무작위 출력 {len(outs)}개도 멈추지 않고 판정 (JUDGE_FAILED 없음)",
+     all(c in ("", "INSUFFICIENT_POLICY") for _, c in outs)
+     and all(all(c["rule_id"] in judge_n.RULES for c in j["cards"]) for j, _ in outs if j))
+
 # --- 영상·빈 입력 ---
 case("영상: 준비 중 코드", run(video_n.main())["error_code"] == "VIDEO_NOT_READY")
 case("빈 입력: EMPTY_INPUT", run(empty_n.main())["error_code"] == "EMPTY_INPUT")

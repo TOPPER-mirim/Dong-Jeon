@@ -436,6 +436,40 @@
       "expect_level": "caution"
     },
     {
+      "name": "해외로 옮길 수 있다고만 적고 대상이 없음 (프로그래머스)",
+      "field": "overseas_transfer",
+      "input": {
+        "found": true,
+        "evidence": [
+          {
+            "text": "해외 서비스를 이용하는 경우 이용자에게 수탁자 및 이전국가 등에 대해 고지하거나 별도로 동의를 받아 국외로 개인정보를 위탁하고 있습니다.",
+            "article": "제6조 ①",
+            "verified": true
+          }
+        ],
+        "transfers": []
+      },
+      "expect_rule": "R-OT-03",
+      "expect_level": "caution"
+    },
+    {
+      "name": "해외로 옮기지 않는다고 적음",
+      "field": "overseas_transfer",
+      "input": {
+        "found": true,
+        "evidence": [
+          {
+            "text": "회사는 이용자의 개인정보를 국외로 이전하지 않습니다.",
+            "article": null,
+            "verified": true
+          }
+        ],
+        "transfers": []
+      },
+      "expect_rule": "R-OT-90",
+      "expect_level": "normal"
+    },
+    {
       "name": "광고 수신이 필수",
       "field": "ads_marketing",
       "input": {

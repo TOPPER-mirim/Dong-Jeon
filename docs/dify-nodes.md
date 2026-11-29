@@ -360,3 +360,63 @@ Dify 노드와 같은 파일(`n3_verify.py`)을 불러 쓰므로 결과가 같�
 - 프로그래머스 `personalized_ads.provided: true` — 원문 제9조 ⑥ "행태정보를 수집하거나 맞춤형 광고에 활용하지 않습니다"와 반대
 - `overseas_transfer`가 `found: true`인데 `transfers: []` ("국외 위탁 현황" 표가 링크로만 있음) → T08 카드 문구에서 처리
 
+
+---
+
+## T08: 신호등 판정
+
+`prompts/rules.md` 규칙을 **코드로만** 실행한다 (LLM 없음). 항목별 등급·규칙 ID·이유·안내 한 줄, 종합 등급, 꺼도 돼요 항목, 비교 지표를 만든다.
+
+### 구현 방식: Code 노드 하나
+IF/ELSE 노드 조합 대신 Code 노드를 쓴다.
+- 규칙이 31개(항목 27 + 종합 4)이고, "여러 규칙이 걸리면 더 나쁜 등급", 카드 표시 규칙, 법정 보존 기간 상한처럼 IF/ELSE로는 노드가 수십 개가 되는 조건이 많다.
+- 규칙을 레포 한 파일(`dify/nodes/n3_judge.py`)에 두면 `rules_cases.json` 테스트를 로컬에서 그대로 돌릴 수 있다. 로컬 스크립트 `data/scripts/judge.py`는 이 파일을 불러 쓴다 (로직을 두 벌 두지 않음).
+
+### 흐름
+```
+[3] 근거 검증 ─▶ [3] 신호등 판정 (코드) ─▶ [3] 판정 확인 (IF/ELSE: error_code 비어 있음?)
+                                              ├─ 정상 ─▶ 끝(임시)
+                                              └─ ELSE ─▶ [4] 에러 합치기 ─▶ [4] 에러 응답 ─▶ 끝(에러)
+```
+
+### `[3] 신호등 판정` (코드)
+`dify/nodes/n3_judge.py`. 입력 `extracted` ← `[3] 근거 검증` › `extracted`.
+
+출력 변수 (모두 String): `judged` (판정 JSON, 에러면 빈 문자열), `error_code` (정상이면 빈 문자열)
+
+| `error_code` | 언제 | 앱에 가는 코드 |
+|---|---|---|
+| `INSUFFICIENT_POLICY` | 보여 줄 카드가 모두 확인 불가 (rules.md 4절. 예: 동의 화면만 캡처) | `INSUFFICIENT_POLICY` |
+| `JUDGE_FAILED` | 입력 JSON을 읽을 수 없음 (정상 흐름에서는 안 생김) | `INTERNAL` |
+
+`judged` 안의 값: `overall`, `overall_rule_id`, `level_counts`, `shown_count`, `cards[]`(field, field_label, level, rule_id, reason, note, evidence, title), `field_results`(10개 항목의 level·rule_id), `optional_items[]`, `optional_count`, `summary_action_line`, `metrics`(collected_item_count, third_party_count).
+카드 `title`(확인 불가 제외)과 꺼도 돼요 `title`·`desc`는 `null`로 두고 T09 요약 LLM이 채운다.
+
+### 연결 바꾸기
+1. `[3] 근거 검증` → `끝(임시)` 선을 지우고 `[3] 근거 검증` → `[3] 신호등 판정` → `[3] 판정 확인`으로 잇는다.
+2. `[3] 판정 확인` (IF/ELSE): `[3] 신호등 판정` › `error_code` **비어 있음** → 끝(임시), ELSE → `[4] 에러 합치기`
+3. `[4] 에러 합치기`의 `error_code` 그룹에 `[3] 신호등 판정` › `error_code`를 추가한다.
+4. **끝(임시)** 출력에 `judged` ← `[3] 신호등 판정` › `judged`를 추가한다 (`extracted`, `verify_report`, `source_text`는 그대로).
+
+### 로컬에서 돌려 보기
+```bash
+python data/scripts/test_judge.py                 # rules_cases.json 전부 (항목 규칙·종합 등급·OO마켓 전체)
+python data/scripts/judge.py 추출결과.json         # Dify 끝(임시) 출력 전체를 저장한 파일도 됨
+```
+
+### T08 완료 확인
+| # | 확인 | 결과 |
+|---|---|---|
+| 1 | `rules_cases.json` 전부 통과 (`test_judge.py`) | ✅ 38/38 |
+| 2 | 모든 판정에 `rule_id` (카드·`field_results`·`overall_rule_id`, `test_nodes.py` "신호등 판정") | ✅ 로컬 |
+| 3 | Dify에서 OO마켓 텍스트 실행 → `judged`의 `overall` 주의, 카드 순서 제3자·국외 이전·보유·위탁·목적·아동 | ☐ |
+| 4 | Dify에서 동의 화면만 캡처 → 끝(에러) `INSUFFICIENT_POLICY` | ☐ |
+| 5 | DSL 커밋 (`python dify/sync_dsl.py`) | ☐ |
+
+### 바뀐 규칙 (v1.1)
+- **R-OT-03 추가**: 국외 이전 근거는 있는데 이전 대상(`transfers`)이 비어 있고 근거에 부정어가 없으면 **주의**.
+  프로그래머스("해외 서비스를 이용하는 경우 … 국외로 개인정보를 위탁")가 전에는 R-OT-90 "해외로 옮기지 않는다고 적혀 있으면 보통"으로 나와 설명이 원문과 반대였다.
+
+### 정하지 않은 것
+- **동의 화면만 캡처한 경우**: 지금은 rules.md대로 `INSUFFICIENT_POLICY` 에러. "꺼도 돼요" 항목만이라도 보여 줄지(선택지 A), 에러 문구만 바꿀지(B), 사전 분석과 합칠지(C)는 앱 담당과 정한다 (`data/runs/t06_notes.md` 4절). A를 고르면 계약 변경(`docs/api.md`).
+- **신분증 사본 = 위험**: 특정 기능에서만 받는 민감정보도 필수면 R-CI-01. rules.md "디자인 팀에 확인할 것"에 적어 둠.
