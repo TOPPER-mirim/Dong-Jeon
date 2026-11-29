@@ -199,7 +199,7 @@ Dify 노드 **제목 앞에 `[1]`~`[4]`를 붙이는 것이 약속**이다. 앱�
 ---
 
 ## 5. 앱이 기기에 저장하는 것 (기록 화면, G 묶음 참고)
-`app_name`, `category`, `overall`, `analyzed_at`(+ 분석한 시각), 그리고 기록을 눌러 결과를 다시 보려면 결과 JSON에서 `extracted`의 `evidence`를 뺀 나머지. **캡처 이미지·영상·URL·붙여넣은 원문은 저장하지 않는다.** (최종 범위는 디자인 확인 후 T24에서 확정)
+`app_name`, `category`, `overall`, 분석한 시각, 그리고 기록을 눌러 결과를 다시 보기 위한 결과 JSON (`extracted.fields.*.evidence`는 비움). **캡처 이미지·영상·URL·붙여넣은 원문은 저장하지 않는다.** T24에서 확정 (`docs/design-map.md` "기록에 저장하는 것", 코드 `app/lib/data/analysis_history.dart`).
 
 ## 6. 바꿀 때
 - 필드를 추가·변경하면 `schema_version`을 올리고, `docs/result.schema.json`, `data/scripts/build_mocks.py`를 고쳐 목업을 다시 만든다.
