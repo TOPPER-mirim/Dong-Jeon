@@ -9,11 +9,12 @@ import '../../theme/app_metrics.dart';
 import '../../theme/app_text.dart';
 import '../../widgets/app_icons.dart';
 import '../../widgets/app_segmented_tabs.dart';
+import 'can_off_tab.dart';
 import 'summary_tab.dart';
 
 /// 분석 결과 화면 (Figma `49:3306`): 상단 바 + 탭 3개.
 ///
-/// "이건 꺼도 돼요"(T22)와 "동종 앱 비교"(T23) 탭은 아직 자리만 있어요.
+/// "동종 앱 비교"(T23) 탭은 아직 자리만 있어요.
 class ResultScreen extends StatefulWidget {
   const ResultScreen({super.key, required this.result});
 
@@ -31,6 +32,9 @@ class ResultScreen extends StatefulWidget {
 
 class _ResultScreenState extends State<ResultScreen> {
   int _tab = 0;
+
+  /// "이건 꺼도 돼요"에서 고른 항목. 화면을 닫으면 사라지고, 저장도 전송도 하지 않아요.
+  Set<String> _agreedIds = const {};
 
   void _select(int index) => setState(() => _tab = index);
 
@@ -50,12 +54,18 @@ class _ResultScreenState extends State<ResultScreen> {
             ),
           ),
           Expanded(
-            child: _tab == 0
-                ? SummaryTab(
-                    result: widget.result,
-                    onShowOptionalItems: () => _select(ResultScreen.canOffTab),
-                  )
-                : const _PreparingTab(),
+            child: switch (_tab) {
+              0 => SummaryTab(
+                result: widget.result,
+                onShowOptionalItems: () => _select(ResultScreen.canOffTab),
+              ),
+              ResultScreen.canOffTab => CanOffTab(
+                result: widget.result,
+                agreedIds: _agreedIds,
+                onChanged: (ids) => setState(() => _agreedIds = ids),
+              ),
+              _ => const _PreparingTab(),
+            },
           ),
           _Disclaimer(widget.result.disclaimer),
         ],
