@@ -1,31 +1,124 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
+import '../api/analysis_service.dart';
 import '../config.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_metrics.dart';
 import '../widgets/app_primary_button.dart';
+import 'analysis/analysis_screen.dart';
 import 'dev/widget_preview_screen.dart';
-import 'placeholder_body.dart';
+import 'home/field_accordion.dart';
+import 'home/home_assets.dart';
+import 'home/home_section.dart';
+import 'home/inspect_card.dart';
+import 'home/media_picker.dart';
+import 'home/privacy_principles.dart';
+import 'home/signal_guide.dart';
 
-/// 홈. 화면 내용은 T19에서 만들어요.
+/// 홈 (Figma `20:180`)
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({
+    super.key,
+    this.createService = AnalysisService.fromConfig,
+    this.pickMedia = pickMediaFromGallery,
+  });
+
+  /// 분석을 시작할 때마다 불러요. 테스트에서 바꿔 끼워요.
+  final AnalysisService Function() createService;
+
+  final PickMedia pickMedia;
+
+  /// 디자인 프레임 폭. 넓은 화면(웹)에서는 이 폭으로 가운데에 놓아요.
+  static const double _maxWidth = 402;
+
+  /// 구역 사이 간격
+  static const double _sectionGap = 40;
+
+  void _start(BuildContext context, AnalysisInput input) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => AnalysisScreen(input: input, service: createService()),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return PlaceholderBody(
-      title: AppConfig.useMock ? '홈 (목업 모드)' : '홈',
-      issue: 'T19',
-      // 개발용 버튼은 설정하지 않으면 릴리스 빌드에 나타나지 않아요.
-      action: kDebugMode || AppConfig.showPreview
-          ? AppPrimaryButton(
-              label: '공통 위젯 미리보기 (개발용)',
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => const WidgetPreviewScreen(),
-                ),
+    return ColoredBox(
+      color: AppColors.homeBackground,
+      // 스크롤해도 입력과 아코디언 상태가 남도록 목록을 한 번에 만들어요.
+      child: SingleChildScrollView(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: _maxWidth),
+            child: SafeArea(
+              top: false,
+              child: Column(
+                children: [
+                  AspectRatio(
+                    aspectRatio: 402 / 226,
+                    child: Image.asset(
+                      HomeAssets.banner,
+                      fit: BoxFit.cover,
+                      semanticLabel: '그 앱, 내 정보를 얼마나 알고 있을까?',
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.screen,
+                      _sectionGap,
+                      AppSpacing.screen,
+                      _sectionGap,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        HomeSection(
+                          title: '초간단 이용약관 검사하기',
+                          child: InspectCard(
+                            pickMedia: pickMedia,
+                            onStart: (input) => _start(context, input),
+                          ),
+                        ),
+                        const SizedBox(height: _sectionGap),
+                        HomeSection(
+                          title: '동전의 신호등은 이렇게 정해요',
+                          leading: SvgPicture.asset(HomeAssets.signalDots),
+                          child: const SignalGuideCards(),
+                        ),
+                        const SizedBox(height: _sectionGap),
+                        const HomeSection(
+                          title: '내 정보는 이렇게 다뤄져요',
+                          child: PrivacyPrinciples(),
+                        ),
+                        const SizedBox(height: _sectionGap),
+                        const HomeSection(
+                          title: '동전은 아래 10가지를 확인해요',
+                          child: FieldAccordionList(),
+                        ),
+                        // 개발용 버튼은 설정하지 않으면 릴리스 빌드에 나타나지 않아요.
+                        if (kDebugMode || AppConfig.showPreview) ...[
+                          const SizedBox(height: _sectionGap),
+                          AppPrimaryButton(
+                            label: '공통 위젯 미리보기 (개발용)',
+                            onPressed: () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => const WidgetPreviewScreen(),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
               ),
-            )
-          : null,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

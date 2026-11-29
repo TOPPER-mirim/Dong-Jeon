@@ -38,6 +38,7 @@ dependencies:
   http: ^1.6.0
   http_parser: ^4.1.2
   shared_preferences: ^2.5.6
+  image_picker: ^1.2.4
 
 dev_dependencies:
   flutter_test:
@@ -65,6 +66,7 @@ flutter:
     - assets/icons/
     - assets/characters/
     - assets/splash/
+    - assets/home/
     - assets/mock/
     - assets/fonts/LICENSE-Pretendard.txt
     - assets/fonts/LICENSE-JalnanGothic.txt

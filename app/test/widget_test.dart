@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dongjeon/app.dart';
 import 'package:dongjeon/data/mock_assets.dart';
 import 'package:dongjeon/screens/dev/widget_preview_screen.dart';
+import 'package:dongjeon/screens/home/home_assets.dart';
 import 'package:dongjeon/screens/splash_screen.dart';
 import 'package:dongjeon/theme/risk_level.dart';
 import 'package:dongjeon/widgets/app_icons.dart';
@@ -26,7 +27,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 1300));
     await tester.pumpAndSettle();
     expect(find.byType(SplashScreen), findsNothing);
-    expect(find.text('준비 중이에요 (T19)'), findsOneWidget);
+    expect(find.text('무엇을 분석할까요?'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('gnb-history')));
     await tester.pumpAndSettle();
@@ -38,7 +39,7 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('gnb-home')));
     await tester.pumpAndSettle();
-    expect(find.text('준비 중이에요 (T19)'), findsOneWidget);
+    expect(find.text('무엇을 분석할까요?'), findsOneWidget);
   });
 
   testWidgets('다른 탭에서 뒤로가기를 누르면 홈으로 가요', (tester) async {
@@ -50,7 +51,7 @@ void main() {
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('준비 중이에요 (T19)'), findsOneWidget);
+    expect(find.text('무엇을 분석할까요?'), findsOneWidget);
   });
 
   testWidgets('공통 위젯 미리보기가 좁은 화면에서도 깨지지 않아요', (tester) async {
@@ -116,6 +117,7 @@ void main() {
       MockAssets.resultUnknown,
       MockAssets.resultError,
       MockAssets.streamEvents,
+      ...HomeAssets.all,
     ];
     final all = [
       ...paths,

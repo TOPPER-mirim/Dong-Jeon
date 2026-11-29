@@ -19,6 +19,21 @@ abstract final class AppColors {
   static const textHint = Color(0xFFC5C5C5);
   static const gray = Color(0xFFC8C8C8);
 
+  // 홈 (Figma `20:180`)
+  static const homeBackground = Color(0xFFF8F8F8);
+  static const sectionTint = Color(0xFFE4F5FE);
+  static const inputTitle = Color(0xFF2D2D2D);
+  static const tabTrack = Color(0xFFECEEF2);
+  static const tabTextOn = Color(0xFF4B5563);
+  static const tabTextOff = Color(0xFF8A909A);
+  static const dashedBorder = Color(0xFFC2C7CC);
+  static const cardDark = Color(0xFF2A2A2C);
+  static const textOnDark = Color(0xFFFEFEFE);
+  static const principleLine = Color(0xFFE2E2E2);
+  static const numberBadge = Color(0xFFF2F7FD);
+  static const accordionTitle = Color(0xFF474747);
+  static const cardShadow = Color(0x0A000000);
+
   // 배경·선
   static const background = Color(0xFFFCFCFC);
   static const surface = Color(0xFFFFFFFF);
