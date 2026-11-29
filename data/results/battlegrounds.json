@@ -8,9 +8,9 @@
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "일부 정보가 해외 서버로 옮겨져요",
-  "부정 이용 기록은 5년간 보관돼요",
-  "고객 지원 업무를 외부 업체에 맡겨요"
+  "내 정보가 미국 등 해외로 옮겨져요",
+  "부정 이용 기록은 탈퇴 후 5년 보관해요",
+  "고객지원 업무를 외부 업체에 맡겨요"
  ],
  "level_counts": {
   "danger": 1,
@@ -25,17 +25,29 @@
    "field_label": "국외 이전",
    "level": "danger",
    "rule_id": "R-OT-01",
-   "title": "일부 정보가 해외 서버로 옮겨져요",
+   "title": "내 정보가 미국 등 해외로 옮겨져요",
    "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
-   "note": null,
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
      "text": "이 중, 일부 위탁 업무는 관련 개인정보를 국외로 이전하여 처리됩니다.",
      "article": "6. 개인정보의 처리 위탁"
     },
     {
-     "text": "- 이전받는 자(연락처): Amazon Web Services(https://aws.amazon.com/compliance/contact)",
-     "article": "6. 개인정보의 처리 위탁 2)"
+     "text": "이전받는 자(연락처): Amazon Web Services(https://aws.amazon.com/compliance/contact)\n- 개인정보 항목: 본 개인정보 처리방침의 “1. 수집하는 개인정보의 항목 및 수집방법”에 명시된 개인정보 항목 일체\n- 이전되는 국가: 미국",
+     "article": "6. 개인정보의 처리 위탁"
+    },
+    {
+     "text": "- 이전받는 자(연락처): Microsoft Inc.(https://www.microsoft.com/en-us/concern/privacy)",
+     "article": null
+    },
+    {
+     "text": "- 이전받는 자(연락처): BattlEye Innovations e.K(contact@battleye.com)",
+     "article": null
+    },
+    {
+     "text": "- 이전받는 자(연락처): Vonage Holdings Corp(privacy@vonage.com)",
+     "article": null
     }
    ]
   },
@@ -43,14 +55,18 @@
    "field": "retention",
    "field_label": "보유 기간",
    "level": "caution",
-   "rule_id": "R-RE-01",
-   "title": "부정 이용 기록은 5년간 보관돼요",
-   "reason": "탈퇴한 뒤에도 정보를 일정 기간 보관한다고 적혀 있으면 '주의'로 분류돼요.",
-   "note": "이 항목은 끌 수 없어요. 법에서 정한 보관이라 선택 항목이 아니에요.",
+   "rule_id": "R-RE-02",
+   "title": "탈퇴해도 부정 이용 기록을 5년 보관해요",
+   "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
+   "note": null,
    "evidence": [
     {
-     "text": "부정 가입 및 이용 방지 - 게임서비스 이용 중 발생한 부정 이용 탐지 기록(음성 정보 포함)은 발생일자로부터 5년간 보관 후 파기합니다.",
-     "article": "4. 개인정보의 보유 기간 2)"
+     "text": "부정 가입 및 이용 방지\n- 게임서비스 이용 중 발생한 부정 이용 탐지 기록(음성 정보 포함)은 발생일자로부터 5년간 보관 후 파기합니다.",
+     "article": "4. 개인정보의 보유 기간"
+    },
+    {
+     "text": "대금결제 및 재화 등의 공급에 관한 기록\n- 개인정보 항목: (해당 시) 구매내역(구매일시, 아이템명, 주문번호, 금액), 게임 재화 이용 내역\n- 보존 근거(법률 명): 전자상거래 등에서의 소비자 보호에 관한 법률(제6조)\n- 보존 기간: 5년",
+     "article": "4. 개인정보의 보유 기간"
     }
    ]
   },
@@ -59,17 +75,17 @@
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-01",
-   "title": "고객 지원 업무를 외부 업체에 맡겨요",
+   "title": "고객지원 업무를 외부 업체에 맡겨요",
    "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
-     "text": "회사는 원활한 게임 서비스 및 고객 지원 서비스 제공 등을 위하여 다음과 같이 개인정보의 처리를 외부 전문업체에 위탁, 운영하고 있으며",
+     "text": "회사는 원활한 게임 서비스 및 고객 지원 서비스 제공 등을 위하여 다음과 같이 개인정보의 처리를 외부 전문업체에 위탁, 운영하고 있으며, 해당 수탁업체에 대하여 개인정보의 안전한 관리를 위한 사항을 규정하고 있습니다.",
      "article": "6. 개인정보의 처리 위탁"
     },
     {
-     "text": "구분: 주식회사 메타엠 - 위탁업무 내용: 고객지원 서비스 운영",
-     "article": "6. 개인정보의 처리 위탁 1)"
+     "text": "- 구분: 주식회사 메타엠 - 위탁업무 내용: 고객지원 서비스 운영 ※ 회사는 이벤트 등 프로모션 제공 과정에서 경품 지급 목적의 배송 업무를 처리 위탁할 수 있습니다.",
+     "article": null
     }
    ]
   },
@@ -78,17 +94,17 @@
    "field_label": "수집 목적",
    "level": "normal",
    "rule_id": "R-PU-90",
-   "title": "서비스 운영과 고객 지원을 위해 정보를 써요",
+   "title": "정보를 쓰는 목적을 항목마다 알려줘요",
    "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
-     "text": "1) 게임 서비스 운영 - 이용자 식별 및 서비스 이용 의사 확인 - 부정 가입 및 이용 방지 - 서비스 이용 환경 분석 및 서비스 개선",
-     "article": "2. 개인정보의 처리목적 1)"
+     "text": "1) 게임 서비스 운영\n- 이용자 식별 및 서비스 이용 의사 확인\n- 부정 가입 및 이용 방지\n- 서비스 이용 환경 분석 및 서비스 개선",
+     "article": "2. 개인정보의 처리목적"
     },
     {
-     "text": "2) 고객지원 서비스 - 문의 또는 불만사항 접수 및 처리, 이용자 서비스 개선 - 과금 등 결제 및 요금 정산, 환불 지원 - 서비스 장애 대응 및 안정성 확보 - 부정 이용 방지, 계정 및 아이템 보호, 법률 및 회사의 이용약관 위반 행위 제한",
-     "article": "2. 개인정보의 처리목적 2)"
+     "text": "2) 고객지원 서비스\n- 문의 또는 불만사항 접수 및 처리, 이용자 서비스 개선\n- 과금 등 결제 및 요금 정산, 환불 지원\n- 서비스 장애 대응 및 안정성 확보\n- 부정 이용 방지, 계정 및 아이템 보호, 법률 및 회사의 이용약관 위반 행위 제한",
+     "article": "2. 개인정보의 처리목적"
     }
    ]
   },
@@ -102,11 +118,7 @@
    "note": "예외가 한 가지 있어요. 법령에 따라 요구되는 경우에는 정보가 제공될 수 있어요.",
    "evidence": [
     {
-     "text": "회사는 개인정보를 \"2. 개인정보의 처리목적\"에서 고지한 범위 내에서 사용하며, 원칙적으로 이용자의 사전 동의 없이는 동 범위를 초과하여 이용하거나 개인정보를 외부에 공개하지 않습니다.",
-     "article": "3. 개인정보의 제3자 제공"
-    },
-    {
-     "text": "다만, 아래의 경우에는 예외로 합니다. 1) 관련 법령에 따라 개인정보 제공의 의무가 있는 경우",
+     "text": "회사는 개인정보를 \"2. 개인정보의 처리목적\"에서 고지한 범위 내에서 사용하며, 원칙적으로 이용자의 사전 동의 없이는 동 범위를 초과하여 이용하거나 개인정보를 외부에 공개하지 않습니다. 다만, 아래의 경우에는 예외로 합니다.",
      "article": "3. 개인정보의 제3자 제공"
     }
    ]
@@ -129,7 +141,7 @@
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "privacy@krafton.com으로 메일을 보내 동의를 취소할 수 있어요.",
+ "withdraw_guide": "privacy@krafton.com으로 메일을 보내 탈퇴를 요청할 수 있어요.",
  "metrics": {
   "collected_item_count": 12,
   "third_party_count": 0
@@ -145,12 +157,12 @@
     "evidence": [
      {
       "text": "개인정보 항목: 닉네임, (*)플랫폼 ID, 플랫폼 닉네임, (**)KRAFTON 플레이어 계정, (해당 시) 구매내역(구매일시, 아이템명, 주문번호, 금액), 설문응답 내용(성별, 나이, 지역, 언어, 국가 포함), 휴대 전화번호",
-      "article": "1. 수집하는 개인정보 항목 및 수집방법 1)",
+      "article": "1. 수집하는 개인정보 항목 및 수집방법",
       "verified": true
      },
      {
       "text": "게임 서비스 운영 과정에서 약관 및 개인정보 처리 등에 관한 동의 이력(이용자식별자, 동의일시, IP주소), 서비스 이용 기록(이용자식별자, 방문 일시(접속기록), IP주소, 부정 이용 기록(제제 정보), 구매내역(구매일시, 아이템명, 주문번호, 금액), 게임 재화 이용 내역) 및 디바이스 정보(OS 정보, 기종 및 모델명, 사용 언어 등), 채팅 기록(메시지 수·발신 내역 및 디바이스 정보, 음성 정보 포함), 쿠키가 생성, 수집될 수 있습니다.",
-      "article": "1. 수집하는 개인정보 항목 및 수집방법 1)",
+      "article": "1. 수집하는 개인정보 항목 및 수집방법",
       "verified": true
      }
     ],
@@ -158,62 +170,62 @@
      {
       "name": "닉네임",
       "data_type": "identity",
-      "required": null
+      "required": true
      },
      {
       "name": "플랫폼 ID",
       "data_type": "identity",
-      "required": null
+      "required": true
      },
      {
       "name": "플랫폼 닉네임",
       "data_type": "identity",
-      "required": null
+      "required": true
      },
      {
       "name": "KRAFTON 플레이어 계정",
       "data_type": "identity",
-      "required": null
+      "required": true
      },
      {
       "name": "구매내역",
-      "data_type": "behavior",
-      "required": null
+      "data_type": "payment",
+      "required": true
      },
      {
       "name": "설문응답 내용",
-      "data_type": "other",
-      "required": null
+      "data_type": "behavior",
+      "required": true
      },
      {
-      "name": "휴대전화번호",
+      "name": "휴대 전화번호",
       "data_type": "contact",
-      "required": null
+      "required": true
      },
      {
       "name": "동의 이력",
-      "data_type": "device",
-      "required": null
+      "data_type": "behavior",
+      "required": true
      },
      {
       "name": "서비스 이용 기록",
       "data_type": "behavior",
-      "required": null
+      "required": true
      },
      {
       "name": "디바이스 정보",
       "data_type": "device",
-      "required": null
+      "required": true
      },
      {
       "name": "채팅 기록",
       "data_type": "media",
-      "required": null
+      "required": true
      },
      {
       "name": "쿠키",
       "data_type": "device",
-      "required": null
+      "required": true
      }
     ]
    },
@@ -221,13 +233,13 @@
     "found": true,
     "evidence": [
      {
-      "text": "1) 게임 서비스 운영 - 이용자 식별 및 서비스 이용 의사 확인 - 부정 가입 및 이용 방지 - 서비스 이용 환경 분석 및 서비스 개선",
-      "article": "2. 개인정보의 처리목적 1)",
+      "text": "1) 게임 서비스 운영\n- 이용자 식별 및 서비스 이용 의사 확인\n- 부정 가입 및 이용 방지\n- 서비스 이용 환경 분석 및 서비스 개선",
+      "article": "2. 개인정보의 처리목적",
       "verified": true
      },
      {
-      "text": "2) 고객지원 서비스 - 문의 또는 불만사항 접수 및 처리, 이용자 서비스 개선 - 과금 등 결제 및 요금 정산, 환불 지원 - 서비스 장애 대응 및 안정성 확보 - 부정 이용 방지, 계정 및 아이템 보호, 법률 및 회사의 이용약관 위반 행위 제한",
-      "article": "2. 개인정보의 처리목적 2)",
+      "text": "2) 고객지원 서비스\n- 문의 또는 불만사항 접수 및 처리, 이용자 서비스 개선\n- 과금 등 결제 및 요금 정산, 환불 지원\n- 서비스 장애 대응 및 안정성 확보\n- 부정 이용 방지, 계정 및 아이템 보호, 법률 및 회사의 이용약관 위반 행위 제한",
+      "article": "2. 개인정보의 처리목적",
       "verified": true
      }
     ],
@@ -235,22 +247,22 @@
      {
       "purpose": "게임 서비스 운영",
       "purpose_type": "service",
-      "required": null
+      "required": true
      },
      {
       "purpose": "고객지원 서비스",
       "purpose_type": "service",
-      "required": null
+      "required": true
      },
      {
       "purpose": "이벤트 등 프로모션 제공",
       "purpose_type": "marketing",
-      "required": null
+      "required": false
      },
      {
       "purpose": "파트너십 프로그램 운영",
       "purpose_type": "service",
-      "required": null
+      "required": false
      }
     ]
    },
@@ -258,8 +270,13 @@
     "found": true,
     "evidence": [
      {
-      "text": "부정 가입 및 이용 방지 - 게임서비스 이용 중 발생한 부정 이용 탐지 기록(음성 정보 포함)은 발생일자로부터 5년간 보관 후 파기합니다.",
-      "article": "4. 개인정보의 보유 기간 2)",
+      "text": "부정 가입 및 이용 방지\n- 게임서비스 이용 중 발생한 부정 이용 탐지 기록(음성 정보 포함)은 발생일자로부터 5년간 보관 후 파기합니다.",
+      "article": "4. 개인정보의 보유 기간",
+      "verified": true
+     },
+     {
+      "text": "대금결제 및 재화 등의 공급에 관한 기록\n- 개인정보 항목: (해당 시) 구매내역(구매일시, 아이템명, 주문번호, 금액), 게임 재화 이용 내역\n- 보존 근거(법률 명): 전자상거래 등에서의 소비자 보호에 관한 법률(제6조)\n- 보존 기간: 5년",
+      "article": "4. 개인정보의 보유 기간",
       "verified": true
      }
     ],
@@ -268,7 +285,7 @@
       "data": "부정 이용 탐지 기록",
       "period_text": "5년",
       "period_months": 60,
-      "after_withdrawal": false,
+      "after_withdrawal": true,
       "legal_basis": null
      },
      {
@@ -284,12 +301,7 @@
     "found": true,
     "evidence": [
      {
-      "text": "회사는 개인정보를 \"2. 개인정보의 처리목적\"에서 고지한 범위 내에서 사용하며, 원칙적으로 이용자의 사전 동의 없이는 동 범위를 초과하여 이용하거나 개인정보를 외부에 공개하지 않습니다.",
-      "article": "3. 개인정보의 제3자 제공",
-      "verified": true
-     },
-     {
-      "text": "다만, 아래의 경우에는 예외로 합니다. 1) 관련 법령에 따라 개인정보 제공의 의무가 있는 경우",
+      "text": "회사는 개인정보를 \"2. 개인정보의 처리목적\"에서 고지한 범위 내에서 사용하며, 원칙적으로 이용자의 사전 동의 없이는 동 범위를 초과하여 이용하거나 개인정보를 외부에 공개하지 않습니다. 다만, 아래의 경우에는 예외로 합니다.",
       "article": "3. 개인정보의 제3자 제공",
       "verified": true
      }
@@ -302,13 +314,13 @@
     "found": true,
     "evidence": [
      {
-      "text": "회사는 원활한 게임 서비스 및 고객 지원 서비스 제공 등을 위하여 다음과 같이 개인정보의 처리를 외부 전문업체에 위탁, 운영하고 있으며",
+      "text": "회사는 원활한 게임 서비스 및 고객 지원 서비스 제공 등을 위하여 다음과 같이 개인정보의 처리를 외부 전문업체에 위탁, 운영하고 있으며, 해당 수탁업체에 대하여 개인정보의 안전한 관리를 위한 사항을 규정하고 있습니다.",
       "article": "6. 개인정보의 처리 위탁",
       "verified": true
      },
      {
-      "text": "구분: 주식회사 메타엠 - 위탁업무 내용: 고객지원 서비스 운영",
-      "article": "6. 개인정보의 처리 위탁 1)",
+      "text": "- 구분: 주식회사 메타엠 - 위탁업무 내용: 고객지원 서비스 운영 ※ 회사는 이벤트 등 프로모션 제공 과정에서 경품 지급 목적의 배송 업무를 처리 위탁할 수 있습니다.",
+      "article": null,
       "verified": true
      }
     ],
@@ -316,31 +328,6 @@
      {
       "name": "주식회사 메타엠",
       "task": "고객지원 서비스 운영",
-      "task_type": "customer_service"
-     },
-     {
-      "name": "Amazon Web Services",
-      "task": "클라우드 서버 운영 및 관리",
-      "task_type": "infrastructure"
-     },
-     {
-      "name": "Microsoft Inc.",
-      "task": "클라우드 서버 운영 및 관리",
-      "task_type": "infrastructure"
-     },
-     {
-      "name": "BattlEye Innovations e.K",
-      "task": "부정이용 방지",
-      "task_type": "other"
-     },
-     {
-      "name": "Vonage Holdings Corp",
-      "task": "휴대 전화번호 인증",
-      "task_type": "other"
-     },
-     {
-      "name": "Zendesk, Inc",
-      "task": "고객지원 서비스 플랫폼 제공",
       "task_type": "customer_service"
      }
     ]
@@ -354,8 +341,23 @@
       "verified": true
      },
      {
-      "text": "- 이전받는 자(연락처): Amazon Web Services(https://aws.amazon.com/compliance/contact)",
-      "article": "6. 개인정보의 처리 위탁 2)",
+      "text": "이전받는 자(연락처): Amazon Web Services(https://aws.amazon.com/compliance/contact)\n- 개인정보 항목: 본 개인정보 처리방침의 “1. 수집하는 개인정보의 항목 및 수집방법”에 명시된 개인정보 항목 일체\n- 이전되는 국가: 미국",
+      "article": "6. 개인정보의 처리 위탁",
+      "verified": true
+     },
+     {
+      "text": "- 이전받는 자(연락처): Microsoft Inc.(https://www.microsoft.com/en-us/concern/privacy)",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "- 이전받는 자(연락처): BattlEye Innovations e.K(contact@battleye.com)",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "- 이전받는 자(연락처): Vonage Holdings Corp(privacy@vonage.com)",
+      "article": null,
       "verified": true
      }
     ],
@@ -367,11 +369,16 @@
        "수집 항목 일체"
       ],
       "data_types": [
-       "other"
+       "identity",
+       "contact",
+       "payment",
+       "device",
+       "behavior",
+       "media"
       ],
       "purpose": "클라우드 서버 운영 및 관리",
       "purpose_type": "service",
-      "required": null
+      "required": true
      },
      {
       "recipient": "Microsoft Inc.",
@@ -380,11 +387,16 @@
        "게임 서비스 운영 항목 일체"
       ],
       "data_types": [
-       "other"
+       "identity",
+       "contact",
+       "payment",
+       "device",
+       "behavior",
+       "media"
       ],
       "purpose": "클라우드 서버 운영 및 관리",
       "purpose_type": "service",
-      "required": null
+      "required": true
      },
      {
       "recipient": "BattlEye Innovations e.K",
@@ -400,7 +412,7 @@
       ],
       "purpose": "부정이용 방지",
       "purpose_type": "service",
-      "required": null
+      "required": true
      },
      {
       "recipient": "Vonage Holdings Corp",
@@ -413,7 +425,7 @@
       ],
       "purpose": "휴대 전화번호 인증",
       "purpose_type": "service",
-      "required": null
+      "required": true
      },
      {
       "recipient": "Zendesk, Inc",
@@ -422,11 +434,13 @@
        "고객지원 서비스 항목 일체"
       ],
       "data_types": [
-       "other"
+       "identity",
+       "contact",
+       "behavior"
       ],
       "purpose": "고객지원 서비스 플랫폼 제공",
       "purpose_type": "service",
-      "required": null
+      "required": true
      }
     ]
    },
@@ -434,7 +448,7 @@
     "found": true,
     "evidence": [
      {
-      "text": "회사는 이용자들에게 서비스 이용 형태 분석 등을 목적으로 개인정보를 자동 수집하고 이용할 수 있습니다.",
+      "text": "회사는 서비스 및 이용자 경험 개선을 위하여 외부 분석 플랫폼(이하 “분석 플랫폼”)이 제공하는 분석 서비스를 사용합니다.",
       "article": "9. 개인정보 자동 수집 장치의 설치/운영 및 거부에 관한 사항",
       "verified": true
      }
@@ -473,8 +487,8 @@
     "found": true,
     "evidence": [
      {
-      "text": "개인정보 관련 업무에 대해 궁금하신 점이 있으실 경우 개인정보보호 담당자에게 이메일(privacy@krafton.com)로 연락하시기 바라며",
-      "article": "7. 정보주체 및 법정대리인의 권리와 그 행사방법 1-1)",
+      "text": "개인정보 관련 업무에 대해 궁금하신 점이 있으실 경우 개인정보보호 담당자에게 이메일(privacy@krafton.com)로 연락하시기 바라며, 담당자는 합리적인 방법을 통해 본인 여부를 확인할 것입니다.",
+      "article": "7. 정보주체 및 법정대리인의 권리와 그 행사방법",
       "verified": true
      }
     ],
