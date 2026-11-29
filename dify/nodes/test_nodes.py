@@ -496,6 +496,9 @@ r2, rep2 = amain('{"withdraw_guide": "마이페이지 > 계정 관리에서 정�
 case("결과 조립: 원문 메뉴 두 개를 합쳐 없는 경로를 만들면(프로그래머스 실제) 기본 문장, 따로 쓰면 통과",
      any("메뉴 경로" in f["why"] for f in rep["fallback"]) and "회원탈퇴" in r["withdraw_guide"]
      and not [f for f in rep2["fallback"] if f["where"] == "withdraw_guide"])
+case("결과 조립: 메뉴 경로 칸 이름 뒤의 쉼표·마침표는 빼고 비교 (콴다 '설정 > 회원탈퇴, 이메일')",
+     asm_n.menu_steps("전체메뉴 > 설정 > 회원탈퇴, 이메일") == ["전체메뉴>설정", "설정>회원탈퇴"]
+     and asm_n.problem("설정 > 회원탈퇴, 이메일로 요청해요.", "withdraw_guide", set(), "전체메뉴>설정>회원탈퇴") is None)
 r, _ = amain('{"card_titles": {"children_under_14": "만 14세 미만도 가입할 수 있어요"}}')
 case("결과 조립: 확인 불가 카드 제목은 LLM이 써도 고정 문구",
      [c["title"] for c in r["cards"] if c["level"] == "unknown"] == ["만 14세 미만 가입 방법은 약관에서 찾을 수 없어요"])

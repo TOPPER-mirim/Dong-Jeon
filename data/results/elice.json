@@ -1,0 +1,410 @@
+{
+ "schema_version": "1.0",
+ "status": "ok",
+ "analyzed_at": "2026-11-30",
+ "app_name": "엘리스",
+ "category": "study",
+ "source_type": "text",
+ "overall": "caution",
+ "overall_rule_id": "R-OV-02",
+ "summary": [
+  "주민번호를 포함한 정보를 수집해요",
+  "결제 기록은 탈퇴 후 5년 보관돼요",
+  "가입 전 약관을 꼼꼼히 확인하세요"
+ ],
+ "level_counts": {
+  "danger": 1,
+  "caution": 4,
+  "normal": 2,
+  "unknown": 1
+ },
+ "shown_count": 8,
+ "cards": [
+  {
+   "field": "collected_items",
+   "field_label": "수집 항목",
+   "level": "danger",
+   "rule_id": "R-CI-01",
+   "title": "주민번호 등 민감한 정보를 수집해요",
+   "reason": "꼭 동의해야 하는 항목에 주민등록번호 같은 민감한 정보가 있으면 '위험'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "회원 가입 및 관리\n처리 목적: 가입 의사 확인, 회원 식별, 회원 자격 유지와 관리, 서비스 부정 이용 방지, 공지와 문의 응대\n처리 항목: 이름, 로그인 ID, 이메일, 연동 SNS 계정(이메일), 닉네임, 프로필 사진, 단말기 정보",
+     "article": "제1조 ②"
+    },
+    {
+     "text": "유료 서비스 결제·환불\n처리 목적: 재화·서비스 제공, 요금 결제와 정산, 본인인증, 환불, 청구서·계약서 전송\n처리 항목\n(필수) 휴대전화번호, 거래 내역(은행명, 결제 방법, 카드번호 일부, 승인번호)\n(선택) 환불 계좌 정보(은행명, 계좌번호, 예금주)",
+     "article": "제1조 ②"
+    },
+    {
+     "text": "국비 지원 훈련과정(K-Digital Training, K-Digital Credit, 디지털융합훈련)\n처리 목적: 훈련 운영과 훈련 인정, 출결 관리, 훈련장려금 지급 요건 확인, 고용보험 환급 과정의 수강 정보 등록과 환급 서류 제출\n처리 항목: 휴대전화번호, 생년월일, 성별, 소속, 주소(K-Digital Training), 주민등록번호(디지털융합훈련 등 HRD-Net 등록에 필요한 과정), 출결 기록",
+     "article": "제1조 ②"
+    }
+   ]
+  },
+  {
+   "field": "retention",
+   "field_label": "보유 기간",
+   "level": "caution",
+   "rule_id": "R-RE-01",
+   "title": "탈퇴해도 결제 기록은 5년 보관돼요",
+   "reason": "탈퇴한 뒤에도 정보를 일정 기간 보관한다고 적혀 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 끌 수 없어요. 법에서 정한 보관이라 선택 항목이 아니에요.",
+   "evidence": [
+    {
+     "text": "회원 정보는 회원이 탈퇴할 때까지 보유합니다.",
+     "article": "제1조 ③"
+    },
+    {
+     "text": "대금 결제 및 재화 등의 공급에 관한 기록 | 5년",
+     "article": "제1조 ④"
+    }
+   ]
+  },
+  {
+   "field": "third_party",
+   "field_label": "제3자 제공",
+   "level": "caution",
+   "rule_id": "R-TP-02",
+   "title": "다른 기관에 정보를 제공해요",
+   "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "회사는 정보주체의 동의를 받아 다음과 같이 필요한 최소한의 범위에서 개인정보를 제공합니다.",
+     "article": "제3조 ②"
+    }
+   ]
+  },
+  {
+   "field": "outsourcing",
+   "field_label": "처리 위탁",
+   "level": "caution",
+   "rule_id": "R-OS-01",
+   "title": "서비스 업무를 외부 업체에 맡겨요",
+   "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 서비스 제공에 필요한 업무를 다음과 같이 위탁합니다.",
+     "article": "제4조 ①"
+    }
+   ]
+  },
+  {
+   "field": "ads_marketing",
+   "field_label": "맞춤형 광고 수신",
+   "level": "caution",
+   "rule_id": "R-AD-02",
+   "title": "이벤트와 광고 안내를 받을 수 있어요",
+   "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
+   "evidence": [
+    {
+     "text": "이벤트·광고성 정보(선택)\n처리 목적: 특강·이벤트 안내와 참여 기회 제공, 경품 발송",
+     "article": "제1조 ②"
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "normal",
+   "rule_id": "R-PU-90",
+   "title": "수집 목적을 항목마다 알려줘요",
+   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 다음 목적에 필요한 최소한의 개인정보를 처리하고, 그 밖의 용도로는 이용하지 않습니다.",
+     "article": "제1조 ①"
+    }
+   ]
+  },
+  {
+   "field": "children_under_14",
+   "field_label": "만 14세 미만 아동",
+   "level": "normal",
+   "rule_id": "R-CH-90",
+   "title": "14세 미만은 보호자 동의가 필요해요",
+   "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 만 14세 미만 아동의 개인정보를 수집할 때 법정대리인의 동의를 받습니다.",
+     "article": "제2조 ①"
+    }
+   ]
+  },
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "unknown",
+   "rule_id": "R-XX-00",
+   "title": "해외로 옮기는지 약관에서 찾을 수 없어요",
+   "reason": "약관에서 이 내용을 찾을 수 없어서 판단하지 않았어요. 가입 화면에서 직접 확인해 보세요.",
+   "note": null,
+   "evidence": []
+  }
+ ],
+ "optional_items": [],
+ "optional_count": 0,
+ "withdraw_guide": "서면, 전화, 전자우편, 모사전송(FAX)으로 탈퇴를 요청할 수 있어요.",
+ "metrics": {
+  "collected_item_count": 6,
+  "third_party_count": 1
+ },
+ "extracted": {
+  "schema_version": "1.0",
+  "app_name": "엘리스",
+  "category": "study",
+  "source_type": "text",
+  "fields": {
+   "collected_items": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회원 가입 및 관리\n처리 목적: 가입 의사 확인, 회원 식별, 회원 자격 유지와 관리, 서비스 부정 이용 방지, 공지와 문의 응대\n처리 항목: 이름, 로그인 ID, 이메일, 연동 SNS 계정(이메일), 닉네임, 프로필 사진, 단말기 정보",
+      "article": "제1조 ②",
+      "verified": true
+     },
+     {
+      "text": "유료 서비스 결제·환불\n처리 목적: 재화·서비스 제공, 요금 결제와 정산, 본인인증, 환불, 청구서·계약서 전송\n처리 항목\n(필수) 휴대전화번호, 거래 내역(은행명, 결제 방법, 카드번호 일부, 승인번호)\n(선택) 환불 계좌 정보(은행명, 계좌번호, 예금주)",
+      "article": "제1조 ②",
+      "verified": true
+     },
+     {
+      "text": "국비 지원 훈련과정(K-Digital Training, K-Digital Credit, 디지털융합훈련)\n처리 목적: 훈련 운영과 훈련 인정, 출결 관리, 훈련장려금 지급 요건 확인, 고용보험 환급 과정의 수강 정보 등록과 환급 서류 제출\n처리 항목: 휴대전화번호, 생년월일, 성별, 소속, 주소(K-Digital Training), 주민등록번호(디지털융합훈련 등 HRD-Net 등록에 필요한 과정), 출결 기록",
+      "article": "제1조 ②",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "name": "이름",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "로그인 ID",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "이메일",
+      "data_type": "contact",
+      "required": true
+     },
+     {
+      "name": "휴대전화번호",
+      "data_type": "contact",
+      "required": true
+     },
+     {
+      "name": "주민등록번호",
+      "data_type": "sensitive",
+      "required": true
+     },
+     {
+      "name": "결제 정보",
+      "data_type": "payment",
+      "required": null
+     }
+    ]
+   },
+   "purposes": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 다음 목적에 필요한 최소한의 개인정보를 처리하고, 그 밖의 용도로는 이용하지 않습니다.",
+      "article": "제1조 ①",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "purpose": "회원 관리 및 서비스 제공",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "결제 및 정산",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "국비 훈련 운영 및 출결 관리",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "마케팅 및 광고성 정보 안내",
+      "purpose_type": "marketing",
+      "required": false
+     }
+    ]
+   },
+   "retention": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회원 정보는 회원이 탈퇴할 때까지 보유합니다.",
+      "article": "제1조 ③",
+      "verified": true
+     },
+     {
+      "text": "대금 결제 및 재화 등의 공급에 관한 기록 | 5년",
+      "article": "제1조 ④",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "data": "회원 정보",
+      "period_text": "회원 탈퇴 시까지",
+      "period_months": null,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "결제 기록",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래법"
+     },
+     {
+      "data": "방문 기록",
+      "period_text": "3개월",
+      "period_months": 3,
+      "after_withdrawal": true,
+      "legal_basis": "통신비밀보호법"
+     }
+    ]
+   },
+   "third_party": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 정보주체의 동의를 받아 다음과 같이 필요한 최소한의 범위에서 개인정보를 제공합니다.",
+      "article": "제3조 ②",
+      "verified": true
+     }
+    ],
+    "recipients": [
+     {
+      "name": "한국산업인력공단, 한국고용정보원 등",
+      "purpose": "직업능력개발훈련 운영 및 고용보험 행정처리",
+      "purpose_type": "service",
+      "data_items": [
+       "성명",
+       "주민등록번호",
+       "학습 정보 등"
+      ],
+      "data_types": [
+       "identity",
+       "sensitive",
+       "behavior"
+      ],
+      "required": true
+     }
+    ],
+    "provides": true,
+    "has_legal_exception": true
+   },
+   "outsourcing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 서비스 제공에 필요한 업무를 다음과 같이 위탁합니다.",
+      "article": "제4조 ①",
+      "verified": true
+     }
+    ],
+    "contractors": [
+     {
+      "name": "한국마이크로소프트 등",
+      "task": "클라우드 서버 운영",
+      "task_type": "infrastructure"
+     },
+     {
+      "name": "㈜다날 등",
+      "task": "결제 처리",
+      "task_type": "payment"
+     },
+     {
+      "name": "㈜알리는사람들",
+      "task": "문자 발송",
+      "task_type": "messaging"
+     }
+    ]
+   },
+   "overseas_transfer": {
+    "found": false,
+    "evidence": [],
+    "transfers": []
+   },
+   "ads_marketing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "이벤트·광고성 정보(선택)\n처리 목적: 특강·이벤트 안내와 참여 기회 제공, 경품 발송",
+      "article": "제1조 ②",
+      "verified": true
+     }
+    ],
+    "personalized_ads": {
+     "provided": true,
+     "required": false
+    },
+    "marketing_messages": {
+     "provided": true,
+     "required": false,
+     "channels": [
+      "email",
+      "sms"
+     ]
+    }
+   },
+   "location": {
+    "found": false,
+    "evidence": [],
+    "collected": null,
+    "purpose": null,
+    "required": null
+   },
+   "children_under_14": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 만 14세 미만 아동의 개인정보를 수집할 때 법정대리인의 동의를 받습니다.",
+      "article": "제2조 ①",
+      "verified": true
+     }
+    ],
+    "accepts_children": true,
+    "guardian_consent": true,
+    "method": "법정대리인의 휴대전화 본인인증"
+   },
+   "withdrawal": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "정보주체는 회사에 개인정보의 열람, 정정, 삭제, 처리정지와 동의 철회를 언제든지 요구할 수 있습니다.",
+      "article": "제7조 ①",
+      "verified": true
+     }
+    ],
+    "methods": [
+     {
+      "channel": "customer_center",
+      "detail": "서면, 전화, 전자우편, 모사전송(FAX)"
+     }
+    ]
+   }
+  },
+  "consent_items": []
+ },
+ "disclaimer": "이 결과는 법률 자문이 아니에요. 약관은 바뀔 수 있으니 분석 날짜를 함께 확인해 주세요."
+}

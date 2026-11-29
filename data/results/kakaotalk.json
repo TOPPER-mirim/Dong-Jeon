@@ -1,0 +1,431 @@
+{
+ "schema_version": "1.0",
+ "status": "ok",
+ "analyzed_at": "2026-11-29",
+ "app_name": "카카오톡",
+ "category": "sns",
+ "source_type": "text",
+ "overall": "caution",
+ "overall_rule_id": "R-OV-02",
+ "summary": [
+  "탈퇴 후에도 기록을 최대 5년간 보관해요",
+  "서비스 제공을 위해 정보를 다른 곳에 줘요",
+  "가입 전 약관의 보관 기간을 꼭 확인하세요"
+ ],
+ "level_counts": {
+  "danger": 0,
+  "caution": 5,
+  "normal": 3,
+  "unknown": 0
+ },
+ "shown_count": 8,
+ "cards": [
+  {
+   "field": "retention",
+   "field_label": "보유 기간",
+   "level": "caution",
+   "rule_id": "R-RE-02",
+   "title": "탈퇴 후에도 기록을 최대 5년 보관해요",
+   "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "1)아래 정보는 탈퇴일부터 최대 1년간 보관 후 파기합니다.\n안내메일 발송 및 CS문의 대응을 위해 카카오계정과 탈퇴안내 이메일 주소를 암호화하여 보관\n서비스 부정이용 기록",
+     "article": null
+    },
+    {
+     "text": "2)권리침해 신고 및 유해정보 신고 이력은 5년간 보관 후 파기합니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "third_party",
+   "field_label": "제3자 제공",
+   "level": "caution",
+   "rule_id": "R-TP-02",
+   "title": "서비스 이용을 위해 정보를 다른 회사에 줘요",
+   "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "카카오는 이용자가 카카오계정 로그인 서비스를 이용하거나 외부 제휴사 등의 서비스를 이용하기 위하여 필요한 범위 내에서 개인정보를 제3자에게 제공하고 있습니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "outsourcing",
+   "field_label": "처리 위탁",
+   "level": "caution",
+   "rule_id": "R-OS-01",
+   "title": "개인정보 처리를 외부 업체에 맡겨요",
+   "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "카카오는 원활한 서비스 제공을 위하여 개인정보 처리업무를 위탁하고 있습니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "caution",
+   "rule_id": "R-OT-02",
+   "title": "해외 서비스 이용 시 정보가 해외로 옮겨져요",
+   "reason": "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "또한 해외 서비스 이용을 위해 이용자의 동의를 받아 국외로 개인정보가 제공될 수 있으며, 「개인정보 보호법」 제28조의8 제1항 제1호에 근거하여 국외 이전 시 제공받는 자 및 이전국가 등에 대해 고지하여 별도 동의를 받고 있습니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "ads_marketing",
+   "field_label": "맞춤형 광고 수신",
+   "level": "caution",
+   "rule_id": "R-AD-02",
+   "title": "내 관심사를 분석해 맞춤형 광고를 보여줘요",
+   "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
+   "evidence": [
+    {
+     "text": "인구통계학적 특성과 이용자의 관심, 기호, 성향의 추정을 통한 당사 및 비즈니스 파트너의 맞춤형 광고에 활용",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "normal",
+   "rule_id": "R-PU-90",
+   "title": "수집 목적을 항목마다 분명히 알려줘요",
+   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회원 관리, 서비스 제공·개선, 그리고 합리적인 범위 내에서 기존 서비스와 관련된 신규 서비스 개발 등을 위하여 개인정보를 이용합니다.",
+     "article": null
+    },
+    {
+     "text": "인구통계학적 특성과 이용자의 관심, 기호, 성향의 추정을 통한 맞춤형 콘텐츠 추천 및 이벤트, 광고 등 마케팅에 활용",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "location",
+   "field_label": "위치 정보",
+   "level": "normal",
+   "rule_id": "R-LO-90",
+   "title": "위치 기반 서비스를 제공해요",
+   "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "카카오는 위치정보의 보호 및 이용 등에 관한 법률(이하 ‘위치정보법’)에 따라 아래와 같이 개인위치정보를 처리합니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "children_under_14",
+   "field_label": "만 14세 미만 아동",
+   "level": "normal",
+   "rule_id": "R-CH-90",
+   "title": "14세 미만은 보호자 동의가 필요해요",
+   "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "14세 미만 아동의 개인정보를 처리하기 위하여 동의가 필요한 경우에는 법정대리인의 동의를 받습니다.",
+     "article": null
+    }
+   ]
+  }
+ ],
+ "optional_items": [],
+ "optional_count": 0,
+ "withdraw_guide": "서비스 내 기능에서 탈퇴할 수 있어요. 고객센터(문의하기)로 요청해도 돼요.",
+ "metrics": {
+  "collected_item_count": 10,
+  "third_party_count": 1
+ },
+ "extracted": {
+  "schema_version": "1.0",
+  "app_name": "카카오톡",
+  "category": "sns",
+  "source_type": "text",
+  "fields": {
+   "collected_items": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "카카오계정 가입 시\n이메일(카카오 또는 타사 이메일), 비밀번호, 연락처(이메일, 전화번호 중 최소 1개는 필수), 닉네임, 프로필사진",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "카카오톡 가입 시\n카카오톡 전화번호(국가번호포함), 닉네임, 프로필사진, 스마트폰 등 단말기 주소록 내에 저장된 연락처 정보(전화번호, 이름)",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "서비스 이용 시\n친구 목록, 카카오톡 ID, 서비스 이용 내역, 서비스 내 구매 및 결제 내역",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "name": "이메일",
+      "data_type": "contact",
+      "required": null
+     },
+     {
+      "name": "비밀번호",
+      "data_type": "account",
+      "required": true
+     },
+     {
+      "name": "전화번호",
+      "data_type": "contact",
+      "required": null
+     },
+     {
+      "name": "닉네임",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "프로필사진",
+      "data_type": "media",
+      "required": true
+     },
+     {
+      "name": "주소록 내 연락처 정보(전화번호, 이름)",
+      "data_type": "contact",
+      "required": true
+     },
+     {
+      "name": "친구 목록",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "카카오톡 ID",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "서비스 이용 내역",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "구매 및 결제 내역",
+      "data_type": "payment",
+      "required": true
+     }
+    ]
+   },
+   "purposes": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회원 관리, 서비스 제공·개선, 그리고 합리적인 범위 내에서 기존 서비스와 관련된 신규 서비스 개발 등을 위하여 개인정보를 이용합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "인구통계학적 특성과 이용자의 관심, 기호, 성향의 추정을 통한 맞춤형 콘텐츠 추천 및 이벤트, 광고 등 마케팅에 활용",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "purpose": "회원 관리 및 서비스 제공·개선",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "맞춤형 콘텐츠 추천 및 마케팅 활용",
+      "purpose_type": "marketing",
+      "required": false
+     }
+    ]
+   },
+   "retention": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "1)아래 정보는 탈퇴일부터 최대 1년간 보관 후 파기합니다.\n안내메일 발송 및 CS문의 대응을 위해 카카오계정과 탈퇴안내 이메일 주소를 암호화하여 보관\n서비스 부정이용 기록",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "2)권리침해 신고 및 유해정보 신고 이력은 5년간 보관 후 파기합니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "data": "카카오계정 및 탈퇴안내 이메일 주소",
+      "period_text": "탈퇴일부터 1년",
+      "period_months": 12,
+      "after_withdrawal": true,
+      "legal_basis": null
+     },
+     {
+      "data": "서비스 부정이용 기록",
+      "period_text": "탈퇴일부터 1년",
+      "period_months": 12,
+      "after_withdrawal": true,
+      "legal_basis": null
+     },
+     {
+      "data": "권리침해 신고 및 유해정보 신고 이력",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": null
+     }
+    ]
+   },
+   "third_party": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "카카오는 이용자가 카카오계정 로그인 서비스를 이용하거나 외부 제휴사 등의 서비스를 이용하기 위하여 필요한 범위 내에서 개인정보를 제3자에게 제공하고 있습니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "recipients": [
+     {
+      "name": "외부 제휴사",
+      "purpose": "서비스 이용",
+      "purpose_type": "service",
+      "data_items": [],
+      "data_types": [],
+      "required": null
+     }
+    ],
+    "provides": true,
+    "has_legal_exception": true
+   },
+   "outsourcing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "카카오는 원활한 서비스 제공을 위하여 개인정보 처리업무를 위탁하고 있습니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "contractors": [
+     {
+      "name": "외부 업체",
+      "task": "서비스 제공을 위한 개인정보 처리 업무",
+      "task_type": "other"
+     }
+    ]
+   },
+   "overseas_transfer": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "또한 해외 서비스 이용을 위해 이용자의 동의를 받아 국외로 개인정보가 제공될 수 있으며, 「개인정보 보호법」 제28조의8 제1항 제1호에 근거하여 국외 이전 시 제공받는 자 및 이전국가 등에 대해 고지하여 별도 동의를 받고 있습니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "transfers": [
+     {
+      "recipient": "국외 제휴 업체",
+      "country": null,
+      "data_items": [],
+      "data_types": [],
+      "purpose": "해외 서비스 이용",
+      "purpose_type": "service",
+      "required": true
+     }
+    ]
+   },
+   "ads_marketing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "인구통계학적 특성과 이용자의 관심, 기호, 성향의 추정을 통한 당사 및 비즈니스 파트너의 맞춤형 광고에 활용",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "personalized_ads": {
+     "provided": true,
+     "required": false
+    },
+    "marketing_messages": {
+     "provided": true,
+     "required": false,
+     "channels": []
+    }
+   },
+   "location": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "카카오는 위치정보의 보호 및 이용 등에 관한 법률(이하 ‘위치정보법’)에 따라 아래와 같이 개인위치정보를 처리합니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "collected": true,
+    "purpose": "위치기반서비스 제공",
+    "required": null
+   },
+   "children_under_14": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "14세 미만 아동의 개인정보를 처리하기 위하여 동의가 필요한 경우에는 법정대리인의 동의를 받습니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "accepts_children": true,
+    "guardian_consent": true,
+    "method": "법정대리인의 휴대전화 본인인증, 서면동의서 제출 등"
+   },
+   "withdrawal": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "이용자는 서비스 내 다음과 같은 기능을 통해 언제든지 개인정보 열람(조회) 등의 권리를 직접 행사하거나 또는 고객센터(문의하기)를 통해 요청할 수 있습니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "methods": [
+     {
+      "channel": "in_app",
+      "detail": "서비스 내 기능"
+     },
+     {
+      "channel": "customer_center",
+      "detail": "고객센터(문의하기)"
+     }
+    ]
+   }
+  },
+  "consent_items": []
+ },
+ "disclaimer": "이 결과는 법률 자문이 아니에요. 약관은 바뀔 수 있으니 분석 날짜를 함께 확인해 주세요."
+}

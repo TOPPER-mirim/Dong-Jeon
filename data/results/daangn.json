@@ -1,0 +1,483 @@
+{
+ "schema_version": "1.0",
+ "status": "ok",
+ "analyzed_at": "2026-11-29",
+ "app_name": "당근",
+ "category": "shopping",
+ "source_type": "text",
+ "overall": "caution",
+ "overall_rule_id": "R-OV-02",
+ "summary": [
+  "위치와 연락처 등 정보를 수집해요",
+  "탈퇴 후에도 기록을 최대 5년 보관해요",
+  "가입 전 약관을 꼼꼼히 확인하세요"
+ ],
+ "level_counts": {
+  "danger": 0,
+  "caution": 6,
+  "normal": 3,
+  "unknown": 0
+ },
+ "shown_count": 9,
+ "cards": [
+  {
+   "field": "collected_items",
+   "field_label": "수집 항목",
+   "level": "caution",
+   "rule_id": "R-CI-02",
+   "title": "위치와 연락처 등 정보를 수집해요",
+   "reason": "꼭 동의해야 하는 항목에 위치정보가 들어 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "회사는 서비스 제공을 위해 최소한의 범위에서 개인정보를 수집・이용 합니다.",
+     "article": "02"
+    }
+   ]
+  },
+  {
+   "field": "retention",
+   "field_label": "보유 기간",
+   "level": "caution",
+   "rule_id": "R-RE-02",
+   "title": "탈퇴 후에도 기록을 최대 5년 보관해요",
+   "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회원가입 및 관리 : 회원탈퇴 후 6개월까지",
+     "article": "03 1."
+    },
+    {
+     "text": "계약 또는 청약철회, 대금결제, 재화 등의 공급기록 : 5년",
+     "article": "03 2. 3)"
+    }
+   ]
+  },
+  {
+   "field": "third_party",
+   "field_label": "제3자 제공",
+   "level": "caution",
+   "rule_id": "R-TP-02",
+   "title": "다른 회사에 정보를 제공할 수 있어요",
+   "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 원활한 서비스 제공을 위해 다음의 경우 개인정보 보호법 제17조 제1항 제1호에 따라 이용자의 동의를 얻어 이용자의 개인정보를 필요 최소한의 범위로만 제공합니다.",
+     "article": "06 1."
+    }
+   ]
+  },
+  {
+   "field": "outsourcing",
+   "field_label": "처리 위탁",
+   "level": "caution",
+   "rule_id": "R-OS-02",
+   "title": "서비스를 위해 외부 업체에 맡겨요",
+   "reason": "외부 업체에 맡길 수 있다고만 적혀 있고 어느 업체인지 적혀 있지 않으면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 서비스의 원활한 제공을 위해 필요한 범위 내에서 개인정보의 처리를 일부 위탁하고 있습니다.",
+     "article": "08"
+    }
+   ]
+  },
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "caution",
+   "rule_id": "R-OT-03",
+   "title": "일부 정보가 해외로 옮겨질 수 있어요",
+   "reason": "해외로 옮길 수 있다고만 적혀 있고 어디로 옮기는지 적혀 있지 않으면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 서비스 이용자로부터 수집한 개인정보를 아래와 같이 국외에 위탁하고 있습니다.",
+     "article": "09"
+    }
+   ]
+  },
+  {
+   "field": "ads_marketing",
+   "field_label": "맞춤형 광고 수신",
+   "level": "caution",
+   "rule_id": "R-AD-02",
+   "title": "맞춤형 광고를 위해 기록을 써요",
+   "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 이용자에게 개별적인 맞춤서비스를 제공하기 위해 이용정보를 저장하고 수시로 불러오는 개인정보 자동 수집 장치인 '쿠키(cookie)'를 사용하며",
+     "article": "11"
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "normal",
+   "rule_id": "R-PU-90",
+   "title": "정보를 쓰는 목적이 분명해요",
+   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 다음의 목적을 위하여 개인정보를 처리합니다.",
+     "article": "01"
+    }
+   ]
+  },
+  {
+   "field": "location",
+   "field_label": "위치 정보",
+   "level": "normal",
+   "rule_id": "R-LO-90",
+   "title": "위치 정보를 서비스에 활용해요",
+   "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 서비스에서 제공하는 위치기반서비스와 관련하여 「위치정보의 보호 및 이용 등에 관한 법률」에 따라 이용자의 개인위치정보를 안전하게 관리하고 처리합니다.",
+     "article": "14"
+    }
+   ]
+  },
+  {
+   "field": "children_under_14",
+   "field_label": "만 14세 미만 아동",
+   "level": "normal",
+   "rule_id": "R-CH-90",
+   "title": "만 14세 미만은 가입할 수 없어요",
+   "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 원칙적으로 만14세 미만 아동에 대한 정보를 수집 및 이용하지 않습니다.",
+     "article": "04"
+    }
+   ]
+  }
+ ],
+ "optional_items": [],
+ "optional_count": 0,
+ "withdraw_guide": "나의당근 > 설정 > 탈퇴하기 메뉴에서 탈퇴할 수 있어요. 고객센터 문의를 통해서도 가능해요.",
+ "metrics": {
+  "collected_item_count": 13,
+  "third_party_count": 3
+ },
+ "extracted": {
+  "schema_version": "1.0",
+  "app_name": "당근",
+  "category": "shopping",
+  "source_type": "text",
+  "fields": {
+   "collected_items": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 서비스 제공을 위해 최소한의 범위에서 개인정보를 수집・이용 합니다.",
+      "article": "02",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "name": "(휴대)전화번호",
+      "data_type": "contact",
+      "required": true
+     },
+     {
+      "name": "지역정보",
+      "data_type": "location",
+      "required": true
+     },
+     {
+      "name": "닉네임",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "이용자식별값",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "관심카테고리",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "프로필 사진",
+      "data_type": "media",
+      "required": false
+     },
+     {
+      "name": "이메일",
+      "data_type": "contact",
+      "required": false
+     },
+     {
+      "name": "비밀번호",
+      "data_type": "account",
+      "required": false
+     },
+     {
+      "name": "성명",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "생년월일",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "성별",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "거래계좌",
+      "data_type": "payment",
+      "required": null
+     },
+     {
+      "name": "위치정보",
+      "data_type": "location",
+      "required": null
+     }
+    ]
+   },
+   "purposes": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 다음의 목적을 위하여 개인정보를 처리합니다.",
+      "article": "01",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "purpose": "회원가입 및 탈퇴, 서비스이용 등록 및 해지, 본인 확인",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "물품배송, 서비스 제공, 요금결제・정산",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "관심사・성향・위치에 기반한 콘텐츠 및 맞춤서비스 제공",
+      "purpose_type": "ads",
+      "required": null
+     },
+     {
+      "purpose": "서비스 이용기록 분석 및 신규 서비스 개발",
+      "purpose_type": "analytics",
+      "required": null
+     },
+     {
+      "purpose": "서비스 부정이용 방지 및 안전한 서비스 환경 구축",
+      "purpose_type": "legal",
+      "required": true
+     }
+    ]
+   },
+   "retention": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회원가입 및 관리 : 회원탈퇴 후 6개월까지",
+      "article": "03 1.",
+      "verified": true
+     },
+     {
+      "text": "계약 또는 청약철회, 대금결제, 재화 등의 공급기록 : 5년",
+      "article": "03 2. 3)",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "data": "회원가입 및 관리 정보",
+      "period_text": "회원탈퇴 후 6개월",
+      "period_months": 6,
+      "after_withdrawal": true,
+      "legal_basis": null
+     },
+     {
+      "data": "거래기록(판매 게시물 및 채팅내용)",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": null
+     },
+     {
+      "data": "계약 또는 청약철회, 대금결제, 재화 등의 공급기록",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래법"
+     },
+     {
+      "data": "소비자 불만 또는 분쟁처리에 관한 기록",
+      "period_text": "3년",
+      "period_months": 36,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래법"
+     },
+     {
+      "data": "컴퓨터통신, 인터넷 로그기록자료, 접속지 추적자료",
+      "period_text": "3개월",
+      "period_months": 3,
+      "after_withdrawal": true,
+      "legal_basis": "통신비밀보호법"
+     }
+    ]
+   },
+   "third_party": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 원활한 서비스 제공을 위해 다음의 경우 개인정보 보호법 제17조 제1항 제1호에 따라 이용자의 동의를 얻어 이용자의 개인정보를 필요 최소한의 범위로만 제공합니다.",
+      "article": "06 1.",
+      "verified": true
+     }
+    ],
+    "recipients": [
+     {
+      "name": "(주)당근페이",
+      "purpose": "회원 관리, 서비스 개선, 결제 및 송금 서비스 제공",
+      "purpose_type": "service",
+      "data_items": [
+       "이용자식별값",
+       "성명",
+       "(휴대)전화번호",
+       "거래기록"
+      ],
+      "data_types": [],
+      "required": null
+     },
+     {
+      "name": "당근 커머스 판매자",
+      "purpose": "상품 배송 및 전달, 고객문의 응대",
+      "purpose_type": "service",
+      "data_items": [
+       "닉네임",
+       "배송지 정보"
+      ],
+      "data_types": [],
+      "required": null
+     },
+     {
+      "name": "DB손해보험(주), (주)다성 보험중개",
+      "purpose": "이웃알바 보험 가입",
+      "purpose_type": "service",
+      "data_items": [
+       "성명",
+       "(휴대)전화번호",
+       "구직정보"
+      ],
+      "data_types": [],
+      "required": null
+     }
+    ],
+    "provides": true,
+    "has_legal_exception": true
+   },
+   "outsourcing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 서비스의 원활한 제공을 위해 필요한 범위 내에서 개인정보의 처리를 일부 위탁하고 있습니다.",
+      "article": "08",
+      "verified": true
+     }
+    ],
+    "contractors": []
+   },
+   "overseas_transfer": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 서비스 이용자로부터 수집한 개인정보를 아래와 같이 국외에 위탁하고 있습니다.",
+      "article": "09",
+      "verified": true
+     }
+    ],
+    "transfers": []
+   },
+   "ads_marketing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 이용자에게 개별적인 맞춤서비스를 제공하기 위해 이용정보를 저장하고 수시로 불러오는 개인정보 자동 수집 장치인 '쿠키(cookie)'를 사용하며",
+      "article": "11",
+      "verified": true
+     }
+    ],
+    "personalized_ads": {
+     "provided": true,
+     "required": null
+    },
+    "marketing_messages": {
+     "provided": true,
+     "required": null,
+     "channels": []
+    }
+   },
+   "location": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 서비스에서 제공하는 위치기반서비스와 관련하여 「위치정보의 보호 및 이용 등에 관한 법률」에 따라 이용자의 개인위치정보를 안전하게 관리하고 처리합니다.",
+      "article": "14",
+      "verified": true
+     }
+    ],
+    "collected": true,
+    "purpose": "동네 인증, 서비스 이용 편의 제공, 콘텐츠 추천, 부정 이용 방지",
+    "required": null
+   },
+   "children_under_14": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 원칙적으로 만14세 미만 아동에 대한 정보를 수집 및 이용하지 않습니다.",
+      "article": "04",
+      "verified": true
+     }
+    ],
+    "accepts_children": false,
+    "guardian_consent": null,
+    "method": null
+   },
+   "withdrawal": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "동의철회 : 나의당근 > 설정 > 탈퇴하기",
+      "article": "12",
+      "verified": true
+     }
+    ],
+    "methods": [
+     {
+      "channel": "in_app",
+      "detail": "나의당근 > 설정 > 탈퇴하기"
+     },
+     {
+      "channel": "customer_center",
+      "detail": "고객센터 문의"
+     }
+    ]
+   }
+  },
+  "consent_items": []
+ },
+ "disclaimer": "이 결과는 법률 자문이 아니에요. 약관은 바뀔 수 있으니 분석 날짜를 함께 확인해 주세요."
+}

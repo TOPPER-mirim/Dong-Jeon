@@ -71,10 +71,13 @@ def prepare(app):
 
 
 def run_dify(inputs, key, base, timeout=600):
-    """streaming으로 실행하고 workflow_finished의 (status, result 문자열, error)를 돌려준다"""
+    """streaming으로 실행하고 workflow_finished의 (status, result 문자열, error)를 돌려준다.
+    status가 partial-succeeded여도 result가 있으면 정상이다: 오류 처리를 '기본값'으로 둔 노드(URL 가져오기, 요약 LLM)가
+    실패해도 워크플로우는 계약 형식 결과(FETCH_FAILED 에러나 기본 문장 결과)를 낸다. 실패한 노드는 error에 적는다."""
     body = json.dumps({"inputs": inputs, "response_mode": "streaming", "user": "batch-script"}).encode("utf-8")
     req = urllib.request.Request(f"{base.rstrip('/')}/workflows/run", data=body, method="POST",
                                  headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+    failed_nodes = []
     with urllib.request.urlopen(req, timeout=timeout) as r:
         for raw in r:
             line = raw.decode("utf-8", "replace").strip()
@@ -84,9 +87,14 @@ def run_dify(inputs, key, base, timeout=600):
                 ev = json.loads(line[5:].strip())
             except ValueError:
                 continue
+            if ev.get("event") == "node_finished":
+                d = ev.get("data") or {}
+                if d.get("status") in ("failed", "exception"):
+                    failed_nodes.append(f"{d.get('title')}: {str(d.get('error'))[:120]}")
             if ev.get("event") == "workflow_finished":
                 d = ev.get("data") or {}
-                return d.get("status"), (d.get("outputs") or {}).get("result"), d.get("error")
+                err = d.get("error") or ("; ".join(failed_nodes) if failed_nodes else None)
+                return d.get("status"), (d.get("outputs") or {}).get("result"), err
             if ev.get("event") == "error":
                 return "failed", None, ev.get("message")
     return "failed", None, "workflow_finished 이벤트를 받지 못함"
@@ -107,9 +115,9 @@ def analyze(inputs, key, base, tries=3):
                 time.sleep(10 * (i + 1))
                 continue
             return None, f"연결 실패: {e}"
-        if status != "succeeded" or not result:
-            return None, f"Dify 실행 실패: {err}"
-        return (json.loads(result) if isinstance(result, str) else result), None
+        if status not in ("succeeded", "partial-succeeded") or not result:
+            return None, f"Dify 실행 실패 ({status}): {err}"
+        return (json.loads(result) if isinstance(result, str) else result), (err if status == "partial-succeeded" else None)
     return None, "재시도 초과"
 
 
@@ -180,6 +188,8 @@ def main():
         t0 = time.time()
         result, err = analyze(inputs, key, base)
         took = time.time() - t0
+        if result is not None and err:
+            print(f"   ℹ️ {app['app_id']}: 일부 노드 실패를 기본값으로 처리함 — {err[:150]}")
         if result is None:
             print(f"❌ {head}: {err} ({took:.0f}초)")
             app["status"], app["note"] = "실패", err[:200]
@@ -189,7 +199,7 @@ def main():
                                    newline="\n"), ensure_ascii=False, indent=1)
             if result.get("status") == "ok":
                 print(f"✅ {head}: 종합 {result['overall']}, 카드 {result['shown_count']}개 ({how}, {took:.0f}초)")
-                app["status"], app["note"] = "완료", how
+                app["status"] = "완료"  # 메모(note)는 사람이 쓴 것이라 그대로 둔다
                 done += 1
             else:
                 e = result.get("error") or {}

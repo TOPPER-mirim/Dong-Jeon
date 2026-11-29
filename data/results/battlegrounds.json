@@ -1,0 +1,492 @@
+{
+ "schema_version": "1.0",
+ "status": "ok",
+ "analyzed_at": "2026-11-30",
+ "app_name": "배틀그라운드",
+ "category": "game",
+ "source_type": "text",
+ "overall": "caution",
+ "overall_rule_id": "R-OV-02",
+ "summary": [
+  "일부 정보가 해외 서버로 옮겨져요",
+  "부정 이용 기록은 5년간 보관돼요",
+  "고객 지원 업무를 외부 업체에 맡겨요"
+ ],
+ "level_counts": {
+  "danger": 1,
+  "caution": 2,
+  "normal": 3,
+  "unknown": 0
+ },
+ "shown_count": 6,
+ "cards": [
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "danger",
+   "rule_id": "R-OT-01",
+   "title": "일부 정보가 해외 서버로 옮겨져요",
+   "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "이 중, 일부 위탁 업무는 관련 개인정보를 국외로 이전하여 처리됩니다.",
+     "article": "6. 개인정보의 처리 위탁"
+    },
+    {
+     "text": "- 이전받는 자(연락처): Amazon Web Services(https://aws.amazon.com/compliance/contact)",
+     "article": "6. 개인정보의 처리 위탁 2)"
+    }
+   ]
+  },
+  {
+   "field": "retention",
+   "field_label": "보유 기간",
+   "level": "caution",
+   "rule_id": "R-RE-01",
+   "title": "부정 이용 기록은 5년간 보관돼요",
+   "reason": "탈퇴한 뒤에도 정보를 일정 기간 보관한다고 적혀 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 끌 수 없어요. 법에서 정한 보관이라 선택 항목이 아니에요.",
+   "evidence": [
+    {
+     "text": "부정 가입 및 이용 방지 - 게임서비스 이용 중 발생한 부정 이용 탐지 기록(음성 정보 포함)은 발생일자로부터 5년간 보관 후 파기합니다.",
+     "article": "4. 개인정보의 보유 기간 2)"
+    }
+   ]
+  },
+  {
+   "field": "outsourcing",
+   "field_label": "처리 위탁",
+   "level": "caution",
+   "rule_id": "R-OS-01",
+   "title": "고객 지원 업무를 외부 업체에 맡겨요",
+   "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 원활한 게임 서비스 및 고객 지원 서비스 제공 등을 위하여 다음과 같이 개인정보의 처리를 외부 전문업체에 위탁, 운영하고 있으며",
+     "article": "6. 개인정보의 처리 위탁"
+    },
+    {
+     "text": "구분: 주식회사 메타엠 - 위탁업무 내용: 고객지원 서비스 운영",
+     "article": "6. 개인정보의 처리 위탁 1)"
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "normal",
+   "rule_id": "R-PU-90",
+   "title": "서비스 운영과 고객 지원을 위해 정보를 써요",
+   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "1) 게임 서비스 운영 - 이용자 식별 및 서비스 이용 의사 확인 - 부정 가입 및 이용 방지 - 서비스 이용 환경 분석 및 서비스 개선",
+     "article": "2. 개인정보의 처리목적 1)"
+    },
+    {
+     "text": "2) 고객지원 서비스 - 문의 또는 불만사항 접수 및 처리, 이용자 서비스 개선 - 과금 등 결제 및 요금 정산, 환불 지원 - 서비스 장애 대응 및 안정성 확보 - 부정 이용 방지, 계정 및 아이템 보호, 법률 및 회사의 이용약관 위반 행위 제한",
+     "article": "2. 개인정보의 처리목적 2)"
+    }
+   ]
+  },
+  {
+   "field": "third_party",
+   "field_label": "제3자 제공",
+   "level": "normal",
+   "rule_id": "R-TP-90",
+   "title": "다른 회사에 정보를 함부로 주지 않아요",
+   "reason": "다른 회사에 정보를 제공하지 않는다고 적혀 있으면 '보통'으로 분류돼요.",
+   "note": "예외가 한 가지 있어요. 법령에 따라 요구되는 경우에는 정보가 제공될 수 있어요.",
+   "evidence": [
+    {
+     "text": "회사는 개인정보를 \"2. 개인정보의 처리목적\"에서 고지한 범위 내에서 사용하며, 원칙적으로 이용자의 사전 동의 없이는 동 범위를 초과하여 이용하거나 개인정보를 외부에 공개하지 않습니다.",
+     "article": "3. 개인정보의 제3자 제공"
+    },
+    {
+     "text": "다만, 아래의 경우에는 예외로 합니다. 1) 관련 법령에 따라 개인정보 제공의 의무가 있는 경우",
+     "article": "3. 개인정보의 제3자 제공"
+    }
+   ]
+  },
+  {
+   "field": "children_under_14",
+   "field_label": "만 14세 미만 아동",
+   "level": "normal",
+   "rule_id": "R-CH-90",
+   "title": "만 14세 미만은 가입할 수 없어요",
+   "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 본 서비스 및 이와 관련된 고객지원 서비스를 제공하는 과정에서 만 14세 미만 아동(이하 “아동”)의 개인정보를 처리하지 않습니다.",
+     "article": "1. 수집하는 개인정보 항목 및 수집방법"
+    }
+   ]
+  }
+ ],
+ "optional_items": [],
+ "optional_count": 0,
+ "withdraw_guide": "privacy@krafton.com으로 메일을 보내 동의를 취소할 수 있어요.",
+ "metrics": {
+  "collected_item_count": 12,
+  "third_party_count": 0
+ },
+ "extracted": {
+  "schema_version": "1.0",
+  "app_name": "배틀그라운드",
+  "category": "game",
+  "source_type": "text",
+  "fields": {
+   "collected_items": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "개인정보 항목: 닉네임, (*)플랫폼 ID, 플랫폼 닉네임, (**)KRAFTON 플레이어 계정, (해당 시) 구매내역(구매일시, 아이템명, 주문번호, 금액), 설문응답 내용(성별, 나이, 지역, 언어, 국가 포함), 휴대 전화번호",
+      "article": "1. 수집하는 개인정보 항목 및 수집방법 1)",
+      "verified": true
+     },
+     {
+      "text": "게임 서비스 운영 과정에서 약관 및 개인정보 처리 등에 관한 동의 이력(이용자식별자, 동의일시, IP주소), 서비스 이용 기록(이용자식별자, 방문 일시(접속기록), IP주소, 부정 이용 기록(제제 정보), 구매내역(구매일시, 아이템명, 주문번호, 금액), 게임 재화 이용 내역) 및 디바이스 정보(OS 정보, 기종 및 모델명, 사용 언어 등), 채팅 기록(메시지 수·발신 내역 및 디바이스 정보, 음성 정보 포함), 쿠키가 생성, 수집될 수 있습니다.",
+      "article": "1. 수집하는 개인정보 항목 및 수집방법 1)",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "name": "닉네임",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "플랫폼 ID",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "플랫폼 닉네임",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "KRAFTON 플레이어 계정",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "구매내역",
+      "data_type": "behavior",
+      "required": null
+     },
+     {
+      "name": "설문응답 내용",
+      "data_type": "other",
+      "required": null
+     },
+     {
+      "name": "휴대전화번호",
+      "data_type": "contact",
+      "required": null
+     },
+     {
+      "name": "동의 이력",
+      "data_type": "device",
+      "required": null
+     },
+     {
+      "name": "서비스 이용 기록",
+      "data_type": "behavior",
+      "required": null
+     },
+     {
+      "name": "디바이스 정보",
+      "data_type": "device",
+      "required": null
+     },
+     {
+      "name": "채팅 기록",
+      "data_type": "media",
+      "required": null
+     },
+     {
+      "name": "쿠키",
+      "data_type": "device",
+      "required": null
+     }
+    ]
+   },
+   "purposes": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "1) 게임 서비스 운영 - 이용자 식별 및 서비스 이용 의사 확인 - 부정 가입 및 이용 방지 - 서비스 이용 환경 분석 및 서비스 개선",
+      "article": "2. 개인정보의 처리목적 1)",
+      "verified": true
+     },
+     {
+      "text": "2) 고객지원 서비스 - 문의 또는 불만사항 접수 및 처리, 이용자 서비스 개선 - 과금 등 결제 및 요금 정산, 환불 지원 - 서비스 장애 대응 및 안정성 확보 - 부정 이용 방지, 계정 및 아이템 보호, 법률 및 회사의 이용약관 위반 행위 제한",
+      "article": "2. 개인정보의 처리목적 2)",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "purpose": "게임 서비스 운영",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "고객지원 서비스",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "이벤트 등 프로모션 제공",
+      "purpose_type": "marketing",
+      "required": null
+     },
+     {
+      "purpose": "파트너십 프로그램 운영",
+      "purpose_type": "service",
+      "required": null
+     }
+    ]
+   },
+   "retention": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "부정 가입 및 이용 방지 - 게임서비스 이용 중 발생한 부정 이용 탐지 기록(음성 정보 포함)은 발생일자로부터 5년간 보관 후 파기합니다.",
+      "article": "4. 개인정보의 보유 기간 2)",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "data": "부정 이용 탐지 기록",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "대금결제 및 재화 등의 공급에 관한 기록",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래법"
+     }
+    ]
+   },
+   "third_party": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 개인정보를 \"2. 개인정보의 처리목적\"에서 고지한 범위 내에서 사용하며, 원칙적으로 이용자의 사전 동의 없이는 동 범위를 초과하여 이용하거나 개인정보를 외부에 공개하지 않습니다.",
+      "article": "3. 개인정보의 제3자 제공",
+      "verified": true
+     },
+     {
+      "text": "다만, 아래의 경우에는 예외로 합니다. 1) 관련 법령에 따라 개인정보 제공의 의무가 있는 경우",
+      "article": "3. 개인정보의 제3자 제공",
+      "verified": true
+     }
+    ],
+    "recipients": [],
+    "provides": false,
+    "has_legal_exception": true
+   },
+   "outsourcing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 원활한 게임 서비스 및 고객 지원 서비스 제공 등을 위하여 다음과 같이 개인정보의 처리를 외부 전문업체에 위탁, 운영하고 있으며",
+      "article": "6. 개인정보의 처리 위탁",
+      "verified": true
+     },
+     {
+      "text": "구분: 주식회사 메타엠 - 위탁업무 내용: 고객지원 서비스 운영",
+      "article": "6. 개인정보의 처리 위탁 1)",
+      "verified": true
+     }
+    ],
+    "contractors": [
+     {
+      "name": "주식회사 메타엠",
+      "task": "고객지원 서비스 운영",
+      "task_type": "customer_service"
+     },
+     {
+      "name": "Amazon Web Services",
+      "task": "클라우드 서버 운영 및 관리",
+      "task_type": "infrastructure"
+     },
+     {
+      "name": "Microsoft Inc.",
+      "task": "클라우드 서버 운영 및 관리",
+      "task_type": "infrastructure"
+     },
+     {
+      "name": "BattlEye Innovations e.K",
+      "task": "부정이용 방지",
+      "task_type": "other"
+     },
+     {
+      "name": "Vonage Holdings Corp",
+      "task": "휴대 전화번호 인증",
+      "task_type": "other"
+     },
+     {
+      "name": "Zendesk, Inc",
+      "task": "고객지원 서비스 플랫폼 제공",
+      "task_type": "customer_service"
+     }
+    ]
+   },
+   "overseas_transfer": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "이 중, 일부 위탁 업무는 관련 개인정보를 국외로 이전하여 처리됩니다.",
+      "article": "6. 개인정보의 처리 위탁",
+      "verified": true
+     },
+     {
+      "text": "- 이전받는 자(연락처): Amazon Web Services(https://aws.amazon.com/compliance/contact)",
+      "article": "6. 개인정보의 처리 위탁 2)",
+      "verified": true
+     }
+    ],
+    "transfers": [
+     {
+      "recipient": "Amazon Web Services",
+      "country": "미국",
+      "data_items": [
+       "수집 항목 일체"
+      ],
+      "data_types": [
+       "other"
+      ],
+      "purpose": "클라우드 서버 운영 및 관리",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "recipient": "Microsoft Inc.",
+      "country": "미국",
+      "data_items": [
+       "게임 서비스 운영 항목 일체"
+      ],
+      "data_types": [
+       "other"
+      ],
+      "purpose": "클라우드 서버 운영 및 관리",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "recipient": "BattlEye Innovations e.K",
+      "country": "독일",
+      "data_items": [
+       "닉네임",
+       "플랫폼 ID",
+       "IP주소"
+      ],
+      "data_types": [
+       "identity",
+       "device"
+      ],
+      "purpose": "부정이용 방지",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "recipient": "Vonage Holdings Corp",
+      "country": "미국, 영국, 싱가포르",
+      "data_items": [
+       "휴대 전화번호"
+      ],
+      "data_types": [
+       "contact"
+      ],
+      "purpose": "휴대 전화번호 인증",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "recipient": "Zendesk, Inc",
+      "country": "미국",
+      "data_items": [
+       "고객지원 서비스 항목 일체"
+      ],
+      "data_types": [
+       "other"
+      ],
+      "purpose": "고객지원 서비스 플랫폼 제공",
+      "purpose_type": "service",
+      "required": null
+     }
+    ]
+   },
+   "ads_marketing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 이용자들에게 서비스 이용 형태 분석 등을 목적으로 개인정보를 자동 수집하고 이용할 수 있습니다.",
+      "article": "9. 개인정보 자동 수집 장치의 설치/운영 및 거부에 관한 사항",
+      "verified": true
+     }
+    ],
+    "personalized_ads": {
+     "provided": null,
+     "required": null
+    },
+    "marketing_messages": {
+     "provided": null,
+     "required": null,
+     "channels": []
+    }
+   },
+   "location": {
+    "found": false,
+    "evidence": [],
+    "collected": null,
+    "purpose": null,
+    "required": null
+   },
+   "children_under_14": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 본 서비스 및 이와 관련된 고객지원 서비스를 제공하는 과정에서 만 14세 미만 아동(이하 “아동”)의 개인정보를 처리하지 않습니다.",
+      "article": "1. 수집하는 개인정보 항목 및 수집방법",
+      "verified": true
+     }
+    ],
+    "accepts_children": false,
+    "guardian_consent": null,
+    "method": null
+   },
+   "withdrawal": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "개인정보 관련 업무에 대해 궁금하신 점이 있으실 경우 개인정보보호 담당자에게 이메일(privacy@krafton.com)로 연락하시기 바라며",
+      "article": "7. 정보주체 및 법정대리인의 권리와 그 행사방법 1-1)",
+      "verified": true
+     }
+    ],
+    "methods": [
+     {
+      "channel": "email",
+      "detail": "privacy@krafton.com"
+     }
+    ]
+   }
+  },
+  "consent_items": []
+ },
+ "disclaimer": "이 결과는 법률 자문이 아니에요. 약관은 바뀔 수 있으니 분석 날짜를 함께 확인해 주세요."
+}

@@ -58,6 +58,7 @@ RULES = {
     "R-TP-02": ("caution", "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요."),
     "R-TP-90": ("normal", "다른 회사에 정보를 제공하지 않는다고 적혀 있으면 '보통'으로 분류돼요."),
     "R-OS-01": ("caution", "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요."),
+    "R-OS-02": ("caution", "외부 업체에 맡길 수 있다고만 적혀 있고 어느 업체인지 적혀 있지 않으면 '주의'로 분류돼요."),
     "R-OS-90": ("normal", "외부 업체에 일을 맡기지 않는다고 적혀 있으면 '보통'으로 분류돼요."),
     "R-OT-01": ("danger", "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요."),
     "R-OT-02": ("caution", "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요."),
@@ -107,6 +108,12 @@ def _list(v):
 
 def _dict(v):
     return v if isinstance(v, dict) else {}
+
+
+def _no_negation(f):
+    """근거 문장이 있고, 어느 근거에도 부정어(않·없·아니·never·not)가 없는지 ("~할 수 있습니다"류)"""
+    texts = [str(e.get("text") or "").lower() for e in _list(f.get("evidence"))]
+    return bool(texts) and not any(n in t for t in texts for n in NEGATIONS)
 
 
 def _legal_max(data_name):
@@ -159,7 +166,12 @@ def judge_field(key, f):
         return "R-TP-90", "N-EXCEPTION" if f.get("has_legal_exception") else None
 
     if key == "outsourcing":
-        return ("R-OS-01", None) if _list(f.get("contractors")) else ("R-OS-90", None)
+        if _list(f.get("contractors")):
+            return "R-OS-01", None
+        # 근거는 있는데 업체 목록이 비었음 (카카오: "일부를 외부에 위탁할 수 있습니다", 목록은 다른 페이지) → R-OT-03과 같은 방식
+        if _no_negation(f):
+            return "R-OS-02", None
+        return "R-OS-90", None
 
     if key == "overseas_transfer":
         tr = _list(f.get("transfers"))
@@ -169,8 +181,7 @@ def judge_field(key, f):
         if tr:
             return "R-OT-02", _consent_note(tr)
         # 근거는 있는데 이전 대상이 비었음: "옮기지 않습니다"면 보통, "옮길 수 있습니다"(조건부·링크로만 안내)면 주의
-        texts = [str(e.get("text") or "").lower() for e in _list(f.get("evidence"))]
-        if texts and not any(n in t for t in texts for n in NEGATIONS):
+        if _no_negation(f):
             return "R-OT-03", None
         return "R-OT-90", None
 

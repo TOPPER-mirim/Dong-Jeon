@@ -1,0 +1,508 @@
+{
+ "schema_version": "1.0",
+ "status": "ok",
+ "analyzed_at": "2026-11-30",
+ "app_name": "무신사",
+ "category": "shopping",
+ "source_type": "text",
+ "overall": "caution",
+ "overall_rule_id": "R-OV-02",
+ "summary": [
+  "결제 기록은 탈퇴 후에도 5년 보관돼요",
+  "일부 정보가 해외로 옮겨져요",
+  "가입 전 약관을 꼼꼼히 확인하세요"
+ ],
+ "level_counts": {
+  "danger": 0,
+  "caution": 5,
+  "normal": 3,
+  "unknown": 0
+ },
+ "shown_count": 8,
+ "cards": [
+  {
+   "field": "retention",
+   "field_label": "보유 기간",
+   "level": "caution",
+   "rule_id": "R-RE-01",
+   "title": "탈퇴해도 결제 기록은 5년 보관돼요",
+   "reason": "탈퇴한 뒤에도 정보를 일정 기간 보관한다고 적혀 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 끌 수 없어요. 법에서 정한 보관이라 선택 항목이 아니에요.",
+   "evidence": [
+    {
+     "text": "회사는 원칙적으로 개인정보의 수집 및 이용 목적의 달성, 보유기간의 경과 또는 회원 탈퇴 시 지체없이 파기하고 있습니다.",
+     "article": "5."
+    },
+    {
+     "text": "「전자상거래 등에서의 소비자보호에 관한 법률」 제6조에 따라 계약 또는 청약철회 등에 관한 기록 5년, 대금결제 및 재화등의 공급에 관한 기록 5년",
+     "article": "1.2 가."
+    }
+   ]
+  },
+  {
+   "field": "third_party",
+   "field_label": "제3자 제공",
+   "level": "caution",
+   "rule_id": "R-TP-02",
+   "title": "다른 회사에 정보를 제공해요",
+   "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "회사가 정보주체의 동의를 받아 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
+     "article": "2.1"
+    },
+    {
+     "text": "수집 목적과 합리적으로 관련된 범위 내에서 정보주체의 개인정보 제공이 예측 가능하고, 정보주체의 이익을 부당하게 침해하지 않으며, 안전성 확보에 필요한 조치를 하여 회사가 정보주체의 동의 없이 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
+     "article": "2.2"
+    }
+   ]
+  },
+  {
+   "field": "outsourcing",
+   "field_label": "처리 위탁",
+   "level": "caution",
+   "rule_id": "R-OS-01",
+   "title": "배송과 결제 업무를 외부 업체에 맡겨요",
+   "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 원활한 서비스 제공을 위하여 개인정보 처리업무를 위탁하는 경우는 다음과 같습니다.",
+     "article": "4."
+    }
+   ]
+  },
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "caution",
+   "rule_id": "R-OT-02",
+   "title": "일부 정보가 해외 서버로 옮겨져요",
+   "reason": "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "회사는 원활한 서비스 제공을 위하여 국외에 일부 개인정보 처리업무를 위탁하고 있습니다.",
+     "article": "4."
+    }
+   ]
+  },
+  {
+   "field": "ads_marketing",
+   "field_label": "맞춤형 광고 수신",
+   "level": "caution",
+   "rule_id": "R-AD-02",
+   "title": "맞춤형 광고와 마케팅 정보를 받아요",
+   "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
+   "evidence": [
+    {
+     "text": "수집·이용 목적 : (주)무신사의 개인 맞춤형 상품∙서비스 및 혜택 정보 제공, 이벤트 또는 광고성 정보 전달 및 참여 기회 제공",
+     "article": "1.5 나."
+    },
+    {
+     "text": "회사는 서비스 이용과정에서 정보주체에게 최적화된 맞춤형 서비스 및 혜택, 온라인 맞춤형 광고 등을 제공하기 위하여 개인을 식별하지 않고 행태정보를 수집·이용하고 있으며",
+     "article": "10.1"
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "normal",
+   "rule_id": "R-PU-90",
+   "title": "정보를 쓰는 목적을 항목마다 알려줘요",
+   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "수집·이용 목적 : 이메일 회원 가입 및 서비스 제공, 정보주체 식별·인증, 회원자격 유지·관리",
+     "article": "1.1 가."
+    },
+    {
+     "text": "수집·이용 목적 : 주문, 결제, 물품 배송 및 반품, 환불 처리",
+     "article": "1.2 가."
+    },
+    {
+     "text": "수집·이용 목적 : (주)무신사의 개인 맞춤형 상품∙서비스 및 혜택 정보 제공, 이벤트 또는 광고성 정보 전달 및 참여 기회 제공, 상품∙서비스 이용 실적 정보 통계∙분석을 통한 신규 서비스 개발",
+     "article": "1.5 나."
+    }
+   ]
+  },
+  {
+   "field": "location",
+   "field_label": "위치 정보",
+   "level": "normal",
+   "rule_id": "R-LO-90",
+   "title": "위치 정보를 안전하게 관리해요",
+   "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
+   "evidence": [
+    {
+     "text": "회사는 「위치정보의 보호 및 이용 등에 관한 법률」에 따라 다음과 같이 정보주체의 개인위치정보를 안전하게 관리합니다.",
+     "article": "11."
+    }
+   ]
+  },
+  {
+   "field": "children_under_14",
+   "field_label": "만 14세 미만 아동",
+   "level": "normal",
+   "rule_id": "R-CH-90",
+   "title": "만 14세 미만은 가입할 수 없어요",
+   "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 만14세 미만 아동의 개인정보를 보호하기 위하여 만14세 이상인 경우에만 회원 가입을 허용하며 아동의 개인정보를 수집하지 않습니다.",
+     "article": "1.17"
+    }
+   ]
+  }
+ ],
+ "optional_items": [],
+ "optional_count": 0,
+ "withdraw_guide": "앱의 마이 > 설정 > 회원정보 변경에서 탈퇴할 수 있어요.",
+ "metrics": {
+  "collected_item_count": 8,
+  "third_party_count": 2
+ },
+ "extracted": {
+  "schema_version": "1.0",
+  "app_name": "무신사",
+  "category": "shopping",
+  "source_type": "text",
+  "fields": {
+   "collected_items": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 다음과 같이 개인정보를 수집∙이용하고 있습니다.",
+      "article": "1.",
+      "verified": true
+     },
+     {
+      "text": "수집 항목 : 아이디, 비밀번호, 이름, 생년월일, 휴대폰번호, 이메일 주소",
+      "article": "1.1 가.",
+      "verified": true
+     },
+     {
+      "text": "수집 항목 [회원] 구매자 정보(아이디, 이름, 휴대폰번호, 전화번호), 배송지 정보(수령인명, 배송지명, 휴대폰번호, 전화번호, 주소), 결제정보(결제수단, 결제금액, 결제일시, 결제승인번호), 무신사29CM 환불계좌 정보(은행명, 예금주명, 계좌번호)",
+      "article": "1.2 가.",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "name": "아이디",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "비밀번호",
+      "data_type": "account",
+      "required": true
+     },
+     {
+      "name": "이름",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "생년월일",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "휴대폰번호",
+      "data_type": "contact",
+      "required": true
+     },
+     {
+      "name": "이메일 주소",
+      "data_type": "contact",
+      "required": true
+     },
+     {
+      "name": "결제정보",
+      "data_type": "payment",
+      "required": true
+     },
+     {
+      "name": "배송지 정보",
+      "data_type": "contact",
+      "required": true
+     }
+    ]
+   },
+   "purposes": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "수집·이용 목적 : 이메일 회원 가입 및 서비스 제공, 정보주체 식별·인증, 회원자격 유지·관리",
+      "article": "1.1 가.",
+      "verified": true
+     },
+     {
+      "text": "수집·이용 목적 : 주문, 결제, 물품 배송 및 반품, 환불 처리",
+      "article": "1.2 가.",
+      "verified": true
+     },
+     {
+      "text": "수집·이용 목적 : (주)무신사의 개인 맞춤형 상품∙서비스 및 혜택 정보 제공, 이벤트 또는 광고성 정보 전달 및 참여 기회 제공, 상품∙서비스 이용 실적 정보 통계∙분석을 통한 신규 서비스 개발",
+      "article": "1.5 나.",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "purpose": "회원 가입 및 서비스 제공",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "주문, 결제, 물품 배송 및 반품, 환불 처리",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "개인 맞춤형 상품∙서비스 및 혜택 정보 제공, 이벤트 또는 광고성 정보 전달",
+      "purpose_type": "marketing",
+      "required": false
+     }
+    ]
+   },
+   "retention": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 원칙적으로 개인정보의 수집 및 이용 목적의 달성, 보유기간의 경과 또는 회원 탈퇴 시 지체없이 파기하고 있습니다.",
+      "article": "5.",
+      "verified": true
+     },
+     {
+      "text": "「전자상거래 등에서의 소비자보호에 관한 법률」 제6조에 따라 계약 또는 청약철회 등에 관한 기록 5년, 대금결제 및 재화등의 공급에 관한 기록 5년",
+      "article": "1.2 가.",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "data": "회원 정보",
+      "period_text": "탈퇴 요청 5일 후 파기",
+      "period_months": null,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "대금결제 및 재화 등의 공급에 관한 기록",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래법"
+     },
+     {
+      "data": "소비자의 불만 또는 분쟁 처리에 관한 기록",
+      "period_text": "3년",
+      "period_months": 36,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래법"
+     }
+    ]
+   },
+   "third_party": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사가 정보주체의 동의를 받아 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
+      "article": "2.1",
+      "verified": true
+     },
+     {
+      "text": "수집 목적과 합리적으로 관련된 범위 내에서 정보주체의 개인정보 제공이 예측 가능하고, 정보주체의 이익을 부당하게 침해하지 않으며, 안전성 확보에 필요한 조치를 하여 회사가 정보주체의 동의 없이 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
+      "article": "2.2",
+      "verified": true
+     }
+    ],
+    "recipients": [
+     {
+      "name": "(주)무신사페이먼츠",
+      "purpose": "무신사머니/상품권 서비스 제공 등",
+      "purpose_type": "service",
+      "data_items": [
+       "회원정보",
+       "무신사머니 이용내역"
+      ],
+      "data_types": [],
+      "required": true
+     },
+     {
+      "name": "배송 상품 판매자",
+      "purpose": "구매상품 및 서비스의 제공",
+      "purpose_type": "service",
+      "data_items": [
+       "구매자 정보",
+       "수령자 정보"
+      ],
+      "data_types": [],
+      "required": true
+     }
+    ],
+    "provides": true,
+    "has_legal_exception": true
+   },
+   "outsourcing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 원활한 서비스 제공을 위하여 개인정보 처리업무를 위탁하는 경우는 다음과 같습니다.",
+      "article": "4.",
+      "verified": true
+     }
+    ],
+    "contractors": [
+     {
+      "name": "(주)무신사로지스틱스",
+      "task": "상품 배송 및 3자 물류 대행 서비스",
+      "task_type": "delivery"
+     },
+     {
+      "name": "엔에이치엔페이코㈜ 등",
+      "task": "결제 대행 서비스",
+      "task_type": "payment"
+     },
+     {
+      "name": "나이스평가정보 등",
+      "task": "본인인증",
+      "task_type": "other"
+     }
+    ]
+   },
+   "overseas_transfer": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 원활한 서비스 제공을 위하여 국외에 일부 개인정보 처리업무를 위탁하고 있습니다.",
+      "article": "4.",
+      "verified": true
+     }
+    ],
+    "transfers": [
+     {
+      "recipient": "Braze, Inc.",
+      "country": "미국",
+      "data_items": [
+       "아이디",
+       "성별",
+       "나이",
+       "회원등급",
+       "서비스 이용내역 등"
+      ],
+      "data_types": [],
+      "purpose": "고객 CRM 서비스 지원",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "recipient": "OpenAI",
+      "country": "미국",
+      "data_items": [
+       "상담 대화 내용",
+       "주문 및 배송상태"
+      ],
+      "data_types": [],
+      "purpose": "AI 상담 응답 생성 및 상담 내용 요약",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "recipient": "Amplitude, Inc.",
+      "country": "미국",
+      "data_items": [
+       "회원 식별값",
+       "기기 식별값",
+       "서비스 이용기록"
+      ],
+      "data_types": [],
+      "purpose": "서비스 이용 통계 분석",
+      "purpose_type": "analytics",
+      "required": true
+     }
+    ]
+   },
+   "ads_marketing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "수집·이용 목적 : (주)무신사의 개인 맞춤형 상품∙서비스 및 혜택 정보 제공, 이벤트 또는 광고성 정보 전달 및 참여 기회 제공",
+      "article": "1.5 나.",
+      "verified": true
+     },
+     {
+      "text": "회사는 서비스 이용과정에서 정보주체에게 최적화된 맞춤형 서비스 및 혜택, 온라인 맞춤형 광고 등을 제공하기 위하여 개인을 식별하지 않고 행태정보를 수집·이용하고 있으며",
+      "article": "10.1",
+      "verified": true
+     }
+    ],
+    "personalized_ads": {
+     "provided": true,
+     "required": false
+    },
+    "marketing_messages": {
+     "provided": true,
+     "required": false,
+     "channels": [
+      "sms",
+      "email",
+      "push"
+     ]
+    }
+   },
+   "location": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 「위치정보의 보호 및 이용 등에 관한 법률」에 따라 다음과 같이 정보주체의 개인위치정보를 안전하게 관리합니다.",
+      "article": "11.",
+      "verified": true
+     }
+    ],
+    "collected": true,
+    "purpose": "개인위치정보의 이용 또는 제공",
+    "required": false
+   },
+   "children_under_14": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 만14세 미만 아동의 개인정보를 보호하기 위하여 만14세 이상인 경우에만 회원 가입을 허용하며 아동의 개인정보를 수집하지 않습니다.",
+      "article": "1.17",
+      "verified": true
+     }
+    ],
+    "accepts_children": false,
+    "guardian_consent": null,
+    "method": null
+   },
+   "withdrawal": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "정보주체는 언제든지 서비스에서 직접 자신의 개인정보를 열람하거나 정정, 삭제할 수 있으며, \"회원탈퇴\"를 통해 개인정보의 처리에 대한 동의를 철회할 수 있습니다.",
+      "article": "7.2",
+      "verified": true
+     }
+    ],
+    "methods": [
+     {
+      "channel": "in_app",
+      "detail": "마이 > 설정 > 회원정보 변경"
+     }
+    ]
+   }
+  },
+  "consent_items": []
+ },
+ "disclaimer": "이 결과는 법률 자문이 아니에요. 약관은 바뀔 수 있으니 분석 날짜를 함께 확인해 주세요."
+}

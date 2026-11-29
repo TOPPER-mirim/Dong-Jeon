@@ -1,0 +1,8 @@
+{
+ "schema_version": "1.0",
+ "status": "error",
+ "error": {
+  "code": "FETCH_FAILED",
+  "message": "링크를 열 수 없어요. 처리방침 내용을 복사해서 텍스트로 넣어 주세요."
+ }
+}

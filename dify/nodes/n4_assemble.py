@@ -51,6 +51,7 @@ FALLBACK_TITLE = {
     "R-TP-02": "다른 회사에 내 정보를 넘겨요",
     "R-TP-90": "다른 회사에 넘긴다는 내용은 없어요",
     "R-OS-01": "회사 일을 외부 업체에 맡겨요",
+    "R-OS-02": "외부 업체에 맡길 수 있다고 적혀 있어요",
     "R-OS-90": "외부 업체에 맡긴다는 내용은 없어요",
     "R-OT-01": "연락처나 위치가 해외로 옮겨져요",
     "R-OT-02": "일부 정보가 해외로 옮겨져요",
@@ -151,8 +152,11 @@ def menu_steps(text):
             left = re.findall(r"[^\s>\[\]]+", text[:i])
             right = re.findall(r"[^\s>\[\]]+", text[i + 1:])
             if left and right:
-                s = _squash(left[-1]) + ">" + _squash(right[0])
-                if s not in steps:
+                # 칸 이름 앞뒤의 문장 부호는 뺀다 ("회원탈퇴," "관리)에서" 등. 콴다·SSF샵 2026-11-30)
+                a = re.sub(r"[,.;:!?·'\"()]+$", "", left[-1])
+                b = re.sub(r"^[,.;:!?·'\"()]+|[,.;:!?·'\"()]+$", "", right[0])
+                s = _squash(a) + ">" + _squash(b)
+                if a and b and s not in steps:
                     steps.append(s)
     return steps
 
