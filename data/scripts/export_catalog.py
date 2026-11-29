@@ -88,7 +88,14 @@ def main():
         sys.exit(1)
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         json.dump(catalog, f, ensure_ascii=False, indent=1)
-    print(f"✅ {os.path.relpath(a.out, ROOT)}: 앱 {len(catalog['apps'])}개 ({os.path.getsize(a.out) // 1024}KB)")
+    # 시트 category_avg 탭에 가져갈 CSV (docs/sheet-schema.md)
+    with open(P("data", "category_avg.csv"), "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["category", "app_count", "collected_item_count", "third_party_count"])
+        for c, v in catalog["category_avg"].items():
+            w.writerow([c, v["app_count"], "" if v["collected_item_count"] is None else v["collected_item_count"],
+                        "" if v["third_party_count"] is None else v["third_party_count"]])
+    print(f"✅ {os.path.relpath(a.out, ROOT)}: 앱 {len(catalog['apps'])}개 ({os.path.getsize(a.out) // 1024}KB), data/category_avg.csv")
     for c, v in catalog["category_avg"].items():
         print(f"   {c:8} 앱 {v['app_count']:>2}개  수집 항목 평균 {v['collected_item_count']}  제3자 평균 {v['third_party_count']}")
     short = [c for c, v in catalog["category_avg"].items() if v["app_count"] < 5]
