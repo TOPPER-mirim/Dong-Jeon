@@ -97,6 +97,20 @@ def main():
                 diffs.append(f"   - '{title}' 코드가 레포 {fname}와 달라요 → Dify에 다시 붙여 넣기")
     print("✅ 코드 노드가 모두 레포와 같음" if not diffs else "⚠️ 코드 노드 확인 필요:\n" + "\n".join(diffs))
 
+    # [4] 에러 합치기: 변수 집계는 "값이 있는 첫 변수"를 내보내고 빈 문자열("")도 값으로 친다.
+    # 앞 단계의 정상 error_code("")가 먼저 잡히지 않게, 뒤 단계 노드가 위에 있어야 한다 ([3] → [2] 재시도 → [2] → [1])
+    ids = {n["id"]: n["data"].get("title", "") for n in d["workflow"]["graph"]["nodes"]}
+    for n in all_nodes:
+        if n.get("title") == "[4] 에러 합치기":
+            for gr in (n.get("advanced_settings") or {}).get("groups") or [{"variables": n.get("variables") or []}]:
+                titles = [ids.get(sel[0], "?") for sel in gr.get("variables") or []]
+                rank = [(-int(t[1]) if t[:1] == "[" and t[1:2].isdigit() else 0, "재시도" not in t) for t in titles]
+                if rank != sorted(rank):
+                    print("⚠️ '[4] 에러 합치기' 변수 순서: " + " → ".join(titles))
+                    print("   뒤 단계가 위로 오게 바꾸기 ([3] → [2] 재시도 → [2] → [1]). 안 그러면 앞 단계의 빈 error_code가 먼저 나가 INTERNAL이 됨")
+                else:
+                    print("✅ '[4] 에러 합치기' 변수 순서 OK")
+
     # 끝 노드는 계약(docs/api.md)대로 result 하나만 내보내야 한다. T09 전까지는 끝(임시)만 예외
     for n in all_nodes:
         if n.get("type") == "end":
