@@ -1,8 +1,9 @@
-"""docs/mock/*.json 을 만든다. 판정 부분은 judge.py를 실제로 돌리고,
+"""docs/mock/*.json 을 만든다. 판정은 judge.py(= dify/nodes/n3_judge.py), 조립은 dify/nodes/n4_assemble.py를 실제로 돌리고,
 LLM이 만들 문장(카드 제목, 요약, 꺼도 돼요 설명)만 아래에 고정값으로 넣는다.
 규칙이나 형식을 바꾸면 다시 실행: python data/scripts/build_mocks.py
 """
 import copy
+import importlib.util
 import json
 import os
 import sys
@@ -11,35 +12,18 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.dirname(__file__))
 import judge  # noqa: E402
 
-DISCLAIMER = "이 결과는 법률 자문이 아니에요. 약관은 바뀔 수 있으니 분석 날짜를 함께 확인해 주세요."
+_spec = importlib.util.spec_from_file_location("n4_assemble", os.path.join(ROOT, "dify", "nodes", "n4_assemble.py"))
+asm = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(asm)
 
 
 def assemble(extracted, judged, analyzed_at, llm):
-    """T09 조립 노드가 할 일. llm = LLM이 만든 문장들."""
-    cards = []
-    for c in judged["cards"]:
-        cards.append({
-            "field": c["field"], "field_label": c["field_label"], "level": c["level"], "rule_id": c["rule_id"],
-            "title": c["title"] or llm["card_titles"][c["field"]],
-            "reason": c["reason"], "note": c["note"], "evidence": c["evidence"],
-        })
-    opts = [{**{k: o[k] for k in ("id", "label", "level", "related_fields")}, **llm["optional"][o["id"]]}
-            for o in judged["optional_items"]]
-    summary = llm["summary_lines"][:2] + [judged["summary_action_line"]] if judged["summary_action_line"] \
-        else llm["summary_lines"][:3]
-    return {
-        "schema_version": "1.0", "status": "ok", "analyzed_at": analyzed_at,
-        "app_name": extracted["app_name"], "category": extracted["category"], "source_type": extracted["source_type"],
-        "overall": judged["overall"], "overall_rule_id": judged["overall_rule_id"],
-        "summary": summary,
-        "level_counts": judged["level_counts"], "shown_count": judged["shown_count"],
-        "cards": cards,
-        "optional_items": opts, "optional_count": judged["optional_count"],
-        "withdraw_guide": llm.get("withdraw_guide"),
-        "metrics": judged["metrics"],
-        "extracted": extracted,
-        "disclaimer": DISCLAIMER,
-    }
+    """Dify [4] 결과 조립 노드와 같은 코드(n4_assemble.assemble). llm = LLM이 낼 JSON (summary_prompt.md 출력 형식).
+    목업 문장이 검사(글자 수·법률 용어·숫자)를 통과하지 못하면 기본 문장으로 바뀌므로 여기서 멈춘다."""
+    result, report = asm.assemble(extracted, judged, llm, analyzed_at)
+    if report["fallback"]:
+        raise SystemExit(f"목업 LLM 문장이 결과 조립 검사를 통과하지 못함: {report['fallback']}")
+    return result
 
 
 def main():
@@ -50,7 +34,7 @@ def main():
     ex = json.load(open(os.path.join(ROOT, "prompts", "examples", "oomarket_filled.json"), encoding="utf-8"))
     ex["source_type"] = "image"
     llm = {
-        "summary_lines": ["연락처·위치를 광고 업체 3곳과 공유해요", "결제 기록은 탈퇴 후에도 5년 보관돼요"],
+        "summary": ["연락처·위치를 광고 업체 3곳과 공유해요", "결제 기록은 탈퇴 후에도 5년 보관돼요"],
         "card_titles": {
             "third_party": "연락처·위치 정보가 광고 업체 3곳에 제공돼요",
             "overseas_transfer": "일부 정보가 해외 서버로 옮겨져요",
@@ -95,8 +79,8 @@ def main():
     ex2["consent_items"] = [{"id": "c1", "label": "개인정보 수집·이용 동의", "required": True, "checked_by_default": None,
                              "related_fields": ["collected_items", "purposes", "retention"]}]
     llm2 = {
-        "summary_lines": ["이름·이메일·학년만 받아요", "탈퇴하면 정보를 바로 지워요",
-                          "다른 회사에 주는지는 약관에 적혀 있지 않아요"],
+        "summary": ["이름·이메일·학년만 받아요", "탈퇴하면 정보를 바로 지워요",
+                    "다른 회사에 주는지는 안 적혀 있어요"],
         "card_titles": {"purposes": "학습 기록 관리에만 정보를 써요", "retention": "탈퇴하면 정보를 바로 지워요"},
         "optional": {},
         "withdraw_guide": None,
@@ -108,6 +92,23 @@ def main():
     err = {"schema_version": "1.0", "status": "error",
            "error": {"code": "NOT_A_POLICY", "message": "약관이나 동의 화면을 찾지 못했어요. 가입 동의 화면이 보이게 다시 캡처해 주세요."}}
     json.dump(err, open(os.path.join(out, "result_error.json"), "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=2)
+    # 4) catalog (T14): 앱 2개 + 디자인 비교 탭 값(쇼핑 평균 9.0·1.2)에 맞춘 평균. 평균은 목업용 고정값
+    import export_catalog  # noqa: E402
+    apps = [{"app_id": "oomarket", "app_name": "OO마켓", "category": "shopping", "status": "완료", "icon": "",
+             "policy_url": "https://example.com/oomarket/privacy"},
+            {"app_id": "ddstudy", "app_name": "△△스터디", "category": "study", "status": "완료", "icon": "",
+             "policy_url": "https://example.com/ddstudy/privacy"}]
+    cat = export_catalog.build(apps, {"oomarket": ok, "ddstudy": unk}, updated_at="2026-11-27")
+    cat["category_avg"] = {
+        "sns": {"app_count": 7, "collected_item_count": 14.3, "third_party_count": 2.1},
+        "shopping": {"app_count": 6, "collected_item_count": 9.0, "third_party_count": 1.2},
+        "game": {"app_count": 7, "collected_item_count": 11.4, "third_party_count": 1.7},
+        "study": {"app_count": 7, "collected_item_count": 8.6, "third_party_count": 0.9},
+    }
+    probs = export_catalog.problems(cat)
+    if probs:
+        raise SystemExit("catalog 목업이 형식에 맞지 않음: " + "; ".join(probs))
+    json.dump(cat, open(os.path.join(out, "catalog.json"), "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=2)
     print("docs/mock/ 생성 완료")
 
 

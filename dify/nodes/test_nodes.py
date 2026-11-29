@@ -4,6 +4,7 @@ Dify에 붙여 넣기 전에, 그리고 노드 코드를 고친 뒤에 실행한
 import importlib.util
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -421,6 +422,97 @@ outs = [jmain(ver(d, policy)[0]) for d in fuzz if d is not None]
 case(f"신호등 판정: 추출 정리·근거 검증을 거친 무작위 출력 {len(outs)}개도 멈추지 않고 판정 (JUDGE_FAILED 없음)",
      all(c in ("", "INSUFFICIENT_POLICY") for _, c in outs)
      and all(all(c["rule_id"] in judge_n.RULES for c in j["cards"]) for j, _ in outs if j))
+
+# --- T09 [4] 요약 준비 · [4] 결과 조립 ---
+prep_n, asm_n = load("n4_summary_input"), load("n4_assemble")
+try:
+    import jsonschema
+    _rs = json.load(open(os.path.join(ROOT, "docs", "result.schema.json"), encoding="utf-8"))
+    RES_OK = jsonschema.Draft202012Validator({"$defs": _rs["$defs"], "$ref": "#/$defs/ok"})
+    res_ok = lambda r: not list(RES_OK.iter_errors(r))  # noqa: E731
+except ImportError:
+    res_ok = lambda r: True  # noqa: E731
+
+ex_v = ver(copy.deepcopy(filled), policy)[0]
+jd = json.loads(judge_n.main(json.dumps(ex_v, ensure_ascii=False))["judged"])
+li = json.loads(prep_n.main(json.dumps(jd, ensure_ascii=False), json.dumps(ex_v, ensure_ascii=False))["llm_input"])
+case("요약 준비: 원문 전체는 넣지 않음 (근거는 카드마다 앞부분만)",
+     policy[:200] not in json.dumps(li, ensure_ascii=False)
+     and all(len(e) <= prep_n.EVIDENCE_CHARS for c in li["cards"] for e in c["evidence"]))
+case("요약 준비: 확인 불가 카드는 제목을 만들지 않게 따로, 마지막 줄 규칙 문구 전달",
+     li["unknown_fields"] == ["만 14세 미만 아동"] and li["summary_lines_needed"] == 2
+     and li["summary_last_line"] == "선택 항목 4개는 꺼도 가입할 수 있어요")
+
+mock_ok = json.load(open(os.path.join(ROOT, "docs", "mock", "result_ok.json"), encoding="utf-8"))
+good = {"summary": mock_ok["summary"][:2],
+        "card_titles": {c["field"]: c["title"] for c in mock_ok["cards"] if c["level"] != "unknown"},
+        "optional": {o["id"]: {"title": o["title"], "desc": o["desc"]} for o in mock_ok["optional_items"]},
+        "withdraw_guide": mock_ok["withdraw_guide"]}
+
+
+def amain(llm_text, ex=ex_v, j=jd):
+    o = asm_n.main(json.dumps(j, ensure_ascii=False), json.dumps(ex, ensure_ascii=False), llm_text)
+    return json.loads(o["result"]), json.loads(o["assemble_report"])
+
+
+r, rep = amain("```json\n" + json.dumps(good, ensure_ascii=False) + "\n```")
+case("결과 조립: 좋은 LLM 출력(코드 블록 감싸도 됨) → 그대로 쓰고 기본 문장 0개, result.schema.json 통과",
+     rep["fallback"] == [] and res_ok(r) and r["summary"] == mock_ok["summary"]
+     and [c["title"] for c in r["cards"]] == [c["title"] for c in mock_ok["cards"]])
+case("결과 조립: 분석 날짜(한국 시간)와 '법률 자문이 아님' 문구가 항상 있음",
+     re.match(r"^\d{4}-\d{2}-\d{2}$", r["analyzed_at"]) and "법률 자문이 아니에요" in r["disclaimer"])
+r, rep = amain("")
+case("결과 조립: LLM이 실패해 빈 문자열이어도 기본 문장으로 계약 형식 결과",
+     res_ok(r) and not rep["llm_parsed"] and len(r["summary"]) == 3 and all(c["title"] for c in r["cards"])
+     and r["summary"][2] == "선택 항목 4개는 꺼도 가입할 수 있어요")
+bad = copy.deepcopy(good)
+bad["card_titles"]["third_party"] = "제3자에게 개인정보를 제공해요"
+bad["card_titles"]["retention"] = "탈퇴해도 결제 기록은 10년 보관돼요"
+bad["card_titles"]["outsourcing"] = "배송 업무를 외부 업체에 맡기는데 그 업체가 어디인지 자세히 적혀 있어요"
+bad["summary"][0] = {"level": "normal"}
+bad["level"] = "normal"
+bad["cards"] = [{"field": "third_party", "level": "normal"}]
+r, rep = amain(json.dumps(bad, ensure_ascii=False))
+why = {f["where"]: f["why"] for f in rep["fallback"]}
+case("결과 조립: 법률 용어·없는 숫자(10년)·글자 수 초과·문자열 아님 → 그 문장만 기본 문장으로",
+     why.get("cards.third_party", "").startswith("법률 용어") and "10" in why.get("cards.retention", "")
+     and "자 >" in why.get("cards.outsourcing", "") and why.get("summary.1") == "비었음"
+     and r["cards"][0]["title"] == asm_n.FALLBACK_TITLE["R-TP-01"] and len(rep["fallback"]) == 4)
+case("결과 조립: LLM이 등급·카드를 바꾸려 해도 판정 결과 그대로 (level·reason·note·근거)",
+     [(c["level"], c["rule_id"], c["reason"], c["note"], c["evidence"]) for c in r["cards"]]
+     == [(c["level"], c["rule_id"], c["reason"], c["note"], c["evidence"]) for c in jd["cards"]] and r["overall"] == "caution")
+nowd = copy.deepcopy(ex_v)
+nowd["fields"]["withdrawal"] = ver_n._default_field("withdrawal")
+r, _ = amain(json.dumps(good, ensure_ascii=False), ex=nowd, j=json.loads(judge_n.main(json.dumps(nowd, ensure_ascii=False))["judged"]))
+case("결과 조립: 약관에서 동의 취소 방법을 못 찾았으면 LLM이 써도 withdraw_guide null", r["withdraw_guide"] is None)
+pgw = copy.deepcopy(ex_v)
+pgw["fields"]["withdrawal"] = {"found": True, "methods": [{"channel": "in_app", "detail": "마이페이지 > 계정 관리"},
+                                                        {"channel": "in_app", "detail": "회원탈퇴"}],
+                               "evidence": [{"text": "이용자는 언제든지 [회원탈퇴]를 통해 개인정보의 수집 및 이용 동의 철회가 가능합니다.",
+                                             "article": "제8조 ④", "verified": True}]}
+pgj = json.loads(judge_n.main(json.dumps(pgw, ensure_ascii=False))["judged"])
+r, rep = amain('{"withdraw_guide": "앱 내 마이페이지 > 계정 관리 > 회원탈퇴 메뉴에서 언제든 취소해요."}', ex=pgw, j=pgj)
+r2, rep2 = amain('{"withdraw_guide": "마이페이지 > 계정 관리에서 정보를 보고, 회원탈퇴로 동의를 끌 수 있어요."}', ex=pgw, j=pgj)
+case("결과 조립: 원문 메뉴 두 개를 합쳐 없는 경로를 만들면(프로그래머스 실제) 기본 문장, 따로 쓰면 통과",
+     any("메뉴 경로" in f["why"] for f in rep["fallback"]) and "회원탈퇴" in r["withdraw_guide"]
+     and not [f for f in rep2["fallback"] if f["where"] == "withdraw_guide"])
+r, _ = amain('{"card_titles": {"children_under_14": "만 14세 미만도 가입할 수 있어요"}}')
+case("결과 조립: 확인 불가 카드 제목은 LLM이 써도 고정 문구",
+     [c["title"] for c in r["cards"] if c["level"] == "unknown"] == ["만 14세 미만 가입 방법은 약관에서 찾을 수 없어요"])
+case("결과 조립: 판정 규칙마다 기본 카드 제목이 있고 모두 검사 통과 (확인 불가 제외)",
+     set(asm_n.FALLBACK_TITLE) == set(judge_n.RULES) - {"R-XX-00"}
+     and all(asm_n.problem(t, "card_title", asm_n.known_numbers(t)) is None for t in asm_n.FALLBACK_TITLE.values()))
+fz_ok = []
+for d in fuzz:
+    if d is None:
+        continue
+    dv = ver(d, policy)[0]
+    jo = judge_n.main(json.dumps(dv, ensure_ascii=False))
+    if jo["error_code"]:
+        continue
+    prep_n.main(jo["judged"], json.dumps(dv, ensure_ascii=False))
+    fz_ok.append(json.loads(asm_n.main(jo["judged"], json.dumps(dv, ensure_ascii=False), "")["result"]))
+case(f"결과 조립: 무작위 추출 출력 {len(fz_ok)}개 (판정 통과분) → 모두 result.schema.json 통과", fz_ok and all(res_ok(x) for x in fz_ok))
 
 # --- 영상·빈 입력 ---
 case("영상: 준비 중 코드", run(video_n.main())["error_code"] == "VIDEO_NOT_READY")

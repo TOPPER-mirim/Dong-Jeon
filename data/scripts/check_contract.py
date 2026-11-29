@@ -84,5 +84,43 @@ r = subprocess.run([sys.executable, P("data", "scripts", "build_extract_prompt.p
 if r.returncode != 0:
     problems.append(r.stdout.strip())
 
+# 7) 요약 프롬프트(T09)의 법률 용어 표와 글자 수가 결과 조립 노드(n4_assemble.py)의 검사와 같은지
+import importlib.util  # noqa: E402
+_s = importlib.util.spec_from_file_location("n4_assemble", P("dify", "nodes", "n4_assemble.py"))
+asm = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(asm)
+sp = open(P("prompts", "summary_prompt.md"), encoding="utf-8").read()
+rows = dict(re.findall(r"^\| ([^|\n]+?) \| ([^|\n]+?) \|$", sp, re.M))
+doc_banned = {(w.strip(), alt) for words, alt in rows.items() if words != "쓰지 않는 말" and not words.startswith("---")
+              for w in words.split(",")}
+if doc_banned != set(asm.BANNED):
+    problems.append(f"summary_prompt.md 용어 표와 n4_assemble.BANNED 불일치: 문서만 {doc_banned - set(asm.BANNED)}, "
+                    f"코드만 {set(asm.BANNED) - doc_banned}")
+for kind, label in [("summary", "summary 한 줄"), ("card_title", "card_titles"), ("optional_title", "title"),
+                    ("optional_desc", "desc"), ("withdraw_guide", "withdraw_guide")]:
+    if not re.search(rf"{re.escape(label)}: {asm.PROMPT_LEN[kind]}자 이하", sp):
+        problems.append(f"summary_prompt.md에 '{label}: {asm.PROMPT_LEN[kind]}자 이하'가 없음 (n4_assemble.PROMPT_LEN과 맞추기)")
+# 목업(docs/mock/result_*.json)이 결과 조립 검사를 통과하는지 (LLM 문장이 기본 문장으로 바뀌지 않아야 디자인과 같음)
+for name in ("result_ok", "result_unknown"):
+    m = json.load(open(P("docs", "mock", f"{name}.json"), encoding="utf-8"))
+    known = asm.known_numbers(m)
+    texts = [(s, "summary") for s in m["summary"]] + [(c["title"], "card_title") for c in m["cards"] if c["level"] != "unknown"]
+    texts += [(o["desc"], "optional_desc") for o in m["optional_items"]] + [(o["title"], "optional_title") for o in m["optional_items"]]
+    for t, kind in texts:
+        why = asm.problem(t, kind, known)
+        if why:
+            problems.append(f"{name}: '{t}' → {why}")
+
+# 8) catalog(T14): 목업과 (있으면) 실제 data/catalog.json이 catalog.schema.json + 결과 형식에 맞는지
+import export_catalog  # noqa: E402
+for path in (P("docs", "mock", "catalog.json"), P("data", "catalog.json")):
+    if os.path.exists(path):
+        problems += [f"{os.path.relpath(path, ROOT)}: {p}" for p in export_catalog.problems(json.load(open(path, encoding="utf-8")))]
+# 9) 비교 문구 규칙(T13) 테스트
+r = subprocess.run([sys.executable, P("data", "scripts", "test_compare.py")], capture_output=True, text=True,
+                   encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+if r.returncode != 0:
+    problems.append("test_compare 실패:\n" + "\n".join(x for x in r.stdout.splitlines() if x.startswith("실패")))
+
 print("\n".join(problems) if problems else "계약 검사 통과")
 sys.exit(1 if problems else 0)

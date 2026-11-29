@@ -33,6 +33,8 @@ NODE_FILES = {
     "[2] 추출 정리 - 재시도": "n2_extract_parse.py",
     "[3] 근거 검증": "n3_verify.py",
     "[3] 신호등 판정": "n3_judge.py",
+    "[4] 요약 준비": "n4_summary_input.py",
+    "[4] 결과 조립": "n4_assemble.py",
     "[4] 에러 응답": "n4_error.py",
 }
 SECRET_PATTERNS = [
@@ -97,12 +99,29 @@ def main():
                 diffs.append(f"   - '{title}' 코드가 레포 {fname}와 달라요 → Dify에 다시 붙여 넣기")
     print("✅ 코드 노드가 모두 레포와 같음" if not diffs else "⚠️ 코드 노드 확인 필요:\n" + "\n".join(diffs))
 
-    # 끝 노드는 계약(docs/api.md)대로 result 하나만 내보내야 한다. T09 전까지는 끝(임시)만 예외
+    # [4] 에러 합치기: 변수 집계는 "값이 있는 첫 변수"를 내보내고 빈 문자열("")도 값으로 친다.
+    # 앞 단계의 정상 error_code("")가 먼저 잡히지 않게, 뒤 단계 노드가 위에 있어야 한다 ([3] → [2] 재시도 → [2] → [1])
+    ids = {n["id"]: n["data"].get("title", "") for n in d["workflow"]["graph"]["nodes"]}
     for n in all_nodes:
-        if n.get("type") == "end":
-            outs = [o.get("variable") for o in n.get("outputs", [])]
-            if outs != ["result"]:
-                print(f"   ℹ️ 끝 노드 '{n.get('title')}' 출력: {outs} (계약은 result 하나. 임시 끝 노드가 아니면 확인)")
+        if n.get("title") == "[4] 에러 합치기":
+            for gr in (n.get("advanced_settings") or {}).get("groups") or [{"variables": n.get("variables") or []}]:
+                titles = [ids.get(sel[0], "?") for sel in gr.get("variables") or []]
+                rank = [(-int(t[1]) if t[:1] == "[" and t[1:2].isdigit() else 0, "재시도" not in t) for t in titles]
+                if rank != sorted(rank):
+                    print("⚠️ '[4] 에러 합치기' 변수 순서: " + " → ".join(titles))
+                    print("   뒤 단계가 위로 오게 바꾸기 ([3] → [2] 재시도 → [2] → [1]). 안 그러면 앞 단계의 빈 error_code가 먼저 나가 INTERNAL이 됨")
+                else:
+                    print("✅ '[4] 에러 합치기' 변수 순서 OK")
+
+    # 끝 노드는 계약(docs/api.md)대로 하나만, 출력은 result 하나 (T09부터 정상·에러를 [4] 결과 합치기로 모음)
+    ends = [n for n in all_nodes if n.get("type") == "end"]
+    bad_ends = [n for n in ends if [o.get("variable") for o in n.get("outputs", [])] != ["result"]]
+    if len(ends) == 1 and not bad_ends:
+        print("✅ 끝 노드 하나, 출력 result")
+    else:
+        print(f"⚠️ 끝 노드 {len(ends)}개: " + ", ".join(
+            f"'{n.get('title')}' {[o.get('variable') for o in n.get('outputs', [])]}" for n in ends)
+            + " → 끝 노드 하나에 result만 (docs/dify-nodes.md T09)")
 
     for n in all_nodes:
         if n.get("type") == "llm":
