@@ -1,67 +1,184 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../api/analysis_service.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_metrics.dart';
 import '../../theme/app_text.dart';
-import '../../widgets/app_primary_button.dart';
-import '../../widgets/dongjeon_character.dart';
+import '../../widgets/app_icons.dart';
+import '../../widgets/app_segmented_tabs.dart';
+import 'summary_tab.dart';
 
-/// 분석 결과의 **임시** 화면. 결과 3탭(Figma `49:3306`)은 T21~T23에서 만들어요.
+/// 분석 결과 화면 (Figma `49:3306`): 상단 바 + 탭 3개.
 ///
-/// 임시 화면이어도 분석 날짜와 법률 자문이 아니라는 안내는 보여줘요.
-class ResultScreen extends StatelessWidget {
+/// "이건 꺼도 돼요"(T22)와 "동종 앱 비교"(T23) 탭은 아직 자리만 있어요.
+class ResultScreen extends StatefulWidget {
   const ResultScreen({super.key, required this.result});
+
+  static const title = '분석 결과';
+  static const tabs = ['요약', '이건 꺼도 돼요', '동종 앱 비교'];
+
+  /// "이건 꺼도 돼요" 탭의 순서
+  static const canOffTab = 1;
 
   final AnalysisResult result;
 
   @override
+  State<ResultScreen> createState() => _ResultScreenState();
+}
+
+class _ResultScreenState extends State<ResultScreen> {
+  int _tab = 0;
+
+  void _select(int index) => setState(() => _tab = index);
+
+  @override
   Widget build(BuildContext context) {
-    final date = result.analyzedAt;
-    String two(int n) => n.toString().padLeft(2, '0');
     return Scaffold(
-      appBar: AppBar(backgroundColor: AppColors.background),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(AppSpacing.screen),
+      body: Column(
+        children: [
+          const _ResultHeader(),
+          const SizedBox(height: AppSpacing.xl),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screen),
+            child: AppSegmentedTabs(
+              labels: ResultScreen.tabs,
+              selectedIndex: _tab,
+              onSelect: _select,
+            ),
+          ),
+          Expanded(
+            child: _tab == 0
+                ? SummaryTab(
+                    result: widget.result,
+                    onShowOptionalItems: () => _select(ResultScreen.canOffTab),
+                  )
+                : const _PreparingTab(),
+          ),
+          _Disclaimer(widget.result.disclaimer),
+        ],
+      ),
+    );
+  }
+}
+
+/// 상단 바: 뒤로가기 + "분석 결과"
+class _ResultHeader extends StatelessWidget {
+  const _ResultHeader();
+
+  static const double _designHeight = 117;
+  static const double _hitSize = 48;
+
+  /// 디자인의 제목 아래 여백 20에서, 터치 영역(48)이 제목(30)보다 큰 만큼 빼요.
+  static const double _bottomPadding = 11;
+
+  @override
+  Widget build(BuildContext context) {
+    final topInset = MediaQuery.paddingOf(context).top;
+    return Container(
+      height: math.max(_designHeight, topInset + _hitSize + _bottomPadding),
+      alignment: Alignment.bottomCenter,
+      padding: const EdgeInsets.only(bottom: _bottomPadding),
+      decoration: const BoxDecoration(
+        color: AppColors.surface,
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.gnbShadow,
+            offset: Offset(0, 4),
+            blurRadius: 10,
+          ),
+        ],
+      ),
+      child: SizedBox(
+        width: double.infinity,
+        height: _hitSize,
+        child: Stack(
+          alignment: Alignment.center,
           children: [
-            Center(child: DongjeonCharacter(result.overall, size: 100)),
-            const SizedBox(height: AppSpacing.xxl),
-            Text(
-              '${result.displayName} · 종합 ${result.overall.label}',
-              textAlign: TextAlign.center,
-              style: AppText.of(20, weight: AppText.bold),
-            ),
-            Text(
-              '${result.category.label} · 분석 날짜 '
-              '${date.year}.${two(date.month)}.${two(date.day)}',
-              textAlign: TextAlign.center,
-              style: AppText.of(14, color: AppColors.textMuted),
-            ),
-            const SizedBox(height: AppSpacing.xxl),
-            for (final line in result.summary)
-              Padding(
-                padding: const EdgeInsets.only(bottom: AppSpacing.m),
-                child: Text(line, style: AppText.of(16)),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 64),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    ResultScreen.title,
+                    style: AppText.of(
+                      20,
+                      weight: AppText.semiBold,
+                      color: AppColors.main,
+                    ),
+                  ),
+                ),
               ),
-            const SizedBox(height: AppSpacing.xl),
-            Text(
-              result.disclaimer,
-              style: AppText.of(13, color: AppColors.textBody),
             ),
-            const SizedBox(height: AppSpacing.xl),
-            Text(
-              '자세한 결과 화면은 준비 중이에요 (T21)',
-              textAlign: TextAlign.center,
-              style: AppText.of(13, color: AppColors.textMuted),
-            ),
-            const SizedBox(height: AppSpacing.m),
-            AppPrimaryButton(
-              label: '돌아가기',
-              onPressed: () => Navigator.of(context).pop(),
+            // 아이콘(24)의 왼쪽 위치는 25. 터치 영역을 48로 넓혀요.
+            Positioned(
+              left: 13,
+              child: IconButton(
+                tooltip: '뒤로가기',
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints.tightFor(
+                  width: _hitSize,
+                  height: _hitSize,
+                ),
+                onPressed: () => Navigator.of(context).maybePop(),
+                icon: RotatedBox(
+                  quarterTurns: 1,
+                  child: SvgPicture.asset(AppIconAssets.arrowLeft),
+                ),
+              ),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// 법률 자문이 아니라는 안내. 디자인에는 없어서 모든 탭의 아래에 고정해요.
+class _Disclaimer extends StatelessWidget {
+  const _Disclaimer(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      decoration: const BoxDecoration(
+        color: AppColors.surface,
+        border: Border(top: BorderSide(color: AppColors.dividerStrong)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.screen,
+            vertical: AppSpacing.ml,
+          ),
+          child: Text(
+            text,
+            textAlign: TextAlign.center,
+            style: AppText.of(12, color: AppColors.textBody),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PreparingTab extends StatelessWidget {
+  const _PreparingTab();
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Text(
+        '이 탭은 준비 중이에요',
+        style: AppText.of(15, color: AppColors.textMuted),
       ),
     );
   }
