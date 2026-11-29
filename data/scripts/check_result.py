@@ -4,7 +4,7 @@
   python data/scripts/check_result.py 결과1.json [결과2.json ...]
 
 - 결과.json: Dify 끝 노드의 result. 끝 노드 출력 전체({"result": "..."})나 JSON 문자열이어도 된다.
-검사: docs/result.schema.json / 법률 용어·글자 수·없는 숫자 (dify/nodes/n4_assemble.py와 같은 검사) /
+검사: docs/result.schema.json / 법률 용어·글자 수·없는 숫자·없는 메뉴 경로 (dify/nodes/n4_assemble.py와 같은 검사) /
       분석 날짜·법률 자문 아님 문구 / cards 정렬 / level_counts·shown_count가 cards와 맞는지
 """
 import importlib.util
@@ -40,8 +40,11 @@ def check(r):
     texts += [(o["title"], "optional_title") for o in r["optional_items"]] + [(o["desc"], "optional_desc") for o in r["optional_items"]]
     if r["withdraw_guide"]:
         texts.append((r["withdraw_guide"], "withdraw_guide"))
+    wd = r["extracted"]["fields"]["withdrawal"]
+    paths = " ".join(asm._squash(m.get("detail")) for m in wd.get("methods") or [])
+    paths += " " + " ".join(asm._squash(e.get("text")) for e in wd.get("evidence") or [])
     for t, kind in texts:
-        why = asm.problem(t, kind, known)
+        why = asm.problem(t, kind, known, paths if kind == "withdraw_guide" else None)
         if why:
             probs.append(f"문장 '{t}' → {why}")
     if r["disclaimer"] != asm.DISCLAIMER:

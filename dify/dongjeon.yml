@@ -454,22 +454,10 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        sourceType: code
-        targetType: end
-      id: 1795875072463-source-1795875785601-target
-      selected: false
-      source: '1795875072463'
-      sourceHandle: source
-      target: '1795875785601'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: false
-        isInLoop: false
         sourceType: variable-aggregator
         targetType: code
       id: 1795884526889-source-1795954525685-target
+      selected: false
       source: '1795884526889'
       sourceHandle: source
       target: '1795954525685'
@@ -482,6 +470,7 @@ workflow:
         sourceType: code
         targetType: code
       id: 1795954525685-source-1795956799054-target
+      selected: false
       source: '1795954525685'
       sourceHandle: source
       target: '1795956799054'
@@ -494,21 +483,10 @@ workflow:
         sourceType: code
         targetType: if-else
       id: 1795956799054-source-1795956960672-target
+      selected: false
       source: '1795956799054'
       sourceHandle: source
       target: '1795956960672'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: false
-        isInLoop: false
-        sourceType: if-else
-        targetType: end
-      id: 1795956960672-true-1795885334181-target
-      source: '1795956960672'
-      sourceHandle: 'true'
-      target: '1795885334181'
       targetHandle: target
       type: custom
       zIndex: 0
@@ -522,6 +500,80 @@ workflow:
       source: '1795956960672'
       sourceHandle: 'false'
       target: '1795885136779'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1795956960672-true-1795958883654-target
+      selected: false
+      source: '1795956960672'
+      sourceHandle: 'true'
+      target: '1795958883654'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1795958883654-source-1795959017625-target
+      selected: false
+      source: '1795958883654'
+      sourceHandle: source
+      target: '1795959017625'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1795959017625-source-1795959247412-target
+      source: '1795959017625'
+      sourceHandle: source
+      target: '1795959247412'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1795959247412-source-1795959510347-target
+      source: '1795959247412'
+      sourceHandle: source
+      target: '1795959510347'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1795875072463-source-1795959510347-target
+      source: '1795875072463'
+      sourceHandle: source
+      target: '1795959510347'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: end
+      id: 1795959510347-source-1795959748866-target
+      source: '1795959510347'
+      sourceHandle: source
+      target: '1795959748866'
       targetHandle: target
       type: custom
       zIndex: 0
@@ -1317,30 +1369,6 @@ workflow:
         y: 777.6025019880071
       positionAbsolute:
         x: 1706.277763141351
-        y: 777.6025019880071
-      selected: false
-      sourcePosition: right
-      targetPosition: left
-      type: custom
-      width: 242
-      zIndex: 0
-    - data:
-        outputs:
-        - value_selector:
-          - '1795875072463'
-          - result
-          value_type: string
-          variable: result
-        selected: false
-        title: 출력 2
-        type: end
-      height: 89
-      id: '1795875785601'
-      position:
-        x: 1992.493724514086
-        y: 777.6025019880071
-      positionAbsolute:
-        x: 1992.493724514086
         y: 777.6025019880071
       selected: false
       sourcePosition: right
@@ -4388,45 +4416,6 @@ workflow:
       positionAbsolute:
         x: 1415.9686925479036
         y: 777.6025019880071
-      selected: true
-      sourcePosition: right
-      targetPosition: left
-      type: custom
-      width: 242
-      zIndex: 0
-    - data:
-        outputs:
-        - value_selector:
-          - '1795954525685'
-          - extracted
-          value_type: string
-          variable: extracted
-        - value_selector:
-          - '1795874699801'
-          - source_text
-          value_type: string
-          variable: source_text
-        - value_selector:
-          - '1795954525685'
-          - verify_report
-          value_type: string
-          variable: verify_report
-        - value_selector:
-          - '1795956799054'
-          - judged
-          value_type: string
-          variable: judged
-        selected: false
-        title: 출력 3
-        type: end
-      height: 168
-      id: '1795885334181'
-      position:
-        x: 2237.9807023272588
-        y: 1118.3557411140564
-      positionAbsolute:
-        x: 2237.9807023272588
-        y: 1118.3557411140564
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -4778,10 +4767,10 @@ workflow:
       height: 52
       id: '1795956799054'
       position:
-        x: 1602.2171424550259
+        x: 1508.2427153313809
         y: 1118.3557411140564
       positionAbsolute:
-        x: 1602.2171424550259
+        x: 1508.2427153313809
         y: 1118.3557411140564
       selected: false
       sourcePosition: right
@@ -4807,10 +4796,505 @@ workflow:
       height: 140
       id: '1795956960672'
       position:
-        x: 1930.9498844206353
+        x: 1758.1581958384502
         y: 1118.3557411140564
       positionAbsolute:
-        x: 1930.9498844206353
+        x: 1758.1581958384502
+        y: 1118.3557411140564
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "# Dify 코드 노드: [4] 요약 준비  (T09)\n# 입력 변수: judged    (String) ← [3] 신호등\
+          \ 판정 › judged\n#            extracted (String) ← [3] 근거 검증 › extracted\n\
+          # 출력 변수: llm_input (String) → [4] 요약 생성(LLM) USER의 {{llm_input}}\n#\n# 요약\
+          \ LLM에 줄 재료만 골라 짧게 만든다. 약관 원문 전체는 넣지 않는다 (판정 결과 + 검증된 추출 값 + 근거 앞부분만).\n\
+          # 등급·이유는 이미 정해졌으니 LLM은 문장만 만든다 (prompts/summary_prompt.md).\nimport json\n\
+          \nEVIDENCE_CHARS = 150  # 카드마다 근거 앞부분 몇 글자까지 줄지\nEVIDENCE_COUNT = 2\n\n\n\
+          def build(judged, extracted):\n    fields = extracted.get(\"fields\") or\
+          \ {}\n    facts = {}\n    for k, f in fields.items():\n        if isinstance(f,\
+          \ dict) and f.get(\"found\"):\n            facts[k] = {kk: vv for kk, vv\
+          \ in f.items() if kk not in (\"found\", \"evidence\")}\n    cards = []\n\
+          \    unknown = []\n    for c in judged.get(\"cards\") or []:\n        if\
+          \ c.get(\"level\") == \"unknown\":\n            unknown.append(c.get(\"\
+          field_label\"))\n            continue\n        cards.append({\n        \
+          \    \"field\": c.get(\"field\"), \"field_label\": c.get(\"field_label\"\
+          ), \"level\": c.get(\"level\"),\n            \"reason\": c.get(\"reason\"\
+          ),\n            \"evidence\": [str(e.get(\"text\") or \"\")[:EVIDENCE_CHARS]\
+          \ for e in (c.get(\"evidence\") or [])[:EVIDENCE_COUNT]],\n        })\n\
+          \    action = judged.get(\"summary_action_line\")\n    return {\n      \
+          \  \"app_name\": extracted.get(\"app_name\"),\n        \"overall\": judged.get(\"\
+          overall\"),\n        \"summary_lines_needed\": 2 if action else 3,\n   \
+          \     \"summary_last_line\": action,\n        \"cards\": cards,\n      \
+          \  \"unknown_fields\": unknown,\n        \"optional_items\": [{\"id\": o.get(\"\
+          id\"), \"label\": o.get(\"label\"), \"level\": o.get(\"level\"),\n     \
+          \                       \"related_fields\": o.get(\"related_fields\")} for\
+          \ o in judged.get(\"optional_items\") or []],\n        \"withdrawal\": facts.get(\"\
+          withdrawal\"),\n        \"facts\": facts,\n    }\n\n\ndef main(judged: str,\
+          \ extracted: str) -> dict:\n    return {\"llm_input\": json.dumps(build(json.loads(judged),\
+          \ json.loads(extracted)), ensure_ascii=False)}\n"
+        code_language: python3
+        outputs:
+          llm_input:
+            children: null
+            type: string
+        selected: false
+        title: '[4] 요약 준비'
+        type: code
+        variables:
+        - value_selector:
+          - '1795956799054'
+          - judged
+          value_type: string
+          variable: judged
+        - value_selector:
+          - '1795954525685'
+          - extracted
+          value_type: string
+          variable: extracted
+      height: 52
+      id: '1795958883654'
+      position:
+        x: 2019.563480141655
+        y: 1118.3557411140564
+      positionAbsolute:
+        x: 2019.563480141655
+        y: 1118.3557411140564
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        default_value:
+        - key: text
+          type: string
+          value: ''
+        error_strategy: default-value
+        model:
+          completion_params:
+            max_output_tokens: 2048
+            temperature: 0.3
+          mode: chat
+          name: gemini-3.1-flash-lite
+          provider: langgenius/gemini/google
+        prompt_template:
+        - id: 82bebfc3-c5ec-4763-8792-65dcfbc95148
+          role: system
+          text: '```
+
+            너는 청소년(만 13~18세)에게 앱의 개인정보 약관 분석 결과를 쉬운 말로 알려 주는 도우미다.
+
+            입력은 이미 끝난 분석 결과(JSON)다. 너는 화면에 보일 짧은 문장만 만든다.
+
+
+
+            꼭 지킬 것
+
+            1. 사실은 입력에 있는 것만 쓴다. 입력에 없는 회사 이름, 숫자, 기간, 정보 종류를 만들지 않는다.
+
+               숫자(3곳, 5년, 1588-0000 등)는 입력에 그대로 있는 것만 쓴다.
+
+            2. 등급(level)과 이유(reason)는 이미 정해졌다. 등급과 반대되는 말을 하지 않는다.
+
+               - danger·caution: 무엇이 일어나는지 사실대로 ("연락처가 광고 업체 3곳에 제공돼요")
+
+               - normal: 안심되는 사실 ("탈퇴하면 정보를 바로 지워요")
+
+               - 겁을 주거나 부풀리지 않는다. "절대", "매우 위험" 같은 말을 쓰지 않는다.
+
+            3. 말투는 "~해요"체. 한 문장, 마침표 없이 (꺼도 돼요 설명과 동의 취소 방법만 마침표 사용).
+
+            4. 아래 법률 용어는 쓰지 않고 오른쪽 말로 바꾼다. 꺼도 돼요의 title만 예외(동의 항목 이름을 짧게 써도 됨).
+
+
+
+            | 쓰지 않는 말 | 바꿔 쓸 말 |
+
+            |---|---|
+
+            | 제3자, 제 3자 | 다른 회사 |
+
+            | 위탁 | 맡겨요 |
+
+            | 수탁 | 맡은 업체 |
+
+            | 국외 이전, 국외로 이전 | 해외로 옮겨요 |
+
+            | 파기 | 지워요 |
+
+            | 보유 | 보관 |
+
+            | 정보주체, 이용자 | 나 |
+
+            | 법정대리인 | 보호자 |
+
+            | 행태정보 | 내가 본 기록 |
+
+            | 수집·이용, 수집 및 이용 | 받아서 써요 |
+
+            | 고지 | 알려요 |
+
+            | 열람 | 보기 |
+
+            | 철회 | 취소해요, 꺼요 |
+
+            | 민감정보 | 민감한 정보 |
+
+            | 처리방침 | 약관 |
+
+
+
+            5. 글자 수(띄어쓰기 포함)를 넘기지 않는다. 넘으면 화면에서 잘린다. 쓰고 나서 한 글자씩 세어 보고, 넘으면 더 짧은 말로
+            바꾼다.
+
+               - summary 한 줄: 20자 이하
+
+               - card_titles: 21자 이하
+
+               - optional의 title: 8자 이하, desc: 20자 이하
+
+               - withdraw_guide: 100자 이하
+
+               짧게 쓰는 법: "~을 위해" 빼기, "정보를" → 생략, "다른 회사에 제공해요" → "다른 회사에 줘요"
+
+               (예: "광고를 위해 내 활동 기록을 다른 회사에 제공해요"(27자) → "내 활동 기록을 광고 회사에 줘요"(17자))
+
+
+
+            만들 것
+
+            - summary: summary_lines_needed 개수만큼. 이 앱에서 가장 알아야 할 사실부터 (위험 → 주의 순).
+
+              summary_last_line이 있으면 그 줄은 앱이 마지막에 붙이므로 만들지 않는다.
+
+              summary_lines_needed가 3이면 마지막 줄은 가입 전에 할 일(행동 안내)로 쓴다.
+
+            - card_titles: cards에 있는 field마다 한 문장. 그 카드의 facts와 evidence에 있는 사실로.
+
+              unknown_fields(약관에서 못 찾은 항목)는 제목을 만들지 않는다.
+
+            - optional: optional_items의 id마다 {"title", "desc"}. title은 동의 항목을 짧게,
+            desc는 동의하면 무엇이 되는지.
+
+            - withdraw_guide: withdrawal이 있으면 동의를 끄는 방법을 한두 문장으로. withdrawal이 null이면
+            null.
+
+              메뉴 경로·연락처는 methods의 detail을 글자 그대로 쓴다. 서로 다른 detail을 ">"로 이어 붙여 새 경로를
+            만들지 않는다.
+
+              (예: detail이 "마이페이지 > 계정 관리"와 "회원탈퇴"면 "마이페이지 > 계정 관리 > 회원탈퇴"라고 쓰지 않는다)
+
+
+
+            출력은 아래 JSON 하나만. 설명이나 코드 블록 없이.
+
+            {"summary": ["…"], "card_titles": {"필드": "…"}, "optional": {"id": {"title":
+            "…", "desc": "…"}}, "withdraw_guide": "…"}
+
+
+
+            예시 (OO마켓, 일부)
+
+            입력 cards: third_party(danger, 광고 업체 3곳에 휴대전화번호·이메일·위치정보 제공), retention(caution,
+            결제 기록 5년 보관)
+
+            출력:
+
+            {"summary": ["연락처·위치를 광고 업체 3곳과 공유해요", "결제 기록은 탈퇴 후에도 5년 보관돼요"],
+
+             "card_titles": {"third_party": "연락처·위치 정보가 광고 업체 3곳에 제공돼요", "retention":
+            "탈퇴해도 결제 기록은 5년 보관돼요",
+
+                             "overseas_transfer": "일부 정보가 해외 서버로 옮겨져요", "outsourcing":
+            "배송 업무를 외부 업체에 맡겨요",
+
+                             "purposes": "수집 목적을 항목마다 분명히 알려줘요"},
+
+             "optional": {"c4": {"title": "마케팅 정보 수신", "desc": "할인·이벤트 소식을 문자나 알림으로
+            받아요."},
+
+                          "c6": {"title": "제 3자 제공", "desc": "연락처·위치 정보를 광고 업체 3곳에
+            줘요."}},
+
+             "withdraw_guide": "앱의 설정 > 개인정보 > 동의 관리에서 언제든 끌 수 있어요. 고객센터(1588-0000)에
+            요청해도 돼요."}
+
+            ```'
+        - id: 83faee70-d4d1-4a36-9542-6967cc793080
+          role: user
+          text: '{{#1795958883654.llm_input#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 2000
+        selected: false
+        title: '[4] 요약 생성'
+        type: llm
+        vision:
+          enabled: false
+      height: 153
+      id: '1795959017625'
+      position:
+        x: 2291.249148811447
+        y: 1118.3557411140564
+      positionAbsolute:
+        x: 2291.249148811447
+        y: 1118.3557411140564
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        code: "# Dify 코드 노드: [4] 결과 조립  (T09)\n# 입력 변수: judged    (String) ← [3] 신호등\
+          \ 판정 › judged\n#            extracted (String) ← [3] 근거 검증 › extracted\n\
+          #            llm_text  (String) ← [4] 요약 생성 › text   (LLM이 실패하면 빈 문자열이어도\
+          \ 됨)\n# 출력 변수: result (String) → [4] 결과 합치기 → 끝,  assemble_report (String,\
+          \ 확인용. 끝 노드에는 연결하지 않음)\n#\n# docs/api.md 3절 형식의 최종 결과를 만든다.\n# - 등급·규칙 ID·이유·안내\
+          \ 한 줄·근거·지표는 판정 결과 그대로 (LLM이 바꿀 수 없음)\n# - LLM 문장(요약, 카드 제목, 꺼도 돼요 제목·설명,\
+          \ 동의 취소 방법)은 검사해서, 통과하지 못하면 규칙으로 만든 기본 문장을 쓴다\n#   검사: 비었거나 / 글자 수 초과 (Figma\
+          \ 줄 폭 기준) / 법률 용어 (BANNED) / 판정·추출 결과에 없는 숫자 (환각 방지)\n# - LLM이 아예 실패해도 결과는\
+          \ 항상 계약 형식으로 나온다 (기본 문장만으로 조립)\n# data/scripts/build_mocks.py가 목업을 만들 때도\
+          \ 이 파일의 assemble()을 쓴다.\nimport json\nimport re\nfrom datetime import datetime,\
+          \ timedelta, timezone\n\nDISCLAIMER = \"이 결과는 법률 자문이 아니에요. 약관은 바뀔 수 있으니\
+          \ 분석 날짜를 함께 확인해 주세요.\"\n\n# 글자 수 상한 (공백 포함). Figma 줄 폭 기준 (2026-11-29 측정,\
+          \ docs/dify-nodes.md T09)\n#   3줄 요약: 카드 362px - 좌우 여백 32×2 - 번호 30 = 약\
+          \ 268px (예시 22자가 245px) / 카드 제목 302px, 예시 25자 /\n#   꺼도 돼요 설명 250px, 예시\
+          \ 24자\n#   동의 취소 방법은 디자인에 자리가 없어(꺼도 돼요 탭 하단 제안) 우편 주소가 들어가도 되게 넉넉히.\nMAX_LEN\
+          \ = {\"summary\": 24, \"card_title\": 25, \"optional_title\": 12, \"optional_desc\"\
+          : 24, \"withdraw_guide\": 120}\n# 프롬프트(summary_prompt.md)에 적는 목표 글자 수. LLM이\
+          \ 한글 글자 수를 자주 1~4자 넘기므로 MAX_LEN보다 4자 짧게 시킨다\n# (CapCut 2026-11-29: 6문장이\
+          \ 1~4자 초과). check_contract.py가 프롬프트 숫자와 비교한다.\nPROMPT_LEN = {k: v - (20\
+          \ if k == \"withdraw_guide\" else 4) for k, v in MAX_LEN.items()}\n\n# 법률\
+          \ 용어 → 바꿔 쓸 말. prompts/summary_prompt.md 표와 같아야 한다 (check_contract.py가 검사)\n\
+          # 꺼도 돼요 '제목'은 디자인이 \"제 3자 제공\"처럼 동의 항목 이름을 쓰므로 검사하지 않는다.\nBANNED = [\n \
+          \   (\"제3자\", \"다른 회사\"), (\"제 3자\", \"다른 회사\"), (\"위탁\", \"맡겨요\"), (\"\
+          수탁\", \"맡은 업체\"),\n    (\"국외 이전\", \"해외로 옮겨요\"), (\"국외로 이전\", \"해외로 옮겨요\"\
+          ), (\"파기\", \"지워요\"), (\"보유\", \"보관\"),\n    (\"정보주체\", \"나\"), (\"이용자\"\
+          , \"나\"), (\"법정대리인\", \"보호자\"), (\"행태정보\", \"내가 본 기록\"),\n    (\"수집·이용\"\
+          , \"받아서 써요\"), (\"수집 및 이용\", \"받아서 써요\"), (\"고지\", \"알려요\"), (\"열람\", \"\
+          보기\"),\n    (\"철회\", \"취소해요, 꺼요\"), (\"민감정보\", \"민감한 정보\"), (\"처리방침\", \"\
+          약관\"),\n]\n\n# LLM 문장이 검사를 통과하지 못할 때 쓰는 카드 제목 (규칙 ID별). 확인 불가는 판정 결과의 고정\
+          \ 제목을 쓴다.\n# 규칙 ID만 보고 정하는 문장이라 **약관에 적힌 것만** 말한다 (\"~한다는 내용은 없어요\", \"\
+          ~가 적혀 있어요\").\n# 예: R-RE-90은 \"탈퇴 후 보관 내용을 못 찾음\"일 뿐이라 \"바로 지워요\"라고 단정하면\
+          \ 틀릴 수 있다 (CapCut: \"필요한 기간 동안 보관\").\nFALLBACK_TITLE = {\n    \"R-CI-01\"\
+          : \"꼭 내야 하는 정보에 민감한 정보가 있어요\",\n    \"R-CI-02\": \"위치정보를 꼭 내야 가입할 수 있어요\"\
+          ,\n    \"R-CI-90\": \"필수 정보와 선택 정보를 나눠서 받아요\",\n    \"R-PU-01\": \"꼭 동의해야\
+          \ 하는 목적에 광고가 있어요\",\n    \"R-PU-90\": \"정보를 어디에 쓰는지 적혀 있어요\",\n    \"R-RE-02\"\
+          : \"탈퇴해도 정보를 오래 보관해요\",\n    \"R-RE-01\": \"탈퇴해도 일부 기록은 보관돼요\",\n    \"\
+          R-RE-90\": \"탈퇴 후에도 보관한다는 내용은 없어요\",\n    \"R-TP-01\": \"광고 업체에 내 정보를 넘겨요\"\
+          ,\n    \"R-TP-02\": \"다른 회사에 내 정보를 넘겨요\",\n    \"R-TP-90\": \"다른 회사에 넘긴다는\
+          \ 내용은 없어요\",\n    \"R-OS-01\": \"회사 일을 외부 업체에 맡겨요\",\n    \"R-OS-90\": \"\
+          외부 업체에 맡긴다는 내용은 없어요\",\n    \"R-OT-01\": \"연락처나 위치가 해외로 옮겨져요\",\n    \"\
+          R-OT-02\": \"일부 정보가 해외로 옮겨져요\",\n    \"R-OT-03\": \"정보가 해외로 옮겨질 수 있어요\"\
+          ,\n    \"R-OT-90\": \"해외로 옮긴다는 내용은 없어요\",\n    \"R-AD-01\": \"광고 수신에 꼭 동의해야\
+          \ 해요\",\n    \"R-AD-02\": \"맞춤 광고나 광고 메시지를 보내요\",\n    \"R-AD-90\": \"광고를\
+          \ 보낸다는 내용은 없어요\",\n    \"R-LO-01\": \"위치정보에 꼭 동의해야 해요\",\n    \"R-LO-02\"\
+          : \"위치정보를 왜 쓰는지 안 적혀 있어요\",\n    \"R-LO-90\": \"위치정보를 어디에 쓰는지 적혀 있어요\",\n\
+          \    \"R-CH-01\": \"만 14세 미만 보호자 동의 방법이 없어요\",\n    \"R-CH-90\": \"만 14세\
+          \ 미만 보호 방법이 적혀 있어요\",\n    \"R-WD-01\": \"동의 취소는 고객센터로만 할 수 있어요\",\n   \
+          \ \"R-WD-90\": \"앱이나 웹에서 동의를 끌 수 있어요\",\n}\nFALLBACK_DESC = {\n    \"ads_marketing\"\
+          : \"광고·이벤트 소식에 내 정보를 써요.\",\n    \"third_party\": \"내 정보를 다른 회사에 넘겨요.\"\
+          ,\n    \"location\": \"내 위치 정보를 써요.\",\n    \"overseas_transfer\": \"내 정보를\
+          \ 해외로 옮겨요.\",\n    \"collected_items\": \"정보를 더 받아요.\",\n    \"purposes\"\
+          : \"정보를 다른 목적에도 써요.\",\n}\nFALLBACK_SUMMARY = \"가입 전에 아래 카드를 하나씩 확인해 보세요\"\
+          \nCHANNEL_NAME = {\"in_app\": \"앱 설정\", \"web\": \"웹사이트\", \"customer_center\"\
+          : \"고객센터\", \"email\": \"이메일\"}\n\n\ndef today_kst():\n    return datetime.now(timezone(timedelta(hours=9))).strftime(\"\
+          %Y-%m-%d\")\n\n\ndef parse_llm(text):\n    \"\"\"LLM 출력에서 JSON 객체를 꺼낸다.\
+          \ 코드 블록(```json)이나 앞뒤 설명이 붙어도 된다. 실패하면 {}\"\"\"\n    if isinstance(text,\
+          \ dict):\n        return text\n    s = str(text or \"\")\n    a, b = s.find(\"\
+          {\"), s.rfind(\"}\")\n    if a < 0 or b <= a:\n        return {}\n    try:\n\
+          \        d = json.loads(s[a:b + 1])\n    except ValueError:\n        return\
+          \ {}\n    return d if isinstance(d, dict) else {}\n\n\ndef known_numbers(*objs):\n\
+          \    \"\"\"판정·추출 결과에 나오는 숫자 모음 (조항 번호 article은 빼고, \"제10조\"의 10이 \"10년\"\
+          을 통과시키지 않게)\"\"\"\n    out = set()\n\n    def walk(v):\n        if isinstance(v,\
+          \ dict):\n            for k, x in v.items():\n                if k != \"\
+          article\":\n                    walk(x)\n        elif isinstance(v, list):\n\
+          \            for x in v:\n                walk(x)\n        elif isinstance(v,\
+          \ (str, int, float)) and not isinstance(v, bool):\n            out.update(re.findall(r\"\
+          \\d+\", str(v)))\n    for o in objs:\n        walk(o)\n    return out\n\n\
+          \ndef problem(text, kind, known, paths=None):\n    \"\"\"LLM 문장 검사. 문제가\
+          \ 없으면 None, 있으면 이유. known = known_numbers().\n    paths가 있으면(동의 취소 방법) 메뉴\
+          \ 경로의 칸(\"A > B\")이 원문 경로(paths, 공백 없앤 문자열)에 그대로 있어야 한다.\"\"\"\n    if not\
+          \ isinstance(text, str) or not text.strip():\n        return \"비었음\"\n \
+          \   t = text.strip()\n    if len(t) > MAX_LEN[kind]:\n        return f\"\
+          {len(t)}자 > {MAX_LEN[kind]}자\"\n    if kind != \"optional_title\":\n   \
+          \     for bad, _ in BANNED:\n            if bad in t:\n                return\
+          \ f\"법률 용어 '{bad}'\"\n    for num in re.findall(r\"\\d+\", t):\n       \
+          \ if num not in known:\n            return f\"결과에 없는 숫자 '{num}'\"\n    if\
+          \ paths is not None:\n        for step in menu_steps(t):\n            if\
+          \ step not in paths:\n                return f\"원문에 없는 메뉴 경로 '{step.replace('>',\
+          \ ' > ')}'\"\n    return None\n\n\ndef _squash(s):\n    return re.sub(r\"\
+          [\\s\\[\\]]+\", \"\", str(s or \"\"))\n\n\ndef menu_steps(text):\n    \"\
+          \"\"메뉴 경로의 한 칸씩 (\"A > B > C\" → [\"A>B\", \"B>C\"], 공백·대괄호 제거). 칸 이름은 '>'\
+          \ 바로 앞뒤 단어\"\"\"\n    steps = []\n    for i, ch in enumerate(text):\n  \
+          \      if ch == \">\":\n            left = re.findall(r\"[^\\s>\\[\\]]+\"\
+          , text[:i])\n            right = re.findall(r\"[^\\s>\\[\\]]+\", text[i\
+          \ + 1:])\n            if left and right:\n                s = _squash(left[-1])\
+          \ + \">\" + _squash(right[0])\n                if s not in steps:\n    \
+          \                steps.append(s)\n    return steps\n\n\ndef _withdraw_fallback(methods):\n\
+          \    \"\"\"원문 철회 방법을 그대로 나열. 앱·웹·이메일을 먼저, 글자 수를 넘으면 뒤의 것부터 뺀다\"\"\"\n  \
+          \  head = \"이런 곳에서 동의를 끌 수 있어요: \"\n    order = {\"in_app\": 0, \"web\"\
+          : 1, \"email\": 2, \"customer_center\": 3}\n    places = []\n    for m in\
+          \ sorted([m for m in methods if isinstance(m, dict)], key=lambda m: order.get(m.get(\"\
+          channel\"), 9)):\n        d = str(m.get(\"detail\") or \"\").strip() or\
+          \ CHANNEL_NAME.get(m.get(\"channel\"), \"\")\n        if d and d not in\
+          \ places and len(head + \", \".join(places + [d])) <= MAX_LEN[\"withdraw_guide\"\
+          ]:\n            places.append(d)\n    return (head + \", \".join(places))\
+          \ if places else None\n\n\ndef assemble(extracted, judged, llm, analyzed_at=None):\n\
+          \    \"\"\"(result dict, report dict). llm = parse_llm()의 결과 (빈 dict여도 됨)\"\
+          \"\"\n    llm = llm if isinstance(llm, dict) else {}\n    known = known_numbers(extracted,\
+          \ judged)\n    report = {\"llm_parsed\": bool(llm), \"fallback\": []}\n\n\
+          \    wd = (extracted.get(\"fields\") or {}).get(\"withdrawal\") or {}\n\
+          \    paths = \" \".join(_squash(m.get(\"detail\")) for m in (wd.get(\"methods\"\
+          ) or []) if isinstance(m, dict))\n    paths += \" \" + \" \".join(_squash(e.get(\"\
+          text\")) for e in (wd.get(\"evidence\") or []) if isinstance(e, dict))\n\
+          \n    def pick(value, kind, fallback, where):\n        why = problem(value,\
+          \ kind, known, paths if kind == \"withdraw_guide\" else None)\n        if\
+          \ why is None:\n            return value.strip()\n        report[\"fallback\"\
+          ].append({\"where\": where, \"why\": why, \"llm\": value if isinstance(value,\
+          \ str) else None})\n        return fallback\n\n    titles = llm.get(\"card_titles\"\
+          ) if isinstance(llm.get(\"card_titles\"), dict) else {}\n    cards = []\n\
+          \    for c in judged[\"cards\"]:\n        if c[\"level\"] == \"unknown\"\
+          :\n            title = c[\"title\"]  # 확인 불가는 고정 문구 (n3_judge.UNKNOWN_TITLE)\n\
+          \        else:\n            title = pick(titles.get(c[\"field\"]), \"card_title\"\
+          , FALLBACK_TITLE.get(c[\"rule_id\"], c[\"field_label\"]),\n            \
+          \             f\"cards.{c['field']}\")\n        cards.append({\"field\"\
+          : c[\"field\"], \"field_label\": c[\"field_label\"], \"level\": c[\"level\"\
+          ], \"rule_id\": c[\"rule_id\"],\n                      \"title\": title,\
+          \ \"reason\": c[\"reason\"], \"note\": c[\"note\"], \"evidence\": c[\"evidence\"\
+          ]})\n\n    opt_llm = llm.get(\"optional\") if isinstance(llm.get(\"optional\"\
+          ), dict) else {}\n    opts = []\n    for o in judged[\"optional_items\"\
+          ]:\n        g = opt_llm.get(o[\"id\"]) if isinstance(opt_llm.get(o[\"id\"\
+          ]), dict) else {}\n        label = re.sub(r\"^\\((선택|필수)\\)\\s*\", \"\"\
+          , str(o[\"label\"] or \"\")).strip()\n        base_title = re.sub(r\"\\\
+          s*동의$\", \"\", label) or label or \"선택 항목\"\n        rel = o[\"related_fields\"\
+          ][0] if o[\"related_fields\"] else \"\"\n        opts.append({\"id\": o[\"\
+          id\"], \"label\": o[\"label\"], \"level\": o[\"level\"], \"related_fields\"\
+          : o[\"related_fields\"],\n                     \"title\": pick(g.get(\"\
+          title\"), \"optional_title\", base_title, f\"optional.{o['id']}.title\"\
+          ),\n                     \"desc\": pick(g.get(\"desc\"), \"optional_desc\"\
+          , FALLBACK_DESC.get(rel, \"체크하지 않아도 가입할 수 있어요.\"),\n                   \
+          \               f\"optional.{o['id']}.desc\")})\n\n    action = judged.get(\"\
+          summary_action_line\")\n    need = 2 if action else 3\n    # 요약 기본 문장 =\
+          \ 카드 제목 중 요약 한 줄에 들어가는 것 (위험부터)\n    spare = [c[\"title\"] for c in cards\
+          \ if c[\"level\"] != \"unknown\" and len(c[\"title\"]) <= MAX_LEN[\"summary\"\
+          ]]\n    spare.append(FALLBACK_SUMMARY)\n    raw = llm.get(\"summary\") if\
+          \ isinstance(llm.get(\"summary\"), list) else []\n    lines = []\n    for\
+          \ i in range(need):\n        fb = next((s for s in spare if s not in lines),\
+          \ FALLBACK_SUMMARY)\n        if i == 2:  # 선택 항목이 없어 3줄을 다 만들 때, 마지막 줄은\
+          \ 행동 안내 (summary_prompt.md)\n            fb = FALLBACK_SUMMARY\n       \
+          \ lines.append(pick(raw[i] if i < len(raw) else None, \"summary\", fb, f\"\
+          summary.{i + 1}\"))\n    if action:\n        lines.append(action)\n\n  \
+          \  guide = None\n    if wd.get(\"found\"):  # 약관에서 철회 방법을 못 찾았으면 LLM이 뭘\
+          \ 써도 null (앱이 \"찾을 수 없어요\"로 표시)\n        guide = pick(llm.get(\"withdraw_guide\"\
+          ), \"withdraw_guide\", _withdraw_fallback(wd.get(\"methods\") or []),\n\
+          \                     \"withdraw_guide\")\n\n    result = {\n        \"\
+          schema_version\": \"1.0\", \"status\": \"ok\", \"analyzed_at\": analyzed_at\
+          \ or today_kst(),\n        \"app_name\": extracted.get(\"app_name\"), \"\
+          category\": extracted.get(\"category\") or \"etc\",\n        \"source_type\"\
+          : extracted.get(\"source_type\") or \"text\",\n        \"overall\": judged[\"\
+          overall\"], \"overall_rule_id\": judged[\"overall_rule_id\"],\n        \"\
+          summary\": lines,\n        \"level_counts\": judged[\"level_counts\"], \"\
+          shown_count\": judged[\"shown_count\"],\n        \"cards\": cards,\n   \
+          \     \"optional_items\": opts, \"optional_count\": judged[\"optional_count\"\
+          ],\n        \"withdraw_guide\": guide,\n        \"metrics\": judged[\"metrics\"\
+          ],\n        \"extracted\": extracted,\n        \"disclaimer\": DISCLAIMER,\n\
+          \    }\n    return result, report\n\n\ndef main(judged: str, extracted:\
+          \ str, llm_text: str) -> dict:\n    result, report = assemble(json.loads(extracted),\
+          \ json.loads(judged), parse_llm(llm_text))\n    return {\"result\": json.dumps(result,\
+          \ ensure_ascii=False), \"assemble_report\": json.dumps(report, ensure_ascii=False)}\n"
+        code_language: python3
+        outputs:
+          assemble_report:
+            children: null
+            type: string
+          result:
+            children: null
+            type: string
+        selected: false
+        title: '[4] 결과 조립'
+        type: code
+        variables:
+        - value_selector:
+          - '1795956799054'
+          - judged
+          value_type: string
+          variable: judged
+        - value_selector:
+          - '1795954525685'
+          - extracted
+          value_type: string
+          variable: extracted
+        - value_selector:
+          - '1795959017625'
+          - text
+          value_type: string
+          variable: llm_text
+      height: 52
+      id: '1795959247412'
+      position:
+        x: 2554.652076969894
+        y: 1118.3557411140564
+      positionAbsolute:
+        x: 2554.652076969894
+        y: 1118.3557411140564
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        output_type: string
+        selected: false
+        title: '[4] 결과 합치기'
+        type: variable-aggregator
+        variables:
+        - - '1795959247412'
+          - result
+        - - '1795875072463'
+          - result
+      height: 136
+      id: '1795959510347'
+      position:
+        x: 2823.33982467498
+        y: 1118.3557411140564
+      positionAbsolute:
+        x: 2823.33982467498
+        y: 1118.3557411140564
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1795959510347'
+          - output
+          value_type: string
+          variable: result
+        selected: false
+        title: 출력
+        type: end
+      height: 89
+      id: '1795959748866'
+      position:
+        x: 3098.9197625100483
+        y: 1118.3557411140564
+      positionAbsolute:
+        x: 3098.9197625100483
         y: 1118.3557411140564
       selected: false
       sourcePosition: right
@@ -4819,7 +5303,7 @@ workflow:
       width: 242
       zIndex: 0
     viewport:
-      x: -1028.9554751046242
-      y: -412.0669089214945
-      zoom: 0.7578582832551997
+      x: -1780.1029630214484
+      y: -679.824720458975
+      zoom: 0.8705505632961252
   rag_pipeline_variables: []

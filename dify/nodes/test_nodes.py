@@ -485,6 +485,17 @@ nowd = copy.deepcopy(ex_v)
 nowd["fields"]["withdrawal"] = ver_n._default_field("withdrawal")
 r, _ = amain(json.dumps(good, ensure_ascii=False), ex=nowd, j=json.loads(judge_n.main(json.dumps(nowd, ensure_ascii=False))["judged"]))
 case("결과 조립: 약관에서 동의 취소 방법을 못 찾았으면 LLM이 써도 withdraw_guide null", r["withdraw_guide"] is None)
+pgw = copy.deepcopy(ex_v)
+pgw["fields"]["withdrawal"] = {"found": True, "methods": [{"channel": "in_app", "detail": "마이페이지 > 계정 관리"},
+                                                        {"channel": "in_app", "detail": "회원탈퇴"}],
+                               "evidence": [{"text": "이용자는 언제든지 [회원탈퇴]를 통해 개인정보의 수집 및 이용 동의 철회가 가능합니다.",
+                                             "article": "제8조 ④", "verified": True}]}
+pgj = json.loads(judge_n.main(json.dumps(pgw, ensure_ascii=False))["judged"])
+r, rep = amain('{"withdraw_guide": "앱 내 마이페이지 > 계정 관리 > 회원탈퇴 메뉴에서 언제든 취소해요."}', ex=pgw, j=pgj)
+r2, rep2 = amain('{"withdraw_guide": "마이페이지 > 계정 관리에서 정보를 보고, 회원탈퇴로 동의를 끌 수 있어요."}', ex=pgw, j=pgj)
+case("결과 조립: 원문 메뉴 두 개를 합쳐 없는 경로를 만들면(프로그래머스 실제) 기본 문장, 따로 쓰면 통과",
+     any("메뉴 경로" in f["why"] for f in rep["fallback"]) and "회원탈퇴" in r["withdraw_guide"]
+     and not [f for f in rep2["fallback"] if f["where"] == "withdraw_guide"])
 r, _ = amain('{"card_titles": {"children_under_14": "만 14세 미만도 가입할 수 있어요"}}')
 case("결과 조립: 확인 불가 카드 제목은 LLM이 써도 고정 문구",
      [c["title"] for c in r["cards"] if c["level"] == "unknown"] == ["만 14세 미만 가입 방법은 약관에서 찾을 수 없어요"])

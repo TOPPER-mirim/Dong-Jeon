@@ -98,8 +98,8 @@ if doc_banned != set(asm.BANNED):
                     f"코드만 {set(asm.BANNED) - doc_banned}")
 for kind, label in [("summary", "summary 한 줄"), ("card_title", "card_titles"), ("optional_title", "title"),
                     ("optional_desc", "desc"), ("withdraw_guide", "withdraw_guide")]:
-    if not re.search(rf"{re.escape(label)}: {asm.MAX_LEN[kind]}자 이하", sp):
-        problems.append(f"summary_prompt.md에 '{label}: {asm.MAX_LEN[kind]}자 이하'가 없음 (n4_assemble.MAX_LEN과 맞추기)")
+    if not re.search(rf"{re.escape(label)}: {asm.PROMPT_LEN[kind]}자 이하", sp):
+        problems.append(f"summary_prompt.md에 '{label}: {asm.PROMPT_LEN[kind]}자 이하'가 없음 (n4_assemble.PROMPT_LEN과 맞추기)")
 # 목업(docs/mock/result_*.json)이 결과 조립 검사를 통과하는지 (LLM 문장이 기본 문장으로 바뀌지 않아야 디자인과 같음)
 for name in ("result_ok", "result_unknown"):
     m = json.load(open(P("docs", "mock", f"{name}.json"), encoding="utf-8"))

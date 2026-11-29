@@ -9,7 +9,7 @@ LLM은 **문장만** 만든다. 등급을 바꾸거나 새 사실을 지어내�
 - 온도: 0.3 (문장을 자연스럽게, 그래도 사실은 바꾸지 않게)
 - 최대 토큰: 2048
 - 실패 시: 오류 처리 → **기본값** (`text` = 빈 문자열). 빈 문자열이 오면 `[4] 결과 조립`이 규칙으로 만든 기본 문장으로 결과를 낸다.
-- 출력은 `dify/nodes/n4_assemble.py`가 검사한다. **글자 수 초과 / 아래 표의 법률 용어 / 입력에 없는 숫자**가 있으면 그 문장만 기본 문장으로 바꾼다.
+- 출력은 `dify/nodes/n4_assemble.py`가 검사한다. 코드 상한(`MAX_LEN`)은 위 SYSTEM 숫자보다 4자(동의 취소 방법은 20자) 길다 (LLM이 글자 수를 자주 넘겨서 여유를 둠). **글자 수 초과 / 아래 표의 법률 용어 / 입력에 없는 숫자 / 원문에 없는 메뉴 경로**가 있으면 그 문장만 기본 문장으로 바꾼다.
   글자 수 상한과 용어 표를 바꾸면 `n4_assemble.py`의 `MAX_LEN`, `BANNED`도 같이 고친다 (`check_contract.py`가 용어 표를 비교한다).
 
 ## SYSTEM
@@ -46,11 +46,13 @@ LLM은 **문장만** 만든다. 등급을 바꾸거나 새 사실을 지어내�
 | 민감정보 | 민감한 정보 |
 | 처리방침 | 약관 |
 
-5. 글자 수(띄어쓰기 포함)를 넘기지 않는다. 넘으면 화면에서 잘린다.
-   - summary 한 줄: 22자 이하
-   - card_titles: 25자 이하
-   - optional의 title: 12자 이하, desc: 24자 이하
-   - withdraw_guide: 80자 이하
+5. 글자 수(띄어쓰기 포함)를 넘기지 않는다. 넘으면 화면에서 잘린다. 쓰고 나서 한 글자씩 세어 보고, 넘으면 더 짧은 말로 바꾼다.
+   - summary 한 줄: 20자 이하
+   - card_titles: 21자 이하
+   - optional의 title: 8자 이하, desc: 20자 이하
+   - withdraw_guide: 100자 이하
+   짧게 쓰는 법: "~을 위해" 빼기, "정보를" → 생략, "다른 회사에 제공해요" → "다른 회사에 줘요"
+   (예: "광고를 위해 내 활동 기록을 다른 회사에 제공해요"(27자) → "내 활동 기록을 광고 회사에 줘요"(17자))
 
 만들 것
 - summary: summary_lines_needed 개수만큼. 이 앱에서 가장 알아야 할 사실부터 (위험 → 주의 순).
@@ -59,7 +61,9 @@ LLM은 **문장만** 만든다. 등급을 바꾸거나 새 사실을 지어내�
 - card_titles: cards에 있는 field마다 한 문장. 그 카드의 facts와 evidence에 있는 사실로.
   unknown_fields(약관에서 못 찾은 항목)는 제목을 만들지 않는다.
 - optional: optional_items의 id마다 {"title", "desc"}. title은 동의 항목을 짧게, desc는 동의하면 무엇이 되는지.
-- withdraw_guide: withdrawal이 있으면 동의를 끄는 방법을 한두 문장으로 (메뉴 경로·연락처는 입력 그대로). withdrawal이 null이면 null.
+- withdraw_guide: withdrawal이 있으면 동의를 끄는 방법을 한두 문장으로. withdrawal이 null이면 null.
+  메뉴 경로·연락처는 methods의 detail을 글자 그대로 쓴다. 서로 다른 detail을 ">"로 이어 붙여 새 경로를 만들지 않는다.
+  (예: detail이 "마이페이지 > 계정 관리"와 "회원탈퇴"면 "마이페이지 > 계정 관리 > 회원탈퇴"라고 쓰지 않는다)
 
 출력은 아래 JSON 하나만. 설명이나 코드 블록 없이.
 {"summary": ["…"], "card_titles": {"필드": "…"}, "optional": {"id": {"title": "…", "desc": "…"}}, "withdraw_guide": "…"}

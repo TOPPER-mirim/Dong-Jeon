@@ -17,8 +17,13 @@ from datetime import datetime, timedelta, timezone
 DISCLAIMER = "이 결과는 법률 자문이 아니에요. 약관은 바뀔 수 있으니 분석 날짜를 함께 확인해 주세요."
 
 # 글자 수 상한 (공백 포함). Figma 줄 폭 기준 (2026-11-29 측정, docs/dify-nodes.md T09)
-#   3줄 요약 245px, 예시 21자 / 카드 제목 302px, 예시 25자 / 꺼도 돼요 설명 250px, 예시 23자
-MAX_LEN = {"summary": 22, "card_title": 25, "optional_title": 12, "optional_desc": 24, "withdraw_guide": 80}
+#   3줄 요약: 카드 362px - 좌우 여백 32×2 - 번호 30 = 약 268px (예시 22자가 245px) / 카드 제목 302px, 예시 25자 /
+#   꺼도 돼요 설명 250px, 예시 24자
+#   동의 취소 방법은 디자인에 자리가 없어(꺼도 돼요 탭 하단 제안) 우편 주소가 들어가도 되게 넉넉히.
+MAX_LEN = {"summary": 24, "card_title": 25, "optional_title": 12, "optional_desc": 24, "withdraw_guide": 120}
+# 프롬프트(summary_prompt.md)에 적는 목표 글자 수. LLM이 한글 글자 수를 자주 1~4자 넘기므로 MAX_LEN보다 4자 짧게 시킨다
+# (CapCut 2026-11-29: 6문장이 1~4자 초과). check_contract.py가 프롬프트 숫자와 비교한다.
+PROMPT_LEN = {k: v - (20 if k == "withdraw_guide" else 4) for k, v in MAX_LEN.items()}
 
 # 법률 용어 → 바꿔 쓸 말. prompts/summary_prompt.md 표와 같아야 한다 (check_contract.py가 검사)
 # 꺼도 돼요 '제목'은 디자인이 "제 3자 제공"처럼 동의 항목 이름을 쓰므로 검사하지 않는다.
@@ -31,34 +36,36 @@ BANNED = [
 ]
 
 # LLM 문장이 검사를 통과하지 못할 때 쓰는 카드 제목 (규칙 ID별). 확인 불가는 판정 결과의 고정 제목을 쓴다.
+# 규칙 ID만 보고 정하는 문장이라 **약관에 적힌 것만** 말한다 ("~한다는 내용은 없어요", "~가 적혀 있어요").
+# 예: R-RE-90은 "탈퇴 후 보관 내용을 못 찾음"일 뿐이라 "바로 지워요"라고 단정하면 틀릴 수 있다 (CapCut: "필요한 기간 동안 보관").
 FALLBACK_TITLE = {
     "R-CI-01": "꼭 내야 하는 정보에 민감한 정보가 있어요",
     "R-CI-02": "위치정보를 꼭 내야 가입할 수 있어요",
     "R-CI-90": "필수 정보와 선택 정보를 나눠서 받아요",
     "R-PU-01": "꼭 동의해야 하는 목적에 광고가 있어요",
-    "R-PU-90": "정보를 어디에 쓰는지 알려 줘요",
+    "R-PU-90": "정보를 어디에 쓰는지 적혀 있어요",
     "R-RE-02": "탈퇴해도 정보를 오래 보관해요",
     "R-RE-01": "탈퇴해도 일부 기록은 보관돼요",
-    "R-RE-90": "탈퇴하면 정보를 바로 지워요",
+    "R-RE-90": "탈퇴 후에도 보관한다는 내용은 없어요",
     "R-TP-01": "광고 업체에 내 정보를 넘겨요",
     "R-TP-02": "다른 회사에 내 정보를 넘겨요",
-    "R-TP-90": "다른 회사에 정보를 넘기지 않아요",
+    "R-TP-90": "다른 회사에 넘긴다는 내용은 없어요",
     "R-OS-01": "회사 일을 외부 업체에 맡겨요",
-    "R-OS-90": "외부 업체에 일을 맡기지 않아요",
+    "R-OS-90": "외부 업체에 맡긴다는 내용은 없어요",
     "R-OT-01": "연락처나 위치가 해외로 옮겨져요",
     "R-OT-02": "일부 정보가 해외로 옮겨져요",
     "R-OT-03": "정보가 해외로 옮겨질 수 있어요",
-    "R-OT-90": "정보를 해외로 옮기지 않아요",
+    "R-OT-90": "해외로 옮긴다는 내용은 없어요",
     "R-AD-01": "광고 수신에 꼭 동의해야 해요",
-    "R-AD-02": "광고를 받을지 고를 수 있어요",
-    "R-AD-90": "광고를 보내지 않아요",
+    "R-AD-02": "맞춤 광고나 광고 메시지를 보내요",
+    "R-AD-90": "광고를 보낸다는 내용은 없어요",
     "R-LO-01": "위치정보에 꼭 동의해야 해요",
     "R-LO-02": "위치정보를 왜 쓰는지 안 적혀 있어요",
-    "R-LO-90": "위치정보는 꼭 내지 않아도 돼요",
-    "R-CH-01": "만 14세 미만도 보호자 동의 없이 가입해요",
-    "R-CH-90": "만 14세 미만은 보호자 확인을 거쳐요",
+    "R-LO-90": "위치정보를 어디에 쓰는지 적혀 있어요",
+    "R-CH-01": "만 14세 미만 보호자 동의 방법이 없어요",
+    "R-CH-90": "만 14세 미만 보호 방법이 적혀 있어요",
     "R-WD-01": "동의 취소는 고객센터로만 할 수 있어요",
-    "R-WD-90": "앱에서 바로 동의를 끌 수 있어요",
+    "R-WD-90": "앱이나 웹에서 동의를 끌 수 있어요",
 }
 FALLBACK_DESC = {
     "ads_marketing": "광고·이벤트 소식에 내 정보를 써요.",
@@ -110,8 +117,9 @@ def known_numbers(*objs):
     return out
 
 
-def problem(text, kind, known):
-    """LLM 문장 검사. 문제가 없으면 None, 있으면 이유. known = known_numbers()"""
+def problem(text, kind, known, paths=None):
+    """LLM 문장 검사. 문제가 없으면 None, 있으면 이유. known = known_numbers().
+    paths가 있으면(동의 취소 방법) 메뉴 경로의 칸("A > B")이 원문 경로(paths, 공백 없앤 문자열)에 그대로 있어야 한다."""
     if not isinstance(text, str) or not text.strip():
         return "비었음"
     t = text.strip()
@@ -124,16 +132,41 @@ def problem(text, kind, known):
     for num in re.findall(r"\d+", t):
         if num not in known:
             return f"결과에 없는 숫자 '{num}'"
+    if paths is not None:
+        for step in menu_steps(t):
+            if step not in paths:
+                return f"원문에 없는 메뉴 경로 '{step.replace('>', ' > ')}'"
     return None
 
 
+def _squash(s):
+    return re.sub(r"[\s\[\]]+", "", str(s or ""))
+
+
+def menu_steps(text):
+    """메뉴 경로의 한 칸씩 ("A > B > C" → ["A>B", "B>C"], 공백·대괄호 제거). 칸 이름은 '>' 바로 앞뒤 단어"""
+    steps = []
+    for i, ch in enumerate(text):
+        if ch == ">":
+            left = re.findall(r"[^\s>\[\]]+", text[:i])
+            right = re.findall(r"[^\s>\[\]]+", text[i + 1:])
+            if left and right:
+                s = _squash(left[-1]) + ">" + _squash(right[0])
+                if s not in steps:
+                    steps.append(s)
+    return steps
+
+
 def _withdraw_fallback(methods):
+    """원문 철회 방법을 그대로 나열. 앱·웹·이메일을 먼저, 글자 수를 넘으면 뒤의 것부터 뺀다"""
+    head = "이런 곳에서 동의를 끌 수 있어요: "
+    order = {"in_app": 0, "web": 1, "email": 2, "customer_center": 3}
     places = []
-    for m in methods:
+    for m in sorted([m for m in methods if isinstance(m, dict)], key=lambda m: order.get(m.get("channel"), 9)):
         d = str(m.get("detail") or "").strip() or CHANNEL_NAME.get(m.get("channel"), "")
-        if d and d not in places:
+        if d and d not in places and len(head + ", ".join(places + [d])) <= MAX_LEN["withdraw_guide"]:
             places.append(d)
-    return ("이런 곳에서 동의를 끌 수 있어요: " + ", ".join(places)) if places else None
+    return (head + ", ".join(places)) if places else None
 
 
 def assemble(extracted, judged, llm, analyzed_at=None):
@@ -142,8 +175,12 @@ def assemble(extracted, judged, llm, analyzed_at=None):
     known = known_numbers(extracted, judged)
     report = {"llm_parsed": bool(llm), "fallback": []}
 
+    wd = (extracted.get("fields") or {}).get("withdrawal") or {}
+    paths = " ".join(_squash(m.get("detail")) for m in (wd.get("methods") or []) if isinstance(m, dict))
+    paths += " " + " ".join(_squash(e.get("text")) for e in (wd.get("evidence") or []) if isinstance(e, dict))
+
     def pick(value, kind, fallback, where):
-        why = problem(value, kind, known)
+        why = problem(value, kind, known, paths if kind == "withdraw_guide" else None)
         if why is None:
             return value.strip()
         report["fallback"].append({"where": where, "why": why, "llm": value if isinstance(value, str) else None})
@@ -174,16 +211,19 @@ def assemble(extracted, judged, llm, analyzed_at=None):
 
     action = judged.get("summary_action_line")
     need = 2 if action else 3
-    spare = [c["title"] for c in cards if c["level"] != "unknown"] + [FALLBACK_SUMMARY]
+    # 요약 기본 문장 = 카드 제목 중 요약 한 줄에 들어가는 것 (위험부터)
+    spare = [c["title"] for c in cards if c["level"] != "unknown" and len(c["title"]) <= MAX_LEN["summary"]]
+    spare.append(FALLBACK_SUMMARY)
     raw = llm.get("summary") if isinstance(llm.get("summary"), list) else []
     lines = []
     for i in range(need):
         fb = next((s for s in spare if s not in lines), FALLBACK_SUMMARY)
+        if i == 2:  # 선택 항목이 없어 3줄을 다 만들 때, 마지막 줄은 행동 안내 (summary_prompt.md)
+            fb = FALLBACK_SUMMARY
         lines.append(pick(raw[i] if i < len(raw) else None, "summary", fb, f"summary.{i + 1}"))
     if action:
         lines.append(action)
 
-    wd = (extracted.get("fields") or {}).get("withdrawal") or {}
     guide = None
     if wd.get("found"):  # 약관에서 철회 방법을 못 찾았으면 LLM이 뭘 써도 null (앱이 "찾을 수 없어요"로 표시)
         guide = pick(llm.get("withdraw_guide"), "withdraw_guide", _withdraw_fallback(wd.get("methods") or []),
