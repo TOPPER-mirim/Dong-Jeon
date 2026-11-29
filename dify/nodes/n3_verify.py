@@ -10,6 +10,8 @@
 #      근거를 **실제 원문 문장으로 바꾼다** (앱 근거 시트에는 원문이 보여야 하므로)
 #      단, 부정어(않·없·아니·not …) 개수가 다르면 뜻이 뒤집힌 것이라 인정하지 않는다
 #   3. 검증된 근거만 남기고 verified: true. 검증된 근거가 없는 항목은 found: false로 내리고 값도 비운다
+#   2-1. 그래도 없으면 원문 한 문장에서 중간만 생략한 인용인지 본다 (생략 부분에 부정어가 없을 때만) → 원문 문장으로 바꿈
+#   3-1. LLM이 근거를 아예 빠뜨린 항목(found true, evidence [])은 값에 나온 이름(제공받는 자 등)으로 원문 문장을 찾아 근거로 쓴다
 #   4. 조항 번호(article)의 각 부분이 원문에 없으면 null
 #   5. 앱에 보일 근거는 앞뒤 표 구분자(|)를 떼고 칸 사이를 " | "로 맞춘다 (비교에는 영향 없음)
 # 같은 코드를 data/scripts/verify_evidence.py가 불러 쓴다 (로컬 검사용).
@@ -22,6 +24,9 @@ from difflib import SequenceMatcher
 # 근거와 바꾼 기록은 verify_report에 남으니 실제 결과를 보며 조정한다 (docs/dify-nodes.md T07)
 SIMILARITY = 0.9
 MAX_WINDOW = 4  # 연속 문장 몇 개까지 이어서 비교할지
+ABRIDGED_MIN = 20  # 중간 생략 인용으로 인정할 최소 글자 수 (정규화 후)
+AUTO_EVIDENCE_MAX = 600  # 근거를 자동으로 찾을 때 이보다 긴 문장(표 한 덩어리 등)은 쓰지 않음
+AUTO_EVIDENCE_MIN = 20  # 이보다 짧은 줄(소제목 등)도 쓰지 않음
 NEGATIONS = ["않", "없", "아니", "금지", "불가", "못하", "not", "never", "neither", "nor"]
 QUOTES = str.maketrans({"“": '"', "”": '"', "„": '"', "‟": '"', "″": '"', "‘": "'", "’": "'", "‚": "'", "′": "'",
                         "「": '"', "」": '"', "『": '"', "』": '"'})
@@ -105,12 +110,90 @@ def _article_ok(article, source_norm):
     return bool(parts) and all(p in source_norm for p in parts)
 
 
+def _abridged(ev_norm, units, units_norm):
+    """원문 한 문장(또는 이어진 두 문장)에서 **중간만 생략한** 인용인지. 맞으면 원문 문장을, 아니면 None.
+    - 근거 글자의 95% 이상이 그 문장 안에 순서대로 있고, 이어진 덩어리가 3개 이하
+    - 생략된 부분에 부정어가 있으면 인정하지 않는다 (뜻이 뒤집힐 수 있음)
+    무신사 2026-11-30: "정보주체는 (언제든지 … 삭제할 수 있으며,) "회원탈퇴"를 통해 … 철회할 수 있습니다." """
+    if len(ev_norm) < ABRIDGED_MIN:
+        return None
+    head, tail = ev_norm[:4], ev_norm[-4:]
+    for width in (1, 2):  # 한 문장 안에서 먼저 찾고, 없으면 이어진 두 문장
+        for i in range(len(units) - width + 1):
+            k = i + width - 1
+            cand = "".join(units_norm[i:k + 1])
+            if head not in cand or tail not in cand or len(cand) > len(ev_norm) * 4:
+                continue
+            blocks = [b for b in SequenceMatcher(None, ev_norm, cand, autojunk=False).get_matching_blocks() if b.size]
+            big = [b for b in blocks if b.size >= 5]
+            covered = sum(b.size for b in big)
+            if covered < len(ev_norm) * 0.95 or len(big) > 3:
+                continue
+            kept_mask = [False] * len(cand)
+            for b in big:
+                for j in range(b.b, b.b + b.size):
+                    kept_mask[j] = True
+            first, last = big[0].b, big[-1].b + big[-1].size
+            omitted = "".join(c for j, c in enumerate(cand[first:last], first) if not kept_mask[j])
+            if any(n in omitted for n in NEGATIONS):
+                continue
+            return " ".join(units[i:k + 1])
+    return None
+
+
+# 근거를 빠뜨린 항목(found true, evidence [])에서 원문 근거를 찾을 때 쓰는 단서
+FIELD_KEYWORDS = {
+    "collected_items": ["수집", "collect"], "purposes": ["목적", "purpose"], "retention": ["보유", "보관", "파기", "retain"],
+    "third_party": ["제3자", "제 3자", "제공받는", "third part", "share"], "outsourcing": ["위탁", "수탁", "service provider"],
+    "overseas_transfer": ["국외", "해외", "transfer"], "ads_marketing": ["맞춤형 광고", "광고성 정보", "advertis"],
+    "location": ["위치", "location"], "children_under_14": ["14세", "아동", "children"], "withdrawal": ["철회", "탈퇴", "withdraw"],
+}
+NAME_KEYS = {"third_party": ("recipients", "name"), "outsourcing": ("contractors", "name"),
+             "overseas_transfer": ("transfers", "recipient"), "withdrawal": ("methods", "detail"),
+             "collected_items": ("items", "name"), "purposes": ("items", "purpose"), "retention": ("items", "data")}
+
+
+def _names(name, f):
+    """항목 값에서 원문에 그대로 나올 법한 이름들 (제공받는 자, 수탁자, 메뉴 경로 등)"""
+    lst, key = NAME_KEYS.get(name, (None, None))
+    out = []
+    for x in (f.get(lst) or []) if lst else []:
+        v = x.get(key) if isinstance(x, dict) else None
+        if isinstance(v, str):
+            for part in re.split(r"[,·/>()]| 및 ", v):
+                p = norm(part)
+                if len(p) >= 2 and p not in out:
+                    out.append(p)
+    return out
+
+
+def _find_evidence(name, f, units, units_norm):
+    """LLM이 근거를 빠뜨린 항목의 근거를 원문에서 찾는다 (최대 2문장). 원문 문장 그대로라 환각이 아니다.
+    값에 나온 이름(제공받는 자 등)이 들어 있는 문장을 고르고, 같으면 항목 단서어(제3자·위탁 …)가 있는 문장을 앞에 둔다.
+    이름이 없는 항목은 단서어가 있는 첫 문장."""
+    names = _names(name, f)
+    keys = [norm(k) for k in FIELD_KEYWORDS.get(name, [])]
+    scored = []
+    for i, u in enumerate(units_norm):
+        if len(u) > AUTO_EVIDENCE_MAX or len(u) < AUTO_EVIDENCE_MIN:
+            continue  # 표 한 덩어리처럼 너무 긴 줄, 소제목처럼 너무 짧은 줄은 근거로 쓰지 않음
+        hits = sum(1 for n in names if n in u)
+        kw = any(k in u for k in keys)
+        sentence = units[i].rstrip().endswith(("다.", "다", "."))
+        if hits or kw:
+            # 이름이 든 완전한 문장 > 단서어가 든 완전한 문장 > 소제목·표 칸
+            scored.append((hits * 2 + kw * 2 + sentence * 3, -i, i))
+    scored.sort(reverse=True)
+    return [{"text": _display(units[i]), "article": None, "verified": True} for _, _, i in scored[:2]]
+
+
 def verify(extracted, source_text):
     """검증한 extracted와 보고서(dict)를 돌려준다"""
     source_norm = norm(source_text)
     units = _units(source_text)
     units_norm = [norm(u) for u in units]
-    report = {"exact": 0, "fuzzy": 0, "dropped": 0, "article_removed": 0, "downgraded": [], "replaced": [], "dropped_texts": []}
+    report = {"exact": 0, "fuzzy": 0, "abridged": 0, "dropped": 0, "article_removed": 0, "auto_evidence": [],
+              "downgraded": [], "replaced": [], "dropped_texts": []}
     fields = extracted.get("fields") or {}
     for name in FIELDS:
         f = fields.get(name)
@@ -130,6 +213,12 @@ def verify(extracted, source_text):
                     item = {"text": _display(orig), "article": ev.get("article")}
                     report["fuzzy"] += 1
                     report["replaced"].append({"field": name, "llm": text[:80], "source": _display(orig)[:80], "ratio": round(ratio, 3)})
+                else:
+                    orig = _abridged(ev_norm, units, units_norm)
+                    if orig is not None:
+                        item = {"text": _display(orig), "article": ev.get("article")}
+                        report["abridged"] += 1
+                        report["replaced"].append({"field": name, "llm": text[:80], "source": _display(orig)[:80], "ratio": "생략"})
             if item is None:
                 report["dropped"] += 1
                 report["dropped_texts"].append({"field": name, "text": text[:80]})
@@ -140,6 +229,11 @@ def verify(extracted, source_text):
             item["verified"] = True
             if all(norm(k["text"]) != norm(item["text"]) for k in kept):
                 kept.append(item)
+        if f.get("found") and not kept and not (f.get("evidence") or []):
+            # LLM이 근거를 아예 빠뜨린 경우만 원문에서 찾아 채운다 (근거를 냈는데 다 틀렸으면 값도 믿지 않음)
+            kept = _find_evidence(name, f, units, units_norm)
+            if kept:
+                report["auto_evidence"].append(name)
         if f.get("found") and not kept:
             fields[name] = _default_field(name)
             report["downgraded"].append(name)

@@ -34,9 +34,12 @@ def main():
         d = json.loads(d)
     source = open(args[1], encoding="utf-8").read()
     d, rep = n3.verify(d, source)
-    total = rep["exact"] + rep["fuzzy"] + rep["dropped"]
-    print(f"근거 {total}개: 그대로 {rep['exact']} / 비슷해서 원문으로 바꿈 {rep['fuzzy']} / 버림 {rep['dropped']}"
+    total = rep["exact"] + rep["fuzzy"] + rep.get("abridged", 0) + rep["dropped"]
+    print(f"근거 {total}개: 그대로 {rep['exact']} / 비슷해서 원문으로 바꿈 {rep['fuzzy']}"
+          f" / 중간 생략이라 원문으로 바꿈 {rep.get('abridged', 0)} / 버림 {rep['dropped']}"
           f" / 조항 번호 지움 {rep['article_removed']}")
+    if rep.get("auto_evidence"):
+        print("근거를 빠뜨려 원문에서 찾아 채운 항목: " + ", ".join(rep["auto_evidence"]))
     for r in rep["replaced"]:
         print(f"  바꿈 [{r['field']}] {r['ratio']}\n     LLM : {r['llm']}\n     원문: {r['source']}")
     for r in rep["dropped_texts"]:

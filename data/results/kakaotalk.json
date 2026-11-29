@@ -1,16 +1,16 @@
 {
  "schema_version": "1.0",
  "status": "ok",
- "analyzed_at": "2026-11-29",
+ "analyzed_at": "2026-11-30",
  "app_name": "카카오톡",
  "category": "sns",
  "source_type": "text",
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "탈퇴 후에도 기록을 최대 5년간 보관해요",
+  "탈퇴 후에도 기록을 최대 5년까지 보관해요",
   "서비스 제공을 위해 정보를 다른 곳에 줘요",
-  "가입 전 약관의 보관 기간을 꼭 확인하세요"
+  "가입 전 어떤 정보를 쓰는지 확인해 보세요"
  ],
  "level_counts": {
   "danger": 0,
@@ -44,9 +44,9 @@
    "field_label": "제3자 제공",
    "level": "caution",
    "rule_id": "R-TP-02",
-   "title": "서비스 이용을 위해 정보를 다른 회사에 줘요",
+   "title": "필요한 경우 정보를 다른 회사에 줘요",
    "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
-   "note": null,
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
      "text": "카카오는 이용자가 카카오계정 로그인 서비스를 이용하거나 외부 제휴사 등의 서비스를 이용하기 위하여 필요한 범위 내에서 개인정보를 제3자에게 제공하고 있습니다.",
@@ -59,7 +59,7 @@
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-01",
-   "title": "개인정보 처리를 외부 업체에 맡겨요",
+   "title": "서비스 업무를 외부 업체에 맡겨요",
    "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
@@ -76,7 +76,7 @@
    "rule_id": "R-OT-02",
    "title": "해외 서비스 이용 시 정보가 해외로 옮겨져요",
    "reason": "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.",
-   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
      "text": "또한 해외 서비스 이용을 위해 이용자의 동의를 받아 국외로 개인정보가 제공될 수 있으며, 「개인정보 보호법」 제28조의8 제1항 제1호에 근거하여 국외 이전 시 제공받는 자 및 이전국가 등에 대해 고지하여 별도 동의를 받고 있습니다.",
@@ -89,7 +89,7 @@
    "field_label": "맞춤형 광고 수신",
    "level": "caution",
    "rule_id": "R-AD-02",
-   "title": "내 관심사를 분석해 맞춤형 광고를 보여줘요",
+   "title": "관심사에 맞는 맞춤형 광고를 보여줘요",
    "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
@@ -104,7 +104,7 @@
    "field_label": "수집 목적",
    "level": "normal",
    "rule_id": "R-PU-90",
-   "title": "수집 목적을 항목마다 분명히 알려줘요",
+   "title": "회원 관리와 서비스 개선을 위해 정보를 써요",
    "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
@@ -123,12 +123,12 @@
    "field_label": "위치 정보",
    "level": "normal",
    "rule_id": "R-LO-90",
-   "title": "위치 기반 서비스를 제공해요",
+   "title": "위치 기반 서비스를 위해 정보를 수집해요",
    "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
-   "note": null,
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
-     "text": "카카오는 위치정보의 보호 및 이용 등에 관한 법률(이하 ‘위치정보법’)에 따라 아래와 같이 개인위치정보를 처리합니다.",
+     "text": "카카오의 위치기반 서비스 제공을 위해 개인위치정보가 수집될 수 있습니다.",
      "article": null
     }
    ]
@@ -138,12 +138,12 @@
    "field_label": "만 14세 미만 아동",
    "level": "normal",
    "rule_id": "R-CH-90",
-   "title": "14세 미만은 보호자 동의가 필요해요",
+   "title": "만 14세 미만은 보호자 동의가 필요해요",
    "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
-     "text": "14세 미만 아동의 개인정보를 처리하기 위하여 동의가 필요한 경우에는 법정대리인의 동의를 받습니다.",
+     "text": "만 14세 미만 아동의 법정대리인 동의여부 확인, 법정대리인 권리행사 시 본인 확인",
      "article": null
     }
    ]
@@ -151,7 +151,7 @@
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "서비스 내 기능에서 탈퇴할 수 있어요. 고객센터(문의하기)로 요청해도 돼요.",
+ "withdraw_guide": "서비스 내 설정 및 관리 기능에서 탈퇴할 수 있어요. 고객센터 문의하기를 통해서도 가능해요.",
  "metrics": {
   "collected_item_count": 10,
   "third_party_count": 1
@@ -185,7 +185,7 @@
      {
       "name": "이메일",
       "data_type": "contact",
-      "required": null
+      "required": true
      },
      {
       "name": "비밀번호",
@@ -195,7 +195,7 @@
      {
       "name": "전화번호",
       "data_type": "contact",
-      "required": null
+      "required": true
      },
      {
       "name": "닉네임",
@@ -210,27 +210,27 @@
      {
       "name": "주소록 내 연락처 정보(전화번호, 이름)",
       "data_type": "contact",
-      "required": true
+      "required": false
      },
      {
       "name": "친구 목록",
       "data_type": "behavior",
-      "required": true
+      "required": false
      },
      {
       "name": "카카오톡 ID",
       "data_type": "identity",
-      "required": true
+      "required": false
      },
      {
       "name": "서비스 이용 내역",
       "data_type": "behavior",
-      "required": true
+      "required": false
      },
      {
-      "name": "구매 및 결제 내역",
+      "name": "서비스 내 구매 및 결제 내역",
       "data_type": "payment",
-      "required": true
+      "required": false
      }
     ]
    },
@@ -277,15 +277,8 @@
     ],
     "items": [
      {
-      "data": "카카오계정 및 탈퇴안내 이메일 주소",
-      "period_text": "탈퇴일부터 1년",
-      "period_months": 12,
-      "after_withdrawal": true,
-      "legal_basis": null
-     },
-     {
-      "data": "서비스 부정이용 기록",
-      "period_text": "탈퇴일부터 1년",
+      "data": "카카오계정 및 탈퇴안내 이메일 주소, 서비스 부정이용 기록",
+      "period_text": "탈퇴일부터 최대 1년",
       "period_months": 12,
       "after_withdrawal": true,
       "legal_basis": null
@@ -311,11 +304,12 @@
     "recipients": [
      {
       "name": "외부 제휴사",
-      "purpose": "서비스 이용",
+      "purpose": "외부 제휴 서비스 이용",
       "purpose_type": "service",
       "data_items": [],
       "data_types": [],
-      "required": null
+      "required": false,
+      "period_text": null
      }
     ],
     "provides": true,
@@ -332,7 +326,7 @@
     ],
     "contractors": [
      {
-      "name": "외부 업체",
+      "name": "외부 위탁 업체",
       "task": "서비스 제공을 위한 개인정보 처리 업무",
       "task_type": "other"
      }
@@ -353,9 +347,9 @@
       "country": null,
       "data_items": [],
       "data_types": [],
-      "purpose": "해외 서비스 이용",
+      "purpose": "해외 서비스 이용 및 SMS 발송",
       "purpose_type": "service",
-      "required": true
+      "required": false
      }
     ]
    },
@@ -375,27 +369,30 @@
     "marketing_messages": {
      "provided": true,
      "required": false,
-     "channels": []
+     "channels": [
+      "email",
+      "push"
+     ]
     }
    },
    "location": {
     "found": true,
     "evidence": [
      {
-      "text": "카카오는 위치정보의 보호 및 이용 등에 관한 법률(이하 ‘위치정보법’)에 따라 아래와 같이 개인위치정보를 처리합니다.",
+      "text": "카카오의 위치기반 서비스 제공을 위해 개인위치정보가 수집될 수 있습니다.",
       "article": null,
       "verified": true
      }
     ],
     "collected": true,
-    "purpose": "위치기반서비스 제공",
-    "required": null
+    "purpose": "위치기반 서비스 제공",
+    "required": false
    },
    "children_under_14": {
     "found": true,
     "evidence": [
      {
-      "text": "14세 미만 아동의 개인정보를 처리하기 위하여 동의가 필요한 경우에는 법정대리인의 동의를 받습니다.",
+      "text": "만 14세 미만 아동의 법정대리인 동의여부 확인, 법정대리인 권리행사 시 본인 확인",
       "article": null,
       "verified": true
      }
@@ -416,11 +413,11 @@
     "methods": [
      {
       "channel": "in_app",
-      "detail": "서비스 내 기능"
+      "detail": "서비스 내 설정 및 관리 기능"
      },
      {
       "channel": "customer_center",
-      "detail": "고객센터(문의하기)"
+      "detail": "고객센터 문의하기"
      }
     ]
    }

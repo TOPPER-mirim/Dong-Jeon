@@ -8,33 +8,29 @@
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "광고를 위해 내 정보를 다른 회사에 줘요",
   "내 정보가 미국 등 해외 서버로 옮겨져요",
-  "내 정보가 미국 등 해외 서버로 옮겨져요"
+  "업무를 위해 외부 업체에 정보를 맡겨요",
+  "광고 수신 여부를 직접 선택할 수 있어요"
  ],
  "level_counts": {
   "danger": 1,
-  "caution": 3,
+  "caution": 2,
   "normal": 4,
-  "unknown": 0
+  "unknown": 1
  },
  "shown_count": 8,
  "cards": [
   {
-   "field": "third_party",
-   "field_label": "제3자 제공",
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
    "level": "danger",
-   "rule_id": "R-TP-01",
-   "title": "광고를 위해 내 정보를 다른 회사에 줘요",
-   "reason": "광고·마케팅 목적으로 정보를 다른 회사에 제공하면 '위험'으로 분류돼요.",
-   "note": null,
+   "rule_id": "R-OT-01",
+   "title": "내 정보가 미국 등 해외 서버로 옮겨져요",
+   "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
-     "text": "Microsoft는 사용자의 동의가 있거나, 거래를 완료하거나, 사용자가 요청 또는 승인한 제품을 제공하는 데 필요하거나, 개인 데이터 사용 방법 섹션에 설명된 다른 목적을 수행하는 데 필요한 경우, 사용자의 개인 데이터를 공개합니다.",
-     "article": null
-    },
-    {
-     "text": "또한 디지털 광고 목적을 위해서도 개인 데이터를 공개합니다.",
+     "text": "Microsoft가 수집한 개인 데이터는 귀하가 거주하는 지역, 미국 및 Microsoft나 계열사, 자회사 또는 서비스 공급자가 시설을 운영하는 기타 관할권에서 저장되고 처리될 수 있습니다.",
      "article": null
     }
    ]
@@ -44,7 +40,7 @@
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-01",
-   "title": "업무를 맡은 업체가 내 정보를 다룰 수 있어요",
+   "title": "업무를 위해 외부 업체에 정보를 맡겨요",
    "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
@@ -55,31 +51,16 @@
    ]
   },
   {
-   "field": "overseas_transfer",
-   "field_label": "국외 이전",
-   "level": "caution",
-   "rule_id": "R-OT-02",
-   "title": "내 정보가 미국 등 해외 서버로 옮겨져요",
-   "reason": "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.",
-   "note": null,
-   "evidence": [
-    {
-     "text": "Microsoft가 수집한 개인 데이터는 귀하가 거주하는 지역, 미국 및 Microsoft나 계열사, 자회사 또는 서비스 공급자가 시설을 운영하는 기타 관할권에서 저장되고 처리될 수 있습니다.",
-     "article": null
-    }
-   ]
-  },
-  {
    "field": "ads_marketing",
    "field_label": "맞춤형 광고 수신",
    "level": "caution",
    "rule_id": "R-AD-02",
-   "title": "내 활동을 바탕으로 맞춤 광고를 보여줘요",
+   "title": "광고 수신 여부를 직접 선택할 수 있어요",
    "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
-     "text": "Microsoft는 사용자의 활동을 바탕으로 신규 게임과 같이 관심을 가질 만한 제품 정보 및 제안을 제공하기 위해 데이터를 사용합니다.",
+     "text": "Microsoft는 데이터를 사용하여 사용자에게 홍보 메시지를 보냅니다.",
      "article": null
     },
     {
@@ -93,7 +74,7 @@
    "field_label": "수집 목적",
    "level": "normal",
    "rule_id": "R-PU-90",
-   "title": "서비스 제공과 광고를 위해 정보를 받아서 써요",
+   "title": "정보를 쓰는 목적을 항목마다 알려줘요",
    "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
@@ -102,7 +83,7 @@
      "article": null
     },
     {
-     "text": "구체적으로, Microsoft는 데이터를 다음과 같은 목적으로 사용하고 있습니다.",
+     "text": "당사는 또한 당사의 성과 분석, 법적 의무 이행, 인력 개발 및 연구 수행 등 당사의 사업 운영을 위하여 해당 정보를 사용합니다.",
      "article": null
     }
    ]
@@ -112,12 +93,16 @@
    "field_label": "보유 기간",
    "level": "normal",
    "rule_id": "R-RE-90",
-   "title": "탈퇴 후에도 보관한다는 내용은 없어요",
+   "title": "서비스 제공에 필요한 기간 동안 보관해요",
    "reason": "탈퇴하면 정보를 바로 파기한다고 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "Microsoft는 회원이 사용하는 제품과 서비스를 제공하고 회원이 요청하는 거래를 이행하기 위해 필요한 기간 동안 개인 데이터를 보존합니다.",
+     "article": null
+    },
+    {
+     "text": "또한 당사는 개인 데이터를 비즈니스 운영, 계약 및 법적 의무 이행, 제품 및 서비스 개선과 개발, 시스템과 고객의 안전 및 보안 보호, 분쟁 해결 등 다른 정당한 목적을 위해서도 보유합니다.",
      "article": null
     }
    ]
@@ -127,9 +112,9 @@
    "field_label": "위치 정보",
    "level": "normal",
    "rule_id": "R-LO-90",
-   "title": "서비스 제공을 위해 위치 정보를 받아서 써요",
+   "title": "위치 정보를 서비스 운영에 사용해요",
    "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
-   "note": null,
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
      "text": "위치 데이터. 사용자 디바이스 위치에 대한 데이터로, 정확한 위치 정보(일반적으로 GPS, 셀 타워, Wi-Fi 핫스팟 위치를 기반으로 함) 또는 정확하지 않은 대략적인 위치 정보",
@@ -151,14 +136,24 @@
      "article": null
     }
    ]
+  },
+  {
+   "field": "third_party",
+   "field_label": "제3자 제공",
+   "level": "unknown",
+   "rule_id": "R-XX-00",
+   "title": "다른 회사에 주는지 약관에서 찾을 수 없어요",
+   "reason": "약관에서 이 내용을 찾을 수 없어서 판단하지 않았어요. 가입 화면에서 직접 확인해 보세요.",
+   "note": null,
+   "evidence": []
   }
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "Microsoft 개인 정보 보호 대시보드 및 개인 정보 지원 및 요청 페이지에서 동의를 취소해요.",
+ "withdraw_guide": "개인 정보 보호 지원 및 요청 페이지 또는 제품 내 컨트롤 및 개인 정보 대시보드에서 동의를 취소해요.",
  "metrics": {
-  "collected_item_count": 7,
-  "third_party_count": 2
+  "collected_item_count": 8,
+  "third_party_count": 0
  },
  "extracted": {
   "schema_version": "1.0",
@@ -212,8 +207,13 @@
       "required": null
      },
      {
-      "name": "디바이스 및 사용량 현황 데이터",
+      "name": "디바이스 정보",
       "data_type": "device",
+      "required": null
+     },
+     {
+      "name": "음성 데이터",
+      "data_type": "media",
       "required": null
      },
      {
@@ -232,31 +232,31 @@
       "verified": true
      },
      {
-      "text": "구체적으로, Microsoft는 데이터를 다음과 같은 목적으로 사용하고 있습니다.",
+      "text": "당사는 또한 당사의 성과 분석, 법적 의무 이행, 인력 개발 및 연구 수행 등 당사의 사업 운영을 위하여 해당 정보를 사용합니다.",
       "article": null,
       "verified": true
      }
     ],
     "items": [
      {
-      "purpose": "Microsoft 제품 제공",
+      "purpose": "제품 제공 및 운영",
       "purpose_type": "service",
-      "required": null
+      "required": true
      },
      {
       "purpose": "제품 개선 및 개발",
-      "purpose_type": "service",
+      "purpose_type": "analytics",
       "required": null
      },
      {
       "purpose": "마케팅 및 광고",
       "purpose_type": "ads",
-      "required": null
+      "required": false
      },
      {
-      "purpose": "보안 및 안전",
-      "purpose_type": "legal",
-      "required": null
+      "purpose": "보안 및 안전 보호",
+      "purpose_type": "service",
+      "required": true
      }
     ]
    },
@@ -267,12 +267,17 @@
       "text": "Microsoft는 회원이 사용하는 제품과 서비스를 제공하고 회원이 요청하는 거래를 이행하기 위해 필요한 기간 동안 개인 데이터를 보존합니다.",
       "article": null,
       "verified": true
+     },
+     {
+      "text": "또한 당사는 개인 데이터를 비즈니스 운영, 계약 및 법적 의무 이행, 제품 및 서비스 개선과 개발, 시스템과 고객의 안전 및 보안 보호, 분쟁 해결 등 다른 정당한 목적을 위해서도 보유합니다.",
+      "article": null,
+      "verified": true
      }
     ],
     "items": [
      {
-      "data": "개인 데이터",
-      "period_text": "제품 및 서비스를 제공하고 거래를 이행하기 위해 필요한 기간",
+      "data": "서비스 제공 및 거래 이행 데이터",
+      "period_text": "필요한 기간 동안",
       "period_months": null,
       "after_withdrawal": false,
       "legal_basis": null
@@ -280,39 +285,11 @@
     ]
    },
    "third_party": {
-    "found": true,
-    "evidence": [
-     {
-      "text": "Microsoft는 사용자의 동의가 있거나, 거래를 완료하거나, 사용자가 요청 또는 승인한 제품을 제공하는 데 필요하거나, 개인 데이터 사용 방법 섹션에 설명된 다른 목적을 수행하는 데 필요한 경우, 사용자의 개인 데이터를 공개합니다.",
-      "article": null,
-      "verified": true
-     },
-     {
-      "text": "또한 디지털 광고 목적을 위해서도 개인 데이터를 공개합니다.",
-      "article": null,
-      "verified": true
-     }
-    ],
-    "recipients": [
-     {
-      "name": "계열사 및 자회사",
-      "purpose": "본 개인정보처리방침에 설명된 목적",
-      "purpose_type": "service",
-      "data_items": [],
-      "data_types": [],
-      "required": null
-     },
-     {
-      "name": "광고 파트너",
-      "purpose": "디지털 광고",
-      "purpose_type": "ads",
-      "data_items": [],
-      "data_types": [],
-      "required": null
-     }
-    ],
-    "provides": true,
-    "has_legal_exception": true
+    "found": false,
+    "evidence": [],
+    "recipients": [],
+    "provides": null,
+    "has_legal_exception": false
    },
    "outsourcing": {
     "found": true,
@@ -326,7 +303,7 @@
     "contractors": [
      {
       "name": "공급업체 또는 에이전트",
-      "task": "고객 지원 서비스 등 업무 대행",
+      "task": "고객 지원 등 업무 대행",
       "task_type": "customer_service"
      }
     ]
@@ -342,13 +319,24 @@
     ],
     "transfers": [
      {
-      "recipient": "Microsoft 계열사, 자회사 및 서비스 공급자",
-      "country": "미국 등 전 세계",
-      "data_items": [],
-      "data_types": [],
+      "recipient": "Microsoft 계열사 및 서비스 공급자",
+      "country": "미국 등",
+      "data_items": [
+       "수집된 개인 데이터 전반"
+      ],
+      "data_types": [
+       "identity",
+       "contact",
+       "payment",
+       "device",
+       "behavior",
+       "media",
+       "location",
+       "sensitive"
+      ],
       "purpose": "서비스 운영 및 데이터 보관",
       "purpose_type": "service",
-      "required": null
+      "required": true
      }
     ]
    },
@@ -356,7 +344,7 @@
     "found": true,
     "evidence": [
      {
-      "text": "Microsoft는 사용자의 활동을 바탕으로 신규 게임과 같이 관심을 가질 만한 제품 정보 및 제안을 제공하기 위해 데이터를 사용합니다.",
+      "text": "Microsoft는 데이터를 사용하여 사용자에게 홍보 메시지를 보냅니다.",
       "article": null,
       "verified": true
      },
@@ -375,7 +363,8 @@
      "required": false,
      "channels": [
       "email",
-      "sms"
+      "sms",
+      "other"
      ]
     }
    },
@@ -390,7 +379,7 @@
     ],
     "collected": true,
     "purpose": "서비스 제공 및 개인 설정",
-    "required": null
+    "required": false
    },
    "children_under_14": {
     "found": true,
@@ -422,7 +411,11 @@
     "methods": [
      {
       "channel": "web",
-      "detail": "Microsoft 개인 정보 보호 대시보드 및 개인 정보 지원 및 요청 페이지"
+      "detail": "개인 정보 보호 지원 및 요청 페이지"
+     },
+     {
+      "channel": "in_app",
+      "detail": "제품 내 컨트롤 및 개인 정보 대시보드"
      }
     ]
    }
