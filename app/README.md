@@ -63,10 +63,10 @@ lib/
   api/                  분석 서비스, 결과 모델 (T18)
   theme/                색, 간격·모서리, 글자 스타일, 신호등 등급(RiskLevel)
   widgets/              공통 위젯
-  screens/              화면 (main_shell: GNB + 탭 3개, home/: 홈 구역, analysis/: 임시 로딩·결과, dev/: 개발용)
+  screens/              화면 (main_shell: GNB + 탭 3개, home/: 홈 구역, analysis/: 로딩·임시 결과, dev/: 개발용)
   data/                 목업 읽기
 assets/
-  icons/ characters/ splash/ home/   Figma에서 내보낸 이미지
+  icons/ characters/ splash/ home/ loading/   Figma에서 내보낸 이미지
   fonts/                       글꼴과 라이선스
   mock/                        docs/mock/ 복사본
 test/
@@ -95,14 +95,20 @@ test/
 | `LevelDot`, `ArrowRightIcon` | level_dot.dart, app_icons.dart | - | 위 위젯 내부 |
 
 홈의 입력 탭(`37:356`)과 아코디언(`47:1527`)은 홈에서만 써서 `screens/home/`에 있어요.
-끄기 항목 행(`53:4857`), 로딩 단계(`21:316`), 플로팅 버튼은 아직 없어요. 각 화면 이슈에서 만들어요.
+로딩 단계(`21:316`)는 로딩에서만 써서 `screens/analysis/`에 있어요. 끄기 항목 행(`53:4857`), 플로팅 버튼은 아직 없어요. 각 화면 이슈에서 만들어요.
 
 ## 홈 (T19)
 
 - 10가지 항목과 신호등 문구는 `screens/home/home_texts.dart`에 있어요. 원본은 `prompts/fields.md`이고, 다르면 `flutter test`가 실패해요.
 - 고른 캡처·영상은 메모리에만 들고 있어요. Android에서 선택 도구가 앱 캐시에 만든 사본은 읽은 뒤 지워요.
-- `screens/analysis/`의 로딩·결과 화면은 **임시**예요. 로딩은 T20, 결과는 T21~T23에서 바꿔요.
+- `screens/analysis/result_screen.dart`는 **임시** 화면이에요. T21~T23에서 바꿔요.
 - 갤러리에서 실제로 고르는 동작과 사본 삭제는 Android 기기에서 아직 확인하지 못했어요.
+
+## 분석 로딩 (T20)
+
+- 어디서 시작하든 `AnalysisScreen(input: ..., service: ...)`를 열면 돼요 (홈, 플로팅 T30).
+- 단계 k가 진행 중이면 1~(k-1)단계에 체크가 켜져요. 결과가 오면 4개가 모두 켜지고 0.6초 뒤 결과 화면으로 바뀌어요.
+- 기록 저장은 `data/analysis_history.dart`의 `saveAnalysisRecord`를 불러요. **지금은 아무것도 저장하지 않아요** (T24에서 구현).
 
 ## 디자인과 다른 점·남은 것
 
@@ -131,6 +137,8 @@ Figma의 PNG 내보내기에는 캔버스 배경색이 함께 찍혀서 이렇�
 1. Figma에서 해당 노드를 SVG로 내보내요 (`14:2`, `14:19`, `14:43`, `102:2566`, `49:3287`).
 2. 노드 바깥의 배경 도형(캔버스·섹션·프레임 배경)만 지워요.
 3. Chrome의 canvas에 3배 크기로 그려 투명 PNG로 저장해요.
+
+로딩 캐릭터(`loading/face.png`)는 `20:202`의 `Group 14`(바깥 빛 포함 314×314)를 같은 방법으로 만들었어요. Chrome에서는 빛 필터의 `feComposite operator="out"` 때문에 캐릭터 둘레에 진한 테두리가 생겨서 그 줄을 뺐어요.
 
 주의 캐릭터(`14:43`)는 눈에 걸린 그림자 필터(`Group 21`) 하나를 Chrome이 흰 얼룩으로 그려서 그 필터만 뺐어요.
 뺀 결과는 Figma 화면과 눈으로 비교해 확인했어요.

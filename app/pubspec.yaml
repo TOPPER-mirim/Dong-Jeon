@@ -67,6 +67,7 @@ flutter:
     - assets/characters/
     - assets/splash/
     - assets/home/
+    - assets/loading/
     - assets/mock/
     - assets/fonts/LICENSE-Pretendard.txt
     - assets/fonts/LICENSE-JalnanGothic.txt
