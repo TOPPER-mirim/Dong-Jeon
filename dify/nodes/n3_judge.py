@@ -1,13 +1,12 @@
-"""신호등 판정 규칙 참고 구현 (T04 규칙표 prompts/rules.md 의 코드 버전).
-
-- 입력: prompts/schema.json 형식의 추출 결과 (근거 검증 T07 이후)
-- 출력: 카드 목록, 종합 등급, 꺼도 돼요 항목, 지표 등 결과 조립에 필요한 값
-- T08에서 Dify Code 노드로 옮길 때 이 파일을 그대로 붙여 넣을 수 있게 표준 라이브러리만 쓴다.
-  Dify Code 노드에서는 맨 아래 main()을 진입점으로 쓴다.
-- 규칙을 바꾸면 rules.md, rules_cases.json, 이 파일을 같이 고친다.
-"""
-from __future__ import annotations
-
+# Dify 코드 노드: [3] 신호등 판정  (T08)
+# 입력 변수: extracted (String) ← [3] 근거 검증 › extracted
+# 출력 변수: judged (String, 판정 결과 JSON), error_code (String, 정상이면 "")
+#
+# prompts/rules.md 규칙표의 코드 버전. LLM을 쓰지 않는다 (신호등은 규칙으로만 정함).
+# - 결과: 카드 목록, 종합 등급, 꺼도 돼요 항목, 지표 등 [4] 결과 조립에 필요한 값
+# - 보여 줄 카드가 모두 확인 불가면 error_code = INSUFFICIENT_POLICY (rules.md 4절)
+# - 로컬에서는 data/scripts/judge.py가 이 파일을 불러 쓴다 (test_judge.py, build_mocks.py, check_contract.py).
+# - 규칙을 바꾸면 rules.md, rules_cases.json, 이 파일을 같은 커밋에서 고친다.
 import json
 import re
 
@@ -62,6 +61,7 @@ RULES = {
     "R-OS-90": ("normal", "외부 업체에 일을 맡기지 않는다고 적혀 있으면 '보통'으로 분류돼요."),
     "R-OT-01": ("danger", "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요."),
     "R-OT-02": ("caution", "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요."),
+    "R-OT-03": ("caution", "해외로 옮길 수 있다고만 적혀 있고 어디로 옮기는지 적혀 있지 않으면 '주의'로 분류돼요."),
     "R-OT-90": ("normal", "정보를 해외로 옮기지 않는다고 적혀 있으면 '보통'으로 분류돼요."),
     "R-AD-01": ("danger", "광고를 받는 것이 꼭 동의해야 하는 항목에 들어 있으면 '위험'으로 분류돼요."),
     "R-AD-02": ("caution", "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요."),
@@ -96,49 +96,62 @@ LEGAL_MAX_MONTHS = [
 
 CORE_FIELDS = ["purposes", "retention", "third_party", "outsourcing", "overseas_transfer", "children_under_14"]
 
+# R-OT-03: 국외 이전 근거는 있는데 이전 대상이 비었을 때, 근거에 부정어가 있으면 "옮기지 않음"으로 본다
+NEGATIONS = ["않", "없", "아니", "never", "not "]
 
-def _legal_max(data_name: str) -> int | None:
+
+def _list(v):
+    """목록 값만 받고, 목록 안의 dict만 남긴다 (Dify에서 값이 비정상이어도 멈추지 않게)"""
+    return [x for x in v if isinstance(x, dict)] if isinstance(v, list) else []
+
+
+def _dict(v):
+    return v if isinstance(v, dict) else {}
+
+
+def _legal_max(data_name):
     for pattern, months in LEGAL_MAX_MONTHS:
-        if re.search(pattern, data_name):
+        if re.search(pattern, data_name or ""):
             return months
     return None
 
 
-def judge_field(key: str, f: dict) -> tuple[str, str | None]:
+def judge_field(key, f):
     """한 항목의 (rule_id, note_id). 여러 규칙이 걸리면 더 나쁜 등급, 같은 등급이면 위에 적힌 규칙."""
+    f = _dict(f)
     if not f.get("found"):
         return "R-XX-00", None
 
     if key == "collected_items":
-        req = [i for i in f["items"] if i.get("required") is True]
-        if any(i["data_type"] == "sensitive" for i in req):
+        req = [i for i in _list(f.get("items")) if i.get("required") is True]
+        if any(i.get("data_type") == "sensitive" for i in req):
             return "R-CI-01", "N-REQUIRED"
-        if any(i["data_type"] == "location" for i in req):
+        if any(i.get("data_type") == "location" for i in req):
             return "R-CI-02", "N-REQUIRED"
         return "R-CI-90", None
 
     if key == "purposes":
-        if any(i["purpose_type"] in ("marketing", "ads") and i.get("required") is True for i in f["items"]):
+        if any(i.get("purpose_type") in ("marketing", "ads") and i.get("required") is True for i in _list(f.get("items"))):
             return "R-PU-01", "N-REQUIRED"
         return "R-PU-90", None
 
     if key == "retention":
-        after = [i for i in f["items"] if i.get("after_withdrawal")]
+        after = [i for i in _list(f.get("items")) if i.get("after_withdrawal")]
         if not after:
             return "R-RE-90", None
         over = False
         for i in after:
-            mx = _legal_max(i["data"])
+            mx = _legal_max(i.get("data"))
             months = i.get("period_months")
             if i.get("legal_basis") is None:
                 over = True
-            elif mx is not None and (months is None or months > mx):
+            elif mx is not None and (not isinstance(months, (int, float)) or months > mx):
                 over = True
         return ("R-RE-02", None) if over else ("R-RE-01", "N-LEGAL")
 
     if key == "third_party":
-        recips = f.get("recipients") or []
-        ads = [r for r in recips if r["purpose_type"] in ("ads", "marketing")]
+        recips = _list(f.get("recipients"))
+        ads = [r for r in recips if r.get("purpose_type") in ("ads", "marketing")]
         if ads:
             return "R-TP-01", _consent_note(ads)
         if recips or f.get("provides") is True:
@@ -146,19 +159,23 @@ def judge_field(key: str, f: dict) -> tuple[str, str | None]:
         return "R-TP-90", "N-EXCEPTION" if f.get("has_legal_exception") else None
 
     if key == "outsourcing":
-        return ("R-OS-01", None) if f.get("contractors") else ("R-OS-90", None)
+        return ("R-OS-01", None) if _list(f.get("contractors")) else ("R-OS-90", None)
 
     if key == "overseas_transfer":
-        tr = f.get("transfers") or []
-        hot = [t for t in tr if {"contact", "location"} & set(t.get("data_types") or [])]
+        tr = _list(f.get("transfers"))
+        hot = [t for t in tr if {"contact", "location"} & set(x for x in (t.get("data_types") or []) if isinstance(x, str))]
         if hot:
             return "R-OT-01", _consent_note(hot)
         if tr:
             return "R-OT-02", _consent_note(tr)
+        # 근거는 있는데 이전 대상이 비었음: "옮기지 않습니다"면 보통, "옮길 수 있습니다"(조건부·링크로만 안내)면 주의
+        texts = [str(e.get("text") or "").lower() for e in _list(f.get("evidence"))]
+        if texts and not any(n in t for t in texts for n in NEGATIONS):
+            return "R-OT-03", None
         return "R-OT-90", None
 
     if key == "ads_marketing":
-        parts = [f.get("personalized_ads") or {}, f.get("marketing_messages") or {}]
+        parts = [_dict(f.get("personalized_ads")), _dict(f.get("marketing_messages"))]
         provided = [p for p in parts if p.get("provided") is True]
         if any(p.get("required") is True for p in provided):
             return "R-AD-01", "N-REQUIRED"
@@ -181,7 +198,7 @@ def judge_field(key: str, f: dict) -> tuple[str, str | None]:
         return "R-CH-90", None
 
     if key == "withdrawal":
-        ch = {m["channel"] for m in f.get("methods") or []}
+        ch = {m.get("channel") for m in _list(f.get("methods"))}
         if ch and not ({"in_app", "web"} & ch):
             return "R-WD-01", None
         return "R-WD-90", None
@@ -189,7 +206,7 @@ def judge_field(key: str, f: dict) -> tuple[str, str | None]:
     raise KeyError(key)
 
 
-def _consent_note(items: list[dict]) -> str | None:
+def _consent_note(items):
     reqs = [i.get("required") for i in items]
     if reqs and all(r is False for r in reqs):
         return "N-OPTIONAL"
@@ -198,11 +215,15 @@ def _consent_note(items: list[dict]) -> str | None:
     return None
 
 
-def _has_optional_consent(key: str, consent_items: list[dict]) -> bool:
-    return any((not c["required"]) and key in c.get("related_fields", []) for c in consent_items)
+def _related(c):
+    return [k for k in (c.get("related_fields") or []) if isinstance(k, str) and k in FIELD_ORDER]
 
 
-def is_shown(key: str, level: str, f: dict, consent_items: list[dict]) -> bool:
+def _has_optional_consent(key, consent_items):
+    return any(c.get("required") is False and key in _related(c) for c in consent_items)
+
+
+def is_shown(key, level, f, consent_items):
     """요약 탭에 카드로 보여줄지 (rules.md '카드 표시 규칙')."""
     if key in CORE_FIELDS:
         return True
@@ -218,15 +239,15 @@ def is_shown(key: str, level: str, f: dict, consent_items: list[dict]) -> bool:
     return level in ("danger", "caution", "normal") and _is_active(key, f)
 
 
-def _is_active(key: str, f: dict) -> bool:
+def _is_active(key, f):
     if key == "ads_marketing":
-        return any((f.get(p) or {}).get("provided") is True for p in ("personalized_ads", "marketing_messages"))
+        return any(_dict(f.get(p)).get("provided") is True for p in ("personalized_ads", "marketing_messages"))
     if key == "location":
         return f.get("collected") is True
     return True
 
 
-def overall_of(counts: dict) -> tuple[str, str]:
+def overall_of(counts):
     if counts["danger"] >= 3:
         return "danger", "R-OV-01"
     if counts["danger"] >= 1 or counts["caution"] >= 1:
@@ -236,13 +257,18 @@ def overall_of(counts: dict) -> tuple[str, str]:
     return "normal", "R-OV-03"
 
 
-def judge(extracted: dict) -> dict:
-    fields = extracted["fields"]
-    consent = extracted.get("consent_items", [])
+def _count(r):
+    c = r.get("count")
+    return c if isinstance(c, int) and not isinstance(c, bool) and c > 0 else 1
+
+
+def judge(extracted):
+    fields = _dict(_dict(extracted).get("fields"))
+    consent = _list(_dict(extracted).get("consent_items"))
     field_results = {}
     cards = []
     for key in FIELD_ORDER:
-        f = fields[key]
+        f = _dict(fields.get(key))
         rule_id, note_id = judge_field(key, f)
         level, reason = RULES[rule_id]
         field_results[key] = {"level": level, "rule_id": rule_id}
@@ -254,7 +280,7 @@ def judge(extracted: dict) -> dict:
                 "rule_id": rule_id,
                 "reason": reason,
                 "note": NOTES[note_id] if note_id else None,
-                "evidence": [{"text": e["text"], "article": e.get("article")} for e in f.get("evidence", [])
+                "evidence": [{"text": e.get("text") or "", "article": e.get("article")} for e in _list(f.get("evidence"))
                              if e.get("verified", True)],
                 "title": UNKNOWN_TITLE[key] if level == "unknown" else None,  # 나머지는 T09(LLM)가 채움
             })
@@ -267,18 +293,17 @@ def judge(extracted: dict) -> dict:
 
     optional_items = []
     for c in consent:
-        if c["required"]:
+        if c.get("required") is not False:
             continue
-        rel = c.get("related_fields") or []
+        rel = _related(c)
         lvls = [field_results[k]["level"] for k in rel if field_results[k]["level"] != "unknown"]
         level = min(lvls, key=lambda x: LEVEL_ORDER[x]) if lvls else "normal"
-        optional_items.append({"id": c["id"], "label": c["label"], "level": level, "related_fields": rel,
+        optional_items.append({"id": c.get("id"), "label": c.get("label"), "level": level, "related_fields": rel,
                                "title": None, "desc": None})  # title/desc는 T09가 채움
 
-    tp = fields["third_party"]
     metrics = {
-        "collected_item_count": len(fields["collected_items"].get("items") or []),
-        "third_party_count": sum(r.get("count", 1) for r in (tp.get("recipients") or [])),
+        "collected_item_count": len(_list(_dict(fields.get("collected_items")).get("items"))),
+        "third_party_count": sum(_count(r) for r in _list(_dict(fields.get("third_party")).get("recipients"))),
     }
     return {
         "status": "ok",
@@ -297,10 +322,10 @@ def judge(extracted: dict) -> dict:
 
 
 def main(extracted: str) -> dict:
-    """Dify Code 노드 진입점: 입력 변수 extracted(JSON 문자열) -> 출력 변수 judged(JSON 문자열)."""
-    return {"judged": json.dumps(judge(json.loads(extracted)), ensure_ascii=False)}
-
-
-if __name__ == "__main__":
-    import sys
-    print(json.dumps(judge(json.load(open(sys.argv[1], encoding="utf-8"))), ensure_ascii=False, indent=2))
+    try:
+        r = judge(json.loads(extracted))
+    except Exception:
+        return {"judged": "", "error_code": "JUDGE_FAILED"}  # [4] 에러 응답에서 INTERNAL로 바뀜
+    if r["status"] != "ok":
+        return {"judged": "", "error_code": r["error_code"]}
+    return {"judged": json.dumps(r, ensure_ascii=False), "error_code": ""}
