@@ -43,6 +43,10 @@ abstract final class AppColors {
   /// 단계 상자의 안쪽 그림자: rgba(0, 119, 255, 0.24)
   static const loadingStepShadow = Color(0x3D0077FF);
 
+  // 동종 앱 비교의 "평균" 막대 (Figma `56:1398`)
+  static const barTrack = Color(0xFFE4E4E4);
+  static const barAverage = Color(0xFFBFBFBF);
+
   // 배경·선
   static const background = Color(0xFFFCFCFC);
   static const surface = Color(0xFFFFFFFF);

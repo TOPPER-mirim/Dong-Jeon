@@ -11,6 +11,7 @@ abstract final class MockAssets {
   static const resultUnknown = 'assets/mock/result_unknown.json';
   static const resultError = 'assets/mock/result_error.json';
   static const streamEvents = 'assets/mock/stream_events.txt';
+  static const catalog = 'assets/mock/catalog.json';
 
   static Future<Map<String, dynamic>> loadJson(
     String path, {
