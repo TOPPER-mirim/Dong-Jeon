@@ -1,5 +1,5 @@
 app_id,app_name,category,policy_url,fetch,icon,collected_at,status,note
-kakaotalk,카카오톡,sns,https://www.kakao.com/policy/privacy,file,,2026-11-29,분석중,전체 본문 1~11조 붙여 넣음 (위탁·제3자 업체 목록은 '자세히 보기' 별도 페이지라 없음 → R-OS-02)
+kakaotalk,카카오톡,sns,https://www.kakao.com/policy/privacy,file,,2026-11-29,완료,전체 본문 1~11조 붙여 넣음 (위탁·제3자 업체 목록은 '자세히 보기' 별도 페이지라 없음 → R-OS-02)
 youtube,유튜브,sns,https://policies.google.com/privacy?hl=ko,local,,2026-11-29,완료,구글 통합 처리방침
 x,X(트위터),sns,https://x.com/ko/privacy,local,,2026-11-29,완료,
 snapchat,스냅챗,sns,https://values.snap.com/ko-KR/privacy/privacy-policy,local,,2026-11-29,완료,
