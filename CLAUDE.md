@@ -62,7 +62,8 @@ prompts/               [A] 추출 스키마·항목 정의·용어·few-shot·�
   examples/              OO마켓 예시 약관 원문 + 손으로 채운 추출 결과
 data/                  앱 목록·정답·정확도 결과(CSV), 사전 분석 JSON (C·D 묶음)
   scripts/               judge.py(규칙 판정), test_judge.py, build_mocks.py(목업 생성), check_contract.py(계약 검사),
-                         build_extract_prompt.py(T06 프롬프트 생성), validate_extracted.py(Dify 추출 결과 검사)
+                         build_extract_prompt.py(T06 프롬프트 생성), validate_extracted.py(Dify 추출 결과 검사),
+                         verify_evidence.py(T07 근거 검증을 로컬에서, 로직은 dify/nodes/n3_verify.py)
 docs/                  [A] API 계약, 디자인 매핑, 묶음 안내
   api.md, result.schema.json  T02 결과 계약
   mock/                  T02 목업 (ok / unknown / error / 스트리밍 이벤트)
