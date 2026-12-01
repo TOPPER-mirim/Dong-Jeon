@@ -10,6 +10,7 @@ import '../widgets/app_primary_button.dart';
 import 'analysis/analysis_screen.dart';
 import 'dev/widget_preview_screen.dart';
 import 'home/field_accordion.dart';
+import 'home/floating_card.dart';
 import 'home/home_assets.dart';
 import 'home/home_section.dart';
 import 'home/inspect_card.dart';
@@ -77,9 +78,16 @@ class HomeScreen extends StatelessWidget {
                       children: [
                         HomeSection(
                           title: '초간단 이용약관 검사하기',
-                          child: InspectCard(
-                            pickMedia: pickMedia,
-                            onStart: (input) => _start(context, input),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              InspectCard(
+                                pickMedia: pickMedia,
+                                onStart: (input) => _start(context, input),
+                              ),
+                              // Android 앱에서만 보여요 (T26). 안 보일 때는 자리도 차지하지 않아요.
+                              const FloatingCard(),
+                            ],
                           ),
                         ),
                         const SizedBox(height: _sectionGap),

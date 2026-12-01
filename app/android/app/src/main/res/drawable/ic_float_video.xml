@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 플로팅 버튼 아이콘 (Figma Circle_UI `14:818`, SVG 경로 그대로) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20.8319dp" android:height="15.4999dp"
+    android:viewportWidth="20.8319" android:viewportHeight="15.4999">
+    <path android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" android:strokeColor="#FFFFFF" android:strokeWidth="1.5"
+        android:pathData="M14.7469,11.2883C14.8278,13.1203 13.3492,14.6695 11.4446,14.7474C11.3043,14.7533 4.46531,14.7395 4.46531,14.7395C2.56996,14.8834 0.911149,13.5214 0.761651,11.6963C0.750388,11.5603 0.75346,4.22214 0.75346,4.22214C0.669495,2.3881 2.14604,0.834933 4.05163,0.754121C4.19396,0.747222 11.0238,0.760034 11.0238,0.760034C12.9283,0.61812 14.5923,1.98995 14.7397,3.82399C14.75,3.95605 14.7469,11.2883 14.7469,11.2883Z"/>
+    <path android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" android:strokeColor="#FFFFFF" android:strokeWidth="1.5"
+        android:pathData="M14.7499,5.7298L18.0429,3.0348C18.8589,2.3668 20.0829,2.9488 20.0819,4.0018L20.0699,11.3508C20.0689,12.4038 18.8439,12.9808 18.0299,12.3128L14.7499,9.6178"/>
+</vector>

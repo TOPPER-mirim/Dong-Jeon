@@ -25,6 +25,7 @@ class DongjeonApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
       initialRoute: AppRoutes.splash,
+      navigatorObservers: [appRouteObserver],
       // 기본 동작은 '/main' 앞에 '/'도 함께 쌓으므로 첫 화면을 하나만 만들어요.
       onGenerateInitialRoutes: (_) => [
         MaterialPageRoute<void>(
