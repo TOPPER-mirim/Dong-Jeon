@@ -5,8 +5,10 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RadialGradient
+import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.drawable.Drawable
+import android.util.TypedValue
 import android.view.View
 import com.topper.dongjeon.R
 
@@ -25,6 +27,9 @@ class FloatButtonView(context: Context, val kind: Kind) : View(context) {
         /** 메뉴가 펼쳐졌을 때 가운데 닫기 버튼 (`14:356`) */
         CLOSE(46f, 14f),
         VIDEO(44f, 10f),
+
+        /** 녹화 중에 VIDEO 자리에 나오는 정지 버튼 (`43:423`) */
+        STOP(44f, 10f),
         CAPTURE(44f, 10f),
         INFO(44f, 10f),
         MORE(44f, 10f),
@@ -48,17 +53,34 @@ class FloatButtonView(context: Context, val kind: Kind) : View(context) {
             invalidate()
         }
 
+    /**
+     * 녹화 중이면 경과 시간("00:12"). MAIN 버튼이 작고 흐린 모양(`14:1408`)으로 바뀌고 아래에 시간이 나와요.
+     * 녹화 중이 아니면 null.
+     */
+    var recordingText: String? = null
+        set(value) {
+            if (field == value) return
+            field = value
+            invalidate()
+        }
+
+    private val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = 0xFF888888.toInt()
+        textAlign = Paint.Align.CENTER
+        textSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 8.5f, resources.displayMetrics)
+    }
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val icon: Drawable? = when (kind) {
         Kind.MAIN -> R.drawable.ic_float_eyes
         Kind.CLOSE -> R.drawable.ic_float_close
         Kind.VIDEO -> R.drawable.ic_float_video
+        Kind.STOP -> null
         Kind.CAPTURE -> R.drawable.ic_float_capture
         Kind.INFO -> R.drawable.ic_float_info
         Kind.MORE -> R.drawable.ic_float_more
         Kind.DELETE -> R.drawable.ic_float_delete
-    }.let { context.getDrawable(it) }
+    }?.let { context.getDrawable(it) }
 
     init {
         // 빛 번짐(setShadowLayer)은 소프트웨어 레이어에서 모든 버전이 같게 그려져요. 뷰가 작아서 부담 없어요.
@@ -67,6 +89,7 @@ class FloatButtonView(context: Context, val kind: Kind) : View(context) {
             Kind.MAIN -> "동전 메뉴 열기"
             Kind.CLOSE -> "메뉴 닫기"
             Kind.VIDEO -> "화면 녹화"
+            Kind.STOP -> "녹화 멈추기"
             Kind.CAPTURE -> "화면 캡처"
             Kind.INFO -> "사용 안내"
             Kind.MORE -> "동전 앱 열기"
@@ -84,6 +107,9 @@ class FloatButtonView(context: Context, val kind: Kind) : View(context) {
         val r = dp(kind.diameterDp) / 2f
         fill.shader = null
         fill.clearShadowLayer()
+        val recording = kind == Kind.MAIN && recordingText != null
+        // 녹화 중: 버튼 전체를 흐리게 (Figma `14:1408`은 약 45% 불투명)
+        if (recording) canvas.saveLayerAlpha(0f, 0f, width.toFloat(), height.toFloat(), 115)
         when (kind) {
             Kind.MAIN -> {
                 // 파란 빛 번짐 + 가운데가 진한 원형 그라데이션 (#0077FF → #62A9FF → #F8FDFF)
@@ -101,6 +127,15 @@ class FloatButtonView(context: Context, val kind: Kind) : View(context) {
                 stroke.color = Color.WHITE
                 stroke.strokeWidth = dp(1.5f)
                 canvas.drawCircle(cx, cy, r - stroke.strokeWidth / 2, stroke)
+            }
+            Kind.STOP -> {
+                fill.color = 0xFFFF3355.toInt()
+                fill.setShadowLayer(dp(5f), 0f, 0f, 0x66FF3355)
+                canvas.drawCircle(cx, cy, r, fill)
+                fill.clearShadowLayer()
+                fill.color = Color.WHITE
+                val half = dp(7f)
+                canvas.drawRoundRect(RectF(cx - half, cy - half, cx + half, cy + half), dp(3f), dp(3f), fill)
             }
             Kind.VIDEO, Kind.CAPTURE -> {
                 fill.color = 0xFF1A85FF.toInt()
@@ -121,11 +156,18 @@ class FloatButtonView(context: Context, val kind: Kind) : View(context) {
                 canvas.drawCircle(cx, cy, r - stroke.strokeWidth / 2, stroke)
             }
         }
+        // 녹화 중에는 눈을 조금 올리고 아래에 시간을 써요
+        val iconY = if (recording) cy - dp(3f) else cy
         icon?.let {
             val w = it.intrinsicWidth
             val h = it.intrinsicHeight
-            it.setBounds((cx - w / 2f).toInt(), (cy - h / 2f).toInt(), (cx + w / 2f).toInt(), (cy + h / 2f).toInt())
+            it.setBounds((cx - w / 2f).toInt(), (iconY - h / 2f).toInt(), (cx + w / 2f).toInt(), (iconY + h / 2f).toInt())
             it.draw(canvas)
+        }
+        if (recording) {
+            canvas.restore()
+            // 시간은 흐리게 하지 않아야 읽혀요
+            canvas.drawText(recordingText!!, cx, cy + dp(13f), text)
         }
     }
 }
