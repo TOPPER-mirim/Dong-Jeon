@@ -93,6 +93,12 @@ class FloatingService : Service() {
         /** 버튼 가운데가 삭제 원 가운데에서 이 거리 안이면 놓았을 때 꺼져요 (dp) */
         private const val DELETE_RADIUS_DP = 64
 
+        /** 녹화 최대 길이. 넘으면 자동으로 멈춰요 (T28. 파일 크기·Dify 한도는 T29에서 확인) */
+        private const val MAX_RECORD_MS = 60_000L
+
+        /** 이보다 짧은 녹화는 버려요 */
+        private const val MIN_RECORD_MS = 1_000L
+
         /** 메뉴가 화면 밖으로 나가지 않게 버튼 가운데를 위아래 이만큼 안쪽에 둬요 (dp) */
         private const val EDGE_MARGIN_DP = 96
 
@@ -134,9 +140,25 @@ class FloatingService : Service() {
     /** 화면 캡처 세션 (T27). 동의를 받은 뒤 버튼을 끌 때까지 유지해요 */
     private var projection: ScreenProjection? = null
 
-    /** 동의를 받으면 바로 찍어야 하는지 */
-    private var pendingCapture = false
+    /** 동의를 받으면 바로 할 일 (캡처 또는 녹화) */
+    private var pendingAfterConsent: FloatButtonView.Kind? = null
     private var capturing = false
+
+    /** 녹화 중인 파일과 시작 시각 (T28). 녹화 중이 아니면 null */
+    private var recordFile: File? = null
+    private var recordStartedAt = 0L
+    private val recordTick = object : Runnable {
+        override fun run() {
+            val elapsed = android.os.SystemClock.elapsedRealtime() - recordStartedAt
+            if (elapsed >= MAX_RECORD_MS) {
+                stopRecord()
+                return
+            }
+            val sec = (elapsed / 1000).toInt()
+            bubble?.recordingText = "%02d:%02d".format(sec / 60, sec % 60)
+            handler.postDelayed(this, 500)
+        }
+    }
     private val io = Executors.newSingleThreadExecutor()
 
     private val fadeOut = Runnable { bubble?.animate()?.alpha(IDLE_ALPHA)?.setDuration(300)?.start() }
@@ -170,6 +192,8 @@ class FloatingService : Service() {
     override fun onDestroy() {
         handler.removeCallbacksAndMessages(null)
         snapAnimator?.cancel()
+        // 녹화 중에 끄면 녹화도 버려요 (캡처 폴더를 통째로 지워요)
+        recordFile = null
         projection?.release()
         projection = null
         io.execute { captureDir(this).deleteRecursively() }
@@ -474,7 +498,10 @@ class FloatingService : Service() {
             setOnClickListener { hideMenu() } // 메뉴 밖을 누르면 접혀요
         }
         val close = FloatButtonView(this, FloatButtonView.Kind.CLOSE).apply { setOnClickListener { hideMenu() } }
-        val buttons = MENU_OFFSETS.map { (kind, off) ->
+        val recording = recordFile != null
+        val buttons = MENU_OFFSETS.map { (k, off) ->
+            // 녹화 중에는 녹화 버튼 자리에 정지 버튼 (Figma `43:349`)
+            val kind = if (recording && k == FloatButtonView.Kind.VIDEO) FloatButtonView.Kind.STOP else k
             FloatButtonView(this, kind).apply { setOnClickListener { onMenu(kind) } } to off
         }
         for (b in listOf(close) + buttons.map { it.first }) {
@@ -517,8 +544,8 @@ class FloatingService : Service() {
         hideMenu()
         when (kind) {
             FloatButtonView.Kind.CAPTURE -> requestCapture()
-            // T28에서 녹화로 바꿔요
-            FloatButtonView.Kind.VIDEO -> Toast.makeText(this, "화면 녹화는 곧 추가돼요", Toast.LENGTH_SHORT).show()
+            FloatButtonView.Kind.VIDEO -> requestRecord()
+            FloatButtonView.Kind.STOP -> stopRecord()
             // 정보 → 사용 안내, 더보기 → 앱 열기 (디자이너 확인 전 가정, docs/design-map.md)
             FloatButtonView.Kind.INFO -> startActivity(launchIntent(LAUNCH_GUIDE))
             FloatButtonView.Kind.MORE -> startActivity(launchIntent(LAUNCH_OPEN))
@@ -530,12 +557,20 @@ class FloatingService : Service() {
 
     private fun requestCapture() {
         if (capturing) return
+        if (recordFile != null) {
+            Toast.makeText(this, "녹화 중에는 캡처할 수 없어요. 녹화를 먼저 멈춰 주세요", Toast.LENGTH_SHORT).show()
+            return
+        }
         if (projection?.isActive == true) {
             captureNow()
             return
         }
-        // 동의 팝업 (Android 14+는 캡처 세션마다 물어봐요. 버튼을 끄기 전까지는 다시 묻지 않아요)
-        pendingCapture = true
+        askConsent(FloatButtonView.Kind.CAPTURE)
+    }
+
+    /** 동의 팝업 (Android 14+는 세션마다 물어봐요. 버튼을 끄기 전까지는 다시 묻지 않아요) */
+    private fun askConsent(then: FloatButtonView.Kind) {
+        pendingAfterConsent = then
         startActivity(
             Intent(this, ProjectionConsentActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION),
@@ -549,10 +584,11 @@ class FloatingService : Service() {
         } else {
             @Suppress("DEPRECATION") intent.getParcelableExtra(EXTRA_RESULT_DATA)
         }
-        val wanted = pendingCapture
-        pendingCapture = false
+        val wanted = pendingAfterConsent
+        pendingAfterConsent = null
         if (code != android.app.Activity.RESULT_OK || data == null) {
-            Toast.makeText(this, "캡처하려면 화면 공유를 허용해 주세요", Toast.LENGTH_SHORT).show()
+            val what = if (wanted == FloatButtonView.Kind.VIDEO) "녹화" else "캡처"
+            Toast.makeText(this, "${what}하려면 화면 공유를 허용해 주세요", Toast.LENGTH_SHORT).show()
             return
         }
         // 순서가 중요해요: mediaProjection 타입으로 포그라운드를 바꾼 뒤에 세션을 만들어요.
@@ -560,6 +596,8 @@ class FloatingService : Service() {
         projection = runCatching {
             ScreenProjection(this, code, data, onStopped = {
                 projection = null
+                // 녹화 중에 공유가 멈추면(상태 표시줄에서 중지 등) 거기까지 녹화된 것으로 끝내요
+                if (recordFile != null) finishRecord(saved = true)
                 startForegroundCompat(withProjection = false)
             })
         }.getOrElse {
@@ -567,8 +605,64 @@ class FloatingService : Service() {
             startForegroundCompat(withProjection = false)
             null
         }
-        // 동의 팝업이 사라진 뒤에 찍어요
-        if (wanted && projection != null) handler.postDelayed({ captureNow() }, 400)
+        // 동의 팝업이 사라진 뒤에 시작해요
+        if (projection != null) when (wanted) {
+            FloatButtonView.Kind.CAPTURE -> handler.postDelayed({ captureNow() }, 400)
+            FloatButtonView.Kind.VIDEO -> handler.postDelayed({ startRecord() }, 400)
+            else -> Unit
+        }
+    }
+
+    // ---------------- 화면 녹화 (T28) ----------------
+
+    private fun requestRecord() {
+        if (recordFile != null || capturing) return
+        if (projection?.isActive == true) startRecord() else askConsent(FloatButtonView.Kind.VIDEO)
+    }
+
+    /** 녹화 시작: 메인 버튼이 작고 흐린 모양 + 시간으로 바뀌어요 (Figma `14:1408`) */
+    private fun startRecord() {
+        val p = projection ?: return
+        val dir = captureDir(this)
+        dir.deleteRecursively()
+        dir.mkdirs()
+        val file = File(dir, "record_${System.currentTimeMillis()}.mp4")
+        try {
+            p.startRecording(file)
+        } catch (e: Exception) {
+            file.delete()
+            Toast.makeText(this, "화면 녹화를 시작하지 못했어요", Toast.LENGTH_SHORT).show()
+            return
+        }
+        recordFile = file
+        recordStartedAt = android.os.SystemClock.elapsedRealtime()
+        wakeUp() // 녹화 중 모양이 이미 흐려서 따로 흐리게 하지 않아요
+        bubble?.recordingText = "00:00"
+        handler.post(recordTick)
+        Toast.makeText(this, "녹화를 시작해요. 약관을 천천히 끝까지 스크롤해 주세요", Toast.LENGTH_LONG).show()
+    }
+
+    private fun stopRecord() {
+        if (recordFile == null) return
+        finishRecord(saved = projection?.stopRecording() == true)
+    }
+
+    /** 녹화가 끝났을 때 공통: 모양을 되돌리고 결과를 알려요 */
+    private fun finishRecord(saved: Boolean) {
+        val file = recordFile ?: return
+        recordFile = null
+        handler.removeCallbacks(recordTick)
+        bubble?.recordingText = null
+        scheduleFade()
+        val elapsed = android.os.SystemClock.elapsedRealtime() - recordStartedAt
+        if (!saved || elapsed < MIN_RECORD_MS || !file.isFile || file.length() == 0L) {
+            file.delete()
+            Toast.makeText(this, "녹화가 너무 짧아요. 다시 녹화해 주세요", Toast.LENGTH_SHORT).show()
+            return
+        }
+        // 분석으로 넘기는 건 T29(영상 분석) 뒤에 T30 흐름에 붙여요. 지금은 길이·크기만 알려요 (T28 측정용)
+        val mb = file.length() / 1024.0 / 1024.0
+        Toast.makeText(this, "녹화했어요 (%d초, %.1fMB)".format(elapsed / 1000, mb), Toast.LENGTH_LONG).show()
     }
 
     /** 버튼을 숨기고 → 찍고 → 다시 보여 줘요. 캡처에는 버튼이 찍히지 않아요 */
