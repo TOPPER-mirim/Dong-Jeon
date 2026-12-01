@@ -65,6 +65,10 @@ class FloatingService : Service() {
         const val LAUNCH_GUIDE = "guide"
         const val LAUNCH_OPEN = "open"
 
+        /** 캡처를 분석해요 (T30). [EXTRA_CAPTURE_PATH]에 캡처 파일 경로 */
+        const val LAUNCH_CAPTURE = "capture"
+        const val EXTRA_CAPTURE_PATH = "dongjeon_capture_path"
+
         private const val CHANNEL_ID = "floating"
         private const val NOTIFICATION_ID = 1001
 
@@ -98,9 +102,6 @@ class FloatingService : Service() {
 
         /** 켜짐·꺼짐이 바뀌면 불러요 (MainActivity가 Dart에 알림). 메인 스레드에서 불려요 */
         var onRunningChanged: ((Boolean) -> Unit)? = null
-
-        /** 캡처 파일이 생겼을 때. 비어 있으면 안내만 띄워요 (T30에서 분석으로 연결) */
-        var onCaptured: ((File) -> Unit)? = null
 
         fun canDrawOverlays(context: Context) = Settings.canDrawOverlays(context)
 
@@ -592,8 +593,10 @@ class FloatingService : Service() {
                     capturing = false
                     when {
                         file == null -> Toast.makeText(this, "캡처를 저장하지 못했어요", Toast.LENGTH_SHORT).show()
-                        onCaptured != null -> onCaptured?.invoke(file)
-                        else -> Toast.makeText(this, "화면을 캡처했어요", Toast.LENGTH_SHORT).show()
+                        // 앱을 앞으로 가져와 확인 → 분석 → 결과 (T30). 버튼은 그대로 떠 있어요
+                        else -> startActivity(
+                            launchIntent(LAUNCH_CAPTURE).putExtra(EXTRA_CAPTURE_PATH, file.absolutePath),
+                        )
                     }
                 }
             }

@@ -3,10 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../api/analysis_result.dart';
+import '../api/analysis_service.dart';
+import '../floating/capture_preview_screen.dart';
 import '../floating/floating_button.dart';
 import '../widgets/app_bottom_sheet.dart';
 import '../widgets/app_gnb.dart';
+import 'analysis/analysis_screen.dart';
 import 'explore_screen.dart';
 import 'history_screen.dart';
 import 'home/floating_card.dart';
@@ -28,45 +30,126 @@ void openExplore(BuildContext context, {AppCategory? category}) {
   Navigator.of(context).popUntil((route) => route.isFirst);
 }
 
+/// 화면이 닫혀 메인으로 돌아온 것을 알아채려고 앱에 달아요 (플로팅 캡처 T30).
+final appRouteObserver = RouteObserver<ModalRoute<void>>();
+
 /// GNB + 탭 3개. 탭을 옮겨도 각 화면의 상태는 유지돼요.
 class MainShell extends StatefulWidget {
-  const MainShell({super.key, this.initialTab = AppTab.home});
+  const MainShell({
+    super.key,
+    this.initialTab = AppTab.home,
+    this.floating,
+    this.createService = AnalysisService.fromConfig,
+  });
 
   final AppTab initialTab;
+
+  /// 테스트에서 바꿔 끼워요. 비우면 [FloatingButton.instance]
+  final FloatingButton? floating;
+
+  /// 플로팅 캡처를 분석할 때 써요.
+  final AnalysisService Function() createService;
 
   @override
   State<MainShell> createState() => _MainShellState();
 }
 
-class _MainShellState extends State<MainShell> {
+class _MainShellState extends State<MainShell> with RouteAware {
   late AppTab _tab = widget.initialTab;
-  StreamSubscription<String>? _floatingActions;
+  StreamSubscription<FloatingAction>? _floatingActions;
+
+  FloatingButton get _floating => widget.floating ?? FloatingButton.instance;
+
+  /// 플로팅 캡처를 분석하는 중. 결과를 닫고 돌아오면 가입하던 앱으로 보내요.
+  bool _returnToCaller = false;
 
   @override
   void initState() {
     super.initState();
     exploreRequests.addListener(_onExploreRequest);
-    // 플로팅 메뉴(T26)로 앱을 열었을 때
-    final floating = FloatingButton.instance;
-    _floatingActions = floating.actions.listen(_onFloatingAction);
-    floating.init();
+    // 플로팅 메뉴(T26)·캡처(T30)로 앱을 열었을 때
+    _floatingActions = _floating.actions.listen(_onFloatingAction);
+    _floating.init();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route != null) appRouteObserver.subscribe(this, route);
   }
 
   @override
   void dispose() {
+    appRouteObserver.unsubscribe(this);
     exploreRequests.removeListener(_onExploreRequest);
     _floatingActions?.cancel();
     super.dispose();
   }
 
-  void _onFloatingAction(String action) {
-    if (!mounted || action != FloatingButton.actionGuide) return;
-    Navigator.of(context).popUntil((route) => route.isFirst);
+  void _onFloatingAction(FloatingAction action) {
+    if (!mounted) return;
+    switch (action.action) {
+      case FloatingButton.actionGuide:
+        Navigator.of(context).popUntil((route) => route.isFirst);
+        _select(AppTab.home);
+        showAppBottomSheet<void>(
+          context,
+          builder: (_) => const FloatingGuideSheet(),
+        );
+      case FloatingButton.actionCapture:
+        if (action.path != null) _analyzeCapture(action.path!);
+    }
+  }
+
+  /// 캡처 → 확인 → 분석(로딩) → 결과 → 기록 저장 (T30). 결과를 닫으면 가입하던 앱으로 돌아가요.
+  Future<void> _analyzeCapture(String path) async {
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    // 파일은 읽자마자 지워요. 이후로는 메모리에만 있어요.
+    final bytes = await _floating.readCapture(path);
+    if (!mounted) return;
+    _returnToCaller = false;
+    navigator.popUntil((route) => route.isFirst);
     _select(AppTab.home);
-    showAppBottomSheet<void>(
-      context,
-      builder: (_) => const FloatingGuideSheet(),
+    if (bytes == null || bytes.isEmpty) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('캡처를 불러오지 못했어요. 다시 찍어 주세요.')),
+      );
+      return;
+    }
+    final analyze = await navigator.push<bool>(
+      MaterialPageRoute(builder: (_) => CapturePreviewScreen(image: bytes)),
     );
+    if (!mounted || analyze == null) return; // 뒤로 가기: 앱에 머물러요
+    if (!analyze) {
+      await _floating.moveToBack(); // 다시 찍기: 가입하던 앱으로
+      return;
+    }
+    _returnToCaller = true;
+    navigator.push(
+      MaterialPageRoute<void>(
+        builder: (_) => AnalysisScreen(
+          input: ImagesInput([
+            UploadFile(
+              bytes: bytes,
+              filename: 'capture.png',
+              mimeType: 'image/png',
+            ),
+          ]),
+          service: widget.createService(),
+        ),
+      ),
+    );
+  }
+
+  /// 위의 화면(결과·로딩 에러)이 닫혀 메인이 다시 보일 때
+  @override
+  void didPopNext() {
+    if (!_returnToCaller) return;
+    _returnToCaller = false;
+    // 결과에서 "다른 앱과 비교해 보기"로 둘러보기를 연 경우에는 앱에 머물러요.
+    if (_tab == AppTab.home) _floating.moveToBack();
   }
 
   void _onExploreRequest() {

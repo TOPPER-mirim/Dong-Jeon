@@ -24,6 +24,9 @@ class FloatingButton extends ChangeNotifier {
   /// 메뉴의 "더보기" 버튼, 알림을 눌러 앱을 열었을 때
   static const actionOpen = 'open';
 
+  /// 캡처를 마치고 앱을 열었을 때 (T30). [FloatingAction.path]에 캡처 파일
+  static const actionCapture = 'capture';
+
   final MethodChannel _channel;
   bool _supported;
 
@@ -35,10 +38,10 @@ class FloatingButton extends ChangeNotifier {
   /// 지금 떠 있는지
   bool get isRunning => _running;
 
-  final _actions = StreamController<String>.broadcast();
+  final _actions = StreamController<FloatingAction>.broadcast();
 
-  /// 플로팅 메뉴로 앱을 열었을 때의 동작 ([actionGuide], [actionOpen])
-  Stream<String> get actions => _actions.stream;
+  /// 플로팅 메뉴로 앱을 열었을 때의 동작 ([actionGuide], [actionOpen], [actionCapture])
+  Stream<FloatingAction> get actions => _actions.stream;
 
   bool _initialized = false;
 
@@ -51,11 +54,14 @@ class FloatingButton extends ChangeNotifier {
         case 'onRunningChanged':
           _setRunning(call.arguments == true);
         case 'onAction':
-          if (call.arguments is String) _actions.add(call.arguments as String);
+          final action = FloatingAction.fromNative(call.arguments);
+          if (action != null) _actions.add(action);
       }
     });
     await refresh();
-    final action = await _call<String>('takeLaunchAction');
+    final action = FloatingAction.fromNative(
+      await _call<Object>('takeLaunchAction'),
+    );
     if (action != null) _actions.add(action);
   }
 
@@ -84,16 +90,23 @@ class FloatingButton extends ChangeNotifier {
     _setRunning(false);
   }
 
+  /// 캡처 파일을 읽고 기기에서 지워요. 못 읽으면 null
+  Future<Uint8List?> readCapture(String path) =>
+      _call<Uint8List>('readCapture', {'path': path});
+
+  /// 결과를 본 뒤 가입하던 앱으로 돌아가요 (앱을 뒤로 보내요). 플로팅 버튼은 그대로예요.
+  Future<void> moveToBack() => _call<bool>('moveToBack');
+
   void _setRunning(bool value) {
     if (_running == value) return;
     _running = value;
     notifyListeners();
   }
 
-  Future<T?> _call<T>(String method) async {
+  Future<T?> _call<T>(String method, [Object? arguments]) async {
     if (!_supported) return null;
     try {
-      return await _channel.invokeMethod<T>(method);
+      return await _channel.invokeMethod<T>(method, arguments);
     } on MissingPluginException {
       // 네이티브가 없는 환경 (위젯 테스트 등)
       _supported = false;
@@ -107,4 +120,35 @@ class FloatingButton extends ChangeNotifier {
     _actions.close();
     super.dispose();
   }
+}
+
+/// 플로팅 메뉴로 앱을 열었을 때 할 일
+@immutable
+class FloatingAction {
+  const FloatingAction(this.action, {this.path});
+
+  /// [FloatingButton.actionGuide] 등
+  final String action;
+
+  /// 캡처 파일 경로 ([FloatingButton.actionCapture]일 때)
+  final String? path;
+
+  /// 네이티브가 보낸 `{action, path}`
+  static FloatingAction? fromNative(Object? value) {
+    if (value is! Map) return null;
+    final action = value['action'];
+    if (action is! String) return null;
+    final path = value['path'];
+    return FloatingAction(action, path: path is String ? path : null);
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is FloatingAction && other.action == action && other.path == path;
+
+  @override
+  int get hashCode => Object.hash(action, path);
+
+  @override
+  String toString() => 'FloatingAction($action, $path)';
 }

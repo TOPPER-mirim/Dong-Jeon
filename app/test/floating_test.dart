@@ -1,9 +1,20 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:dongjeon/api/analysis_service.dart';
+import 'package:dongjeon/api/dify_stream.dart';
+import 'package:dongjeon/floating/capture_preview_screen.dart';
 import 'package:dongjeon/floating/floating_button.dart';
+import 'package:dongjeon/screens/analysis/analysis_screen.dart';
+import 'package:dongjeon/screens/analysis/result_screen.dart';
 import 'package:dongjeon/screens/home/floating_card.dart';
+import 'package:dongjeon/screens/main_shell.dart';
 import 'package:dongjeon/widgets/app_toggle.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// 네이티브 플로팅 서비스 흉내 (MainActivity의 dongjeon/floating 채널)
 class FakeNative {
@@ -13,7 +24,13 @@ class FakeNative {
 
   bool permission;
   bool running = false;
-  String? launchAction;
+  Map<String, Object?>? launchAction;
+
+  /// readCapture가 돌려줄 캡처 (1×1 PNG)
+  Uint8List? capture = base64Decode(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==',
+  );
+  var movedToBack = 0;
   final calls = <String>[];
 
   void install() {
@@ -36,6 +53,11 @@ class FakeNative {
               final a = launchAction;
               launchAction = null;
               return a;
+            case 'readCapture':
+              return capture;
+            case 'moveToBack':
+              movedToBack++;
+              return true;
           }
           return null;
         });
@@ -59,6 +81,8 @@ Widget _wrap(Widget child) => MaterialApp(
 );
 
 void main() {
+  captureFlowTests();
+
   tearDown(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(FakeNative.channel, null);
@@ -140,20 +164,143 @@ void main() {
   test('메뉴로 앱을 열었을 때의 동작을 전달해요 (처음 열 때 + 열려 있을 때)', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     final native = FakeNative()
-      ..launchAction = FloatingButton.actionGuide
+      ..launchAction = {'action': FloatingButton.actionGuide, 'path': null}
       ..install();
     final floating = FloatingButton(supported: true);
-    final got = <String>[];
+    final got = <FloatingAction>[];
     floating.actions.listen(got.add);
     await floating.init();
-    await native.send('onAction', FloatingButton.actionOpen);
+    await native.send('onAction', {
+      'action': FloatingButton.actionCapture,
+      'path': '/cache/floating_capture/capture_1.png',
+    });
+    await native.send('onAction', 'guide'); // 모르는 형식은 무시
     await Future<void>.delayed(Duration.zero);
-    expect(got, [FloatingButton.actionGuide, FloatingButton.actionOpen]);
+    expect(got, [
+      const FloatingAction(FloatingButton.actionGuide),
+      const FloatingAction(
+        FloatingButton.actionCapture,
+        path: '/cache/floating_capture/capture_1.png',
+      ),
+    ]);
   });
 
   testWidgets('사용 안내 시트', (tester) async {
     await tester.pumpWidget(_wrap(const FloatingGuideSheet()));
     expect(find.text('동전 버튼 사용법'), findsOneWidget);
     expect(find.textContaining('아래 X에 놓으면 꺼져요'), findsOneWidget);
+  });
+}
+
+/// 테스트에서 이벤트를 직접 보내는 분석 서비스
+class _ManualService implements AnalysisService {
+  final runs = <(AnalysisInput, StreamController<AnalysisEvent>)>[];
+
+  @override
+  Stream<AnalysisEvent> analyze(AnalysisInput input) {
+    final c = StreamController<AnalysisEvent>(sync: true);
+    runs.add((input, c));
+    return c.stream;
+  }
+}
+
+void captureFlowTests() {
+  group('플로팅 캡처 → 분석 (T30)', () {
+    late FakeNative native;
+    late _ManualService service;
+
+    Future<void> pumpShell(WidgetTester tester) async {
+      tester.view.physicalSize = const Size(402, 874);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      SharedPreferences.setMockInitialValues({});
+      native = FakeNative()..install();
+      service = _ManualService();
+      await tester.pumpWidget(
+        MaterialApp(
+          navigatorObservers: [appRouteObserver],
+          home: MainShell(
+            floating: FloatingButton(supported: true),
+            createService: () => service,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await native.send('onAction', {
+        'action': FloatingButton.actionCapture,
+        'path': '/cache/floating_capture/capture_1.png',
+      });
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('확인 → 검사하기 → 결과, 결과를 닫으면 가입하던 앱으로', (tester) async {
+      await pumpShell(tester);
+      expect(native.calls, contains('readCapture'));
+      expect(find.byType(CapturePreviewScreen), findsOneWidget);
+
+      await tester.tap(find.text(CapturePreviewScreen.analyzeLabel));
+      // 로딩 스피너가 계속 돌아서 pumpAndSettle 대신 시간을 넘겨요.
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      expect(find.byType(AnalysisScreen), findsOneWidget);
+      expect(service.runs, hasLength(1));
+      final input = service.runs.single.$1 as ImagesInput;
+      expect(input.images.single.resolvedMimeType, 'image/png');
+      expect(input.images.single.bytes, native.capture);
+      expect(native.movedToBack, 0);
+
+      final ok = DifyEventInterpreter.parseResult(
+        File('assets/mock/result_ok.json').readAsStringSync(),
+      );
+      service.runs.single.$2.add(ok);
+      await tester.pump(AnalysisScreen.doneHold);
+      await tester.pumpAndSettle();
+      expect(find.byType(ResultScreen), findsOneWidget);
+      expect(native.movedToBack, 0, reason: '결과를 보는 동안은 앱에 있어요');
+
+      await tester.tap(find.byTooltip('뒤로가기'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ResultScreen), findsNothing);
+      expect(native.movedToBack, 1);
+    });
+
+    testWidgets('다시 찍기를 누르면 분석하지 않고 가입하던 앱으로', (tester) async {
+      await pumpShell(tester);
+      await tester.tap(find.text(CapturePreviewScreen.retakeLabel));
+      await tester.pumpAndSettle();
+      expect(service.runs, isEmpty);
+      expect(native.movedToBack, 1);
+    });
+
+    testWidgets('확인 화면에서 뒤로 가면 앱에 머물러요', (tester) async {
+      await pumpShell(tester);
+      await tester.tap(find.byTooltip('뒤로가기'));
+      await tester.pumpAndSettle();
+      expect(find.byType(CapturePreviewScreen), findsNothing);
+      expect(service.runs, isEmpty);
+      expect(native.movedToBack, 0);
+    });
+
+    testWidgets('캡처를 못 읽으면 안내해요', (tester) async {
+      tester.view.physicalSize = const Size(402, 874);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      SharedPreferences.setMockInitialValues({});
+      native = FakeNative()
+        ..capture = null
+        ..install();
+      await tester.pumpWidget(
+        MaterialApp(home: MainShell(floating: FloatingButton(supported: true))),
+      );
+      await tester.pumpAndSettle();
+      await native.send('onAction', {
+        'action': FloatingButton.actionCapture,
+        'path': '/x.png',
+      });
+      await tester.pumpAndSettle();
+      expect(find.byType(CapturePreviewScreen), findsNothing);
+      expect(find.textContaining('캡처를 불러오지 못했어요'), findsOneWidget);
+    });
   });
 }
