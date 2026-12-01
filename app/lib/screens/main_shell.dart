@@ -1,10 +1,15 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../api/analysis_result.dart';
+import '../floating/floating_button.dart';
+import '../widgets/app_bottom_sheet.dart';
 import '../widgets/app_gnb.dart';
 import 'explore_screen.dart';
 import 'history_screen.dart';
+import 'home/floating_card.dart';
 import 'home_screen.dart';
 
 /// 다른 화면이 "둘러보기"를 열어 달라고 할 때 쓰는 신호 (비교 탭 T23의 "다른 쇼핑 앱과 비교해 보기").
@@ -35,17 +40,33 @@ class MainShell extends StatefulWidget {
 
 class _MainShellState extends State<MainShell> {
   late AppTab _tab = widget.initialTab;
+  StreamSubscription<String>? _floatingActions;
 
   @override
   void initState() {
     super.initState();
     exploreRequests.addListener(_onExploreRequest);
+    // 플로팅 메뉴(T26)로 앱을 열었을 때
+    final floating = FloatingButton.instance;
+    _floatingActions = floating.actions.listen(_onFloatingAction);
+    floating.init();
   }
 
   @override
   void dispose() {
     exploreRequests.removeListener(_onExploreRequest);
+    _floatingActions?.cancel();
     super.dispose();
+  }
+
+  void _onFloatingAction(String action) {
+    if (!mounted || action != FloatingButton.actionGuide) return;
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    _select(AppTab.home);
+    showAppBottomSheet<void>(
+      context,
+      builder: (_) => const FloatingGuideSheet(),
+    );
   }
 
   void _onExploreRequest() {
