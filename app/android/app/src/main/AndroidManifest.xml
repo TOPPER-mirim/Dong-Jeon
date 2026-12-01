@@ -5,6 +5,8 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <!-- 화면 캡처 (T27): 캡처 동의 후 MediaProjection -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <application
         android:label="동전"
@@ -32,15 +34,22 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <!-- 플로팅 버튼 (T26). 캡처·녹화(T27, T28)를 붙일 때 mediaProjection 타입을 더해요 -->
+        <!-- 플로팅 버튼 (T26). 캡처 동의를 받으면 mediaProjection 타입을 더해요 (T27) -->
         <service
             android:name=".floating.FloatingService"
             android:exported="false"
-            android:foregroundServiceType="specialUse">
+            android:foregroundServiceType="specialUse|mediaProjection">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="다른 앱의 가입·약관 화면 위에 떠 있는 분석 버튼"/>
         </service>
+        <!-- 캡처 동의 팝업만 띄우는 투명한 화면 (T27). 앱 화면과 다른 작업으로 열려서 앱이 앞으로 나오지 않아요 -->
+        <activity
+            android:name=".floating.ProjectionConsentActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity="com.topper.dongjeon.capture"
+            android:theme="@style/ConsentTheme"/>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

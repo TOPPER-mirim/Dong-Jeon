@@ -11,6 +11,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.content.res.Configuration
+import android.graphics.Bitmap
 import android.graphics.PixelFormat
 import android.graphics.Point
 import android.os.Build
@@ -29,6 +30,8 @@ import android.widget.FrameLayout
 import android.widget.Toast
 import com.topper.dongjeon.MainActivity
 import com.topper.dongjeon.R
+import java.io.File
+import java.util.concurrent.Executors
 import kotlin.math.hypot
 
 /**
@@ -48,6 +51,14 @@ class FloatingService : Service() {
 
     companion object {
         const val ACTION_STOP = "com.topper.dongjeon.floating.STOP"
+
+        /** 캡처 동의 결과 (ProjectionConsentActivity → 서비스) */
+        const val ACTION_PROJECTION_RESULT = "com.topper.dongjeon.floating.PROJECTION_RESULT"
+        const val EXTRA_RESULT_CODE = "result_code"
+        const val EXTRA_RESULT_DATA = "result_data"
+
+        /** 캡처 임시 파일 폴더 (앱 캐시). 분석이 끝나면 지우고, 새로 찍거나 버튼을 끌 때도 비워요 */
+        fun captureDir(context: Context) = File(context.cacheDir, "floating_capture")
 
         /** 앱을 열 때 무엇을 보여 줄지 (MainActivity → Dart `onAction`) */
         const val EXTRA_LAUNCH_ACTION = "dongjeon_floating_action"
@@ -88,6 +99,9 @@ class FloatingService : Service() {
         /** 켜짐·꺼짐이 바뀌면 불러요 (MainActivity가 Dart에 알림). 메인 스레드에서 불려요 */
         var onRunningChanged: ((Boolean) -> Unit)? = null
 
+        /** 캡처 파일이 생겼을 때. 비어 있으면 안내만 띄워요 (T30에서 분석으로 연결) */
+        var onCaptured: ((File) -> Unit)? = null
+
         fun canDrawOverlays(context: Context) = Settings.canDrawOverlays(context)
 
         fun start(context: Context) {
@@ -116,6 +130,14 @@ class FloatingService : Service() {
     private var dockedLeft = false
     private var snapAnimator: ValueAnimator? = null
 
+    /** 화면 캡처 세션 (T27). 동의를 받은 뒤 버튼을 끌 때까지 유지해요 */
+    private var projection: ScreenProjection? = null
+
+    /** 동의를 받으면 바로 찍어야 하는지 */
+    private var pendingCapture = false
+    private var capturing = false
+    private val io = Executors.newSingleThreadExecutor()
+
     private val fadeOut = Runnable { bubble?.animate()?.alpha(IDLE_ALPHA)?.setDuration(300)?.start() }
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -126,6 +148,10 @@ class FloatingService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent?.action == ACTION_PROJECTION_RESULT) {
+            onProjectionResult(intent)
+            return START_NOT_STICKY
+        }
         // startForegroundService로 시작했으면 몇 초 안에 startForeground를 불러야 해요 (끄는 경우에도).
         startForegroundCompat()
         if (intent?.action == ACTION_STOP || !canDrawOverlays(this)) {
@@ -143,6 +169,10 @@ class FloatingService : Service() {
     override fun onDestroy() {
         handler.removeCallbacksAndMessages(null)
         snapAnimator?.cancel()
+        projection?.release()
+        projection = null
+        io.execute { captureDir(this).deleteRecursively() }
+        io.shutdown()
         hideMenu()
         hideDelete()
         bubble?.let { removeWindow(it) }
@@ -156,12 +186,14 @@ class FloatingService : Service() {
         super.onConfigurationChanged(newConfig)
         // 화면이 돌아가면 가장자리 위치가 바뀌어요.
         hideMenu()
+        projection?.resize()
         bubble?.let { it.post { snapToEdge(animate = false) } }
     }
 
     // ---------------- 알림 (포그라운드 서비스) ----------------
 
-    private fun startForegroundCompat() {
+    /** [withProjection]: 화면 캡처 동의를 받은 뒤. MediaProjection을 만들기 전에 이 타입으로 바꿔야 해요 (Android 14+) */
+    private fun startForegroundCompat(withProjection: Boolean = projection != null) {
         val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             nm.createNotificationChannel(
@@ -183,10 +215,13 @@ class FloatingService : Service() {
             .setOngoing(true)
             .addAction(Notification.Action.Builder(null, "끄기", stop).build())
             .build()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
-        } else {
-            startForeground(NOTIFICATION_ID, notification)
+        val projectionType = if (withProjection) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION else 0
+        when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE -> startForeground(
+                NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE or projectionType)
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && withProjection ->
+                startForeground(NOTIFICATION_ID, notification, projectionType)
+            else -> startForeground(NOTIFICATION_ID, notification)
         }
     }
 
@@ -480,14 +515,99 @@ class FloatingService : Service() {
     private fun onMenu(kind: FloatButtonView.Kind) {
         hideMenu()
         when (kind) {
-            // T27·T28에서 캡처·녹화로 바꿔요
-            FloatButtonView.Kind.CAPTURE -> Toast.makeText(this, "화면 캡처는 곧 추가돼요", Toast.LENGTH_SHORT).show()
+            FloatButtonView.Kind.CAPTURE -> requestCapture()
+            // T28에서 녹화로 바꿔요
             FloatButtonView.Kind.VIDEO -> Toast.makeText(this, "화면 녹화는 곧 추가돼요", Toast.LENGTH_SHORT).show()
             // 정보 → 사용 안내, 더보기 → 앱 열기 (디자이너 확인 전 가정, docs/design-map.md)
             FloatButtonView.Kind.INFO -> startActivity(launchIntent(LAUNCH_GUIDE))
             FloatButtonView.Kind.MORE -> startActivity(launchIntent(LAUNCH_OPEN))
             else -> Unit
         }
+    }
+
+    // ---------------- 화면 캡처 (T27) ----------------
+
+    private fun requestCapture() {
+        if (capturing) return
+        if (projection?.isActive == true) {
+            captureNow()
+            return
+        }
+        // 동의 팝업 (Android 14+는 캡처 세션마다 물어봐요. 버튼을 끄기 전까지는 다시 묻지 않아요)
+        pendingCapture = true
+        startActivity(
+            Intent(this, ProjectionConsentActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION),
+        )
+    }
+
+    private fun onProjectionResult(intent: Intent) {
+        val code = intent.getIntExtra(EXTRA_RESULT_CODE, 0)
+        val data: Intent? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            intent.getParcelableExtra(EXTRA_RESULT_DATA, Intent::class.java)
+        } else {
+            @Suppress("DEPRECATION") intent.getParcelableExtra(EXTRA_RESULT_DATA)
+        }
+        val wanted = pendingCapture
+        pendingCapture = false
+        if (code != android.app.Activity.RESULT_OK || data == null) {
+            Toast.makeText(this, "캡처하려면 화면 공유를 허용해 주세요", Toast.LENGTH_SHORT).show()
+            return
+        }
+        // 순서가 중요해요: mediaProjection 타입으로 포그라운드를 바꾼 뒤에 세션을 만들어요.
+        startForegroundCompat(withProjection = true)
+        projection = runCatching {
+            ScreenProjection(this, code, data, onStopped = {
+                projection = null
+                startForegroundCompat(withProjection = false)
+            })
+        }.getOrElse {
+            Toast.makeText(this, "화면 캡처를 시작하지 못했어요", Toast.LENGTH_SHORT).show()
+            startForegroundCompat(withProjection = false)
+            null
+        }
+        // 동의 팝업이 사라진 뒤에 찍어요
+        if (wanted && projection != null) handler.postDelayed({ captureNow() }, 400)
+    }
+
+    /** 버튼을 숨기고 → 찍고 → 다시 보여 줘요. 캡처에는 버튼이 찍히지 않아요 */
+    private fun captureNow() {
+        val p = projection ?: return
+        if (capturing) return
+        capturing = true
+        hideMenu()
+        setBubbleAlpha(0f)
+        p.capture { bitmap ->
+            setBubbleAlpha(1f)
+            scheduleFade()
+            if (bitmap == null) {
+                capturing = false
+                Toast.makeText(this, "캡처하지 못했어요. 다시 눌러 주세요", Toast.LENGTH_SHORT).show()
+                return@capture
+            }
+            io.execute {
+                val file = runCatching { saveCapture(bitmap) }.getOrNull()
+                bitmap.recycle()
+                handler.post {
+                    capturing = false
+                    when {
+                        file == null -> Toast.makeText(this, "캡처를 저장하지 못했어요", Toast.LENGTH_SHORT).show()
+                        onCaptured != null -> onCaptured?.invoke(file)
+                        else -> Toast.makeText(this, "화면을 캡처했어요", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+        }
+    }
+
+    /** 앱 캐시에 PNG 한 장. 이전 캡처는 지워요 (기기에 캡처를 남기지 않는 원칙) */
+    private fun saveCapture(bitmap: Bitmap): File {
+        val dir = captureDir(this)
+        dir.deleteRecursively()
+        dir.mkdirs()
+        val file = File(dir, "capture_${System.currentTimeMillis()}.png")
+        file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        return file
     }
 
     /** 앱을 앞으로 가져와요. 다른 앱 위에 그리기 권한이 있으면 백그라운드에서도 열 수 있어요 */
