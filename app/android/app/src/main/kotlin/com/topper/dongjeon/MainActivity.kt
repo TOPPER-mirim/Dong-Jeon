@@ -7,14 +7,19 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import com.topper.dongjeon.floating.FloatingService
+import com.topper.dongjeon.floating.RecordFrames
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
+import java.util.concurrent.Executors
 
 class MainActivity : FlutterActivity() {
 
     private var channel: MethodChannel? = null
+
+    /** 녹화 영상 풀기처럼 오래 걸리는 일 (화면이 멈추지 않게) */
+    private val worker = Executors.newSingleThreadExecutor()
 
     /** 플로팅 메뉴로 앱을 열었을 때의 동작. Dart가 준비되면 가져가요 (`takeLaunchAction`) */
     private var pendingAction: Map<String, String?>? = null
@@ -57,6 +62,28 @@ class MainActivity : FlutterActivity() {
                     captureFile(call.argument<String>("path"))?.delete()
                     result.success(null)
                 }
+                // 녹화에서 장면 후보를 꺼내요 (T30). 고르기는 Dart가 해요
+                "readRecordCandidates" -> {
+                    val f = captureFile(call.argument<String>("path"))
+                    val everyMs = call.argument<Int>("everyMs") ?: 250
+                    val width = call.argument<Int>("width") ?: 192
+                    if (f == null) result.success(null) else runInBackground(result) {
+                        val c = RecordFrames.readCandidates(f, everyMs * 1000L, width)
+                        mapOf("times" to c.timesUs, "width" to c.width, "height" to c.height, "pixels" to c.pixels)
+                    }
+                }
+                // 고른 장면을 PNG로 꺼내고 영상은 지워요 (기기에 녹화를 남기지 않아요)
+                "extractRecordFrames" -> {
+                    val f = captureFile(call.argument<String>("path"))
+                    val times = call.argument<List<Number>>("times").orEmpty().map { it.toLong() }
+                    if (f == null) result.success(null) else runInBackground(result) {
+                        try {
+                            RecordFrames.extractFrames(f, times)
+                        } finally {
+                            f.delete()
+                        }
+                    }
+                }
                 // 결과를 본 뒤 가입하던 앱으로 돌아가요. 플로팅 버튼은 그대로 떠 있어요
                 "moveToBack" -> result.success(moveTaskToBack(true))
                 else -> result.notImplemented()
@@ -71,6 +98,19 @@ class MainActivity : FlutterActivity() {
         channel?.setMethodCallHandler(null)
         channel = null
         super.cleanUpFlutterEngine(flutterEngine)
+    }
+
+    /** [work]를 뒤에서 하고 결과를 돌려줘요. 실패하면 null (Dart가 안내해요) */
+    private fun runInBackground(result: MethodChannel.Result, work: () -> Any?) {
+        worker.execute {
+            val value = runCatching(work).getOrNull()
+            runOnUiThread { result.success(value) }
+        }
+    }
+
+    override fun onDestroy() {
+        worker.shutdown()
+        super.onDestroy()
     }
 
     override fun onNewIntent(intent: Intent) {

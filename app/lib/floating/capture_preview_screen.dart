@@ -8,17 +8,38 @@ import '../theme/app_text.dart';
 import '../widgets/app_icons.dart';
 import '../widgets/app_primary_button.dart';
 
-/// 플로팅 캡처를 분석하기 전에 확인하는 화면 (T30).
+/// 플로팅 캡처·녹화를 분석하기 전에 확인하는 화면 (T30).
 ///
 /// 개인정보가 찍혔는지 보고 "이대로 검사하기"(true) 또는 "다시 찍기"(false)를 골라요.
 /// 뒤로 가기는 null이에요. Figma에 없는 화면이라 앱의 공통 모양으로 만들었어요 (docs/design-map.md 확인 목록).
 class CapturePreviewScreen extends StatelessWidget {
-  const CapturePreviewScreen({super.key, required this.image});
+  const CapturePreviewScreen({
+    super.key,
+    required this.images,
+    this.title = captureTitle,
+    this.retake = retakeLabel,
+    this.notices = const [],
+    this.privacyBody = capturePrivacyBody,
+  });
 
-  /// 캡처 PNG. 메모리에만 있고 파일은 이미 지웠어요.
-  final Uint8List image;
+  /// 캡처 PNG (녹화면 고른 장면들). 메모리에만 있고 파일은 이미 지웠어요.
+  final List<Uint8List> images;
 
-  static const title = '캡처한 화면';
+  final String title;
+
+  /// "다시 찍기" 버튼 문구
+  final String retake;
+
+  /// 버튼 위 안내 (녹화가 길어 앞부분만 검사할 때 등)
+  final List<String> notices;
+
+  /// 개인정보 확인 질문 아래 설명
+  final String privacyBody;
+
+  static const capturePrivacyBody =
+      '보이면 가린 뒤 다시 찍어 주세요. 캡처는 분석에만 쓰고 기기에 저장하지 않아요.';
+
+  static const captureTitle = '캡처한 화면';
   static const analyzeLabel = '이대로 검사하기';
   static const retakeLabel = '다시 찍기';
 
@@ -76,12 +97,26 @@ class CapturePreviewScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(AppRadius.l),
                     child: ColoredBox(
                       color: AppColors.surface,
-                      child: Image.memory(
-                        image,
-                        fit: BoxFit.contain,
-                        semanticLabel: '캡처한 화면',
-                        gaplessPlayback: true,
-                      ),
+                      child: images.length == 1
+                          ? Image.memory(
+                              images.single,
+                              fit: BoxFit.contain,
+                              semanticLabel: title,
+                              gaplessPlayback: true,
+                            )
+                          // 녹화: 고른 장면을 위에서 아래로 이어 보여줘요
+                          : ListView.separated(
+                              key: const ValueKey('preview-frames'),
+                              itemCount: images.length,
+                              separatorBuilder: (_, _) =>
+                                  const SizedBox(height: AppSpacing.m),
+                              itemBuilder: (_, i) => Image.memory(
+                                images[i],
+                                fit: BoxFit.fitWidth,
+                                semanticLabel: '장면 ${i + 1}',
+                                gaplessPlayback: true,
+                              ),
+                            ),
                     ),
                   ),
                 ),
@@ -106,9 +141,20 @@ class CapturePreviewScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
-                      '보이면 가린 뒤 다시 찍어 주세요. 캡처는 분석에만 쓰고 기기에 저장하지 않아요.',
+                      privacyBody,
                       style: AppText.of(14, color: AppColors.textBody),
                     ),
+                    for (final notice in notices) ...[
+                      const SizedBox(height: AppSpacing.m),
+                      Text(
+                        notice,
+                        style: AppText.of(
+                          14,
+                          weight: AppText.semiBold,
+                          color: AppColors.main,
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: AppSpacing.xl),
                     AppPrimaryButton(
                       label: analyzeLabel,
@@ -122,7 +168,7 @@ class CapturePreviewScreen extends StatelessWidget {
                         minimumSize: const Size.fromHeight(48),
                       ),
                       child: Text(
-                        retakeLabel,
+                        retake,
                         style: AppText.of(15, color: AppColors.textBody),
                       ),
                     ),
