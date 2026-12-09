@@ -4,10 +4,14 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../api/analysis_service.dart';
 import '../config.dart';
+import '../data/analysis_history.dart';
+import '../data/analyzed_lookup.dart';
+import '../data/catalog.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_metrics.dart';
 import '../widgets/app_primary_button.dart';
 import 'analysis/analysis_screen.dart';
+import 'analysis/result_screen.dart';
 import 'dev/widget_preview_screen.dart';
 import 'home/field_accordion.dart';
 import 'home/floating_card.dart';
@@ -16,6 +20,7 @@ import 'home/home_section.dart';
 import 'home/inspect_card.dart';
 import 'home/media_picker.dart';
 import 'home/privacy_principles.dart';
+import 'home/reuse_sheet.dart';
 import 'home/signal_guide.dart';
 
 /// 홈 (Figma `20:180`)
@@ -24,6 +29,8 @@ class HomeScreen extends StatelessWidget {
     super.key,
     this.createService = AnalysisService.fromConfig,
     this.pickMedia = pickMediaFromGallery,
+    this.findAnalyzed = findAnalyzedInCatalog,
+    this.saveRecord = saveAnalysisRecord,
   });
 
   /// 분석을 시작할 때마다 불러요. 테스트에서 바꿔 끼워요.
@@ -31,14 +38,36 @@ class HomeScreen extends StatelessWidget {
 
   final PickMedia pickMedia;
 
+  /// 이미 분석한 앱 찾기 (T37). 찾으면 Dify를 부르지 않고 저장된 결과를 고를 수 있어요.
+  final Future<CatalogApp?> Function(AnalysisInput input) findAnalyzed;
+
+  /// 저장된 결과를 열 때도 기록에 남겨요 (새로 분석했을 때와 같게).
+  final SaveAnalysisRecord saveRecord;
+
   /// 디자인 프레임 폭. 넓은 화면(웹)에서는 이 폭으로 가운데에 놓아요.
   static const double _maxWidth = 402;
 
   /// 구역 사이 간격
   static const double _sectionGap = 40;
 
-  void _start(BuildContext context, AnalysisInput input) {
-    Navigator.of(context).push(
+  Future<void> _start(BuildContext context, AnalysisInput input) async {
+    final navigator = Navigator.of(context);
+    final app = await findAnalyzed(input);
+    if (app != null) {
+      if (!context.mounted) return;
+      final choice = await showReuseSheet(context, app);
+      if (choice == null) return;
+      if (choice == ReuseChoice.saved) {
+        await saveRecord(app.result);
+        navigator.push(
+          MaterialPageRoute<void>(
+            builder: (_) => ResultScreen(result: app.result),
+          ),
+        );
+        return;
+      }
+    }
+    navigator.push(
       MaterialPageRoute<void>(
         builder: (_) => AnalysisScreen(input: input, service: createService()),
       ),
