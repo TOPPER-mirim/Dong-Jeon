@@ -35,3 +35,6 @@ dify/*.ifpkg
 
 # 일괄 분석 진단용 중간 결과 (batch_analyze.py)
 data/results_debug/
+
+# 녹화 영상에서 고른 장면·분석 결과 (video_frames.py, T29)
+data/video_frames/

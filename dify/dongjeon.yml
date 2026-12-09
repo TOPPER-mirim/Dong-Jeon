@@ -718,19 +718,23 @@ workflow:
           \ 문자열), 화면 위→아래 순서\n# 출력 변수: source_text, consent_ui, error_code, source_type\
           \ (모두 String)\n#\n# 하는 일: 장별 결과를 순서대로 이어 붙여 원문 하나로 만든다.\n#   - 모든 장에 반복되는\
           \ 머리말·꼬리말(상단 제목, 하단 버튼)은 한 번만 남긴다\n#   - 앞 장 끝과 다음 장 처음에 겹쳐 찍힌 줄은 한 번만 남긴다\
-          \ (잘려서 일부만 보인 줄은 온전한 쪽을 남김)\n#   - 체크박스(consent_ui)는 장 순서대로 모으고 같은 이름은 한\
-          \ 번만\n# LLM 한 장 출력 형식은 prompts/transcribe_prompt.md 참고.\n# consent_ui는 JSON\
-          \ 문자열: [{\"label\", \"required\", \"checked_by_default\"}, ...]\n#   → T06이\
-          \ id(c1, c2…)와 related_fields를 붙여 prompts/schema.json의 consent_items로 만든다.\n\
-          import json\nimport re\n\n# 잘린 줄을 \"포함 관계\"로 같은 줄로 볼 때 짧은 쪽의 최소 글자 수 (너무\
-          \ 짧으면 우연히 겹침)\nMIN_PARTIAL_LEN = 8\n# 앞 줄 끝부분 = 다음 줄 앞부분으로 겹친 것으로 볼 최소 글자\
-          \ 수 (문단 중간에서 장이 나뉜 경우)\nMIN_JOIN_CHARS = 10\n# 장과 장 사이에서 겹침을 찾을 최대 줄 수\n\
-          MAX_OVERLAP_LINES = 30\n\n\ndef _parse_json(s):\n    s = (s or \"\").strip()\n\
-          \    # ```json ... ``` 로 감싸 온 경우 벗겨낸다\n    m = re.search(r\"```(?:json)?\\\
-          s*(.*?)```\", s, re.S)\n    if m:\n        s = m.group(1).strip()\n    try:\n\
-          \        return json.loads(s)\n    except ValueError:\n        pass\n  \
-          \  # 앞뒤에 설명 문장이 붙은 경우: 첫 { 부터 마지막 } 까지\n    i, j = s.find(\"{\"), s.rfind(\"\
-          }\")\n    if i != -1 and j > i:\n        try:\n            return json.loads(s[i:j\
+          \ (잘려서 일부만 보인 줄은 온전한 쪽을 남김)\n#     먼저 공백을 뺀 글자열에서 가장 길게 같은 구간을 찾아 거기서 잇고(_merge_by_chars),\
+          \ 못 찾으면 줄 단위로 맞춘다.\n#     글자 단위가 필요한 이유 (2026-12-09 녹화 장면 10장): 같은 문단을 장마다\
+          \ 다르게 줄바꿈하고, 고정 제목이 끼고,\n#     흐린 글자를 잘못 읽어서(\"이 버전의\" → \"이 머신의\") 줄끼리는\
+          \ 맞지 않았다\n#   - 체크박스(consent_ui)는 장 순서대로 모으고 같은 이름은 한 번만\n# LLM 한 장 출력 형식은\
+          \ prompts/transcribe_prompt.md 참고.\n# consent_ui는 JSON 문자열: [{\"label\"\
+          , \"required\", \"checked_by_default\"}, ...]\n#   → T06이 id(c1, c2…)와 related_fields를\
+          \ 붙여 prompts/schema.json의 consent_items로 만든다.\nimport difflib\nimport json\n\
+          import re\n\n# 잘린 줄을 \"포함 관계\"로 같은 줄로 볼 때 짧은 쪽의 최소 글자 수 (너무 짧으면 우연히 겹침)\n\
+          MIN_PARTIAL_LEN = 8\n# 앞 줄 끝부분 = 다음 줄 앞부분으로 겹친 것으로 볼 최소 글자 수 (문단 중간에서 장이\
+          \ 나뉜 경우)\nMIN_JOIN_CHARS = 10\n# 장과 장 사이에서 겹침을 찾을 최대 줄 수\nMAX_OVERLAP_LINES\
+          \ = 30\n# 글자 단위로 겹침을 찾을 때, 공백을 뺀 글자가 이만큼 이상 연달아 같아야 겹친 것으로 본다\nMIN_ANCHOR_CHARS\
+          \ = 30\n\n\ndef _parse_json(s):\n    s = (s or \"\").strip()\n    # ```json\
+          \ ... ``` 로 감싸 온 경우 벗겨낸다\n    m = re.search(r\"```(?:json)?\\s*(.*?)```\"\
+          , s, re.S)\n    if m:\n        s = m.group(1).strip()\n    try:\n      \
+          \  return json.loads(s)\n    except ValueError:\n        pass\n    # 앞뒤에\
+          \ 설명 문장이 붙은 경우: 첫 { 부터 마지막 } 까지\n    i, j = s.find(\"{\"), s.rfind(\"}\"\
+          )\n    if i != -1 and j > i:\n        try:\n            return json.loads(s[i:j\
           \ + 1])\n        except ValueError:\n            return None\n    return\
           \ None\n\n\ndef _tri(v):\n    return v if isinstance(v, bool) else None\n\
           \n\ndef _key(line):\n    \"\"\"비교용 열쇠: 공백을 모두 뺀다. 같은 줄도 장마다 띄어쓰기가 다르게 옮겨\
@@ -754,11 +758,29 @@ workflow:
           \    pages = [list(p) for p in pages]\n    if len({_key(p[0]) for p in pages})\
           \ == 1:\n        for p in pages[1:]:\n            p.pop(0)\n    if all(pages)\
           \ and len({_key(p[-1]) for p in pages}) == 1:\n        for p in pages[:-1]:\n\
-          \            p.pop()\n    return pages\n\n\ndef merge_pages(pages):\n  \
-          \  \"\"\"pages: 장별 줄 목록의 목록 → 이어 붙인 줄 목록\"\"\"\n    pages = _strip_repeated_edges([p\
-          \ for p in pages if p])\n    merged = []\n    for page in pages:\n     \
-          \   if not merged:\n            merged = list(page)\n            continue\n\
-          \        overlap, joined = 0, None\n        for k in range(min(len(merged),\
+          \            p.pop()\n    return pages\n\n\ndef _keymap(text):\n    \"\"\
+          \"공백을 뺀 글자열과, 그 글자마다 원래 text에서의 위치\"\"\"\n    idx = [i for i, ch in enumerate(text)\
+          \ if not ch.isspace()]\n    return \"\".join(text[i] for i in idx), idx\n\
+          \n\ndef _merge_by_chars(prev_text, prev_page_len, page_text):\n    \"\"\"\
+          앞까지 이은 글(prev_text)과 다음 장(page_text)을 글자 단위로 겹쳐 잇는다. 못 찾으면 None.\n    -\
+          \ 앞 글의 마지막 장 범위(prev_page_len 글자) 안에서 다음 장과 가장 길게 같은 구간을 찾는다\n    - 그 구간이\
+          \ 시작하는 곳에서 자르고, 겹친 부분부터는 다음 장의 글을 쓴다\n      (다음 장이 더 아래까지 보여서 잘린 줄이 온전하다.\
+          \ 다음 장에서 그 앞에 있던 고정 제목·잘못 읽은 조각은 버려진다)\"\"\"\n    ka, ia = _keymap(prev_text)\n\
+          \    kb, ib = _keymap(page_text)\n    start = max(0, len(ka) - prev_page_len)\n\
+          \    m = difflib.SequenceMatcher(None, ka[start:], kb, autojunk=False).find_longest_match(0,\
+          \ len(ka) - start, 0, len(kb))\n    if m.size < MIN_ANCHOR_CHARS:\n    \
+          \    return None\n    # 겹침은 앞 글의 끝쪽, 다음 장의 앞쪽이어야 한다 (멀리 떨어진 같은 문장을 겹침으로\
+          \ 오해하지 않게)\n    if m.b > len(kb) // 2 or (len(ka) - start) - (m.a + m.size)\
+          \ > prev_page_len // 2:\n        return None\n    return prev_text[:ia[start\
+          \ + m.a]] + page_text[ib[m.b]:]\n\n\ndef merge_pages(pages):\n    \"\"\"\
+          pages: 장별 줄 목록의 목록 → 이어 붙인 줄 목록\"\"\"\n    pages = _strip_repeated_edges([p\
+          \ for p in pages if p])\n    merged = []\n    prev_len = 0\n    for page\
+          \ in pages:\n        page_len = len(_key(\"\".join(page)))\n        if not\
+          \ merged:\n            merged, prev_len = list(page), page_len\n       \
+          \     continue\n        by_chars = _merge_by_chars(\"\\n\".join(merged),\
+          \ prev_len, \"\\n\".join(page))\n        prev_len = page_len\n        if\
+          \ by_chars is not None:\n            merged = _lines(by_chars)\n       \
+          \     continue\n        overlap, joined = 0, None\n        for k in range(min(len(merged),\
           \ len(page), MAX_OVERLAP_LINES), 0, -1):\n            tail, head = merged[-k:],\
           \ page[:k]\n            # 경계의 두 줄(겹침 첫 줄 = 다음 장 맨 위, 겹침 끝 줄 = 앞 장 맨 아래)만\
           \ 잘린 줄을 허용한다\n            res = [_join(tail[i], head[i], allow_partial=(i\
@@ -812,7 +834,7 @@ workflow:
           source_type:
             children: null
             type: string
-        selected: false
+        selected: true
         title: '[1] 원문 확보 - 이미지 정리'
         type: code
         variables:
@@ -829,7 +851,7 @@ workflow:
       positionAbsolute:
         x: 891.1744754358461
         y: 74.23216403754694
-      selected: false
+      selected: true
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -4740,7 +4762,7 @@ workflow:
           verify_report:
             children: null
             type: string
-        selected: true
+        selected: false
         title: '[3] 근거 검증'
         type: code
         variables:
@@ -4763,7 +4785,7 @@ workflow:
       positionAbsolute:
         x: 1251.1122903878477
         y: 1118.3557411140564
-      selected: true
+      selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -5635,7 +5657,7 @@ workflow:
       width: 242
       zIndex: 0
     viewport:
-      x: -103.16242818905539
-      y: -204.61088780922205
-      zoom: 0.5000000000000002
+      x: 256.4552292819523
+      y: 98.83756792540322
+      zoom: 0.47239279598016526
   rag_pipeline_variables: []

@@ -1,3 +1,7 @@
 # data/scripts, dify/sync_dsl.py 실행에 필요한 패키지: pip install -r requirements.txt
 jsonschema>=4.18
 pyyaml>=6.0
+# 녹화 영상 장면 고르기 (video_frames.py, T29)만 필요
+opencv-python-headless>=4.8
+numpy>=1.24
+pillow>=10.0

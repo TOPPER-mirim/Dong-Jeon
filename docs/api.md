@@ -57,7 +57,7 @@ curl -N -X POST "$DIFY_BASE/workflows/run" \
 | 변수 | 타입 | 내용 |
 |---|---|---|
 | `images` | 파일 목록 (선택) | 캡처 이미지 **1~10장**, `type: image`. **화면 위→아래 순서대로** 넣는다 (긴 약관은 스크롤하며 여러 장) |
-| `video` | 파일 (선택) | 화면 녹화 영상 1개, `type: video` (T29 전까지는 "준비 중" 에러) |
+| `video` | 파일 (선택) | **앱은 쓰지 않는다.** 녹화 영상은 앱이 장면 1~10장으로 골라 `images`로 보낸다 (T29, `docs/video-input.md`). 영상을 직접 보내면 "준비 중" 에러. Dify의 실제 변수 이름은 `media` |
 | `url` | 텍스트 (선택) | 처리방침 링크 |
 | `text` | 긴 텍스트 (선택) | 붙여넣은 약관. Dify 변수의 최대 길이를 충분히 크게 설정할 것 |
 | `app_name` | 텍스트 (선택) | 사용자가 아는 앱 이름 |
@@ -65,7 +65,7 @@ curl -N -X POST "$DIFY_BASE/workflows/run" \
 `images`, `video`, `url`, `text` 중 **하나만** 채우고, 안 쓰는 변수는 `inputs`에서 빼거나 빈 값으로 둔다. 모두 비면 `EMPTY_INPUT` 에러.
 - 여러 장을 넣으면 한 번에 분석해 **결과 하나**가 나온다. 장과 장 사이에 겹치는 부분(스크롤로 다시 찍힌 줄)은 Dify가 한 번만 쓴다.
 - 최대 장수(10)는 임시값이다. Dify가 한 장씩 Gemini를 부르므로 무료 등급 분당 요청 한도에 따라 T05에서 조정하고 이 표를 고친다. 장수가 많을수록 분석 시간도 길어진다.
-- 입력 계약 변경 이력: 2026-11-28 `file`(단일) → `images`(여러 장) + `video`. 결과 JSON 형식은 그대로라 `schema_version`은 1.0 유지.
+- 입력 계약 변경 이력: 2026-11-28 `file`(단일) → `images`(여러 장) + `video`. 2026-12-09 녹화 영상도 `images`로 (T29). 결과 JSON 형식은 그대로라 `schema_version`은 1.0 유지.
 
 - 앱은 `response_mode: "streaming"`을 쓴다 (로딩 4단계 표시 + 오래 걸려도 연결이 덜 끊김).
 - 일괄 분석 스크립트(C 묶음, `batch_analyze.py`)도 `streaming`을 쓴다 (`blocking`은 오래 걸리면 중간에 끊길 수 있음).
