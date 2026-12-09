@@ -3,6 +3,7 @@
 레포 루트에서:
   python dify/sync_dsl.py                    # dify/*.ifpkg 중 가장 최근 파일 사용
   python dify/sync_dsl.py 경로/Dong-Jeon.ifpkg
+  python dify/sync_dsl.py "dify/Dong-Jeon(Claude).ifpkg" --out dify/dongjeon_claude.yml   # 실험용 복제본은 따로
 
 하는 일
   1. .ifpkg(zip) 안의 app.yaml → dify/dongjeon.yml
@@ -54,8 +55,14 @@ def norm_code(code):
 
 
 def main():
-    if len(sys.argv) > 1:
-        pkg = sys.argv[1]
+    args = sys.argv[1:]
+    out = OUT
+    if "--out" in args:
+        i = args.index("--out")
+        out = os.path.abspath(args[i + 1])
+        del args[i:i + 2]
+    if args:
+        pkg = args[0]
     else:
         found = sorted(glob.glob(os.path.join(HERE, "*.ifpkg")), key=os.path.getmtime)
         if not found:
@@ -127,9 +134,9 @@ def main():
         if n.get("type") == "llm":
             print(f"   LLM {n.get('title')}: {n.get('model', {}).get('name')}")
 
-    with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+    with open(out, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
-    print(f"저장: dify/dongjeon.yml ({len(text):,}자)")
+    print(f"저장: {os.path.relpath(out, os.path.dirname(HERE))} ({len(text):,}자)")
 
 
 if __name__ == "__main__":

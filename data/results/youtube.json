@@ -1,22 +1,22 @@
 {
  "schema_version": "1.0",
  "status": "ok",
- "analyzed_at": "2026-11-30",
+ "analyzed_at": "2026-12-10",
  "app_name": "유튜브",
  "category": "sns",
  "source_type": "text",
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "수집한 정보가 전 세계 서버로 옮겨져요",
-  "위치와 광고 기록을 필수 정보로 받아요",
-  "가입 전 내 활동 기록 설정을 확인하세요"
+  "개인정보가 해외 서버로 옮겨져요",
+  "탈퇴해도 일부 정보를 오래 보관해요",
+  "가입 전 광고 설정을 확인해요"
  ],
  "level_counts": {
   "danger": 1,
-  "caution": 7,
-  "normal": 1,
-  "unknown": 0
+  "caution": 5,
+  "normal": 2,
+  "unknown": 1
  },
  "shown_count": 9,
  "cards": [
@@ -25,12 +25,16 @@
    "field_label": "국외 이전",
    "level": "danger",
    "rule_id": "R-OT-01",
-   "title": "정보가 전 세계 서버로 옮겨져요",
+   "title": "일부 정보가 해외 서버로 옮겨져요",
    "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
-   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "note": null,
    "evidence": [
     {
      "text": "Google은 전 세계에 서버를 두고 있기 때문에 사용자 정보가 거주 국가 밖에 있는 서버에서 처리될 수 있습니다.",
+     "article": null
+    },
+    {
+     "text": "예를 들어 Google은 사용자가 지속적으로 Google 제품을 사용할 수 있도록 전 세계에서 데이터 센터를 운영합니다.",
      "article": null
     }
    ]
@@ -40,35 +44,20 @@
    "field_label": "수집 항목",
    "level": "caution",
    "rule_id": "R-CI-02",
-   "title": "대략적인 위치를 필수 정보로 받아요",
+   "title": "꼭 내야 하는 정보에 위치가 있어요",
    "reason": "꼭 동의해야 하는 항목에 위치정보가 들어 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
-    {
-     "text": "사용자는 Google 계정을 만들 때 이름과 비밀번호를 포함한 개인 정보를 Google에 제공합니다. 또한 계정에 전화번호나 결제 정보를 추가하도록 선택할 수도 있습니다.",
-     "article": null
-    },
     {
      "text": "수집하는 정보에는 고유 식별자, 브라우저 유형 및 설정, 기기 유형 및 설정, 운영체제, 통신사명과 전화번호를 포함한 모바일 네트워크 정보, 애플리케이션 버전 번호가 포함됩니다.",
      "article": null
     },
     {
-     "text": "또한 IP 주소, 비정상 종료 보고서, 시스템 활동, 요청 날짜와 시간, 리퍼러 URL 등 사용자의 앱, 브라우저, 기기와 Google 서비스의 상호작용에 대한 정보를 수집합니다.",
+     "text": "사용자는 Google 계정을 만들 때 이름과 비밀번호를 포함한 개인 정보를 Google에 제공합니다.",
      "article": null
-    }
-   ]
-  },
-  {
-   "field": "purposes",
-   "field_label": "수집 목적",
-   "level": "caution",
-   "rule_id": "R-PU-01",
-   "title": "맞춤형 광고 제공을 위해 정보를 써요",
-   "reason": "꼭 동의해야 하는 목적에 광고가 섞여 있으면 '주의'로 분류돼요.",
-   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
-   "evidence": [
+    },
     {
-     "text": "모든 서비스에서 수집하는 정보를 다음 목적으로 이용합니다.",
+     "text": "서비스상의 사용자 활동 정보를 수집하여 좋아할 만한 YouTube 동영상을 추천하는 등의 목적으로 활용합니다.",
      "article": null
     }
    ]
@@ -77,36 +66,21 @@
    "field": "retention",
    "field_label": "보유 기간",
    "level": "caution",
-   "rule_id": "R-RE-01",
-   "title": "탈퇴 후에도 법적 목적은 정보를 보관해요",
-   "reason": "탈퇴한 뒤에도 정보를 일정 기간 보관한다고 적혀 있으면 '주의'로 분류돼요.",
-   "note": "이 항목은 끌 수 없어요. 법에서 정한 보관이라 선택 항목이 아니에요.",
+   "rule_id": "R-RE-02",
+   "title": "탈퇴해도 일부 정보를 오래 보관해요",
+   "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
+   "note": null,
    "evidence": [
     {
      "text": "일부 데이터는 보안, 사기 및 남용 방지, 금융 기록 보관과 같은 합법적인 비즈니스 또는 법적 목적을 위해 필요한 경우 더 오랜 기간 동안 보관됩니다.",
      "article": null
     },
     {
-     "text": "Google은 수집한 데이터를 데이터의 내용, Google에서의 데이터 사용 방식 및 사용자가 설정을 구성한 방식에 따라 각기 다른 기간 동안 보관합니다.",
-     "article": null
-    }
-   ]
-  },
-  {
-   "field": "third_party",
-   "field_label": "제3자 제공",
-   "level": "caution",
-   "rule_id": "R-TP-02",
-   "title": "동의하면 다른 회사에 정보를 줘요",
-   "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
-   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
-   "evidence": [
-    {
-     "text": "Google은 다음 경우를 제외하고 Google 이외의 회사, 조직 또는 개인과 사용자 개인정보를 공유하지 않습니다.",
+     "text": "Google은 Google 서비스 사용 빈도와 같은 일부 정보는 Google 계정이 삭제될 때까지 보관합니다.",
      "article": null
     },
     {
-     "text": "Google에서는 사용자가 동의할 경우 Google 외부와 개인 정보를 공유합니다.",
+     "text": "Google은 사용자가 직접 삭제하거나 삭제되도록 선택할 때까지 이 데이터를 Google 계정에 보관합니다.",
      "article": null
     }
    ]
@@ -116,12 +90,20 @@
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-01",
-   "title": "업무를 계열사와 외부 업체에 맡겨요",
+   "title": "일부 업무를 외부 업체에 맡겨요",
    "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "Google은 Google 계열사 및 기타 신뢰할 수 있는 업체 및 개인에게 Google 지침을 기반으로 Google의 개인정보처리방침, 기타 기밀 및 보안 관련 조치를 준수하면서 Google의 개인 정보 처리 업무를 대행하도록 개인 정보를 제공합니다.",
+     "article": null
+    },
+    {
+     "text": "예를 들어 Google은 데이터 센터의 운영, 제품 및 서비스의 제공, 내부 비즈니스 프로세스의 개선, 고객 및 사용자를 위한 추가 지원 제공 등을 위해 서비스 제공업체를 이용합니다.",
+     "article": null
+    },
+    {
+     "text": "개인정보 액세스 권한을 개인정보를 처리하기 위해 액세스가 필요한 Google 직원, 계약업자(위탁업자) 및 대리인으로 제한합니다.",
      "article": null
     }
    ]
@@ -131,12 +113,20 @@
    "field_label": "맞춤형 광고 수신",
    "level": "caution",
    "rule_id": "R-AD-02",
-   "title": "관심사에 맞춘 광고를 보여줘요",
+   "title": "맞춤형 광고에 활동 기록을 써요",
    "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
      "text": "사용자의 설정에 따라 Google 서비스에서 관심분야, 활동 또는 개인 맞춤 콘텐츠를 토대로 개인 맞춤 광고를 표시할 수도 있습니다.",
+     "article": null
+    },
+    {
+     "text": "내 광고 센터에서 광고 설정을 방문하여 광고 표시에 Google이 이용하는 정보를 제어할 수 있습니다.",
+     "article": null
+    },
+    {
+     "text": "인종, 종교, 성적 지향, 건강과 같은 민감한 카테고리를 바탕으로 개인 맞춤 광고를 표시하지 않습니다.",
      "article": null
     }
    ]
@@ -146,7 +136,7 @@
    "field_label": "위치 정보",
    "level": "caution",
    "rule_id": "R-LO-01",
-   "title": "위치 정보를 수집해 광고에 써요",
+   "title": "위치 정보로 길 안내·광고를 해요",
    "reason": "위치정보를 꼭 동의해야 한다면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
@@ -157,31 +147,76 @@
     {
      "text": "서비스를 이용할 때 위치 정보를 수집하여 운전 경로, 주변 장소 검색 결과, 위치를 기반으로 하는 광고 기능 등을 제공할 수 있습니다.",
      "article": null
+    },
+    {
+     "text": "예를 들어 기기의 설정 앱을 사용하여 Android 기기의 위치 정보 제공을 활성화 또는 차단할 수 있습니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "normal",
+   "rule_id": "R-PU-90",
+   "title": "수집 목적을 항목마다 분명히 알려줘요",
+   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "모든 서비스에서 수집하는 정보를 다음 목적으로 이용합니다.",
+     "article": null
+    },
+    {
+     "text": "사용자의 설정에 따라 Google 서비스에서 관심분야, 활동 또는 개인 맞춤 콘텐츠를 토대로 개인 맞춤 광고를 표시할 수도 있습니다.",
+     "article": null
+    },
+    {
+     "text": "이 개인정보처리방침에 명시되지 않은 목적으로 정보를 이용할 경우 Google은 먼저 사용자의 동의를 요청합니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "third_party",
+   "field_label": "제3자 제공",
+   "level": "normal",
+   "rule_id": "R-TP-90",
+   "title": "동의 없이 다른 회사에 주지 않아요",
+   "reason": "다른 회사에 정보를 제공하지 않는다고 적혀 있으면 '보통'으로 분류돼요.",
+   "note": "예외가 한 가지 있어요. 법령에 따라 요구되는 경우에는 정보가 제공될 수 있어요.",
+   "evidence": [
+    {
+     "text": "Google은 다음 경우를 제외하고 Google 이외의 회사, 조직 또는 개인과 사용자 개인정보를 공유하지 않습니다.",
+     "article": null
+    },
+    {
+     "text": "Google에서는 사용자가 동의할 경우 Google 외부와 개인 정보를 공유합니다.",
+     "article": null
+    },
+    {
+     "text": "Google은 다음 목적을 위해 정보의 공개가 합리적으로 필요하다는 선의의 믿음이 있는 경우 개인 정보를 Google 외부에 공유합니다.",
+     "article": null
     }
    ]
   },
   {
    "field": "children_under_14",
    "field_label": "만 14세 미만 아동",
-   "level": "normal",
-   "rule_id": "R-CH-90",
-   "title": "만 14세 미만은 보호자 동의가 필요해요",
-   "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
+   "level": "unknown",
+   "rule_id": "R-XX-00",
+   "title": "만 14세 미만 가입 방법은 약관에서 찾을 수 없어요",
+   "reason": "약관에서 이 내용을 찾을 수 없어서 판단하지 않았어요. 가입 화면에서 직접 확인해 보세요.",
    "note": null,
-   "evidence": [
-    {
-     "text": "Family Link를 통해 관리되는 만 13세(또는 거주 국가의 해당 연령) 미만 자녀의 Google계정",
-     "article": null
-    }
-   ]
+   "evidence": []
   }
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "Google 계정 설정 및 내 활동 페이지에서 동의를 취소해요.",
+ "withdraw_guide": "Google 계정 > 개인정보 보호 설정 > 맞춤설정 및 활동 제어에서 끌 수 있어요. 내 광고 센터 > 광고 설정에서도 바꿀 수 있어요.",
  "metrics": {
-  "collected_item_count": 10,
-  "third_party_count": 1
+  "collected_item_count": 16,
+  "third_party_count": 0
  },
  "extracted": {
   "schema_version": "1.0",
@@ -193,17 +228,17 @@
     "found": true,
     "evidence": [
      {
-      "text": "사용자는 Google 계정을 만들 때 이름과 비밀번호를 포함한 개인 정보를 Google에 제공합니다. 또한 계정에 전화번호나 결제 정보를 추가하도록 선택할 수도 있습니다.",
-      "article": null,
-      "verified": true
-     },
-     {
       "text": "수집하는 정보에는 고유 식별자, 브라우저 유형 및 설정, 기기 유형 및 설정, 운영체제, 통신사명과 전화번호를 포함한 모바일 네트워크 정보, 애플리케이션 버전 번호가 포함됩니다.",
       "article": null,
       "verified": true
      },
      {
-      "text": "또한 IP 주소, 비정상 종료 보고서, 시스템 활동, 요청 날짜와 시간, 리퍼러 URL 등 사용자의 앱, 브라우저, 기기와 Google 서비스의 상호작용에 대한 정보를 수집합니다.",
+      "text": "사용자는 Google 계정을 만들 때 이름과 비밀번호를 포함한 개인 정보를 Google에 제공합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "서비스상의 사용자 활동 정보를 수집하여 좋아할 만한 YouTube 동영상을 추천하는 등의 목적으로 활용합니다.",
       "article": null,
       "verified": true
      }
@@ -212,12 +247,12 @@
      {
       "name": "이름",
       "data_type": "identity",
-      "required": true
+      "required": null
      },
      {
       "name": "비밀번호",
       "data_type": "account",
-      "required": true
+      "required": null
      },
      {
       "name": "전화번호",
@@ -240,24 +275,54 @@
       "required": true
      },
      {
+      "name": "브라우저 유형 및 설정",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "기기 유형 및 설정, 운영체제",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "통신사명과 전화번호를 포함한 모바일 네트워크 정보",
+      "data_type": "device",
+      "required": true
+     },
+     {
       "name": "IP 주소",
       "data_type": "device",
       "required": true
      },
      {
-      "name": "위치 정보",
-      "data_type": "location",
-      "required": false
-     },
-     {
-      "name": "활동 정보(검색어, 시청 동영상 등)",
+      "name": "검색하는 단어",
       "data_type": "behavior",
       "required": true
      },
      {
-      "name": "대략적인 위치 (IP 주소 등으로 추정)",
+      "name": "시청하는 동영상",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "콘텐츠와 광고 조회 및 상호작용",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "구매 활동",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "위치 정보",
       "data_type": "location",
       "required": true
+     },
+     {
+      "name": "사용자가 생성, 업로드하는 콘텐츠(사진, 동영상, 댓글 등)",
+      "data_type": "media",
+      "required": null
      }
     ]
    },
@@ -266,6 +331,16 @@
     "evidence": [
      {
       "text": "모든 서비스에서 수집하는 정보를 다음 목적으로 이용합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "사용자의 설정에 따라 Google 서비스에서 관심분야, 활동 또는 개인 맞춤 콘텐츠를 토대로 개인 맞춤 광고를 표시할 수도 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "이 개인정보처리방침에 명시되지 않은 목적으로 정보를 이용할 경우 Google은 먼저 사용자의 동의를 요청합니다.",
       "article": null,
       "verified": true
      }
@@ -282,13 +357,28 @@
       "required": true
      },
      {
-      "purpose": "맞춤형 콘텐츠 및 광고 제공",
-      "purpose_type": "ads",
-      "required": true
+      "purpose": "새 서비스 개발",
+      "purpose_type": "other",
+      "required": null
      },
      {
-      "purpose": "보안 및 악용사례 방지",
-      "purpose_type": "legal",
+      "purpose": "콘텐츠와 광고를 포함한 맞춤 서비스 제공",
+      "purpose_type": "ads",
+      "required": false
+     },
+     {
+      "purpose": "실적 측정",
+      "purpose_type": "analytics",
+      "required": null
+     },
+     {
+      "purpose": "사용자와 커뮤니케이션",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "Google과 사용자, 그리고 대중을 보호",
+      "purpose_type": "service",
       "required": true
      }
     ]
@@ -297,30 +387,42 @@
     "found": true,
     "evidence": [
      {
-      "text": "Google은 수집한 데이터를 데이터의 내용, Google에서의 데이터 사용 방식 및 사용자가 설정을 구성한 방식에 따라 각기 다른 기간 동안 보관합니다.",
+      "text": "일부 데이터는 보안, 사기 및 남용 방지, 금융 기록 보관과 같은 합법적인 비즈니스 또는 법적 목적을 위해 필요한 경우 더 오랜 기간 동안 보관됩니다.",
       "article": null,
       "verified": true
      },
      {
-      "text": "일부 데이터는 보안, 사기 및 남용 방지, 금융 기록 보관과 같은 합법적인 비즈니스 또는 법적 목적을 위해 필요한 경우 더 오랜 기간 동안 보관됩니다.",
+      "text": "Google은 Google 서비스 사용 빈도와 같은 일부 정보는 Google 계정이 삭제될 때까지 보관합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "Google은 사용자가 직접 삭제하거나 삭제되도록 선택할 때까지 이 데이터를 Google 계정에 보관합니다.",
       "article": null,
       "verified": true
      }
     ],
     "items": [
      {
-      "data": "사용자 콘텐츠(사진, 문서 등)",
-      "period_text": "사용자가 삭제할 때까지",
+      "data": "계정에 저장된 활동 정보",
+      "period_text": "사용자가 직접 삭제하거나 삭제되도록 선택할 때까지",
       "period_months": null,
       "after_withdrawal": false,
       "legal_basis": null
      },
      {
-      "data": "보안 및 법적 목적 데이터",
-      "period_text": "필요한 경우 더 오랜 기간",
+      "data": "Google 서비스 사용 빈도 등 일부 정보",
+      "period_text": "Google 계정이 삭제될 때까지",
+      "period_months": null,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "보안, 사기 및 남용 방지, 금융 기록 보관 등을 위한 일부 데이터",
+      "period_text": "더 오랜 기간 동안",
       "period_months": null,
       "after_withdrawal": true,
-      "legal_basis": "합법적인 비즈니스 또는 법적 목적"
+      "legal_basis": null
      }
     ]
    },
@@ -336,25 +438,15 @@
       "text": "Google에서는 사용자가 동의할 경우 Google 외부와 개인 정보를 공유합니다.",
       "article": null,
       "verified": true
-     }
-    ],
-    "recipients": [
+     },
      {
-      "name": "사용자가 동의한 제3자",
-      "purpose": "서비스 이용 및 예약 등",
-      "purpose_type": "service",
-      "data_items": [
-       "이름",
-       "전화번호 등"
-      ],
-      "data_types": [
-       "identity",
-       "contact"
-      ],
-      "required": false
+      "text": "Google은 다음 목적을 위해 정보의 공개가 합리적으로 필요하다는 선의의 믿음이 있는 경우 개인 정보를 Google 외부에 공유합니다.",
+      "article": null,
+      "verified": true
      }
     ],
-    "provides": true,
+    "recipients": [],
+    "provides": false,
     "has_legal_exception": true
    },
    "outsourcing": {
@@ -364,13 +456,48 @@
       "text": "Google은 Google 계열사 및 기타 신뢰할 수 있는 업체 및 개인에게 Google 지침을 기반으로 Google의 개인정보처리방침, 기타 기밀 및 보안 관련 조치를 준수하면서 Google의 개인 정보 처리 업무를 대행하도록 개인 정보를 제공합니다.",
       "article": null,
       "verified": true
+     },
+     {
+      "text": "예를 들어 Google은 데이터 센터의 운영, 제품 및 서비스의 제공, 내부 비즈니스 프로세스의 개선, 고객 및 사용자를 위한 추가 지원 제공 등을 위해 서비스 제공업체를 이용합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "개인정보 액세스 권한을 개인정보를 처리하기 위해 액세스가 필요한 Google 직원, 계약업자(위탁업자) 및 대리인으로 제한합니다.",
+      "article": null,
+      "verified": true
      }
     ],
     "contractors": [
      {
-      "name": "Google 계열사 및 서비스 제공업체",
-      "task": "데이터 센터 운영, 제품 및 서비스 제공, 고객 지원 등",
+      "name": "서비스 제공업체",
+      "task": "데이터 센터 운영",
       "task_type": "infrastructure"
+     },
+     {
+      "name": "서비스 제공업체",
+      "task": "제품 및 서비스의 제공",
+      "task_type": "other"
+     },
+     {
+      "name": "서비스 제공업체",
+      "task": "내부 비즈니스 프로세스의 개선",
+      "task_type": "other"
+     },
+     {
+      "name": "서비스 제공업체",
+      "task": "고객 및 사용자를 위한 추가 지원 제공",
+      "task_type": "customer_service"
+     },
+     {
+      "name": "서비스 제공업체",
+      "task": "공공 안전을 위한 YouTube 동영상 콘텐츠 검토",
+      "task_type": "other"
+     },
+     {
+      "name": "서비스 제공업체",
+      "task": "오디오 인식 기술 개선을 위한 저장된 사용자 오디오 샘플 청취 및 분석",
+      "task_type": "analytics"
      }
     ]
    },
@@ -381,25 +508,43 @@
       "text": "Google은 전 세계에 서버를 두고 있기 때문에 사용자 정보가 거주 국가 밖에 있는 서버에서 처리될 수 있습니다.",
       "article": null,
       "verified": true
+     },
+     {
+      "text": "예를 들어 Google은 사용자가 지속적으로 Google 제품을 사용할 수 있도록 전 세계에서 데이터 센터를 운영합니다.",
+      "article": null,
+      "verified": true
      }
     ],
     "transfers": [
      {
-      "recipient": "Google 및 계열사",
-      "country": "전 세계(서버 소재지)",
+      "recipient": "Google 전 세계 서버",
+      "country": null,
       "data_items": [
-       "수집된 정보 전반"
+       "이름",
+       "비밀번호",
+       "전화번호",
+       "결제 정보",
+       "이메일 주소",
+       "고유 식별자",
+       "IP 주소",
+       "검색하는 단어",
+       "시청하는 동영상",
+       "위치 정보",
+       "사용자가 생성, 업로드하는 콘텐츠"
       ],
       "data_types": [
        "identity",
        "contact",
+       "location",
+       "payment",
+       "account",
        "device",
        "behavior",
-       "location"
+       "media"
       ],
-      "purpose": "서비스 운영 및 데이터 처리",
+      "purpose": "전 세계 서버에서의 정보 처리",
       "purpose_type": "service",
-      "required": true
+      "required": null
      }
     ]
    },
@@ -410,6 +555,16 @@
       "text": "사용자의 설정에 따라 Google 서비스에서 관심분야, 활동 또는 개인 맞춤 콘텐츠를 토대로 개인 맞춤 광고를 표시할 수도 있습니다.",
       "article": null,
       "verified": true
+     },
+     {
+      "text": "내 광고 센터에서 광고 설정을 방문하여 광고 표시에 Google이 이용하는 정보를 제어할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "인종, 종교, 성적 지향, 건강과 같은 민감한 카테고리를 바탕으로 개인 맞춤 광고를 표시하지 않습니다.",
+      "article": null,
+      "verified": true
      }
     ],
     "personalized_ads": {
@@ -417,11 +572,9 @@
      "required": false
     },
     "marketing_messages": {
-     "provided": true,
-     "required": false,
-     "channels": [
-      "email"
-     ]
+     "provided": null,
+     "required": null,
+     "channels": []
     }
    },
    "location": {
@@ -436,35 +589,39 @@
       "text": "서비스를 이용할 때 위치 정보를 수집하여 운전 경로, 주변 장소 검색 결과, 위치를 기반으로 하는 광고 기능 등을 제공할 수 있습니다.",
       "article": null,
       "verified": true
-     }
-    ],
-    "collected": true,
-    "purpose": "운전 경로, 주변 장소 검색, 위치 기반 광고 제공",
-    "required": true
-   },
-   "children_under_14": {
-    "found": true,
-    "evidence": [
+     },
      {
-      "text": "Family Link를 통해 관리되는 만 13세(또는 거주 국가의 해당 연령) 미만 자녀의 Google계정",
+      "text": "예를 들어 기기의 설정 앱을 사용하여 Android 기기의 위치 정보 제공을 활성화 또는 차단할 수 있습니다.",
       "article": null,
       "verified": true
      }
     ],
-    "accepts_children": true,
-    "guardian_consent": true,
-    "method": "Family Link"
+    "collected": true,
+    "purpose": "운전 경로, 주변 장소 검색 결과, 위치 기반 광고 기능 제공",
+    "required": true
+   },
+   "children_under_14": {
+    "found": false,
+    "evidence": [],
+    "accepts_children": null,
+    "guardian_consent": null,
+    "method": null
    },
    "withdrawal": {
     "found": true,
     "evidence": [
      {
-      "text": "사용자는 백업하거나 Google 외부 서비스에서 사용하기 위해 Google 계정의 콘텐츠 사본을 내보내기할 수 있습니다.",
+      "text": "사용자는 언제든지 Google 계정에서 자신의 정보에 대한 사본을 내보내거나 삭제할 수 있습니다",
       "article": null,
       "verified": true
      },
      {
-      "text": "제품과 연결된 정보를 포함하여 특정 Google 제품 삭제 전체 Google 계정 삭제",
+      "text": "많은 Google 서비스에서 기록 및 맞춤설정 설정을 조정하여 Google에서 일부 유형의 데이터를 Google 계정에 저장할지 여부와 Google에서 이 데이터를 사용하여 경험을 맞춤설정하는 방식을 선택할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "내 광고 센터에서 광고 설정을 방문하여 광고 표시에 Google이 이용하는 정보를 제어할 수 있습니다.",
       "article": null,
       "verified": true
      }
@@ -472,7 +629,15 @@
     "methods": [
      {
       "channel": "in_app",
-      "detail": "Google 계정 설정 및 내 활동 페이지"
+      "detail": "Google 계정 > 개인정보 보호 설정 > 맞춤설정 및 활동 제어"
+     },
+     {
+      "channel": "in_app",
+      "detail": "내 광고 센터 > 광고 설정"
+     },
+     {
+      "channel": "web",
+      "detail": "Google 계정 > 데이터 내보내기 / 정보 삭제 / 내 활동에서 항목 삭제"
      }
     ]
    }
