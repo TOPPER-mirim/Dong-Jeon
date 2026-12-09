@@ -1,0 +1,223 @@
+"""스크롤 녹화 영상에서 '새 내용이 보이는 장면'만 골라 이미지로 저장한다 (T29 방법 B+).
+
+영상을 Gemini에 통째로 보내지 않고, 앱이 장면을 골라 캡처 여러 장처럼 보낸다 (이유는 docs/video-input.md).
+이 파일은 PC에서 녹화 샘플로 알고리즘을 시험하는 기준 구현이다. 앱(T30)은 같은 규칙을 Kotlin으로 옮긴다.
+
+레포 루트에서:
+  python data/scripts/video_frames.py 녹화.mp4                    # 장면만 골라 data/video_frames/<이름>/에 저장
+  python data/scripts/video_frames.py 녹화.mp4 --analyze          # 고른 장면을 Dify에 images로 보내 끝까지 분석
+  python data/scripts/video_frames.py 녹화.mp4 --every 1.0        # 비교용 방법 B (1초마다 무조건 1장)
+--analyze는 환경 변수 DIFY_API_KEY가 필요하다 (레포·명령 기록에 남기지 않기).
+필요: pip install opencv-python-headless numpy
+
+장면 고르는 규칙 (select_frames)
+  1. 0.25초마다 후보 프레임을 꺼내 가로 96px 흑백으로 줄인다 (비교용. 저장은 원본 크기).
+  2. 마지막으로 고른 장면과 후보를 위아래로 밀어 보며 가장 잘 겹치는 스크롤 거리(dy)를 찾는다.
+     위·아래 12%는 비교에서 뺀다 (상태 표시줄, 고정 제목, 하단 '동의하기' 버튼은 스크롤해도 그대로라서).
+  3. 한 화면의 60%보다 많이 내려가기 직전 후보를 고른다 → 이어진 두 장의 본문이 겹쳐서 글이 빠지지 않고,
+     겹친 줄은 Dify [1] 이미지 정리가 지운다.
+  4. 밀어 봐도 안 겹치면(팝업, 다음 페이지) 화면이 바뀐 것으로 보고 새로 고른다.
+  5. Dify는 한 번에 파일 10개까지라 10장을 넘으면 앞 10장만 쓴다(truncated). 한 번에 약 6.4화면 분량까지 된다.
+"""
+import argparse
+import json
+import mimetypes
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+import uuid
+
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT_DIR = os.path.join(ROOT, "data", "video_frames")  # 커밋하지 않음 (.gitignore)
+
+SAMPLE_SEC = 0.25     # 후보 간격
+SMALL_W = 96          # 비교용 가로 크기
+BAND = (0.12, 0.88)   # 비교에 쓰는 세로 구간 (위·아래 고정 영역 제외)
+MIN_OVERLAP = 0.1     # 밀어 볼 때 비교 구간에 남아야 하는 겹침 (화면 높이 대비) → 0.66화면까지 찾을 수 있음
+MAX_ADVANCE = 0.6     # 이어진 두 장면 사이 최대 스크롤 (화면 높이 대비). 비교 구간(0.76) 안에서 0.16 이상 겹침
+MIN_NEW = 0.08        # 마지막 장면이 이만큼은 새로워야 추가
+MATCH_ERR = 8.0       # 평균 밝기 차(0~255)가 이 아래면 '같은 내용을 민 것'
+MAX_FRAMES = 10       # Dify 클라우드 한 번 실행에 올릴 수 있는 파일 수
+
+
+def to_small(gray):
+    """비교용으로 줄인 float 배열 (가로 SMALL_W, 비율 유지)"""
+    import cv2
+    h, w = gray.shape[:2]
+    sh = max(8, round(h * SMALL_W / w))
+    return cv2.resize(gray, (SMALL_W, sh), interpolation=cv2.INTER_AREA).astype(np.float32)
+
+
+def scroll_offset(a, b):
+    """a(이전 장면) → b(후보)로 몇 줄 스크롤됐는지. (dy, err)
+    dy > 0: 아래로 내려 새 내용이 보임, dy < 0: 위로 되돌아감. err는 겹친 부분의 평균 밝기 차"""
+    h = a.shape[0]
+    top, bot = int(h * BAND[0]), int(h * BAND[1])
+    span = bot - top
+    min_rows = max(4, int(h * MIN_OVERLAP))
+    best = (0, float("inf"))
+    for dy in range(-(span - min_rows), span - min_rows + 1):
+        if dy >= 0:
+            pa, pb = a[top + dy:bot], b[top:bot - dy]
+        else:
+            pa, pb = a[top:bot + dy], b[top - dy:bot]
+        err = float(np.mean(np.abs(pa - pb)))
+        # 같은 오차면 덜 움직인 쪽 (빈 화면에서 아무 dy나 맞는 것 방지)
+        if err < best[1] - 1e-6 or (abs(err - best[1]) <= 1e-6 and abs(dy) < abs(best[0])):
+            best = (dy, err)
+    return best
+
+
+def select_frames(smalls, max_advance=MAX_ADVANCE):
+    """smalls: 후보 프레임(비교용) 목록. 고른 인덱스와 진단 정보를 돌려준다."""
+    if not smalls:
+        return [], {"gaps": 0, "changes": 0}
+    h = smalls[0].shape[0]
+    adv_limit = max_advance * h
+    kept = [0]
+    pending = None  # (인덱스, dy): 마지막 장면에서 adv_limit 안쪽으로 가장 멀리 간 후보
+    gaps = changes = 0
+    i = 1
+    while i < len(smalls):
+        dy, err = scroll_offset(smalls[kept[-1]], smalls[i])
+        if err > MATCH_ERR or dy > adv_limit:
+            if pending is not None:
+                kept.append(pending[0])  # 넘어가기 직전 장면을 고르고, 이 후보는 새 장면과 다시 비교
+                pending = None
+                continue
+            # 바로 앞 장면과도 안 이어짐: 화면이 바뀌었거나 너무 빨리 넘김
+            if err > MATCH_ERR:
+                changes += 1
+            else:
+                gaps += 1
+            kept.append(i)
+        elif dy > 0 and (pending is None or dy >= pending[1]):
+            pending = (i, dy)
+        i += 1
+    if pending is not None and pending[1] >= MIN_NEW * h:
+        kept.append(pending[0])
+    return kept, {"gaps": gaps, "changes": changes}
+
+
+def select_with_limit(smalls, limit=MAX_FRAMES):
+    kept, info = select_frames(smalls)
+    info["truncated"] = len(kept) > limit
+    info["selected_before_limit"] = len(kept)
+    return kept[:limit], info
+
+
+def read_candidates(path, every):
+    """(시각 초, 원본 BGR 프레임) 목록. every초마다 하나"""
+    import cv2
+    cap = cv2.VideoCapture(path)
+    if not cap.isOpened():
+        raise SystemExit(f"영상을 열 수 없어요: {path}")
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30
+    step = max(1, round(fps * every))
+    out, n = [], 0
+    while True:
+        ok, frame = cap.read()
+        if not ok:
+            break
+        if n % step == 0:
+            out.append((n / fps, frame))
+        n += 1
+    cap.release()
+    return out
+
+
+def upload(path, key, base):
+    boundary = uuid.uuid4().hex
+    mime = mimetypes.guess_type(path)[0] or "image/png"
+    with open(path, "rb") as f:
+        data = f.read()
+    body = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"user\"\r\n\r\nvideo-frames-script\r\n"
+            f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{os.path.basename(path)}\"\r\n"
+            f"Content-Type: {mime}\r\n\r\n").encode() + data + f"\r\n--{boundary}--\r\n".encode()
+    req = urllib.request.Request(f"{base.rstrip('/')}/files/upload", data=body, method="POST", headers={
+        "Authorization": f"Bearer {key}", "Content-Type": f"multipart/form-data; boundary={boundary}"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        return json.loads(r.read())["id"]
+
+
+def analyze(paths, app_name):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import batch_analyze as ba
+    # 옮겨 적은 원문도 남긴다 (글 빠짐·중복 확인용)
+    ba.DEBUG_NODES.update({"[1] 원문 확보 - 이미지 정리": "image_source", "[1] 원문 합치기": "source"})
+    key = os.environ.get("DIFY_API_KEY", "")
+    base = os.environ.get("DIFY_BASE", "https://api.dify.ai/v1")
+    if not key:
+        raise SystemExit("DIFY_API_KEY 환경 변수가 없어요 (레포에 저장하지 않기).")
+    t0 = time.time()
+    ids = [upload(p, key, base) for p in paths]
+    files = [{"type": "image", "transfer_method": "local_file", "upload_file_id": i} for i in ids]
+    debug = {}
+    result, err = ba.analyze({"images": files, "app_name": app_name}, key, base, debug=debug)
+    return result, err, time.time() - t0, debug
+
+
+def main():
+    p = argparse.ArgumentParser(description="스크롤 녹화에서 장면 고르기 (T29 B+)")
+    p.add_argument("video")
+    p.add_argument("--every", type=float, help="비교용: 장면 고르기 없이 N초마다 1장 (방법 B)")
+    p.add_argument("--analyze", action="store_true", help="고른 장면을 Dify에 보내 분석")
+    p.add_argument("--app-name", default="")
+    args = p.parse_args()
+
+    import cv2
+    name = os.path.splitext(os.path.basename(args.video))[0] + (f"_every{args.every:g}" if args.every else "")
+    out = os.path.join(OUT_DIR, name)
+    os.makedirs(out, exist_ok=True)
+    for f in os.listdir(out):
+        if f.endswith(".png"):
+            os.remove(os.path.join(out, f))
+
+    t0 = time.time()
+    cands = read_candidates(args.video, args.every or SAMPLE_SEC)
+    if args.every:
+        kept, info = list(range(len(cands)))[:MAX_FRAMES], {"truncated": len(cands) > MAX_FRAMES,
+                                                            "selected_before_limit": len(cands)}
+    else:
+        smalls = [to_small(cv2.cvtColor(fr, cv2.COLOR_BGR2GRAY)) for _, fr in cands]
+        kept, info = select_with_limit(smalls)
+    paths = []
+    for k, idx in enumerate(kept):
+        t, fr = cands[idx]
+        path = os.path.join(out, f"{k + 1:02d}_{t:05.1f}s.png")
+        cv2.imwrite(path, fr)
+        paths.append(path)
+    dur = cands[-1][0] if cands else 0
+    h, w = cands[0][1].shape[:2] if cands else (0, 0)
+    summary = {"video": os.path.basename(args.video), "duration_sec": round(dur, 1), "size": f"{w}x{h}",
+               "candidates": len(cands), "kept": len(kept), "times": [round(cands[i][0], 2) for i in kept],
+               "select_sec": round(time.time() - t0, 2), **info}
+    print(json.dumps(summary, ensure_ascii=False, indent=1))
+    if info.get("truncated"):
+        print(f"! {MAX_FRAMES}장을 넘어서 앞부분만 저장했어요. 녹화를 나눠 주세요.")
+    if info.get("gaps"):
+        print(f"! 너무 빨리 넘긴 구간이 {info['gaps']}곳 있어요. 글이 빠졌을 수 있어요.")
+    print(f"저장: {out}")
+
+    if args.analyze:
+        result, err, sec, debug = analyze(paths, args.app_name)
+        summary["analyze_sec"] = round(sec, 1)
+        summary["error"] = err
+        with open(os.path.join(out, "result.json"), "w", encoding="utf-8", newline="\n") as f:
+            json.dump({"summary": summary, "result": result, "debug": debug}, f, ensure_ascii=False, indent=1)
+        if result is None:
+            print(f"분석 실패: {err}")
+        else:
+            src = str((debug.get("source") or {}).get("source_text") or "")
+            print(f"분석 {sec:.0f}초, status={result.get('status')}, overall={result.get('overall')}, "
+                  f"옮겨 적은 원문 {len(src)}자 → {os.path.join(out, 'result.json')}")
+    with open(os.path.join(out, "frames.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(summary, f, ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    main()

@@ -79,7 +79,8 @@ data/                  앱 목록·정답·정확도 결과(CSV), 사전 분석 
                          check_result.py(T09 Dify 최종 결과 계약 검사),
                          policy_fetch.py·check_apps.py(T10 처리방침 URL 확인), batch_analyze.py(T12 일괄 분석),
                          compare.py·test_compare.py(T13 비교 문구 규칙), export_catalog.py(T14 catalog 만들기),
-                         evaluate.py·test_evaluate.py(T15 정확도 평가)
+                         evaluate.py·test_evaluate.py(T15 정확도 평가),
+                         video_frames.py·test_video_frames.py(T29 녹화 영상 → 장면 고르기, 앱 T30의 기준 구현)
 docs/                  [A] API 계약, 디자인 매핑, 묶음 안내
   api.md, result.schema.json  T02 결과 계약
   mock/                  T02 목업 (ok / unknown / error / 스트리밍 이벤트) + T14 catalog 목업
@@ -87,6 +88,7 @@ docs/                  [A] API 계약, 디자인 매핑, 묶음 안내
   sheet-schema.md, batch-analyze.md, compare-rules.md  C 묶음 (시트 구조, 일괄 분석, 비교 문구 규칙)
   golden-guide.md, eval.md                       D 묶음 (정답 작성 가이드, 평가 기준)
   dify-nodes.md          B 묶음 노드 구성 (Dify에서 이대로 만듦)
+  video-input.md         T29 영상 입력 방법 결정 (B+: 앱이 장면만 골라 images로)
   bundles.md, design-map.md
 ```
 
