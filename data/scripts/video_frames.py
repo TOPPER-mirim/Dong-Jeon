@@ -11,12 +11,13 @@
 필요: pip install opencv-python-headless numpy
 
 장면 고르는 규칙 (select_frames)
-  1. 0.25초마다 후보 프레임을 꺼내 가로 96px 흑백으로 줄인다 (비교용. 저장은 원본 크기).
-  2. 마지막으로 고른 장면과 후보를 위아래로 밀어 보며 가장 잘 겹치는 스크롤 거리(dy)를 찾는다.
+  1. 0.25초마다 후보 프레임을 꺼내 가로 192px 흑백으로 줄인다 (비교용. 저장은 원본 크기).
+  2. 이웃 후보끼리 위아래로 밀어 보며 가장 잘 겹치는 스크롤 거리(dy)를 찾아 누적한다 (마지막 장면에서 얼마나 내려왔는지).
      위·아래 12%는 비교에서 뺀다 (상태 표시줄, 고정 제목, 하단 '동의하기' 버튼은 스크롤해도 그대로라서).
   3. 한 화면의 60%보다 많이 내려가기 직전 후보를 고른다 → 이어진 두 장의 본문이 겹쳐서 글이 빠지지 않고,
      겹친 줄은 Dify [1] 이미지 정리가 지운다.
   4. 밀어 봐도 안 겹치면(팝업, 다음 페이지) 화면이 바뀐 것으로 보고 새로 고른다.
+     겹침 판단: 1 - 상관계수가 0.45 이하 (가로 192px 흑백. 실제 녹화로 정한 값, MATCH_ERR 주석).
   5. Dify는 한 번에 파일 10개까지라 10장을 넘으면 앞 10장만 쓴다(truncated). 한 번에 약 6.4화면 분량까지 된다.
 """
 import argparse
@@ -35,12 +36,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 OUT_DIR = os.path.join(ROOT, "data", "video_frames")  # 커밋하지 않음 (.gitignore)
 
 SAMPLE_SEC = 0.25     # 후보 간격
-SMALL_W = 96          # 비교용 가로 크기
+SMALL_W = 192         # 비교용 가로 크기 (96은 글자가 뭉개져 다른 글줄끼리도 맞아 보임)
 BAND = (0.12, 0.88)   # 비교에 쓰는 세로 구간 (위·아래 고정 영역 제외)
 MIN_OVERLAP = 0.1     # 밀어 볼 때 비교 구간에 남아야 하는 겹침 (화면 높이 대비) → 0.66화면까지 찾을 수 있음
 MAX_ADVANCE = 0.6     # 이어진 두 장면 사이 최대 스크롤 (화면 높이 대비). 비교 구간(0.76) 안에서 0.16 이상 겹침
 MIN_NEW = 0.08        # 마지막 장면이 이만큼은 새로워야 추가
-MATCH_ERR = 8.0       # 평균 밝기 차(0~255)가 이 아래면 '같은 내용을 민 것'
+MATCH_ERR = 0.45      # 1 - 상관계수가 이 아래면 '같은 내용을 민 것'. 2026-12-09 실제 녹화(ChatGPT 처리방침):
+                      # 진짜 이웃 프레임 95%가 0.40 이하, 맞을 수 없는 쌍은 최소 0.51.
+                      # 넘는 진짜 프레임은 
 MAX_FRAMES = 10       # Dify 클라우드 한 번 실행에 올릴 수 있는 파일 수
 
 
@@ -52,9 +55,51 @@ def to_small(gray):
     return cv2.resize(gray, (SMALL_W, sh), interpolation=cv2.INTER_AREA).astype(np.float32)
 
 
-def scroll_offset(a, b):
+def mismatch(pa, pb):
+    """1 - 상관계수 (0 = 똑같음). 밝기·대비가 조금 달라도(스크롤 중 흐림, 압축) 무늬가 같으면 낮다.
+    둘 다 거의 빈 화면이면 밝기 차로만 본다"""
+    x = pa - pa.mean()
+    y = pb - pb.mean()
+    sx, sy = float((x * x).sum()), float((y * y).sum())
+    n = x.size
+    if sx < 4 * n or sy < 4 * n:  # 표준편차 2 미만: 무늬 없음
+        return 0.0 if abs(float(pa.mean()) - float(pb.mean())) < 3 else 1.0
+    return 1.0 - float((x * y).sum()) / (sx * sy) ** 0.5
+
+
+def _search(a, b, dys):
+    h = a.shape[0]
+    top, bot = int(h * BAND[0]), int(h * BAND[1])
+    out = []
+    for dy in dys:
+        if dy >= 0:
+            pa, pb = a[top + dy:bot], b[top:bot - dy]
+        else:
+            pa, pb = a[top:bot + dy], b[top - dy:bot]
+        out.append((mismatch(pa, pb), abs(dy), dy))
+    return sorted(out)
+
+
+def scroll_offset(a, b, coarse=True):
+    """빠르게: 가로·세로 절반 크기에서 후보 거리 5개를 찾고, 원래 크기에서 그 근처(±3줄)만 다시 잰다"""
+    h = a.shape[0]
+    span = int(h * BAND[1]) - int(h * BAND[0])
+    lim = span - max(4, int(h * MIN_OVERLAP))
+    if not coarse or h < 64:
+        return scroll_offset_full(a, b)
+    a2, b2 = a[::2, ::2], b[::2, ::2]
+    h2 = a2.shape[0]
+    span2 = int(h2 * BAND[1]) - int(h2 * BAND[0])
+    lim2 = span2 - max(4, int(h2 * MIN_OVERLAP))
+    seeds = [d * 2 for _, _, d in _search(a2, b2, range(-lim2, lim2 + 1))[:5]]
+    near = sorted({d for s in seeds for d in range(s - 3, s + 4) if -lim <= d <= lim})
+    err, _, dy = _search(a, b, near)[0]
+    return dy, err
+
+
+def scroll_offset_full(a, b):
     """a(이전 장면) → b(후보)로 몇 줄 스크롤됐는지. (dy, err)
-    dy > 0: 아래로 내려 새 내용이 보임, dy < 0: 위로 되돌아감. err는 겹친 부분의 평균 밝기 차"""
+    dy > 0: 아래로 내려 새 내용이 보임, dy < 0: 위로 되돌아감. err는 겹친 부분의 mismatch (0~2)"""
     h = a.shape[0]
     top, bot = int(h * BAND[0]), int(h * BAND[1])
     span = bot - top
@@ -65,43 +110,57 @@ def scroll_offset(a, b):
             pa, pb = a[top + dy:bot], b[top:bot - dy]
         else:
             pa, pb = a[top:bot + dy], b[top - dy:bot]
-        err = float(np.mean(np.abs(pa - pb)))
+        err = mismatch(pa, pb)
         # 같은 오차면 덜 움직인 쪽 (빈 화면에서 아무 dy나 맞는 것 방지)
         if err < best[1] - 1e-6 or (abs(err - best[1]) <= 1e-6 and abs(dy) < abs(best[0])):
             best = (dy, err)
     return best
 
 
+def is_scroll(a, b, err):
+    """찾은 스크롤 거리로 밀었을 때 충분히 맞는지. 아니면 화면이 바뀐 것"""
+    return err <= MATCH_ERR
+
+
 def select_frames(smalls, max_advance=MAX_ADVANCE):
-    """smalls: 후보 프레임(비교용) 목록. 고른 인덱스와 진단 정보를 돌려준다."""
+    """smalls: 후보 프레임(비교용) 목록. 고른 인덱스와 진단 정보를 돌려준다.
+    이웃 후보끼리(0.25초 차이) 스크롤 거리를 재서 누적한다. 멀리 떨어진 두 장면을 바로 비교하면
+    비슷한 글줄끼리 잘못 맞춰 글 빠짐을 놓칠 수 있어서다."""
     if not smalls:
         return [], {"gaps": 0, "changes": 0}
     h = smalls[0].shape[0]
     adv_limit = max_advance * h
     kept = [0]
-    pending = None  # (인덱스, dy): 마지막 장면에서 adv_limit 안쪽으로 가장 멀리 간 후보
+    kept_pos = pos = 0.0
+    pending = None  # (인덱스, 위치): 마지막 장면에서 adv_limit 안쪽으로 가장 멀리 간 후보
     gaps = changes = 0
-    i = 1
-    while i < len(smalls):
-        dy, err = scroll_offset(smalls[kept[-1]], smalls[i])
-        if err > MATCH_ERR or dy > adv_limit:
-            if pending is not None:
-                kept.append(pending[0])  # 넘어가기 직전 장면을 고르고, 이 후보는 새 장면과 다시 비교
-                pending = None
-                continue
-            # 바로 앞 장면과도 안 이어짐: 화면이 바뀌었거나 너무 빨리 넘김
-            if err > MATCH_ERR:
-                changes += 1
-            else:
-                gaps += 1
+    for i in range(1, len(smalls)):
+        dy, err = scroll_offset(smalls[i - 1], smalls[i])
+        if not is_scroll(smalls[i - 1], smalls[i], err):
+            # 화면이 바뀜(팝업, 다음 단계) 또는 0.25초 사이에 화면 절반 넘게 넘김: 앞 구간 끝을 남기고 새로 시작
+            changes += 1
+            if pending is not None and pending[1] - kept_pos >= MIN_NEW * h:
+                kept.append(pending[0])
             kept.append(i)
-        elif dy > 0 and (pending is None or dy >= pending[1]):
-            pending = (i, dy)
-        i += 1
-    if pending is not None and pending[1] >= MIN_NEW * h:
+            kept_pos = pos = 0.0
+            pending = None
+            continue
+        pos += dy
+        if pos - kept_pos > adv_limit:
+            if pending is not None:
+                kept.append(pending[0])
+                kept_pos = pending[1]
+                pending = None
+            if pos - kept_pos > adv_limit:  # 한 번에 너무 많이 넘김: 사이 글이 빠졌을 수 있음
+                gaps += 1
+                kept.append(i)
+                kept_pos = pos
+                continue
+        if pos > kept_pos and (pending is None or pos >= pending[1]):
+            pending = (i, pos)
+    if pending is not None and pending[1] - kept_pos >= MIN_NEW * h:
         kept.append(pending[0])
     return kept, {"gaps": gaps, "changes": changes}
-
 
 def select_with_limit(smalls, limit=MAX_FRAMES):
     kept, info = select_frames(smalls)
@@ -135,7 +194,7 @@ def upload(path, key, base):
     mime = mimetypes.guess_type(path)[0] or "image/png"
     with open(path, "rb") as f:
         data = f.read()
-    body = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"user\"\r\n\r\nvideo-frames-script\r\n"
+    body = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"user\"\r\n\r\nbatch-script\r\n"  # 실행(batch_analyze.run_dify)과 같은 user여야 함
             f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{os.path.basename(path)}\"\r\n"
             f"Content-Type: {mime}\r\n\r\n").encode() + data + f"\r\n--{boundary}--\r\n".encode()
     req = urllib.request.Request(f"{base.rstrip('/')}/files/upload", data=body, method="POST", headers={
