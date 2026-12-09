@@ -6,10 +6,14 @@
 # 하는 일: 장별 결과를 순서대로 이어 붙여 원문 하나로 만든다.
 #   - 모든 장에 반복되는 머리말·꼬리말(상단 제목, 하단 버튼)은 한 번만 남긴다
 #   - 앞 장 끝과 다음 장 처음에 겹쳐 찍힌 줄은 한 번만 남긴다 (잘려서 일부만 보인 줄은 온전한 쪽을 남김)
+#     먼저 공백을 뺀 글자열에서 가장 길게 같은 구간을 찾아 거기서 잇고(_merge_by_chars), 못 찾으면 줄 단위로 맞춘다.
+#     글자 단위가 필요한 이유 (2026-12-09 녹화 장면 10장): 같은 문단을 장마다 다르게 줄바꿈하고, 고정 제목이 끼고,
+#     흐린 글자를 잘못 읽어서("이 버전의" → "이 머신의") 줄끼리는 맞지 않았다
 #   - 체크박스(consent_ui)는 장 순서대로 모으고 같은 이름은 한 번만
 # LLM 한 장 출력 형식은 prompts/transcribe_prompt.md 참고.
 # consent_ui는 JSON 문자열: [{"label", "required", "checked_by_default"}, ...]
 #   → T06이 id(c1, c2…)와 related_fields를 붙여 prompts/schema.json의 consent_items로 만든다.
+import difflib
 import json
 import re
 
@@ -19,6 +23,8 @@ MIN_PARTIAL_LEN = 8
 MIN_JOIN_CHARS = 10
 # 장과 장 사이에서 겹침을 찾을 최대 줄 수
 MAX_OVERLAP_LINES = 30
+# 글자 단위로 겹침을 찾을 때, 공백을 뺀 글자가 이만큼 이상 연달아 같아야 겹친 것으로 본다
+MIN_ANCHOR_CHARS = 30
 
 
 def _parse_json(s):
@@ -90,13 +96,43 @@ def _strip_repeated_edges(pages):
     return pages
 
 
+def _keymap(text):
+    """공백을 뺀 글자열과, 그 글자마다 원래 text에서의 위치"""
+    idx = [i for i, ch in enumerate(text) if not ch.isspace()]
+    return "".join(text[i] for i in idx), idx
+
+
+def _merge_by_chars(prev_text, prev_page_len, page_text):
+    """앞까지 이은 글(prev_text)과 다음 장(page_text)을 글자 단위로 겹쳐 잇는다. 못 찾으면 None.
+    - 앞 글의 마지막 장 범위(prev_page_len 글자) 안에서 다음 장과 가장 길게 같은 구간을 찾는다
+    - 그 구간이 시작하는 곳에서 자르고, 겹친 부분부터는 다음 장의 글을 쓴다
+      (다음 장이 더 아래까지 보여서 잘린 줄이 온전하다. 다음 장에서 그 앞에 있던 고정 제목·잘못 읽은 조각은 버려진다)"""
+    ka, ia = _keymap(prev_text)
+    kb, ib = _keymap(page_text)
+    start = max(0, len(ka) - prev_page_len)
+    m = difflib.SequenceMatcher(None, ka[start:], kb, autojunk=False).find_longest_match(0, len(ka) - start, 0, len(kb))
+    if m.size < MIN_ANCHOR_CHARS:
+        return None
+    # 겹침은 앞 글의 끝쪽, 다음 장의 앞쪽이어야 한다 (멀리 떨어진 같은 문장을 겹침으로 오해하지 않게)
+    if m.b > len(kb) // 2 or (len(ka) - start) - (m.a + m.size) > prev_page_len // 2:
+        return None
+    return prev_text[:ia[start + m.a]] + page_text[ib[m.b]:]
+
+
 def merge_pages(pages):
     """pages: 장별 줄 목록의 목록 → 이어 붙인 줄 목록"""
     pages = _strip_repeated_edges([p for p in pages if p])
     merged = []
+    prev_len = 0
     for page in pages:
+        page_len = len(_key("".join(page)))
         if not merged:
-            merged = list(page)
+            merged, prev_len = list(page), page_len
+            continue
+        by_chars = _merge_by_chars("\n".join(merged), prev_len, "\n".join(page))
+        prev_len = page_len
+        if by_chars is not None:
+            merged = _lines(by_chars)
             continue
         overlap, joined = 0, None
         for k in range(min(len(merged), len(page), MAX_OVERLAP_LINES), 0, -1):

@@ -18,7 +18,8 @@
      겹친 줄은 Dify [1] 이미지 정리가 지운다.
   4. 밀어 봐도 안 겹치면(팝업, 다음 페이지) 화면이 바뀐 것으로 보고 새로 고른다.
      겹침 판단: 1 - 상관계수가 0.45 이하 (가로 192px 흑백. 실제 녹화로 정한 값, MATCH_ERR 주석).
-  5. Dify는 한 번에 파일 10개까지라 10장을 넘으면 앞 10장만 쓴다(truncated). 한 번에 약 6.4화면 분량까지 된다.
+  5. 고를 때는 0.25초 전부터 거의 안 움직인(멈춘) 후보를 먼저 고른다. 스크롤 중 프레임은 흐려서 Gemini가 글자를 잘못 읽는다.
+  6. Dify는 한 번에 파일 10개까지라 10장을 넘으면 앞 10장만 쓴다(truncated). 한 번에 약 6.4화면 분량까지 된다.
 """
 import argparse
 import json
@@ -41,9 +42,11 @@ BAND = (0.12, 0.88)   # 비교에 쓰는 세로 구간 (위·아래 고정 영�
 MIN_OVERLAP = 0.1     # 밀어 볼 때 비교 구간에 남아야 하는 겹침 (화면 높이 대비) → 0.66화면까지 찾을 수 있음
 MAX_ADVANCE = 0.6     # 이어진 두 장면 사이 최대 스크롤 (화면 높이 대비). 비교 구간(0.76) 안에서 0.16 이상 겹침
 MIN_NEW = 0.08        # 마지막 장면이 이만큼은 새로워야 추가
+STILL_DY = 0.02      # 앞 후보와 이만큼(화면 높이 대비) 이하로 움직였으면 멈춘 것
+STILL_MIN = 0.2       # 멈춘 후보가 마지막 장면보다 이만큼(화면 높이 대비) 이상 내려갔으면 흐린 후보 대신 고름
 MATCH_ERR = 0.45      # 1 - 상관계수가 이 아래면 '같은 내용을 민 것'. 2026-12-09 실제 녹화(ChatGPT 처리방침):
                       # 진짜 이웃 프레임 95%가 0.40 이하, 맞을 수 없는 쌍은 최소 0.51.
-                      # 넘는 진짜 프레임은 
+                      # 넘는 진짜 프레임은 '화면 바뀜'으로 처리돼 장면이 한 장 늘 뿐 글은 안 빠진다
 MAX_FRAMES = 10       # Dify 클라우드 한 번 실행에 올릴 수 있는 파일 수
 
 
@@ -125,42 +128,70 @@ def is_scroll(a, b, err):
 def select_frames(smalls, max_advance=MAX_ADVANCE):
     """smalls: 후보 프레임(비교용) 목록. 고른 인덱스와 진단 정보를 돌려준다.
     이웃 후보끼리(0.25초 차이) 스크롤 거리를 재서 누적한다. 멀리 떨어진 두 장면을 바로 비교하면
-    비슷한 글줄끼리 잘못 맞춰 글 빠짐을 놓칠 수 있어서다."""
+    비슷한 글줄끼리 잘못 맞춰 글 빠짐을 놓칠 수 있어서다.
+    고를 때는 멈춰 있던 후보(0.25초 전부터 거의 안 움직임)를 먼저 고른다. 스크롤 중 프레임은 흐리고 압축으로 뭉개져서
+    Gemini가 글자를 잘못 읽는다 (2026-12-09 ChatGPT 녹화: '이 버전의' → '이 머신의')."""
     if not smalls:
-        return [], {"gaps": 0, "changes": 0}
+        return [], {"gaps": 0, "changes": 0, "still": 0}
+    n = len(smalls)
     h = smalls[0].shape[0]
     adv_limit = max_advance * h
+    # 1) 이웃끼리 스크롤 거리 (None = 화면 바뀜)
+    steps = [None]
+    for i in range(1, n):
+        dy, err = scroll_offset(smalls[i - 1], smalls[i])
+        steps.append(dy if is_scroll(smalls[i - 1], smalls[i], err) else None)
+
+    def still(i):
+        """앞 후보(0.25초 전)부터 거의 안 움직임 → 화면이 멈춰 있어 선명함"""
+        return i == 0 or (steps[i] is not None and abs(steps[i]) <= STILL_DY * h)
+
+    # 2) 고르기
     kept = [0]
     kept_pos = pos = 0.0
-    pending = None  # (인덱스, 위치): 마지막 장면에서 adv_limit 안쪽으로 가장 멀리 간 후보
+    far = calm = None  # (인덱스, 위치): adv_limit 안쪽에서 가장 멀리 간 후보 / 그중 멈춰 있던 후보
     gaps = changes = 0
-    for i in range(1, len(smalls)):
-        dy, err = scroll_offset(smalls[i - 1], smalls[i])
-        if not is_scroll(smalls[i - 1], smalls[i], err):
+
+    def pick():
+        """넘어가기 전에 남길 후보: 멈춘 후보가 충분히(STILL_MIN) 내려갔으면 그것, 아니면 가장 먼 후보"""
+        if calm is not None and calm[1] - kept_pos >= STILL_MIN * h:
+            return calm
+        return far
+
+    for i in range(1, n):
+        if steps[i] is None:
             # 화면이 바뀜(팝업, 다음 단계) 또는 0.25초 사이에 화면 절반 넘게 넘김: 앞 구간 끝을 남기고 새로 시작
             changes += 1
-            if pending is not None and pending[1] - kept_pos >= MIN_NEW * h:
-                kept.append(pending[0])
+            if far is not None and far[1] - kept_pos >= MIN_NEW * h:
+                kept.append(far[0])
             kept.append(i)
             kept_pos = pos = 0.0
-            pending = None
+            far = calm = None
             continue
-        pos += dy
+        pos += steps[i]
         if pos - kept_pos > adv_limit:
-            if pending is not None:
-                kept.append(pending[0])
-                kept_pos = pending[1]
-                pending = None
+            p = pick()
+            if p is not None:
+                kept.append(p[0])
+                kept_pos = p[1]
+                # 고른 장면 뒤에 있던 후보만 남긴다
+                far = far if far is not None and far[0] > p[0] and far[1] > kept_pos else None
+                calm = calm if calm is not None and calm[0] > p[0] and calm[1] > kept_pos else None
             if pos - kept_pos > adv_limit:  # 한 번에 너무 많이 넘김: 사이 글이 빠졌을 수 있음
                 gaps += 1
                 kept.append(i)
                 kept_pos = pos
+                far = calm = None
                 continue
-        if pos > kept_pos and (pending is None or pos >= pending[1]):
-            pending = (i, pos)
-    if pending is not None and pending[1] - kept_pos >= MIN_NEW * h:
-        kept.append(pending[0])
-    return kept, {"gaps": gaps, "changes": changes}
+        if pos > kept_pos:
+            if far is None or pos >= far[1]:
+                far = (i, pos)
+            if still(i) and (calm is None or pos >= calm[1]):
+                calm = (i, pos)
+    last = calm if calm is not None and far is not None and far[1] - calm[1] < MIN_NEW * h else far
+    if last is not None and last[1] - kept_pos >= MIN_NEW * h:
+        kept.append(last[0])
+    return kept, {"gaps": gaps, "changes": changes, "still": sum(1 for k in kept if still(k))}
 
 def select_with_limit(smalls, limit=MAX_FRAMES):
     kept, info = select_frames(smalls)
@@ -207,7 +238,7 @@ def analyze(paths, app_name):
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import batch_analyze as ba
     # 옮겨 적은 원문도 남긴다 (글 빠짐·중복 확인용)
-    ba.DEBUG_NODES.update({"[1] 원문 확보 - 이미지 정리": "image_source", "[1] 원문 합치기": "source"})
+    ba.DEBUG_NODES.update({"반복": "pages", "[1] 원문 확보 - 이미지 정리": "image_source", "[1] 원문 합치기": "source"})
     key = os.environ.get("DIFY_API_KEY", "")
     base = os.environ.get("DIFY_BASE", "https://api.dify.ai/v1")
     if not key:
