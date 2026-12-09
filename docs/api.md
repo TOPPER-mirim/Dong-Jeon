@@ -77,6 +77,24 @@ curl -N -X POST "$DIFY_BASE/workflows/run" \
 - `result`는 JSON **문자열**로 올 수 있다. 문자열이면 한 번 더 파싱한다.
 - `workflow_finished.data.status`가 `failed`면 `INTERNAL` 에러로 처리한다.
 
+### 1-5. 분석 멈추기 (T38)
+연결을 끊어도 Dify는 워크플로우를 끝까지 돌리고 LLM 비용도 그대로 나간다. 그래서 앱이 **결과를 받기 전에 그만두면** 서버에도 멈추라고 알린다.
+```
+POST {DIFY_BASE_URL}/workflows/tasks/{task_id}/stop
+Authorization: Bearer {DIFY_API_KEY}
+Content-Type: application/json
+
+{ "user": "<실행할 때 보낸 user와 같은 값>" }
+```
+- `task_id`: 스트리밍 이벤트(`workflow_started`부터 모든 이벤트)에 붙어 오는 값.
+- 보내는 때: 로딩 화면을 나감(구독 취소), 전체·응답 대기 시간 초과. `workflow_finished`나 `error` 이벤트를 받았으면 이미 끝난 실행이라 보내지 않는다.
+- `task_id`를 받기 전(파일 올리는 중)에 그만두면 멈출 실행이 없다.
+- 응답(`{"result": "success"}`)은 기다리지 않고, 실패해도 사용자에게 알리지 않는다.
+- 확인 (2026-12-10): 직접 호출하면 0.6초 만에 `workflow_finished`가 `status: stopped`로 온다. 실기기에서 뒤로 가기로 나가면 멈춘다.
+- **한계**: 최근 앱 목록에서 앱을 밀어서 없애면(프로세스 종료) Dart 코드가 돌지 않아 멈추기를 보내지 못하고, Dify는 끝까지 실행한다.
+  웹에서 탭을 닫아도 같다. 홈 버튼으로 앱을 내리는 것은 분석을 계속하는 게 맞다 (돌아오면 결과를 본다).
+  이 경우의 비용은 Claude Console 워크스페이스 사용 한도로 막는다.
+
 ---
 
 ## 2. 로딩 4단계 (Figma `20:202`)

@@ -18,7 +18,7 @@
   └─ 기기 저장: 분석 기록
         │  이미지/영상/URL/텍스트
         ▼
-[Dify 워크플로우 (Gemini)] ──▶ 결과 JSON (docs/api.md 계약)
+[Dify 워크플로우 (Claude, dify/dongjeon_claude.yml)] ──▶ 결과 JSON (docs/api.md 계약)
         ▲
 [일괄 분석 스크립트] data/scripts/batch_analyze.py : 앱 30여 개 일괄 분석 → 카테고리 평균 → 앱에 JSON으로 배포
         ▲ CSV 주고받기
@@ -36,6 +36,7 @@
 - **Figma가 최종 기준.** 시스템 구성도 등 다른 자료와 다르면 Figma를 따른다 (예: 보통 = 파랑).
 - **남은 작업은 모두 개발 2인이 진행.** 화면도 개발이 Flutter로 구현한다.
 - 플로팅 메뉴의 **화면 녹화 + 영상 분석**을 범위에 포함 (T28, T29).
+- **분석 모델은 Claude** (2026-12-10, T16). 추출 Sonnet 5.5, 옮겨 적기·요약 Haiku 5.5. 같은 7개 정답 앱에서 Gemini 70% → Claude 76%. 기존 Gemini 워크플로우는 `dify/dongjeon.yml`로 남겨 둔다. Claude 복제본을 수정하면 `python dify/sync_dsl.py --out dify/dongjeon_claude.yml`.
 - **Zapier는 쓰지 않는다** (2026-11-30). 무료 플랜은 2단계 Zap까지이고 Dify 호출에 필요한 Webhooks가 유료라, 일괄 분석을 스크립트로 한다. 이유와 출처는 `docs/batch-analyze.md`.
 
 ## 디자인
@@ -121,7 +122,7 @@ Dify 코드 노드는 레포의 `dify/nodes/*.py`를 먼저 고치고 `python di
 
 ## 비밀 정보
 
-- Dify API 키, Gemini 키, 앱 서명 키는 **절대 커밋하지 않는다.** 빌드 시 `--dart-define`으로 주입.
+- Dify API 키, Claude·Gemini 키, 앱 서명 키는 **절대 커밋하지 않는다.** 빌드 시 `--dart-define`으로 주입.
 - 레포는 private 유지. 대회 종료 후 키 재발급.
 
 ## 서비스 원칙 (기능 구현 시 지킬 것)
