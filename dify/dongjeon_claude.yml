@@ -1464,7 +1464,7 @@ workflow:
         iteration_id: '1795878641435'
         model:
           completion_params:
-            max_tokens: 16000
+            max_tokens: 32000
           mode: chat
           name: claude-haiku-5-5
           provider: langgenius/anthropic/anthropic
@@ -1644,7 +1644,7 @@ workflow:
           variable_selector: []
         model:
           completion_params:
-            max_tokens: 16000
+            max_tokens: 32000
           mode: chat
           name: claude-sonnet-5-5
           provider: langgenius/anthropic/anthropic
@@ -3084,7 +3084,7 @@ workflow:
         isInLoop: false
         model:
           completion_params:
-            max_tokens: 16000
+            max_tokens: 32000
           mode: chat
           name: claude-sonnet-5-5
           provider: langgenius/anthropic/anthropic
@@ -5220,7 +5220,7 @@ workflow:
         error_strategy: default-value
         model:
           completion_params:
-            max_tokens: 16000
+            max_tokens: 32000
           mode: chat
           name: claude-haiku-5-5
           provider: langgenius/anthropic/anthropic
@@ -5381,7 +5381,7 @@ workflow:
           max_retries: 3
           retry_enabled: true
           retry_interval: 2000
-        selected: false
+        selected: true
         title: '[4] 요약 생성'
         type: llm
         vision:
@@ -5394,7 +5394,7 @@ workflow:
       positionAbsolute:
         x: 2291.249148811447
         y: 1118.3557411140564
-      selected: false
+      selected: true
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -5653,7 +5653,7 @@ workflow:
       width: 242
       zIndex: 0
     viewport:
-      x: 145.68011936712674
-      y: 213.763646363896
-      zoom: 0.43499989645700443
+      x: 443.8619897310882
+      y: -316.60475525191566
+      zoom: 0.5000000000000002
   rag_pipeline_variables: []
