@@ -4,6 +4,7 @@ import 'package:dongjeon/api/analysis_service.dart';
 import 'package:dongjeon/api/dify_stream.dart';
 import 'package:dongjeon/screens/analysis/evidence_sheet.dart';
 import 'package:dongjeon/screens/analysis/result_screen.dart';
+import 'package:dongjeon/screens/analysis/summary_tab.dart';
 import 'package:dongjeon/theme/app_theme.dart';
 import 'package:dongjeon/theme/risk_level.dart';
 import 'package:dongjeon/widgets/signal_row.dart';
@@ -50,6 +51,20 @@ Future<void> _openSheet(WidgetTester tester, String field) async {
   await tester.pumpAndSettle();
 }
 
+/// 접어 둔 보통·확인 불가 행을 펼쳐요 (T35).
+Future<void> _expandRest(WidgetTester tester) async {
+  final toggle = find.byKey(const ValueKey('signal-rest-toggle'));
+  await tester.scrollUntilVisible(
+    toggle,
+    200,
+    scrollable: find.byType(Scrollable).first,
+  );
+  // 작은 화면에서는 아래 고정 안내에 가려질 수 있어 버튼 동작을 바로 불러요.
+  // 실제 탭은 '위험·주의만 펼치고' 테스트(기본 크기)에서 확인해요.
+  tester.widget<ButtonStyleButton>(toggle).onPressed!();
+  await tester.pumpAndSettle();
+}
+
 /// 목록을 끝까지 내리면서 보이는 행의 항목 이름을 순서대로 모아요.
 Future<List<String>> _rowLabels(WidgetTester tester) async {
   final labels = <String>[];
@@ -64,7 +79,55 @@ Future<List<String>> _rowLabels(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('요약 탭: 종합 카드, 3줄 요약, 집계, 안내를 보여줘요', (tester) async {
+  test('꼭 알아야 할 것: 위험·주의 제목을 먼저, 선택 항목 안내 자리를 남겨요', () {
+    // ok 목업: 위험 2 · 주의 2 · 보통 1 · 확인 불가 1, 선택 항목 4개
+    expect(highlightLines(_ok), [
+      _ok.cards[0].title,
+      _ok.cards[1].title,
+      '선택 항목 4개는 꺼도 가입할 수 있어요',
+    ]);
+    // unknown 목업: 조심할 것 없음, 확인 불가 4, 선택 항목 0
+    expect(highlightLines(_unknown), [
+      SummaryTab.noAttentionLine,
+      '약관에서 찾지 못한 항목이 4개 있어요',
+    ]);
+  });
+
+  testWidgets('요약 탭: 위험·주의만 펼치고 나머지는 접어 둬요', (tester) async {
+    await _pump(tester, _ok);
+    final attention = [
+      for (final c in _ok.cards)
+        if (c.level == RiskLevel.danger || c.level == RiskLevel.caution)
+          c.fieldLabel,
+    ];
+    expect(await _rowLabels(tester), attention);
+    expect(find.text(SummaryTab.showRestLabel(2)), findsOneWidget);
+    // 실제로 눌러서 펼쳐요.
+    final toggle = find.byKey(const ValueKey('signal-rest-toggle'));
+    await tester.scrollUntilVisible(
+      toggle,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.drag(find.byType(ListView), const Offset(0, -150));
+    await tester.pumpAndSettle();
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(find.text(SummaryTab.hideRestLabel), findsOneWidget);
+    await tester.drag(find.byType(ListView), const Offset(0, 3000));
+    await tester.pumpAndSettle();
+    expect(await _rowLabels(tester), [for (final c in _ok.cards) c.fieldLabel]);
+  });
+
+  testWidgets('조심할 항목이 없으면 그렇다고 알려주고 나머지는 접어 둬요', (tester) async {
+    await _pump(tester, _unknown);
+    expect(find.text(SummaryTab.noAttentionLine), findsOneWidget);
+    expect(find.text(SummaryTab.noAttentionRow), findsOneWidget);
+    expect(find.byType(SignalRow), findsNothing);
+    expect(find.text(SummaryTab.showRestLabel(6)), findsOneWidget);
+  });
+
+  testWidgets('요약 탭: 종합 카드, 꼭 알아야 할 것, 집계, 안내를 보여줘요', (tester) async {
     await _pump(tester, _ok);
     expect(find.text(ResultScreen.title), findsOneWidget);
     // 뒤로가기는 화면 왼쪽 끝에 있어요.
@@ -74,14 +137,13 @@ void main() {
     }
     expect(find.text('종합 위험도'), findsOneWidget);
     expect(find.text('쇼핑 · 2026.11.27'), findsOneWidget);
-    for (final line in _ok.summary) {
-      expect(find.text(line), findsOneWidget);
-    }
+    expect(find.text(SummaryTab.highlightTitle), findsOneWidget);
+    expect(find.text('3줄 요약'), findsNothing);
+    // 위험 카드 제목은 꼭 알아야 할 것과 신호등 행에 한 번씩
+    expect(find.text(_ok.cards.first.title), findsNWidgets(2));
+    expect(find.text('선택 항목 4개는 꺼도 가입할 수 있어요'), findsOneWidget);
     expect(find.text('6개 항목 중 위험 2 · 주의 2 · 보통 1 · 확인 불가 1'), findsOneWidget);
     expect(find.text(_ok.disclaimer), findsOneWidget);
-    expect(await _rowLabels(tester), [
-      for (final card in _ok.cards) card.fieldLabel,
-    ]);
   });
 
   testWidgets('0개인 등급도 집계에 보여줘요', (tester) async {
@@ -109,6 +171,7 @@ void main() {
 
   testWidgets('보통 시트: 버튼을 누르면 요약 탭에 남아요', (tester) async {
     await _pump(tester, _ok);
+    await _expandRest(tester);
     await _openSheet(tester, 'purposes');
     await tester.ensureVisible(find.text(EvidenceSheet.backToResultLabel));
     await tester.tap(find.text(EvidenceSheet.backToResultLabel));
@@ -159,6 +222,7 @@ void main() {
 
   testWidgets('확인 불가 행은 눌러도 시트가 열리지 않아요', (tester) async {
     await _pump(tester, _unknown);
+    await _expandRest(tester);
     await _openSheet(tester, 'third_party');
     expect(find.byType(EvidenceSheet), findsNothing);
   });
@@ -197,6 +261,9 @@ void main() {
         tester.platformDispatcher.textScaleFactorTestValue = scale;
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
         await _pump(tester, result, size: size);
+        await _expandRest(tester);
+        await tester.drag(find.byType(ListView), const Offset(0, 3000));
+        await tester.pumpAndSettle();
         expect(await _rowLabels(tester), hasLength(result.cards.length));
         expect(tester.takeException(), isNull);
         // 확인 불가가 아닌 마지막 행의 시트도 열어 봐요.

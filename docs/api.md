@@ -108,7 +108,7 @@ Dify 노드 **제목 앞에 `[1]`~`[4]`를 붙이는 것이 약속**이다. 앱�
 | `source_type` | `image` `video` `url` `text` | | |
 | `overall` | `danger` `caution` `normal` | 요약 헤더 캐릭터·"종합 위험도" | 확인 불가는 종합 등급이 될 수 없음 |
 | `overall_rule_id` | string | | 디버깅용 |
-| `summary` | string[3] | "3줄 요약" | 3번째 줄은 선택 항목이 있으면 규칙 문구 |
+| `summary` | string[3] | (앱 화면에는 안 씀, T35) | 3번째 줄은 선택 항목이 있으면 규칙 문구. 앱 종합 카드의 "꼭 알아야 할 것"은 `cards`(위험·주의 제목)·`optional_count`·`level_counts.unknown`으로 앱이 만든다 (대회 피드백 "특이사항만 부각") |
 | `level_counts` | {danger, caution, normal, unknown} | "6개 항목 중 위험 2 · 주의 2 · 보통 1 · 확인 불가 1" | 보여주는 카드 기준. 0인 등급도 화면엔 표시 (디자인 기준) |
 | `shown_count` | int | 위 문구의 "6개" | = `cards.length` |
 | `cards[]` | 아래 표 | "항목별 신호등" 목록 + 근거 시트 | **이미 정렬됨** (위험→주의→보통→확인 불가). 앱은 순서를 바꾸지 않는다 |
