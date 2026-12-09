@@ -8,6 +8,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_metrics.dart';
 import '../../theme/app_text.dart';
 import '../../widgets/app_icons.dart';
+import '../../widgets/category_icon.dart';
 
 /// 결과의 "동종 앱 비교" 탭 (Figma `56:1398`): 카테고리 카드 + 한 줄 요약 + 지표 카드 2개
 class CompareTab extends StatelessWidget {
@@ -124,7 +125,7 @@ class _CategoryCard extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _CategoryIcon(category),
+          CategoryBadge(category),
           const SizedBox(width: AppSpacing.l),
           Flexible(
             child: Column(
@@ -148,39 +149,6 @@ class _CategoryCard extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _CategoryIcon extends StatelessWidget {
-  const _CategoryIcon(this.category);
-
-  final AppCategory category;
-
-  @override
-  Widget build(BuildContext context) {
-    // 디자인에는 쇼핑 아이콘만 있어요. 다른 카테고리는 임시 아이콘이에요.
-    final Widget icon = switch (category) {
-      AppCategory.shopping => SvgPicture.asset(AppIconAssets.categoryShopping),
-      AppCategory.sns => const Icon(Icons.forum_rounded),
-      AppCategory.game => const Icon(Icons.sports_esports_rounded),
-      AppCategory.study => const Icon(Icons.school_rounded),
-      AppCategory.etc => const Icon(Icons.apps_rounded),
-    };
-    return ExcludeSemantics(
-      child: Container(
-        width: 60,
-        height: 60,
-        alignment: Alignment.center,
-        decoration: const BoxDecoration(
-          color: AppColors.numberBadge,
-          shape: BoxShape.circle,
-        ),
-        child: IconTheme(
-          data: const IconThemeData(color: AppColors.main, size: 33),
-          child: icon,
-        ),
       ),
     );
   }

@@ -9,6 +9,7 @@ import 'package:dongjeon/screens/explore_screen.dart';
 import 'package:dongjeon/screens/main_shell.dart';
 import 'package:dongjeon/theme/app_theme.dart';
 import 'package:dongjeon/widgets/app_gnb.dart';
+import 'package:dongjeon/widgets/category_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -89,6 +90,16 @@ void main() {
     expect(find.text('OO마켓'), findsOneWidget);
     expect(find.text('쇼핑 · 2026.11.27 기준'), findsOneWidget);
     expect(find.text('△△스터디'), findsOneWidget);
+  });
+
+  testWidgets('아이콘 주소가 없으면 카테고리 아이콘을 보여줘요 (T39)', (tester) async {
+    expect(_mock.apps.every((a) => a.icon == null), isTrue);
+    await _pump(tester);
+    final icons = tester
+        .widgetList<CategoryAppIcon>(find.byType(CategoryAppIcon))
+        .map((i) => i.category);
+    expect(icons, containsAll([AppCategory.shopping, AppCategory.study]));
+    expect(find.byType(Image), findsNothing);
   });
 
   testWidgets('검색하면 바로 걸러지고, 없으면 안내가 나와요', (tester) async {

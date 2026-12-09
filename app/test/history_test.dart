@@ -10,6 +10,7 @@ import 'package:dongjeon/screens/history/history_filter_sheet.dart';
 import 'package:dongjeon/screens/history_screen.dart';
 import 'package:dongjeon/theme/app_theme.dart';
 import 'package:dongjeon/theme/risk_level.dart';
+import 'package:dongjeon/widgets/category_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -254,6 +255,20 @@ void main() {
       expect(find.text('지난달앱'), findsOneWidget);
       expect(find.text('오늘앱'), findsNothing);
       expect(find.text('오늘'), findsNothing);
+    });
+
+    testWidgets('행마다 카테고리 아이콘을 보여줘요 (T39)', (tester) async {
+      final store = await _storeWith([
+        (_variant('쇼핑앱', 'shopping', 'caution'), DateTime(2026, 11, 25, 9)),
+        (_variant('게임앱', 'game', 'normal'), DateTime(2026, 11, 25, 10)),
+      ]);
+      await _pump(tester, store);
+      expect(
+        tester
+            .widgetList<CategoryAppIcon>(find.byType(CategoryAppIcon))
+            .map((i) => i.category),
+        unorderedEquals([AppCategory.shopping, AppCategory.game]),
+      );
     });
 
     testWidgets('필터 시트: 카테고리를 고르고 적용하면 "총 N건" 목록, 칩 선택이 풀려요', (tester) async {
