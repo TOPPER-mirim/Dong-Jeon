@@ -101,6 +101,23 @@ python data/scripts/video_frames.py 녹화1.mp4 --every 1 --analyze
 ```
 결과는 `data/video_frames/<영상 이름>/` (커밋하지 않음): 고른 장면 PNG, `frames.json`, `result.json`(결과 + 옮겨 적은 원문).
 
+## 앱 구현 (T30)
+
+| 단계 | 어디서 | 파일 |
+|---|---|---|
+| 녹화가 끝나면 앱을 열어요 (`record` 동작 + 영상 경로) | Kotlin | `FloatingService.kt` `finishRecord` |
+| 영상을 처음부터 한 번 풀며 0.25초마다 밝기(Y)만 가로 192px로 줄여 모아요 (MediaCodec) | Kotlin | `RecordFrames.readCandidates` |
+| 장면 고르기 (위 규칙 1~6) — 다른 isolate에서 | Dart | `lib/floating/frame_select.dart` (`video_frames.py`를 그대로 옮김) |
+| 고른 시각의 원본 프레임을 PNG로 꺼내고 **영상을 지워요** | Kotlin | `RecordFrames.extractFrames` |
+| 확인 화면: 고른 장면 + 개인정보 확인 + "앞부분만 검사해요"·"글이 빠졌을 수 있어요" 안내 | Dart | `lib/floating/record_preview_screen.dart` |
+| 검사하기 → `ImagesInput`(`record_01.png` …) → 로딩 → 결과 → 기록 | Dart | `lib/screens/main_shell.dart` |
+
+- 장면 고르기를 Dart로 옮긴 이유: `flutter test`로 검사할 수 있어서. 실제 녹화(ChatGPT 34초, 후보 130장)에서
+  Python과 **같은 10장**을 골랐다 (`app/test/frame_select_test.dart`, 환경 변수 `DONGJEON_FRAMES_FIXTURE`로 실행. PC에서 약 1.5초).
+- 비교용 축소는 Python(OpenCV `INTER_AREA`)과 Kotlin(칸 평균)이 조금 다를 수 있다. 결과가 크게 다르면 실기기 녹화로 다시 맞춘다.
+- 녹화 파일은 앱 캐시(`floating_capture/`)에만 있고, 장면을 꺼내거나 실패하면 바로 지운다. 고른 장면도 메모리에만 있다.
+- 홈에서 갤러리 영상을 고르는 경로(`VideoInput` → Dify `video`)는 아직 이 흐름을 쓰지 않는다 (Dify에서 "준비 중" 에러). 따로 정한다.
+
 ## 참고: Dify 영상 변수 이름
 
 Dify 시작 노드의 영상 변수는 실제로 `media`(DSL `dongjeon.yml`)인데 `docs/api.md`·앱 코드는 `video`로 적혀 있다.
