@@ -41,6 +41,8 @@ class EvidenceSheet extends StatelessWidget {
   static const backToResultLabel = '분석 결과 자세히 보러가기';
   static const confirmLabel = '확인';
   static const articlePrefix = '개인정보 처리방침 ';
+  static const lawLabel = '관련 법';
+  static const lawCaption = '법 조문을 쉽게 풀어 쓴 거예요. 정확한 내용은 국가법령정보센터에서 확인해 주세요.';
 
   final SignalCard card;
   final DateTime analyzedAt;
@@ -58,6 +60,7 @@ class EvidenceSheet extends StatelessWidget {
     // 근거가 여러 개여도 대표 근거(첫 번째)를 보여줘요 (docs/api.md).
     final evidence = card.evidence.firstOrNull;
     final note = card.note;
+    final legal = card.legalBasis;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -106,6 +109,10 @@ class EvidenceSheet extends StatelessWidget {
                 const SizedBox(height: AppSpacing.xxl),
                 _EvidenceBox(evidence: evidence, analyzedAt: analyzedAt),
               ],
+              if (legal != null) ...[
+                const SizedBox(height: AppSpacing.xxl),
+                _LawBox(legal: legal),
+              ],
             ],
           ),
         ),
@@ -141,6 +148,63 @@ final _label = AppText.of(
 );
 
 final _body = AppText.of(15, weight: AppText.semiBold);
+
+/// 관련 법 상자: 법 이름·조문 + 쉬운 설명 (`prompts/rules.md` 8절).
+/// Figma에 없는 부분이라 약관 원문 상자와 같은 모양으로 맞췄어요 (`docs/design-map.md` 확인할 것).
+class _LawBox extends StatelessWidget {
+  const _LawBox({required this.legal});
+
+  final LegalBasis legal;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(EvidenceSheet.lawLabel, style: _label),
+        const SizedBox(height: AppSpacing.s),
+        Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.ml,
+            vertical: AppSpacing.m,
+          ),
+          decoration: BoxDecoration(
+            color: AppColors.background,
+            border: Border.all(color: AppColors.chip),
+            borderRadius: BorderRadius.circular(AppRadius.m),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                legal.citation,
+                style: _body.copyWith(fontWeight: AppText.bold),
+              ),
+              Text(
+                legal.title,
+                style: AppText.of(
+                  13,
+                  weight: AppText.medium,
+                  color: AppColors.textCaption,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.s),
+              Text(legal.plain, style: _body),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpacing.xxs),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxs),
+          child: Text(
+            EvidenceSheet.lawCaption,
+            style: AppText.of(12, color: AppColors.textCaption),
+          ),
+        ),
+      ],
+    );
+  }
+}
 
 /// 약관 원문 상자 + 조항 번호. 분석 날짜도 같이 보여줘요.
 class _EvidenceBox extends StatelessWidget {

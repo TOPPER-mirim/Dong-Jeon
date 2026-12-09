@@ -4,6 +4,9 @@
 library;
 
 import '../theme/risk_level.dart';
+import 'legal_basis.dart';
+
+export 'legal_basis.dart';
 
 /// 앱이 읽을 수 있는 결과 형식 버전
 const supportedSchemaVersion = '1.0';
@@ -151,6 +154,9 @@ class SignalCard {
 
   /// 확인 불가 카드는 비어 있어요.
   final List<Evidence> evidence;
+
+  /// 관련 법 조항 (`prompts/rules.md` 8절). 결과 JSON이 아니라 앱의 고정 표에서 찾아요.
+  LegalBasis? get legalBasis => LegalBasis.find(ruleId: ruleId, field: field);
 }
 
 /// 약관 원문 근거
