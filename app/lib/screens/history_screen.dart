@@ -9,6 +9,7 @@ import '../theme/risk_level.dart';
 import '../widgets/app_filter_button.dart';
 import '../widgets/app_filter_chip.dart';
 import '../widgets/app_list_row.dart';
+import '../widgets/category_icon.dart';
 import 'analysis/result_screen.dart';
 import 'empty_message.dart';
 import 'history/history_filter_sheet.dart';
@@ -201,6 +202,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
               appName: r.displayName,
               level: r.overall,
               caption: historyCaption(r, now),
+              icon: CategoryAppIcon(r.category),
               showArrow: true,
               onTap: () => _open(r),
             ),
