@@ -1,59 +1,48 @@
 {
  "schema_version": "1.0",
  "status": "ok",
- "analyzed_at": "2026-11-30",
+ "analyzed_at": "2026-12-10",
  "app_name": "무신사",
  "category": "shopping",
  "source_type": "text",
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "결제와 분쟁 기록을 최대 5년까지 보관해요",
-  "일부 정보가 미국 등 해외로 옮겨져요",
-  "가입 전 약관을 꼼꼼히 확인해 보세요"
+  "광고 회사 버즈빌에 생년월일 등을 줘요",
+  "탈퇴 후 부정이용 기록을 1년 보관해요",
+  "선택 항목 3개는 꺼도 가입할 수 있어요"
  ],
  "level_counts": {
-  "danger": 0,
-  "caution": 5,
-  "normal": 3,
+  "danger": 1,
+  "caution": 3,
+  "normal": 2,
   "unknown": 0
  },
- "shown_count": 8,
+ "shown_count": 6,
  "cards": [
-  {
-   "field": "retention",
-   "field_label": "보유 기간",
-   "level": "caution",
-   "rule_id": "R-RE-01",
-   "title": "탈퇴해도 결제 기록은 5년 보관해요",
-   "reason": "탈퇴한 뒤에도 정보를 일정 기간 보관한다고 적혀 있으면 '주의'로 분류돼요.",
-   "note": "이 항목은 끌 수 없어요. 법에서 정한 보관이라 선택 항목이 아니에요.",
-   "evidence": [
-    {
-     "text": "「전자상거래 등에서의 소비자보호에 관한 법률」 제6조에 따라 계약 또는 청약철회 등에 관한 기록 5년, 대금결제 및 재화등의 공급에 관한 기록 5년",
-     "article": "1.1 라."
-    },
-    {
-     "text": "회사는 원칙적으로 개인정보의 수집 및 이용 목적의 달성, 보유기간의 경과 또는 회원 탈퇴 시 지체없이 파기하고 있습니다.",
-     "article": "5."
-    }
-   ]
-  },
   {
    "field": "third_party",
    "field_label": "제3자 제공",
-   "level": "caution",
-   "rule_id": "R-TP-02",
-   "title": "결제와 배송을 위해 다른 회사에 정보를 줘요",
-   "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
-   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "level": "danger",
+   "rule_id": "R-TP-01",
+   "title": "광고 회사 버즈빌에 정보가 제공돼요",
+   "reason": "광고·마케팅 목적으로 정보를 다른 회사에 제공하면 '위험'으로 분류돼요.",
+   "note": null,
    "evidence": [
+    {
+     "text": "맞춤형 광고 서비스 제공 및 제휴광고 참여에 따른 리워드 적립서비스 제공",
+     "article": "2.1"
+    },
+    {
+     "text": "(주)버즈빌 맞춤형 광고 서비스 제공 및 제휴광고 참여에 따른 리워드 적립서비스 제공 암호화된 고객 식별값, 광고식별자(ADID, IDFA), 성별, 생년월일",
+     "article": null
+    },
     {
      "text": "회사가 정보주체의 동의를 받아 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
      "article": "2.1"
     },
     {
-     "text": "수집 목적과 합리적으로 관련된 범위 내에서 정보주체의 개인정보 제공이 예측 가능하고, 정보주체의 이익을 부당하게 침해하지 않으며, 안전성 확보에 필요한 조치를 하여 회사가 정보주체의 동의 없이 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
+     "text": "법률에 특별한 규정이 있거나 법령상 의무를 준수하기 위하여 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
      "article": "2.2"
     },
     {
@@ -61,7 +50,42 @@
      "article": null
     },
     {
-     "text": "배송 상품 판매자 목록 보기 ↗ 구매상품 및 서비스의 제공 고객 상담 및 민원 사무 처리",
+     "text": "엘오케이 (유) MBB 멤버십 혜택 제공, 주문 상품 및 서비스의 제공, 계약 이행, 고객 상담 및 불만, 민원 사무 처리 연동회원 해시 아이디, 주문내역 (주문번호, 결제일시, 브랜드명, 상품명, 수량, 주문 금액, 실 결제금액, 결제완료 시간, 구매확정 시간)",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "retention",
+   "field_label": "보유 기간",
+   "level": "caution",
+   "rule_id": "R-RE-02",
+   "title": "탈퇴해도 부정이용 기록은 1년 보관해요",
+   "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 원칙적으로 개인정보의 수집 및 이용 목적의 달성, 보유기간의 경과 또는 회원 탈퇴 시 지체없이 파기하고 있습니다.",
+     "article": "5"
+    },
+    {
+     "text": "회사는 「무신사 통합 서비스 이용약관」 제7조 제9항 및 「큐레이터 서비스 이용약관」 제15조 제9항에 따라, 회원이 탈퇴하거나 회원자격을 상실한 경우에도 회원가입 승낙 거부사유의 확인, 서비스 부정이용의 재발 방지 및 다른 회원·이용자의 피해 방지를 위하여 필요한 최소한의 범위에서 다음의 정보를 보관합니다.",
+     "article": "5.2"
+    },
+    {
+     "text": "회원 탈퇴 후에도 법령에 따라 보존하는 개인정보는 다른 개인정보와 분리하여 저장·관리하며, 보존 목적 외의 용도로 이용하지 않습니다.",
+     "article": "5.1"
+    },
+    {
+     "text": "보유 및 이용기간 : 「전자상거래 등에서의 소비자보호에 관한 법률」 제6조에 따라 계약 또는 청약철회 등에 관한 기록 5년, 대금결제 및 재화등의 공급에 관한 기록 5년",
+     "article": null
+    },
+    {
+     "text": "보유 및 이용기간 : 「전자상거래 등에서의 소비자보호에 관한 법률」 제6조에 따라 소비자의 불만 또는 분쟁처리에 관한 기록 3년",
+     "article": null
+    },
+    {
+     "text": "통신사실 확인자료 기록 3개월 「특정 금융거래정보의 보고 및 이용 등에 관한법률」",
      "article": null
     }
    ]
@@ -71,24 +95,32 @@
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-01",
-   "title": "배송과 결제 업무를 외부 업체에 맡겨요",
+   "title": "결제·배송 업무를 외부 업체에 맡겨요",
    "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "회사는 원활한 서비스 제공을 위하여 개인정보 처리업무를 위탁하는 경우는 다음과 같습니다.",
-     "article": "4."
+     "article": "4"
+    },
+    {
+     "text": "회사는 위탁 계약 체결 시 「개인정보 보호법」 제26조 (업무위탁에 따른 처리 제한)에 따라 위탁업무 수행목적 외 개인정보 처리금지, 기술적·관리적 보호조치, 재위탁 제한, 수탁자에 대한 관리·감독, 손해배상책임 등에 관한 사항을 계약서 등 문서에 명시하고, 수탁자가 개인정보를 안전하게 처리하는지를 감독하고 있습니다.",
+     "article": "4"
+    },
+    {
+     "text": "회사는 원활한 서비스 제공을 위하여 국외에 일부 개인정보 처리업무를 위탁하고 있습니다.",
+     "article": "4"
     },
     {
      "text": "(주)무신사로지스틱스(재수탁자 : CJ대한통운(주), (주)한진, 중앙일보엠앤피 주식회사, (주)LX판토스, 플렉스포트코리아)",
      "article": null
     },
     {
-     "text": "NHN한국사이버결제(주), 현대카드(주)",
+     "text": "CJ 대한통운(주), (주)지에스네트웍스",
      "article": null
     },
     {
-     "text": "나이스평가정보 한국모바일인증 ㈜비바리퍼블리카",
+     "text": "㈜무신사페이먼츠·제휴사(동의), 판매자·배송 목적 제공(동의 없이, 합리적 관련 범위)",
      "article": null
     }
    ]
@@ -98,13 +130,21 @@
    "field_label": "국외 이전",
    "level": "caution",
    "rule_id": "R-OT-02",
-   "title": "일부 정보가 미국 서버로 옮겨져요",
+   "title": "일부 정보가 미국으로 옮겨져요",
    "reason": "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.",
-   "note": null,
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
      "text": "회사는 원활한 서비스 제공을 위하여 국외에 일부 개인정보 처리업무를 위탁하고 있습니다.",
-     "article": "4."
+     "article": "4"
+    },
+    {
+     "text": "정보주체는 \"8. 개인정보 보호책임자 및 정보주체의 권익침해 구제 방법\"에서 안내하는 개인정보 보호책임자에게 서면, 전화 또는 이메일을 통해서 국외 이전을 거부할 수 있습니다.",
+     "article": "4"
+    },
+    {
+     "text": "다만, 이전을 거부할 경우 국외 이전이 필수적으로 필요한 서비스의 이용이 불가능합니다.",
+     "article": "4"
     },
     {
      "text": "CRM 데이터 보관 Braze, Inc.·AI 상담·후기 요약 OpenAI·이용 분석 Amplitude (미국) 등, 거부 가능",
@@ -117,55 +157,25 @@
    ]
   },
   {
-   "field": "ads_marketing",
-   "field_label": "맞춤형 광고 수신",
-   "level": "caution",
-   "rule_id": "R-AD-02",
-   "title": "맞춤형 광고와 마케팅 정보를 보내요",
-   "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
-   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
-   "evidence": [
-    {
-     "text": "맞춤형 콘텐츠 추천 서비스(구매에 참고할 수 있는 정보 및 상품·옵션·리뷰 추천)의 제공",
-     "article": "1.5 가."
-    },
-    {
-     "text": "마케팅 및 광고성 정보 제공 (선택)",
-     "article": "1.5 나."
-    }
-   ]
-  },
-  {
    "field": "purposes",
    "field_label": "수집 목적",
    "level": "normal",
    "rule_id": "R-PU-90",
-   "title": "수집 목적을 항목마다 분명히 알려줘요",
+   "title": "쓰는 목적을 항목마다 알려줘요",
    "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "수집·이용 목적 : 이메일 회원 가입 및 서비스 제공, 정보주체 식별·인증, 회원자격 유지·관리",
-     "article": "1.1 가."
+     "article": "1.1"
     },
     {
      "text": "수집·이용 목적 : (주)무신사의 개인 맞춤형 상품∙서비스 및 혜택 정보 제공, 이벤트 또는 광고성 정보 전달 및 참여 기회 제공, 상품∙서비스 이용 실적 정보 통계∙분석을 통한 신규 서비스 개발",
-     "article": "1.5 나."
-    }
-   ]
-  },
-  {
-   "field": "location",
-   "field_label": "위치 정보",
-   "level": "normal",
-   "rule_id": "R-LO-90",
-   "title": "위치 정보를 안전하게 관리해요",
-   "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
-   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
-   "evidence": [
+     "article": "1.5"
+    },
     {
-     "text": "회사는 「위치정보의 보호 및 이용 등에 관한 법률」에 따라 다음과 같이 정보주체의 개인위치정보를 안전하게 관리합니다.",
-     "article": "11."
+     "text": "수집·이용 목적 : 로그인 유지 등 이용 편의 제공, 방문 및 이용 형태 분석, 맞춤형 광고 제공",
+     "article": "1.16"
     }
    ]
   },
@@ -185,12 +195,47 @@
    ]
   }
  ],
- "optional_items": [],
- "optional_count": 0,
- "withdraw_guide": "앱의 마이 > 설정 > 회원정보 변경에서 탈퇴할 수 있어요.",
+ "optional_items": [
+  {
+   "id": "c1",
+   "label": "마케팅 및 광고성 정보 제공",
+   "level": "caution",
+   "related_fields": [
+    "collected_items",
+    "purposes",
+    "ads_marketing"
+   ],
+   "title": "마케팅 수신",
+   "desc": "광고성 정보와 이벤트 소식을 받아요."
+  },
+  {
+   "id": "c2",
+   "label": "이벤트 참여 및 경품 응모",
+   "level": "normal",
+   "related_fields": [
+    "collected_items",
+    "purposes"
+   ],
+   "title": "이벤트 응모",
+   "desc": "경품 응모와 당첨 세금 처리에 써요."
+  },
+  {
+   "id": "c3",
+   "label": "대리인을 통한 상담",
+   "level": "normal",
+   "related_fields": [
+    "collected_items",
+    "purposes"
+   ],
+   "title": "대리인 상담",
+   "desc": "대리인이 상담할 때 정보를 써요."
+  }
+ ],
+ "optional_count": 3,
+ "withdraw_guide": "무신사 앱의 마이 > 설정 > 회원정보 변경에서 동의를 끌 수 있어요. privacy@musinsa.com으로 요청해도 돼요.",
  "metrics": {
-  "collected_item_count": 9,
-  "third_party_count": 2
+  "collected_item_count": 18,
+  "third_party_count": 9
  },
  "extracted": {
   "schema_version": "1.0",
@@ -202,18 +247,18 @@
     "found": true,
     "evidence": [
      {
-      "text": "회사는 다음과 같이 개인정보를 수집∙이용하고 있습니다.",
-      "article": "1.",
-      "verified": true
-     },
-     {
       "text": "수집 항목 : 아이디, 비밀번호, 이름, 생년월일, 휴대폰번호, 이메일 주소",
-      "article": "1.1 가.",
+      "article": "1.1",
       "verified": true
      },
      {
-      "text": "수집 항목 [회원] 구매자 정보(아이디, 이름, 휴대폰번호, 전화번호), 배송지 정보(수령인명, 배송지명, 휴대폰번호, 전화번호, 주소), 결제정보(결제수단, 결제금액, 결제일시, 결제승인번호), 무신사29CM 환불계좌 정보(은행명, 예금주명, 계좌번호)",
-      "article": "1.2 가.",
+      "text": "안전하고 안정적인 서비스 제공과 업무 처리를 위하여, 웹사이트 방문 및 앱 실행·이용 과정에서 다음의 정보가 자동으로 생성되어 수집될 수 있습니다.",
+      "article": "1.16",
+      "verified": true
+     },
+     {
+      "text": "수집 항목 : 주민등록번호, 신분증 사본",
+      "article": "1.5",
       "verified": true
      }
     ],
@@ -249,18 +294,63 @@
       "required": true
      },
      {
-      "name": "결제정보",
-      "data_type": "payment",
+      "name": "본인확인 정보(CI·DI)",
+      "data_type": "identity",
       "required": true
      },
      {
-      "name": "배송지 정보",
+      "name": "배송지 정보(수령인명, 배송지명, 휴대폰번호, 전화번호, 주소)",
       "data_type": "contact",
       "required": true
      },
      {
-      "name": "환불계좌 정보",
+      "name": "결제정보(결제수단, 결제금액, 결제일시, 결제승인번호)",
       "data_type": "payment",
+      "required": true
+     },
+     {
+      "name": "환불계좌 정보(은행명, 예금주명, 계좌번호)",
+      "data_type": "payment",
+      "required": false
+     },
+     {
+      "name": "체형/피부 정보, 제품 실측 사이즈, 관심분야 정보",
+      "data_type": "behavior",
+      "required": null
+     },
+     {
+      "name": "서비스 이용기록(접속일시, IP주소, 접속 로그)",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "접속기기 정보(단말기명, OS 정보, 기기 식별 정보, MAC주소)",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "서비스 이용내역 및 구매·결제 내역",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "쿠키",
+      "data_type": "device",
+      "required": false
+     },
+     {
+      "name": "광고 식별자(ADID, IDFA)",
+      "data_type": "device",
+      "required": false
+     },
+     {
+      "name": "주민등록번호",
+      "data_type": "sensitive",
+      "required": false
+     },
+     {
+      "name": "신분증 사본",
+      "data_type": "sensitive",
       "required": false
      }
     ]
@@ -270,29 +360,69 @@
     "evidence": [
      {
       "text": "수집·이용 목적 : 이메일 회원 가입 및 서비스 제공, 정보주체 식별·인증, 회원자격 유지·관리",
-      "article": "1.1 가.",
+      "article": "1.1",
       "verified": true
      },
      {
       "text": "수집·이용 목적 : (주)무신사의 개인 맞춤형 상품∙서비스 및 혜택 정보 제공, 이벤트 또는 광고성 정보 전달 및 참여 기회 제공, 상품∙서비스 이용 실적 정보 통계∙분석을 통한 신규 서비스 개발",
-      "article": "1.5 나.",
+      "article": "1.5",
+      "verified": true
+     },
+     {
+      "text": "수집·이용 목적 : 로그인 유지 등 이용 편의 제공, 방문 및 이용 형태 분석, 맞춤형 광고 제공",
+      "article": "1.16",
       "verified": true
      }
     ],
     "items": [
      {
-      "purpose": "회원 가입 및 서비스 제공",
+      "purpose": "회원가입 및 서비스 제공, 정보주체 식별·인증, 회원자격 유지·관리",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "맞춤형 상품∙서비스 및 혜택 정보 제공",
+      "purpose": "주문, 결제, 물품 배송 및 반품, 환불 처리",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "서비스 및 판매 상품에 대한 상담 및 민원 사무 처리",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "불법·부정 이용 방지",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "맞춤형 콘텐츠 추천 서비스 제공",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "이용 통계 및 분석을 통한 상품·서비스 개선",
+      "purpose_type": "analytics",
+      "required": true
+     },
+     {
+      "purpose": "마케팅 및 광고성 정보 제공, 이벤트 또는 광고성 정보 전달",
       "purpose_type": "marketing",
       "required": false
      },
      {
-      "purpose": "이벤트 또는 광고성 정보 전달",
+      "purpose": "맞춤형 광고 제공",
       "purpose_type": "ads",
+      "required": false
+     },
+     {
+      "purpose": "이벤트 참여 및 경품 응모",
+      "purpose_type": "marketing",
+      "required": false
+     },
+     {
+      "purpose": "이벤트 경품 제세공과금 원천징수 처리 및 소득 신고",
+      "purpose_type": "legal",
       "required": false
      }
     ]
@@ -302,36 +432,98 @@
     "evidence": [
      {
       "text": "회사는 원칙적으로 개인정보의 수집 및 이용 목적의 달성, 보유기간의 경과 또는 회원 탈퇴 시 지체없이 파기하고 있습니다.",
-      "article": "5.",
+      "article": "5",
       "verified": true
      },
      {
-      "text": "「전자상거래 등에서의 소비자보호에 관한 법률」 제6조에 따라 계약 또는 청약철회 등에 관한 기록 5년, 대금결제 및 재화등의 공급에 관한 기록 5년",
-      "article": "1.1 라.",
+      "text": "회사는 「무신사 통합 서비스 이용약관」 제7조 제9항 및 「큐레이터 서비스 이용약관」 제15조 제9항에 따라, 회원이 탈퇴하거나 회원자격을 상실한 경우에도 회원가입 승낙 거부사유의 확인, 서비스 부정이용의 재발 방지 및 다른 회원·이용자의 피해 방지를 위하여 필요한 최소한의 범위에서 다음의 정보를 보관합니다.",
+      "article": "5.2",
+      "verified": true
+     },
+     {
+      "text": "회원 탈퇴 후에도 법령에 따라 보존하는 개인정보는 다른 개인정보와 분리하여 저장·관리하며, 보존 목적 외의 용도로 이용하지 않습니다.",
+      "article": "5.1",
+      "verified": true
+     },
+     {
+      "text": "보유 및 이용기간 : 「전자상거래 등에서의 소비자보호에 관한 법률」 제6조에 따라 계약 또는 청약철회 등에 관한 기록 5년, 대금결제 및 재화등의 공급에 관한 기록 5년",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "보유 및 이용기간 : 「전자상거래 등에서의 소비자보호에 관한 법률」 제6조에 따라 소비자의 불만 또는 분쟁처리에 관한 기록 3년",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "통신사실 확인자료 기록 3개월 「특정 금융거래정보의 보고 및 이용 등에 관한법률」",
+      "article": null,
       "verified": true
      }
     ],
     "items": [
      {
-      "data": "회원 정보",
-      "period_text": "탈퇴 요청 5일 후 파기",
+      "data": "회원가입·본인확인 등 회원 정보",
+      "period_text": "탈퇴 요청 5일 후 지체없이 파기",
       "period_months": null,
       "after_withdrawal": false,
       "legal_basis": null
      },
      {
-      "data": "대금결제 및 재화 공급 기록",
+      "data": "부정이용 방지를 위한 탈퇴 사실·사유·일자, 해시 처리한 CI, 이용제한 조치 및 부정이용 행위 기록",
+      "period_text": "탈퇴일 또는 회원자격 상실일부터 1년",
+      "period_months": 12,
+      "after_withdrawal": true,
+      "legal_basis": null
+     },
+     {
+      "data": "대금결제 및 재화 등의 공급에 관한 기록",
       "period_text": "5년",
       "period_months": 60,
       "after_withdrawal": true,
-      "legal_basis": "전자상거래법"
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률"
      },
      {
-      "data": "소비자 불만 또는 분쟁 처리 기록",
+      "data": "계약 또는 청약철회 등에 관한 기록",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률"
+     },
+     {
+      "data": "소비자의 불만 또는 분쟁 처리에 관한 기록",
       "period_text": "3년",
       "period_months": 36,
       "after_withdrawal": true,
-      "legal_basis": "전자상거래법"
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률"
+     },
+     {
+      "data": "통신사실 확인자료 기록",
+      "period_text": "3개월",
+      "period_months": 3,
+      "after_withdrawal": true,
+      "legal_basis": "통신비밀보호법"
+     },
+     {
+      "data": "특정 금융거래정보 기록",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "특정 금융거래정보의 보고 및 이용 등에 관한 법률"
+     },
+     {
+      "data": "행태정보(방문이력, 검색이력, 구매이력)",
+      "period_text": "1년 보관 후 파기",
+      "period_months": 12,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "이벤트 경품 제세공과금 처리용 주민등록번호 및 신분증 사본",
+      "period_text": "법정신고기한이 지난 날부터 5년까지",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "소득세법, 국세기본법"
      }
     ]
    },
@@ -339,13 +531,23 @@
     "found": true,
     "evidence": [
      {
+      "text": "맞춤형 광고 서비스 제공 및 제휴광고 참여에 따른 리워드 적립서비스 제공",
+      "article": "2.1",
+      "verified": true
+     },
+     {
       "text": "회사가 정보주체의 동의를 받아 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
       "article": "2.1",
       "verified": true
      },
      {
-      "text": "수집 목적과 합리적으로 관련된 범위 내에서 정보주체의 개인정보 제공이 예측 가능하고, 정보주체의 이익을 부당하게 침해하지 않으며, 안전성 확보에 필요한 조치를 하여 회사가 정보주체의 동의 없이 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
+      "text": "법률에 특별한 규정이 있거나 법령상 의무를 준수하기 위하여 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
       "article": "2.2",
+      "verified": true
+     },
+     {
+      "text": "(주)버즈빌 맞춤형 광고 서비스 제공 및 제휴광고 참여에 따른 리워드 적립서비스 제공 암호화된 고객 식별값, 광고식별자(ADID, IDFA), 성별, 생년월일",
+      "article": null,
       "verified": true
      },
      {
@@ -354,41 +556,156 @@
       "verified": true
      },
      {
-      "text": "배송 상품 판매자 목록 보기 ↗ 구매상품 및 서비스의 제공 고객 상담 및 민원 사무 처리",
+      "text": "엘오케이 (유) MBB 멤버십 혜택 제공, 주문 상품 및 서비스의 제공, 계약 이행, 고객 상담 및 불만, 민원 사무 처리 연동회원 해시 아이디, 주문내역 (주문번호, 결제일시, 브랜드명, 상품명, 수량, 주문 금액, 실 결제금액, 결제완료 시간, 구매확정 시간)",
       "article": null,
       "verified": true
      }
     ],
     "recipients": [
      {
-      "name": "(주)무신사페이먼츠",
-      "purpose": "무신사머니/상품권 서비스 제공 등",
-      "purpose_type": "service",
+      "name": "(주)버즈빌",
+      "purpose": "맞춤형 광고 서비스 제공 및 제휴광고 참여에 따른 리워드 적립서비스 제공",
+      "purpose_type": "ads",
       "data_items": [
-       "고객관리번호",
-       "CI",
-       "휴대폰번호",
-       "이름"
+       "암호화된 고객 식별값",
+       "광고식별자(ADID, IDFA)",
+       "성별",
+       "생년월일"
       ],
       "data_types": [
        "identity",
-       "contact"
+       "device"
       ],
-      "required": true
+      "required": null,
+      "period_text": "서비스 이용 동의 철회 또는 회원 탈퇴 요청 5일 내 지체없이 파기"
+     },
+     {
+      "name": "(주)무신사페이먼츠",
+      "purpose": "무신사머니/상품권 서비스 제공, 회원가입, 정보주체 식별 및 본인 확인, 결제 및 정산처리, 불법∙부정 이용 방지, 상품∙서비스 이용 실적 정보 통계∙분석, 상품∙서비스 개선",
+      "purpose_type": "service",
+      "data_items": [
+       "통합서비스의 회원정보(고객관리번호 및 식별자, 회원상태, CI(연계정보), 휴대폰번호, 이름)",
+       "무신사머니/상품권 이용내역",
+       "무신사 유즈드 판매대금 지급 정보(정산 금액, 지급 일시)"
+      ],
+      "data_types": [
+       "identity",
+       "contact",
+       "payment"
+      ],
+      "required": null,
+      "period_text": "탈퇴 요청 5일 후 지체없이 파기"
+     },
+     {
+      "name": "엘오케이 (유)",
+      "purpose": "MBB 멤버십 혜택 제공, 주문 상품 및 서비스의 제공, 계약 이행, 고객 상담 및 불만, 민원 사무 처리",
+      "purpose_type": "service",
+      "data_items": [
+       "연동회원 해시 아이디",
+       "주문내역(주문번호, 결제일시, 브랜드명, 상품명, 수량, 주문 금액, 실 결제금액, 결제완료 시간, 구매확정 시간)"
+      ],
+      "data_types": [
+       "identity",
+       "behavior"
+      ],
+      "required": null,
+      "period_text": "멤버십 탈퇴시까지"
      },
      {
       "name": "배송 상품 판매자",
-      "purpose": "구매상품 및 서비스의 제공",
+      "purpose": "구매상품 및 서비스의 제공, 고객 상담 및 민원 사무 처리",
       "purpose_type": "service",
       "data_items": [
-       "구매자 정보",
-       "수령자 정보"
+       "구매자 정보(아이디, 이름, 휴대폰번호, 전화번호, 상품 구매정보)",
+       "수령자정보(수령인명, 배송지명, 휴대폰번호, 전화번호, 주소)"
+      ],
+      "data_types": [
+       "identity",
+       "contact",
+       "behavior"
+      ],
+      "required": true,
+      "period_text": "상품 구매/배송/반품 등 서비스 처리 완료 후 180일간 보관 후 파기"
+     },
+     {
+      "name": "티켓 상품 판매자",
+      "purpose": "구매상품 및 서비스의 제공, 고객 상담 및 민원 사무 처리",
+      "purpose_type": "service",
+      "data_items": [
+       "예매자 정보(성명, 생년월일, 휴대폰번호, 주소, 상품 구매정보)",
+       "예매번호"
+      ],
+      "data_types": [
+       "identity",
+       "contact",
+       "behavior"
+      ],
+      "required": true,
+      "period_text": "티켓 사용 완료 후 180일간 보관 후 파기"
+     },
+     {
+      "name": "(주)무신사페이먼츠 (동의 없이 제공: 구매·선물 처리)",
+      "purpose": "구매 상품 및 서비스의 제공, 계약이행, 고객 상담 및 불만, 민원 사무 처리",
+      "purpose_type": "service",
+      "data_items": [
+       "구매자 정보(성명, 휴대폰번호)",
+       "수령자정보(성명, 휴대폰번호)",
+       "선물메시지"
       ],
       "data_types": [
        "identity",
        "contact"
       ],
-      "required": true
+      "required": true,
+      "period_text": "상품 구매/배송/반품 등 서비스 처리 완료 후 180일간 보관 후 파기"
+     },
+     {
+      "name": "캠페인 진행 브랜드사",
+      "purpose": "시딩 상품 직배송 처리 및 제세공과금 신고를 위한 큐레이터 연락 안내",
+      "purpose_type": "service",
+      "data_items": [
+       "이름",
+       "휴대폰번호",
+       "배송지 주소"
+      ],
+      "data_types": [
+       "identity",
+       "contact"
+      ],
+      "required": true,
+      "period_text": "상품 배송 및 관련 업무(제세공과금 안내 등) 완료 후 지체 없이 파기"
+     },
+     {
+      "name": "국세청",
+      "purpose": "주류 통신판매 주문에 대한 분기별 명세 제출",
+      "purpose_type": "legal",
+      "data_items": [
+       "주문자 인적사항(주소, 성명)",
+       "주문일자",
+       "상품명",
+       "수량",
+       "주문금액"
+      ],
+      "data_types": [
+       "identity",
+       "contact",
+       "behavior"
+      ],
+      "required": true,
+      "period_text": null
+     },
+     {
+      "name": "관할 경찰청, 검찰청",
+      "purpose": "압수·수색·검증 영장",
+      "purpose_type": "legal",
+      "data_items": [
+       "요청범위의 정보"
+      ],
+      "data_types": [
+       "other"
+      ],
+      "required": true,
+      "period_text": null
      }
     ],
     "provides": true,
@@ -399,7 +716,17 @@
     "evidence": [
      {
       "text": "회사는 원활한 서비스 제공을 위하여 개인정보 처리업무를 위탁하는 경우는 다음과 같습니다.",
-      "article": "4.",
+      "article": "4",
+      "verified": true
+     },
+     {
+      "text": "회사는 위탁 계약 체결 시 「개인정보 보호법」 제26조 (업무위탁에 따른 처리 제한)에 따라 위탁업무 수행목적 외 개인정보 처리금지, 기술적·관리적 보호조치, 재위탁 제한, 수탁자에 대한 관리·감독, 손해배상책임 등에 관한 사항을 계약서 등 문서에 명시하고, 수탁자가 개인정보를 안전하게 처리하는지를 감독하고 있습니다.",
+      "article": "4",
+      "verified": true
+     },
+     {
+      "text": "회사는 원활한 서비스 제공을 위하여 국외에 일부 개인정보 처리업무를 위탁하고 있습니다.",
+      "article": "4",
       "verified": true
      },
      {
@@ -408,12 +735,12 @@
       "verified": true
      },
      {
-      "text": "NHN한국사이버결제(주), 현대카드(주)",
+      "text": "CJ 대한통운(주), (주)지에스네트웍스",
       "article": null,
       "verified": true
      },
      {
-      "text": "나이스평가정보 한국모바일인증 ㈜비바리퍼블리카",
+      "text": "㈜무신사페이먼츠·제휴사(동의), 판매자·배송 목적 제공(동의 없이, 합리적 관련 범위)",
       "article": null,
       "verified": true
      }
@@ -421,18 +748,143 @@
     "contractors": [
      {
       "name": "(주)무신사로지스틱스",
-      "task": "상품 배송 및 3자 물류 대행",
+      "task": "상품 배송 및 3자 물류 대행 서비스",
       "task_type": "delivery"
      },
      {
-      "name": "NHN한국사이버결제(주)",
-      "task": "결제 대행 서비스",
+      "name": "CJ 대한통운(주), (주)지에스네트웍스",
+      "task": "솔드아웃 상품배송 및 반송, 택배 예약",
+      "task_type": "delivery"
+     },
+     {
+      "name": "무신사페이먼츠",
+      "task": "결제 대행 서비스, 솔드아웃 정산 대행 서비스",
       "task_type": "payment"
      },
      {
-      "name": "나이스평가정보",
+      "name": "엔에이치엔페이코㈜, (주)케이지이니시스, 주식회사 코리아포트원, (주)블루월넛",
+      "task": "29CM 결제 대행 서비스",
+      "task_type": "payment"
+     },
+     {
+      "name": "NHN한국사이버결제(주), 현대카드(주)",
+      "task": "솔드아웃 결제 대행 서비스",
+      "task_type": "payment"
+     },
+     {
+      "name": "엔에이치엔클라우드㈜",
+      "task": "SMS 및 카카오 비즈 메시지, 이메일 발송",
+      "task_type": "messaging"
+     },
+     {
+      "name": "비즈톡",
+      "task": "솔드아웃 알림 메시지(알림톡, SMS, LMS, MMS) 발송",
+      "task_type": "messaging"
+     },
+     {
+      "name": "나이스평가정보, 한국모바일인증, ㈜비바리퍼블리카",
       "task": "본인인증",
       "task_type": "other"
+     },
+     {
+      "name": "주식회사 엘지유플러스",
+      "task": "고객 상담시스템 운영 및 관리",
+      "task_type": "customer_service"
+     },
+     {
+      "name": "엠비아이솔루션(주)",
+      "task": "고객 상담 관련 알림톡 발송",
+      "task_type": "messaging"
+     },
+     {
+      "name": "(주)KS한국고용정보, 트랜스코스모스코리아, 효성ITX(주)",
+      "task": "고객상담 및 고객센터 운영",
+      "task_type": "customer_service"
+     },
+     {
+      "name": "오픈서베이",
+      "task": "고객 서베이 진행 및 운영",
+      "task_type": "other"
+     },
+     {
+      "name": "(주)카카오",
+      "task": "맞춤형 광고 및 서비스 제공",
+      "task_type": "marketing"
+     },
+     {
+      "name": "굿스플로",
+      "task": "29CM 주문 배송 관리",
+      "task_type": "delivery"
+     },
+     {
+      "name": "인포뱅크",
+      "task": "29CM SMS 발송",
+      "task_type": "messaging"
+     },
+     {
+      "name": "(주)써머스플랫폼",
+      "task": "29CM 카카오 알림톡 서비스",
+      "task_type": "messaging"
+     },
+     {
+      "name": "(주)젤라블루코리아",
+      "task": "이벤트 경품 운영 대행",
+      "task_type": "marketing"
+     },
+     {
+      "name": "주식회사 지에스비즈플",
+      "task": "29CM 티켓 예약 시스템 개발 및 운영",
+      "task_type": "other"
+     },
+     {
+      "name": "메가존클라우드",
+      "task": "MSP 서비스제공, DB운영",
+      "task_type": "infrastructure"
+     },
+     {
+      "name": "Microsoft Cloud Service",
+      "task": "솔드아웃 인프라 제공",
+      "task_type": "infrastructure"
+     },
+     {
+      "name": "에스핀 테크놀로지",
+      "task": "솔드아웃 MSP 서비스 제공",
+      "task_type": "infrastructure"
+     },
+     {
+      "name": "(주)콩콩프렌즈, (주)시원마케팅, (주)마스삼공, (주)나무온",
+      "task": "이벤트 운영 및 경품 발송",
+      "task_type": "marketing"
+     },
+     {
+      "name": "OpenAI",
+      "task": "AI 상담(챗봇) 응답 생성 및 상담 내용 요약, 상품 후기 요약",
+      "task_type": "other"
+     },
+     {
+      "name": "Amplitude, Inc.",
+      "task": "서비스 이용 통계 분석 및 서비스 개선을 위한 이용 행태 분석",
+      "task_type": "analytics"
+     },
+     {
+      "name": "SotaTek Co., Ltd.",
+      "task": "29CM 고객 상담 시스템 개발·운영 및 유지보수",
+      "task_type": "customer_service"
+     },
+     {
+      "name": "(주)휴엔로지스",
+      "task": "무신사 유즈드 상품 입고·검수·출고 및 반품 처리",
+      "task_type": "other"
+     },
+     {
+      "name": "(주)오내피플(캐치시큐)",
+      "task": "이벤트 참여·경품 응모 및 제세공과금 처리를 위한 개인정보 수집·보관 및 파기 시스템 운영",
+      "task_type": "other"
+     },
+     {
+      "name": "Braze, Inc.",
+      "task": "고객 CRM 서비스 지원을 위한 데이터 보관 업무",
+      "task_type": "infrastructure"
      }
     ]
    },
@@ -441,7 +893,17 @@
     "evidence": [
      {
       "text": "회사는 원활한 서비스 제공을 위하여 국외에 일부 개인정보 처리업무를 위탁하고 있습니다.",
-      "article": "4.",
+      "article": "4",
+      "verified": true
+     },
+     {
+      "text": "정보주체는 \"8. 개인정보 보호책임자 및 정보주체의 권익침해 구제 방법\"에서 안내하는 개인정보 보호책임자에게 서면, 전화 또는 이메일을 통해서 국외 이전을 거부할 수 있습니다.",
+      "article": "4",
+      "verified": true
+     },
+     {
+      "text": "다만, 이전을 거부할 경우 국외 이전이 필수적으로 필요한 서비스의 이용이 불가능합니다.",
+      "article": "4",
       "verified": true
      },
      {
@@ -460,49 +922,70 @@
       "recipient": "Braze, Inc.",
       "country": "미국",
       "data_items": [
-       "아이디",
+       "일방향 암호화 처리(해시처리)한 아이디",
        "성별",
        "나이",
        "회원등급",
+       "가입일시",
+       "서비스 이용내역",
+       "서비스 내 구매 및 결제 내역",
        "이름"
       ],
       "data_types": [
        "identity",
        "behavior"
       ],
-      "purpose": "고객 CRM 서비스 지원",
+      "purpose": "고객 CRM 서비스 지원을 위한 데이터 보관",
       "purpose_type": "service",
-      "required": null
+      "required": false
      },
      {
       "recipient": "OpenAI",
       "country": "미국",
       "data_items": [
        "상담 대화 내용",
-       "주문 및 배송상태"
+       "주문 및 배송상태(주문번호, 송장번호, 주문상세내용)"
       ],
       "data_types": [
+       "other",
        "behavior"
       ],
-      "purpose": "AI 상담 응답 생성 및 요약",
+      "purpose": "AI 상담(챗봇) 응답 생성 및 상담 내용 요약",
       "purpose_type": "service",
-      "required": null
+      "required": false
+     },
+     {
+      "recipient": "OpenAI",
+      "country": "미국",
+      "data_items": [
+       "상품명",
+       "공개된 상품 후기의 평점·본문"
+      ],
+      "data_types": [
+       "other"
+      ],
+      "purpose": "상품 후기 요약",
+      "purpose_type": "service",
+      "required": false
      },
      {
       "recipient": "Amplitude, Inc.",
       "country": "미국",
       "data_items": [
-       "회원 식별값",
+       "일방향 암호화 처리(해시처리)한 회원 식별값",
        "기기 식별값",
-       "서비스 이용기록"
+       "접속기기 정보(OS, 단말기 모델, 앱 버전)",
+       "서비스 이용기록(화면 조회, 클릭, 검색, 구매 등 이용 이벤트 및 발생 일시)",
+       "구매 상품 정보(상품번호, 가격, 수량)"
       ],
       "data_types": [
+       "identity",
        "device",
        "behavior"
       ],
-      "purpose": "서비스 이용 통계 분석",
+      "purpose": "서비스 이용 통계 분석 및 서비스 개선을 위한 이용 행태 분석",
       "purpose_type": "analytics",
-      "required": null
+      "required": false
      }
     ]
    },
@@ -510,13 +993,18 @@
     "found": true,
     "evidence": [
      {
-      "text": "맞춤형 콘텐츠 추천 서비스(구매에 참고할 수 있는 정보 및 상품·옵션·리뷰 추천)의 제공",
-      "article": "1.5 가.",
+      "text": "나. 마케팅 및 광고성 정보 제공 (선택)",
+      "article": "1.5",
       "verified": true
      },
      {
-      "text": "마케팅 및 광고성 정보 제공 (선택)",
-      "article": "1.5 나.",
+      "text": "회사는 서비스 이용과정에서 정보주체에게 최적화된 맞춤형 서비스 및 혜택, 온라인 맞춤형 광고 등을 제공하기 위하여 개인을 식별하지 않고 행태정보를 수집·이용하고 있으며 다음과 같이 행태정보를 수집합니다.",
+      "article": "10.1",
+      "verified": true
+     },
+     {
+      "text": "정보주체는 모바일 단말기의 설정 변경을 통해 앱의 맞춤형 광고를 차단·허용할 수 있습니다.",
+      "article": "10.2",
       "verified": true
      }
     ],
@@ -527,11 +1015,7 @@
     "marketing_messages": {
      "provided": true,
      "required": false,
-     "channels": [
-      "sms",
-      "email",
-      "push"
-     ]
+     "channels": []
     }
    },
    "location": {
@@ -539,13 +1023,18 @@
     "evidence": [
      {
       "text": "회사는 「위치정보의 보호 및 이용 등에 관한 법률」에 따라 다음과 같이 정보주체의 개인위치정보를 안전하게 관리합니다.",
-      "article": "11.",
+      "article": "11",
+      "verified": true
+     },
+     {
+      "text": "회사는 개인위치정보의 이용 또는 제공 목적을 달성되면 해당 개인위치정보를 지체 없이 파기합니다.",
+      "article": "11.1",
       "verified": true
      }
     ],
-    "collected": true,
-    "purpose": "개인위치정보의 이용 또는 제공",
-    "required": false
+    "collected": null,
+    "purpose": null,
+    "required": null
    },
    "children_under_14": {
     "found": true,
@@ -567,17 +1056,75 @@
       "text": "정보주체는 언제든지 서비스에서 직접 자신의 개인정보를 열람하거나 정정, 삭제할 수 있으며, \"회원탈퇴\"를 통해 개인정보의 처리에 대한 동의를 철회할 수 있습니다.",
       "article": "7.2",
       "verified": true
+     },
+     {
+      "text": "정보주체는\"8. 개인정보 보호책임자 및 정보주체의 권익침해 구제 방법\"에서 안내하는 개인정보 보호책임자에게 서면, 전화 또는 이메일을 통해서 요청할 수 있으며 이 경우 회사는 지체없이 조치하겠습니다.",
+      "article": "7.2",
+      "verified": true
+     },
+     {
+      "text": "1. 무신사: 마이 > 설정 > 회원정보 변경",
+      "article": "7.2",
+      "verified": true
      }
     ],
     "methods": [
      {
       "channel": "in_app",
-      "detail": "마이 > 설정 > 회원정보 변경"
+      "detail": "무신사: 마이 > 설정 > 회원정보 변경"
+     },
+     {
+      "channel": "in_app",
+      "detail": "29CM: MY PAGE > 회원정보수정"
+     },
+     {
+      "channel": "in_app",
+      "detail": "솔드아웃: 마이 > 설정 > 회원정보 변경"
+     },
+     {
+      "channel": "customer_center",
+      "detail": "개인정보 보호책임자(IT Security실)에게 서면 또는 전화 (무신사·솔드아웃 1544-7199, 29CM 1660-2929)"
+     },
+     {
+      "channel": "email",
+      "detail": "무신사, 솔드아웃: privacy@musinsa.com / 29CM: customer@29cm.co.kr"
      }
     ]
    }
   },
-  "consent_items": []
+  "consent_items": [
+   {
+    "id": "c1",
+    "label": "마케팅 및 광고성 정보 제공",
+    "required": false,
+    "checked_by_default": null,
+    "related_fields": [
+     "collected_items",
+     "purposes",
+     "ads_marketing"
+    ]
+   },
+   {
+    "id": "c2",
+    "label": "이벤트 참여 및 경품 응모",
+    "required": false,
+    "checked_by_default": null,
+    "related_fields": [
+     "collected_items",
+     "purposes"
+    ]
+   },
+   {
+    "id": "c3",
+    "label": "대리인을 통한 상담",
+    "required": false,
+    "checked_by_default": null,
+    "related_fields": [
+     "collected_items",
+     "purposes"
+    ]
+   }
+  ]
  },
  "disclaimer": "이 결과는 법률 자문이 아니에요. 약관은 바뀔 수 있으니 분석 날짜를 함께 확인해 주세요."
 }
