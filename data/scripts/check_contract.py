@@ -123,5 +123,30 @@ for t in ("test_compare.py", "test_evaluate.py"):
     if r.returncode != 0:
         problems.append(f"{t} 실패:\n" + "\n".join(x for x in r.stdout.splitlines() if x.startswith("실패")))
 
+# 10) 관련 법 조항 표: rules.md 8절과 앱 app/lib/api/legal_basis.dart가 같은지, 모든 항목(10개)에 조항이 있는지
+rules_md = open(P("prompts", "rules.md"), encoding="utf-8").read()
+sec = rules_md.split("## 8. 관련 법 조항", 1)[-1].split("\n---", 1)[0]
+doc_law = {r[0]: tuple(x.strip() for x in r[1:]) for r in
+           re.findall(r"^\| ([A-Za-z0-9_-]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$", sec, re.M) if r[0] != "대상"}
+dart = open(P("app", "lib", "api", "legal_basis.dart"), encoding="utf-8").read()
+consts = dict(re.findall(r"static const (_\w+) = '([^']+)';", dart))
+named = {}  # static const _locationUse = LegalBasis(...)
+entry = r"LegalBasis\(\s*law: (\w+),\s*article: '([^']+)',\s*title: '([^']+)',\s*plain: '([^']+)',\s*\)"
+for name, *vals in re.findall(rf"static const (_\w+) = {entry};", dart):
+    named[name] = (consts.get(vals[0], vals[0]), *vals[1:])
+code_law = {}
+for row in re.finditer(rf"'([A-Za-z0-9_-]+)': ({entry}|_\w+),", dart):
+    key, body = row.group(1), row.group(2)
+    m = re.match(entry, body)
+    code_law[key] = (consts.get(m.group(1), m.group(1)), *m.groups()[1:]) if m else named.get(body)
+if doc_law != code_law:
+    diff = {k for k in doc_law.keys() | code_law.keys() if doc_law.get(k) != code_law.get(k)}
+    problems.append(f"rules.md 8절과 legal_basis.dart 관련 법 표 불일치: {sorted(diff)}")
+fields = set(json.load(open(P("prompts", "schema.json"), encoding="utf-8"))["properties"]["fields"]["properties"])
+if not fields <= doc_law.keys():
+    problems.append(f"rules.md 8절에 관련 법이 없는 항목: {sorted(fields - doc_law.keys())}")
+if {k for k in doc_law if k.startswith("R-")} - code_ids:
+    problems.append(f"rules.md 8절에 없는 규칙 ID: {sorted({k for k in doc_law if k.startswith('R-')} - code_ids)}")
+
 print("\n".join(problems) if problems else "계약 검사 통과")
 sys.exit(1 if problems else 0)

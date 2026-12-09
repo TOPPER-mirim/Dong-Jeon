@@ -135,6 +135,7 @@ Dify 노드 **제목 앞에 `[1]`~`[4]`를 붙이는 것이 약속**이다. 앱�
 - 조항 표시는 "개인정보 처리방침 " + `article` (null이면 조항 줄 숨김)
 - `evidence[0]`은 판정 규칙에 걸린 내용이 담긴 문장이다 (판정 코드가 정렬, `prompts/rules.md` 3-1절). 추출 근거에 맞는 문장이 없으면 보장하지 못한다
 - `level: unknown`이면 `evidence`가 빈 배열. 시트를 열지 않거나, 원문 상자 없이 `reason`만 보여준다 (디자인 확인 필요)
+- 시트의 **관련 법** 상자(법 이름·조문·쉬운 설명)는 결과 JSON에 없다. 앱이 `rule_id`(없으면 `field`)로 `prompts/rules.md` 8절 표에서 찾는다 (`app/lib/api/legal_basis.dart`).
 
 ### `optional_items[]` — 이건 꺼도 돼요 행 (Figma `53:4493`)
 | 필드 | 화면 | 예시 |

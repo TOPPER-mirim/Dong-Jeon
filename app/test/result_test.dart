@@ -169,6 +169,50 @@ void main() {
     expect(find.byType(SignalRow), findsNothing);
   });
 
+  testWidgets('시트에 관련 법 조항과 쉬운 설명을 보여줘요 (rules.md 8절)', (tester) async {
+    await _pump(tester, _ok);
+    await _openSheet(tester, 'third_party');
+    expect(find.text(EvidenceSheet.lawLabel), findsOneWidget);
+    expect(find.text('개인정보 보호법 제17조'), findsOneWidget);
+    expect(find.text('개인정보의 제공'), findsOneWidget);
+    expect(find.text(LegalBasis.byField['third_party']!.plain), findsOneWidget);
+    expect(find.text(EvidenceSheet.lawCaption), findsOneWidget);
+  });
+
+  test('관련 법: 규칙별 조항이 항목 기본값보다 먼저예요', () {
+    expect(
+      LegalBasis.find(ruleId: 'R-PU-01', field: 'purposes')!.citation,
+      '개인정보 보호법 제22조',
+    );
+    expect(
+      LegalBasis.find(ruleId: 'R-PU-90', field: 'purposes')!.citation,
+      '개인정보 보호법 제15조',
+    );
+    expect(
+      LegalBasis.find(ruleId: 'R-AD-02', field: 'ads_marketing')!.law,
+      '정보통신망 이용촉진 및 정보보호 등에 관한 법률',
+    );
+    expect(LegalBasis.find(ruleId: 'R-XX-99', field: 'unknown'), isNull);
+  });
+
+  test('관련 법: 결과의 모든 항목(10개)에 조항이 있어요', () {
+    const fields = [
+      'collected_items',
+      'purposes',
+      'retention',
+      'third_party',
+      'outsourcing',
+      'overseas_transfer',
+      'ads_marketing',
+      'location',
+      'children_under_14',
+      'withdrawal',
+    ];
+    for (final f in fields) {
+      expect(LegalBasis.byField[f], isNotNull, reason: f);
+    }
+  });
+
   testWidgets('보통 시트: 버튼을 누르면 요약 탭에 남아요', (tester) async {
     await _pump(tester, _ok);
     await _expandRest(tester);
