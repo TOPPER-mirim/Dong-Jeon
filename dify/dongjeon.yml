@@ -834,7 +834,7 @@ workflow:
           source_type:
             children: null
             type: string
-        selected: true
+        selected: false
         title: '[1] 원문 확보 - 이미지 정리'
         type: code
         variables:
@@ -851,7 +851,7 @@ workflow:
       positionAbsolute:
         x: 891.1744754358461
         y: 74.23216403754694
-      selected: true
+      selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -4241,14 +4241,14 @@ workflow:
           \ (이미지 입력일 때만 값이 있음)\n# 출력 변수: extracted (String, prompts/schema.json 형식\
           \ JSON), error_code (String), retry_hint (String)\n#\n# LLM 출력을 파싱한 뒤 prompts/schema.json에\
           \ 맞게 다듬는다. JSON으로 읽히기만 하면 결과는 항상 스키마를 통과한다.\n#   - 빠진 항목은 \"찾지 못함\" 기본값으로\
-          \ 채운다\n#   - 허용값이 아닌 값은 other/null로 바꾸고, 필수 칸이 빠진 원소는 버린다\n# - found가 true인데\
-          \ 근거가 없으면 값은 남기고 evidence []로 넘긴다. [3] 근거 검증이 원문에서 근거를 찾고, 못 찾으면 찾지 못함으로\
-          \ 내린다 (환각 방지)\n#   - app_name·source_type은 입력값이 있으면 입력값을 쓴다 (LLM 값보다 우선)\n\
-          #   - consent_ui(캡처 체크박스)가 있으면 consent_items의 label·required·순서는 consent_ui를\
-          \ 따른다\n# JSON으로 읽을 수 없으면 error_code = EXTRACT_FAILED, retry_hint에 이유 (재시도\
-          \ LLM에 전달)\nimport json\nimport re\n\nFIELDS = [\"collected_items\", \"\
-          purposes\", \"retention\", \"third_party\", \"outsourcing\",\n         \
-          \ \"overseas_transfer\", \"ads_marketing\", \"location\", \"children_under_14\"\
+          \ 채운다\n#   - 허용값이 아닌 값은 other/null로 바꾸고, 필수 칸이 빠진 원소는 버린다\n#   - found가\
+          \ true인데 근거가 없으면 값은 남기고 evidence []로 넘긴다. [3] 근거 검증이 원문에서 근거를 찾고, 못 찾으면\
+          \ 찾지 못함으로 내린다 (환각 방지)\n#   - app_name·source_type은 입력값이 있으면 입력값을 쓴다 (LLM\
+          \ 값보다 우선)\n#   - consent_ui(캡처 체크박스)가 있으면 consent_items의 label·required·순서는\
+          \ consent_ui를 따른다\n# JSON으로 읽을 수 없으면 error_code = EXTRACT_FAILED, retry_hint에\
+          \ 이유 (재시도 LLM에 전달)\nimport json\nimport re\n\nFIELDS = [\"collected_items\"\
+          , \"purposes\", \"retention\", \"third_party\", \"outsourcing\",\n     \
+          \     \"overseas_transfer\", \"ads_marketing\", \"location\", \"children_under_14\"\
           , \"withdrawal\"]\nENUMS = {\n    \"data_type\": [\"identity\", \"contact\"\
           , \"location\", \"payment\", \"account\", \"device\", \"behavior\", \"media\"\
           , \"sensitive\", \"other\"],\n    \"purpose_type\": [\"service\", \"marketing\"\
@@ -4423,7 +4423,7 @@ workflow:
           retry_hint:
             children: null
             type: string
-        selected: false
+        selected: true
         title: '[2] 추출 정리 - 재시도'
         type: code
         variables:
@@ -4455,7 +4455,7 @@ workflow:
       positionAbsolute:
         x: 380.0035832651741
         y: 1322.7447362694484
-      selected: false
+      selected: true
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -5657,7 +5657,7 @@ workflow:
       width: 242
       zIndex: 0
     viewport:
-      x: 256.4552292819523
-      y: 98.83756792540322
+      x: 314.4552292819523
+      y: -286.1624320745968
       zoom: 0.47239279598016526
   rag_pipeline_variables: []
