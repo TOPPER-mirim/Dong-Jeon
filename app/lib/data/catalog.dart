@@ -100,6 +100,7 @@ class CatalogApp {
     required this.analyzedAt,
     required this.icon,
     required this.result,
+    this.policyUrl,
   });
 
   factory CatalogApp.fromJson(Map<String, dynamic> json) => CatalogApp(
@@ -109,6 +110,7 @@ class CatalogApp {
     overall: RiskLevel.fromCode(json['overall'] as String?),
     analyzedAt: DateTime.parse(json['analyzed_at'] as String),
     icon: json['icon'] as String?,
+    policyUrl: json['policy_url'] as String?,
     result: AnalysisResult.fromJson(
       (json['result'] as Map).cast<String, dynamic>(),
     ),
@@ -122,6 +124,9 @@ class CatalogApp {
 
   /// 아이콘 이미지 주소. null이면 회색 상자.
   final String? icon;
+
+  /// 분석한 처리방침 주소. 같은 링크를 넣으면 이 결과를 다시 써요 (T37).
+  final String? policyUrl;
 
   /// 누르면 이 결과로 결과 화면을 바로 열어요 (기록에는 남기지 않음).
   final AnalysisResult result;
