@@ -286,7 +286,8 @@ void main() {
       await tester.tap(find.text('OO마켓'));
       await tester.pumpAndSettle();
       expect(find.byType(ResultScreen), findsOneWidget);
-      expect(find.text('연락처·위치를 광고 업체 3곳과 공유해요'), findsOneWidget);
+      // 꼭 알아야 할 것(T35)과 신호등 행에 위험 카드 제목이 보여요
+      expect(find.text('연락처·위치 정보가 광고 업체 3곳에 제공돼요'), findsNWidgets(2));
     });
 
     testWidgets('왼쪽으로 밀면 지우고, 되돌리기로 살려요', (tester) async {
