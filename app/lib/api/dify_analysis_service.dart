@@ -65,8 +65,9 @@ class DifyAnalysisService implements AnalysisService {
           abortRequests();
         });
         final client = _clientFactory();
+        final run = _RunState();
         try {
-          await _run(client, input, abort.future, controller.add);
+          await _run(client, input, abort.future, controller.add, run);
         } catch (e) {
           controller.add(AnalysisFailed(_toError(e, timedOut: timedOut)));
         } finally {
@@ -74,6 +75,13 @@ class DifyAnalysisService implements AnalysisService {
           abortRequests();
           client.close();
           unawaited(controller.close());
+          // 연결을 끊어도 Dify는 워크플로우를 끝까지 돌려서 비용이 나가요.
+          // 결과를 받기 전에 그만뒀으면 (화면 나가기, 시간 초과) 서버에도 멈추라고 알려요.
+          final taskId = run.taskId;
+          final user = run.user;
+          if (taskId != null && user != null && !run.ended) {
+            unawaited(_stop(taskId, user));
+          }
         }
       },
       // 화면을 나가서 구독을 끊으면 요청도 끊어요.
@@ -87,6 +95,7 @@ class DifyAnalysisService implements AnalysisService {
     AnalysisInput input,
     Future<void> abort,
     void Function(AnalysisEvent) emit,
+    _RunState run,
   ) async {
     if (input.isEmpty) {
       emit(
@@ -124,6 +133,7 @@ class DifyAnalysisService implements AnalysisService {
     }
 
     final user = await _userId();
+    run.user = user;
 
     final fileIds = <String>[];
     AnalysisStage? reached;
@@ -162,10 +172,15 @@ class DifyAnalysisService implements AnalysisService {
     /// 마지막 이벤트까지 보냈으면 true
     bool handle(Map<String, dynamic>? json) {
       if (json == null) return false;
+      // 모든 이벤트에 같은 task_id가 붙어 와요 (멈추기 요청에 씀).
+      final taskId = json['task_id'];
+      if (taskId is String && taskId.isNotEmpty) run.taskId ??= taskId;
       final event = interpreter.interpret(json);
       if (event == null) return false;
       emit(event);
-      return event is! AnalysisProgress;
+      final last = event is! AnalysisProgress;
+      if (last) run.ended = true;
+      return last;
     }
 
     final lines = response.stream
@@ -221,6 +236,28 @@ class DifyAnalysisService implements AnalysisService {
     throw const FormatException('업로드 응답에 id가 없어요');
   }
 
+  /// 돌고 있는 워크플로우를 멈춰요 (`docs/api.md` 1절 "분석 멈추기").
+  /// 화면은 이미 떠났으니 실패해도 알리지 않아요. 결과를 기다리지 않고 보내기만 해요.
+  Future<void> _stop(String taskId, String user) async {
+    final client = _clientFactory();
+    try {
+      await client
+          .post(
+            _endpoint('workflows/tasks/${Uri.encodeComponent(taskId)}/stop'),
+            headers: {
+              'Authorization': 'Bearer $_apiKey',
+              'Content-Type': 'application/json',
+            },
+            body: jsonEncode({'user': user}),
+          )
+          .timeout(timeouts.response);
+    } catch (_) {
+      // 멈추지 못해도 Dify는 제한 시간이 지나면 스스로 끝내요.
+    } finally {
+      client.close();
+    }
+  }
+
   /// Start 노드 입력. `images`, `video`, `url`, `text` 중 하나만 채우고
   /// 안 쓰는 변수는 빼요.
   Map<String, Object> _inputs(AnalysisInput input, List<String> fileIds) {
@@ -263,6 +300,16 @@ class DifyAnalysisService implements AnalysisService {
     };
     return AnalysisError(kind: kind, detail: detail);
   }
+}
+
+/// 분석 한 번의 서버 쪽 상태
+class _RunState {
+  /// 워크플로우 실행 ID. 첫 이벤트를 받아야 알 수 있어요.
+  String? taskId;
+  String? user;
+
+  /// 결과(완료 또는 실패) 이벤트를 받았으면 true. 이미 끝난 실행은 멈출 필요가 없어요.
+  bool ended = false;
 }
 
 class _HttpStatusException implements Exception {
