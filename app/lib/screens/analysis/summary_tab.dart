@@ -113,8 +113,9 @@ class SummaryTab extends StatefulWidget {
 
   final AnalysisResult result;
 
-  /// 근거 시트의 "꺼도 되는 항목 확인하기", "이건 꺼도 돼요 보기"를 눌렀을 때
-  final VoidCallback onShowOptionalItems;
+  /// 근거 시트의 "꺼도 되는 항목 확인하기"(그 카드의 항목과 함께),
+  /// "이건 꺼도 돼요 보기"(null)를 눌렀을 때
+  final ValueChanged<String?> onShowOptionalItems;
 
   @override
   State<SummaryTab> createState() => _SummaryTabState();
@@ -132,7 +133,9 @@ class _SummaryTabState extends State<SummaryTab> {
       analyzedAt: result.analyzedAt,
       hasOptionalItems: result.optionalItems.isNotEmpty,
     );
-    if (showOptional == true && context.mounted) widget.onShowOptionalItems();
+    if (showOptional == true && context.mounted) {
+      widget.onShowOptionalItems(card.field);
+    }
   }
 
   Widget _row(BuildContext context, SignalCard card) => SignalRow(
@@ -166,7 +169,7 @@ class _SummaryTabState extends State<SummaryTab> {
           result,
           mustKnow: mustKnow,
           onOpen: (card) => _openEvidence(context, card),
-          onShowOptionalItems: widget.onShowOptionalItems,
+          onShowOptionalItems: () => widget.onShowOptionalItems(null),
         ),
         // 디자인: 종합 카드 → 42 → 항목별 신호등
         const SizedBox(height: 42),
