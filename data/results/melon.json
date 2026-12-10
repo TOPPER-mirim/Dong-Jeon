@@ -1,0 +1,1272 @@
+{
+ "schema_version": "1.0",
+ "status": "ok",
+ "analyzed_at": "2026-12-11",
+ "app_name": "멜론",
+ "category": "etc",
+ "source_type": "text",
+ "overall": "caution",
+ "overall_rule_id": "R-OV-02",
+ "summary": [
+  "구매·활동 기록을 다른 회사에 줘요",
+  "맞춤형 광고에 활동 기록이 쓰여요",
+  "가입 전 광고·제공 동의를 확인해요"
+ ],
+ "level_counts": {
+  "danger": 2,
+  "caution": 2,
+  "normal": 4,
+  "unknown": 0
+ },
+ "shown_count": 8,
+ "cards": [
+  {
+   "field": "third_party",
+   "field_label": "제3자 제공",
+   "level": "danger",
+   "rule_id": "R-TP-01",
+   "title": "구매·활동 기록을 카카오 광고에 줘요",
+   "reason": "광고·마케팅 목적으로 정보를 다른 회사에 제공하면 '위험'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 이용자의 동의가 있거나 법령에 특별한 규정이 있는 등 적법한 처리 근거가 있는 경우에만 이용자의 개인정보를 필요한 최소한의 범위 내에서 제3자에게 제공합니다.",
+     "article": null
+    },
+    {
+     "text": "회사는 원활한 서비스 제공을 위해 아래와 같이 이용자의 동의를 얻어 필요 최소한의 범위로만 제3자에게 개인정보를 제공합니다.",
+     "article": null
+    },
+    {
+     "text": "회사는 아래와 같이 이용자의 동의 없이 관계기관 등 제3자에게 개인정보를 제공합니다.",
+     "article": null
+    },
+    {
+     "text": "㈜카카오\t서비스 내 이용자 식별, 회원관리 및 서비스 제공\t프로필 정보(닉네임/프로필 사진),",
+     "article": null
+    },
+    {
+     "text": "에스케이텔레콤㈜\t에이닷과 멜론 서비스를 연동하기 위해 멜론 서비스 가입 여부 확인 및 로그인 처리, 이용자 식별, 통계분석\t멜론 계정 정보, 멜론 서비스 이용 정보(로그 기록, 서비스 계약 이행 과정에서 자동적으로 생성되는 정보, 디바이스 정보)\t서비스 이용 기간(단, 로그인 입력 정보는 연동 후 즉시 파기)",
+     "article": null
+    },
+    {
+     "text": "르노코리아자동차 주식회사\t서비스 내 이용자 식별 및 서비스 제공\t(선택) 음악활동이력\t서비스 탈퇴 시까지",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "ads_marketing",
+   "field_label": "맞춤형 광고 수신",
+   "level": "danger",
+   "rule_id": "R-AD-01",
+   "title": "맞춤형 광고에 내 활동 기록이 쓰여요",
+   "reason": "광고를 받는 것이 꼭 동의해야 하는 항목에 들어 있으면 '위험'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "회사는 카카오페이지, 카카오웹툰, 멜론, 베리즈 서비스 이용자에게 최적화된 맞춤형 서비스 및 혜택, 온라인 맞춤형 광고를 위해 제3자 쿠키 및 광고식별자를 자동 수집 장치를 통해 제3자가 수집해가도록 허용하고 있습니다.",
+     "article": null
+    },
+    {
+     "text": "맞춤형 광고는 카카오페이지, 카카오웹툰, 멜론, 베리즈 서비스에 대한 이용자의 방문 기록, 활동 로그 및 검색 이력과 웹사이트에 대한 방문 기록 등(이하 ‘행태정보')을 이용하여 이용자에게 유용한 광고를 제공합니다.",
+     "article": null
+    },
+    {
+     "text": "이용자는 웹브라우저의 쿠키 설정 변경 등을 통해 일괄적인 맞춤형 광고 차단, 제3자가 수집해가는 행태정보의 허용, 차단 등의 설정을 할 수 있습니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "retention",
+   "field_label": "보유 기간",
+   "level": "caution",
+   "rule_id": "R-RE-02",
+   "title": "탈퇴 후 식별 정보를 6개월 보관해요",
+   "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "또한, 회원 탈퇴 시 불량이용자 재가입 및 부정 이용 방지 목적을 위해 내부 식별 정보는 6개월간 보관합니다.",
+     "article": null
+    },
+    {
+     "text": "단, 멜론티켓의 경우 불량이용자로 지정된 이용자의 연계정보(CI)는 해시처리하여 1년간 보관합니다.",
+     "article": null
+    },
+    {
+     "text": "다만, 회원 탈퇴 및 개인정보의 수집 및 이용 목적이 달성되더라도 법령 및 서비스 정책에 따라 일정기간 보관할 수 있습니다.",
+     "article": null
+    },
+    {
+     "text": "소비자의 불만 또는 분쟁처리에 관한 기록\t회원번호, 이름, 휴대전화번호, 이메일 주소, 상담기록(상담내용, 상담일시, 음성녹취기록 포함), 불만 또는 분쟁처리 결과\t「전자상거래 등에서의 소비자 보호에 관한 법률 시행령」 제6조제1항제4호\t3년",
+     "article": null
+    },
+    {
+     "text": "세법이 규정하는 모든 거래에 관한 장부 및 증빙서류\t이름, 주소, 이메일 주소, 주민등록번호\t「국세 기본법」 제85조의3,",
+     "article": null
+    },
+    {
+     "text": "서비스 이용 관련 로그인 기록\t로그인 기록\t「통신비밀보호법」 제15조의2제2항\t3개월",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "outsourcing",
+   "field_label": "처리 위탁",
+   "level": "caution",
+   "rule_id": "R-OS-01",
+   "title": "본인인증 등을 외부 업체에 맡겨요",
+   "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 아래와 같이 서비스 제공에 필요한 업무를 외부 업체에 위탁하여 개인정보를 처리하고 있으며, 위탁계약 체결 시 「개인정보 보호법」 제26조에 따라 위탁업무 수행목적 외 개인정보 처리 금지, 기술적·관리적 보호조치, 재위탁 제한, 수탁자에 대한 관리·감독, 손해배상 등 책임에 관한 사항을 계약서 등 문서에 명시하고 수탁자가 관계 법령을 위반하지 않도록 관리・감독하고 있습니다.",
+     "article": null
+    },
+    {
+     "text": "또한 수탁자가 개인정보 처리 업무를 재위탁하는 경우 회사의 사전 동의를 받도록 하고 있으며, 재위탁이 이루어지는 경우 재수탁자 및 재위탁 업무 내용을 본 개인정보처리방침을 통해 공개하고 있습니다.",
+     "article": null
+    },
+    {
+     "text": "㈜드림시큐리티, ㈜카카오뱅크, NICE평가정보㈜\t연령 확인을 위한 본인인증",
+     "article": null
+    },
+    {
+     "text": "㈜트랜스코스모스코리아\t고객문의 상담시스템(CRMS) 운영, 관리, 멜론서비스, 멜론티켓 고객상담∙응대 및 민원처리, 멜론서비스 고객설문 운영, 멜론티켓 비회원 예매",
+     "article": null
+    },
+    {
+     "text": "㈜케이앤웍스\t멜론 이벤트 운영 대행, 고객상담 현황 관리 운영 대행, 티켓 운영",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "normal",
+   "rule_id": "R-PU-90",
+   "title": "수집 목적을 항목마다 분명히 알려줘요",
+   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 다음의 목적을 위하여 개인정보를 처리합니다.",
+     "article": null
+    },
+    {
+     "text": "마케팅 및 광고에 활용",
+     "article": null
+    },
+    {
+     "text": "인구통계학적 특성과 이용자의 관심, 기호, 성향의 추정을 통한 맞춤형 콘텐츠 추천",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "normal",
+   "rule_id": "R-OT-01",
+   "title": "정보 일체가 베트남 업체로 옮겨져요",
+   "reason": "연락처나 위치정보도 해외로 옮기지만, 어느 나라·회사로 무엇을 옮기는지 적혀 있으면 '보통'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "앱 비정상 종료 원인 분석, 앱 서비스 품질 및 안정성 개선, 서비스 개발·운영을 위해 개인정보를 국외로 이전하고 있습니다.",
+     "article": null
+    },
+    {
+     "text": "다만, 해당 국외이전은 서비스 제공을 위해 필요한 사항으로 국외이전을 거부하는 경우 서비스 이용이 불가능합니다.",
+     "article": null
+    },
+    {
+     "text": "Google Workspace 인프라를 활용한 업무 데이터 처리를 위해 개인정보를 국외로 이전하고 있습니다.",
+     "article": null
+    },
+    {
+     "text": "㈜카카오 (재위탁: 멜론 - Google LLC, Apple Inc., 원스토어 주식회사, ㈜다날, ㈜카카오페이, 페이레터 주식회사, ㈜케이지이니시스, 에스케이텔레콤 주식회사 / 멜론티켓 - ㈜다날, ㈜카카오페이, 토스페이먼츠 주식회사, ㈜케이지모빌리언스, ㈜케이지이니시스, PayPal Pte.",
+     "article": null
+    },
+    {
+     "text": "에프피티소프트웨어코리아㈜ (재위탁: 에프피티소프트웨어 유한책임회사, 에프피티소프트웨어 하노이 유한회사)\t서비스 개발 및 운영",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "location",
+   "field_label": "위치 정보",
+   "level": "normal",
+   "rule_id": "R-LO-90",
+   "title": "위치는 날씨에 맞는 음악 추천에 써요",
+   "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
+   "evidence": [
+    {
+     "text": "이용자의 위치정보에 기반하여 날씨에 맞는 음악 추천",
+     "article": null
+    },
+    {
+     "text": "회사는 멜론 내 위치기반서비스에서 개인위치정보를 일회성으로 이용 후 별도 저장없이 즉시 파기합니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "children_under_14",
+   "field_label": "만 14세 미만 아동",
+   "level": "normal",
+   "rule_id": "R-CH-90",
+   "title": "만 14세 미만은 보호자 동의를 받아요",
+   "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 만 14세 미만 아동에 대해 개인정보를 수집하는 경우, 법정대리인의 동의를 얻어 해당 서비스 수행에 필요한 최소한의 개인정보를 수집합니다.",
+     "article": null
+    },
+    {
+     "text": "법정대리인에게 동의내용이 적힌 서면을 제공하여 서명날인 후 제출하게 하는 방법",
+     "article": null
+    },
+    {
+     "text": "법정대리인의 휴대전화 본인인증을 통해 본인여부를 확인하는 방법",
+     "article": null
+    }
+   ]
+  }
+ ],
+ "optional_items": [],
+ "optional_count": 0,
+ "withdraw_guide": "서비스 내 회원 탈퇴 또는 계정 삭제 기능을 쓰거나 고객센터(멜론 고객센터 1566-7727, privacy@kakaoent.com)에 요청해도 돼요.",
+ "metrics": {
+  "collected_item_count": 21,
+  "third_party_count": 19
+ },
+ "extracted": {
+  "schema_version": "1.0",
+  "app_name": "멜론",
+  "category": "etc",
+  "source_type": "text",
+  "fields": {
+   "collected_items": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "서비스 제공을 위한 필요 최소한의 개인정보를 수집하고 있으며, 수집하는 개인정보 항목은 아래와 같습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "아울러 서비스 이용 과정에서 자동으로 생성 또는 수집되는 정보는 다음과 같습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "단말기 정보(모델명, 디바이스 아이디, OS), IP주소, 쿠키, 접속시간, 서비스이용기록, 인증토큰",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "name": "카카오 계정",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "이메일 주소",
+      "data_type": "contact",
+      "required": true
+     },
+     {
+      "name": "프로필사진",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "닉네임",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "휴대전화번호",
+      "data_type": "contact",
+      "required": true
+     },
+     {
+      "name": "쿠키 또는 광고식별자",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "생년월일(만 14세 미만 아동의 경우)",
+      "data_type": "identity",
+      "required": false
+     },
+     {
+      "name": "멜론 아이디, 비밀번호(카카오 계정 사용 시)",
+      "data_type": "account",
+      "required": false
+     },
+     {
+      "name": "본인인증 정보(이름, 생년월일, 성별, 내/외국인 정보, 휴대전화번호, 이동통신사 정보)",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "암호화된 동일인 식별정보(CI)",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "법정대리인 정보(이름, 성별, 생년월일, 휴대전화번호, 이동통신사 정보, CI)",
+      "data_type": "identity",
+      "required": false
+     },
+     {
+      "name": "신용카드정보, 결제승인번호",
+      "data_type": "payment",
+      "required": false
+     },
+     {
+      "name": "위치정보(위도, 경도)",
+      "data_type": "location",
+      "required": false
+     },
+     {
+      "name": "이름, 주민등록번호, 주소(원천징수 처리 및 지급명세서 제출)",
+      "data_type": "sensitive",
+      "required": false
+     },
+     {
+      "name": "은행명, 예금주명, 계좌번호, 신분증 사본, 통장사본(비용 정산)",
+      "data_type": "payment",
+      "required": false
+     },
+     {
+      "name": "단말기 정보(모델명, 디바이스 아이디, OS)",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "IP주소",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "쿠키",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "접속시간",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "서비스이용기록",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "인증토큰",
+      "data_type": "device",
+      "required": true
+     }
+    ]
+   },
+   "purposes": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 다음의 목적을 위하여 개인정보를 처리합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "마케팅 및 광고에 활용",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "인구통계학적 특성과 이용자의 관심, 기호, 성향의 추정을 통한 맞춤형 콘텐츠 추천",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "purpose": "회원 식별, 가입의사 확인, 본인/연령 확인",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "문의 및 불만 처리, 공지사항 전달",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "개인화 서비스 및 다양한 서비스 제공",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "계정 도용 및 부정 이용 행위 방지 및 제재",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "서비스 이용 기록, 접속 빈도 및 서비스 이용에 대한 통계",
+      "purpose_type": "analytics",
+      "required": null
+     },
+     {
+      "purpose": "개인정보 보호 측면의 서비스 환경 구축, 서비스 개선",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "유료서비스 이용 시 컨텐츠의 전송이나 요금 정산, 과금내역 청구",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "인구통계학적 특성과 이용자의 관심, 기호, 성향의 추정을 통한 맞춤형 콘텐츠 추천",
+      "purpose_type": "analytics",
+      "required": null
+     },
+     {
+      "purpose": "서비스 간 이용기록 교차 분석 및 이를 통한 맞춤형 서비스 제공",
+      "purpose_type": "analytics",
+      "required": null
+     },
+     {
+      "purpose": "마케팅 및 광고에 활용",
+      "purpose_type": "ads",
+      "required": null
+     },
+     {
+      "purpose": "친구선물, 활동내역 알림 기능 제공",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "이벤트 및 행사에서 참여 확인, 경품 배송",
+      "purpose_type": "marketing",
+      "required": null
+     },
+     {
+      "purpose": "이용자의 위치정보에 기반하여 날씨에 맞는 음악 추천",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "Berriz 서비스 이용 내역을 활용한 맞춤형 혜택·서비스 제공",
+      "purpose_type": "other",
+      "required": null
+     },
+     {
+      "purpose": "Melon MMA 응원보드 내 응원 메시지 작성 및 관리",
+      "purpose_type": "service",
+      "required": null
+     }
+    ]
+   },
+   "retention": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "다만, 회원 탈퇴 및 개인정보의 수집 및 이용 목적이 달성되더라도 법령 및 서비스 정책에 따라 일정기간 보관할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "또한, 회원 탈퇴 시 불량이용자 재가입 및 부정 이용 방지 목적을 위해 내부 식별 정보는 6개월간 보관합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "단, 멜론티켓의 경우 불량이용자로 지정된 이용자의 연계정보(CI)는 해시처리하여 1년간 보관합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "소비자의 불만 또는 분쟁처리에 관한 기록\t회원번호, 이름, 휴대전화번호, 이메일 주소, 상담기록(상담내용, 상담일시, 음성녹취기록 포함), 불만 또는 분쟁처리 결과\t「전자상거래 등에서의 소비자 보호에 관한 법률 시행령」 제6조제1항제4호\t3년",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "세법이 규정하는 모든 거래에 관한 장부 및 증빙서류\t이름, 주소, 이메일 주소, 주민등록번호\t「국세 기본법」 제85조의3,",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "서비스 이용 관련 로그인 기록\t로그인 기록\t「통신비밀보호법」 제15조의2제2항\t3개월",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "data": "계약 또는 청약철회 등에 관한 기록, 대금 결제 및 재화 등의 공급에 관한 기록",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래 등에서의 소비자 보호에 관한 법률 시행령 제6조제1항제2호·제3호"
+     },
+     {
+      "data": "소비자의 불만 또는 분쟁처리에 관한 기록",
+      "period_text": "3년",
+      "period_months": 36,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래 등에서의 소비자 보호에 관한 법률 시행령 제6조제1항제4호"
+     },
+     {
+      "data": "세법이 규정하는 모든 거래에 관한 장부 및 증빙서류",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "국세 기본법 제85조의3, 법인세법 제116조"
+     },
+     {
+      "data": "서비스 이용 관련 로그인 기록",
+      "period_text": "3개월",
+      "period_months": 3,
+      "after_withdrawal": true,
+      "legal_basis": "통신비밀보호법 제15조의2제2항"
+     },
+     {
+      "data": "내부 식별 정보(불량이용자 재가입 및 부정 이용 방지)",
+      "period_text": "6개월간",
+      "period_months": 6,
+      "after_withdrawal": true,
+      "legal_basis": null
+     },
+     {
+      "data": "불량이용자로 지정된 멜론티켓 이용자의 연계정보(CI, 해시처리)",
+      "period_text": "1년간",
+      "period_months": 12,
+      "after_withdrawal": true,
+      "legal_basis": null
+     },
+     {
+      "data": "위치정보 수집·이용·제공사실 확인자료",
+      "period_text": "6개월간",
+      "period_months": 6,
+      "after_withdrawal": false,
+      "legal_basis": "위치정보의 보호 및 이용 등에 관한 법률 제16조 제2항"
+     }
+    ]
+   },
+   "third_party": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 이용자의 동의가 있거나 법령에 특별한 규정이 있는 등 적법한 처리 근거가 있는 경우에만 이용자의 개인정보를 필요한 최소한의 범위 내에서 제3자에게 제공합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "회사는 원활한 서비스 제공을 위해 아래와 같이 이용자의 동의를 얻어 필요 최소한의 범위로만 제3자에게 개인정보를 제공합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "회사는 아래와 같이 이용자의 동의 없이 관계기관 등 제3자에게 개인정보를 제공합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "㈜카카오\t서비스 내 이용자 식별, 회원관리 및 서비스 제공\t프로필 정보(닉네임/프로필 사진),",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "에스케이텔레콤㈜\t에이닷과 멜론 서비스를 연동하기 위해 멜론 서비스 가입 여부 확인 및 로그인 처리, 이용자 식별, 통계분석\t멜론 계정 정보, 멜론 서비스 이용 정보(로그 기록, 서비스 계약 이행 과정에서 자동적으로 생성되는 정보, 디바이스 정보)\t서비스 이용 기간(단, 로그인 입력 정보는 연동 후 즉시 파기)",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "르노코리아자동차 주식회사\t서비스 내 이용자 식별 및 서비스 제공\t(선택) 음악활동이력\t서비스 탈퇴 시까지",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "recipients": [
+     {
+      "name": "㈜카카오",
+      "purpose": "내 결제 통합 내역 조회 및 맞춤형 콘텐츠 추천",
+      "purpose_type": "service",
+      "data_items": [
+       "멜론 이용권 정보",
+       "구매내역",
+       "음악활동이력 및 서비스 이용내역",
+       "멜론닉네임"
+      ],
+      "data_types": [
+       "behavior",
+       "payment",
+       "identity"
+      ],
+      "required": null,
+      "period_text": "서비스 탈퇴 시까지"
+     },
+     {
+      "name": "㈜카카오",
+      "purpose": "카카오톡 멜론 서비스 연동",
+      "purpose_type": "service",
+      "data_items": [
+       "멜론 이용권정보",
+       "구매이력",
+       "음악활동이력"
+      ],
+      "data_types": [
+       "behavior",
+       "payment"
+      ],
+      "required": null,
+      "period_text": "서비스 탈퇴 시까지"
+     },
+     {
+      "name": "㈜카카오",
+      "purpose": "헤이카카오 서비스 제공",
+      "purpose_type": "service",
+      "data_items": [
+       "멜론닉네임",
+       "멜론 이용권 정보",
+       "음악활동 이력"
+      ],
+      "data_types": [
+       "identity",
+       "behavior"
+      ],
+      "required": null,
+      "period_text": "서비스 탈퇴 시까지"
+     },
+     {
+      "name": "㈜카카오",
+      "purpose": "카카오 서비스 내 이벤트 및 광고 마케팅에 활용",
+      "purpose_type": "ads",
+      "data_items": [
+       "멜론 이용권정보",
+       "구매내역",
+       "음악활동이력 및 서비스 이용 내역"
+      ],
+      "data_types": [
+       "behavior",
+       "payment"
+      ],
+      "required": false,
+      "period_text": "동의 철회 또는 서비스 탈퇴 시까지"
+     },
+     {
+      "name": "㈜카카오",
+      "purpose": "멜론 MCP 서비스 제공을 위한 Kakao Tools 연동 및 관리, 서비스 호출 및 응답 처리, 서비스 품질 향상 및 개선, 고객 문의 대응",
+      "purpose_type": "service",
+      "data_items": [
+       "서비스 연동을 위한 인증 정보",
+       "멜론 서비스 이용내역"
+      ],
+      "data_types": [
+       "account",
+       "behavior"
+      ],
+      "required": null,
+      "period_text": "연동 해제 시 지체없이 파기"
+     },
+     {
+      "name": "㈜카카오",
+      "purpose": "카카오멤버십 혜택 및 개인화 서비스(콘텐츠) 제공, 이용자 문의 처리 및 부정 이용 방지, 서비스 기능 개선, 인구통계학적 분석 및 연구 개발",
+      "purpose_type": "service",
+      "data_items": [
+       "멤버십 혜택 제공 내역 및 결과"
+      ],
+      "data_types": [
+       "behavior"
+      ],
+      "required": null,
+      "period_text": "카카오멤버십 해지 시까지"
+     },
+     {
+      "name": "에스케이텔레콤㈜",
+      "purpose": "서비스 내 이용자 식별, 회원관리, 이용권 정산 및 서비스 제공",
+      "purpose_type": "service",
+      "data_items": [
+       "멜론아이디",
+       "음악활동이력",
+       "멜론 이용권 정보"
+      ],
+      "data_types": [
+       "identity",
+       "behavior"
+      ],
+      "required": false,
+      "period_text": "서비스 탈퇴 시까지"
+     },
+     {
+      "name": "에스케이텔레콤㈜",
+      "purpose": "가입한 상품 구독 내역 확인, 서비스 제공",
+      "purpose_type": "service",
+      "data_items": [
+       "멜론아이디 또는 카카오계정"
+      ],
+      "data_types": [
+       "identity"
+      ],
+      "required": false,
+      "period_text": "회원의 가입한 상품 서비스 제공 기간(해지 시 즉시 파기)"
+     },
+     {
+      "name": "르노코리아자동차 주식회사",
+      "purpose": "서비스 내 이용자 식별 및 서비스 제공",
+      "purpose_type": "service",
+      "data_items": [
+       "음악활동이력"
+      ],
+      "data_types": [
+       "behavior"
+      ],
+      "required": false,
+      "period_text": "서비스 탈퇴 시까지"
+     },
+     {
+      "name": "기아㈜",
+      "purpose": "멜론 컨텐츠 식별 및 이용, 보유한 멜론 이용권에 따른 서비스 제공 및 안내, 회원관리 및 서비스 제공",
+      "purpose_type": "service",
+      "data_items": [
+       "멜론 컨텐츠(곡, 앨범, 영상 등) 좋아요 내역",
+       "멜론 플레이리스트 목록 및 내역",
+       "멜론 닉네임",
+       "보유중인 멜론 이용권 정보"
+      ],
+      "data_types": [
+       "behavior",
+       "identity",
+       "payment"
+      ],
+      "required": false,
+      "period_text": "동의 철회 또는 서비스 탈퇴 시 지체없이 파기"
+     },
+     {
+      "name": "현대자동차㈜",
+      "purpose": "멜론 컨텐츠 식별 및 이용, 보유한 멜론 이용권에 따른 서비스 제공 및 안내, 회원관리 및 서비스 제공",
+      "purpose_type": "service",
+      "data_items": [
+       "멜론 컨텐츠(곡, 앨범, 영상 등) 좋아요 내역",
+       "멜론 플레이리스트 목록 및 내역",
+       "멜론 닉네임",
+       "보유중인 멜론 이용권 정보"
+      ],
+      "data_types": [
+       "behavior",
+       "identity",
+       "payment"
+      ],
+      "required": false,
+      "period_text": "동의 철회 또는 서비스 탈퇴 시 지체없이 파기"
+     },
+     {
+      "name": "삼성전자㈜",
+      "purpose": "회원관리 및 서비스 제공",
+      "purpose_type": "service",
+      "data_items": [
+       "멜론닉네임"
+      ],
+      "data_types": [
+       "identity"
+      ],
+      "required": false,
+      "period_text": "동의 철회 또는 서비스 탈퇴 시 지체없이 파기"
+     },
+     {
+      "name": "㈜위버스컴퍼니",
+      "purpose": "위버스 리스닝 파티 스트리밍 서비스 연결",
+      "purpose_type": "service",
+      "data_items": [
+       "멜론서비스이용내역"
+      ],
+      "data_types": [
+       "behavior"
+      ],
+      "required": false,
+      "period_text": "동의 철회 및 서비스 탈퇴 시 지체없이 파기"
+     },
+     {
+      "name": "콘텐츠웨이브 주식회사",
+      "purpose": "멜론/웨이브 제휴 이용권 서비스 가입 및 제공, 이용자 응대 및 환불 처리",
+      "purpose_type": "service",
+      "data_items": [
+       "회원식별키",
+       "멜론 아이디 또는 카카오계정",
+       "멜론 이용권 정보"
+      ],
+      "data_types": [
+       "identity",
+       "payment"
+      ],
+      "required": null,
+      "period_text": "구독상품 해지 시까지"
+     },
+     {
+      "name": "이벤트 주관사",
+      "purpose": "이벤트 당첨자 추첨 및 경품 배송",
+      "purpose_type": "marketing",
+      "data_items": [
+       "이름",
+       "휴대전화번호",
+       "주소(배송상품의 경우)"
+      ],
+      "data_types": [
+       "identity",
+       "contact"
+      ],
+      "required": null,
+      "period_text": "이벤트 종료 시까지"
+     },
+     {
+      "name": "멜론티켓 공연 주최/기획사",
+      "purpose": "티켓현장발권, 캐스팅 변경, 공연취소 등 고객 안내, 동일 또는 유사 공연 안내, 팬클럽 혜택 제공 등",
+      "purpose_type": "service",
+      "data_items": [
+       "이름",
+       "휴대전화번호",
+       "이메일 주소",
+       "생년월일",
+       "수령인 이름",
+       "수령인 휴대전화번호",
+       "배송지 주소",
+       "CI",
+       "예매 정보"
+      ],
+      "data_types": [
+       "identity",
+       "contact",
+       "behavior"
+      ],
+      "required": null,
+      "period_text": "상품 또는 서비스 제공 완료일로부터 3개월(단, 청년문화예술패스 혜택 제공의 경우 5년)"
+     },
+     {
+      "name": "국세청",
+      "purpose": "원천징수 처리 및 지급명세서의 제출",
+      "purpose_type": "legal",
+      "data_items": [
+       "이름",
+       "주민등록번호",
+       "주소"
+      ],
+      "data_types": [
+       "identity",
+       "sensitive",
+       "contact"
+      ],
+      "required": true,
+      "period_text": "해당 처리 종료 시 또는 관련 법령에 따른 보관 시까지"
+     },
+     {
+      "name": "수사기관(관할 경찰청, 검찰청 등)",
+      "purpose": "압수·수색·검증 영장을 통한 요청",
+      "purpose_type": "legal",
+      "data_items": [
+       "요청 범위의 정보"
+      ],
+      "data_types": [],
+      "required": true,
+      "period_text": "해당 수사·조사 종료 시까지"
+     },
+     {
+      "name": "주식회사 카카오페이",
+      "purpose": "카카오페이포인트 지급",
+      "purpose_type": "service",
+      "data_items": [
+       "이름",
+       "휴대전화번호"
+      ],
+      "data_types": [
+       "identity",
+       "contact"
+      ],
+      "required": true,
+      "period_text": "지급 시 즉시 파기"
+     }
+    ],
+    "provides": true,
+    "has_legal_exception": true
+   },
+   "outsourcing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 아래와 같이 서비스 제공에 필요한 업무를 외부 업체에 위탁하여 개인정보를 처리하고 있으며, 위탁계약 체결 시 「개인정보 보호법」 제26조에 따라 위탁업무 수행목적 외 개인정보 처리 금지, 기술적·관리적 보호조치, 재위탁 제한, 수탁자에 대한 관리·감독, 손해배상 등 책임에 관한 사항을 계약서 등 문서에 명시하고 수탁자가 관계 법령을 위반하지 않도록 관리・감독하고 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "또한 수탁자가 개인정보 처리 업무를 재위탁하는 경우 회사의 사전 동의를 받도록 하고 있으며, 재위탁이 이루어지는 경우 재수탁자 및 재위탁 업무 내용을 본 개인정보처리방침을 통해 공개하고 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "㈜드림시큐리티, ㈜카카오뱅크, NICE평가정보㈜\t연령 확인을 위한 본인인증",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "㈜트랜스코스모스코리아\t고객문의 상담시스템(CRMS) 운영, 관리, 멜론서비스, 멜론티켓 고객상담∙응대 및 민원처리, 멜론서비스 고객설문 운영, 멜론티켓 비회원 예매",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "㈜케이앤웍스\t멜론 이벤트 운영 대행, 고객상담 현황 관리 운영 대행, 티켓 운영",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "contractors": [
+     {
+      "name": "㈜드림시큐리티",
+      "task": "연령 확인을 위한 본인인증",
+      "task_type": "other"
+     },
+     {
+      "name": "㈜카카오뱅크",
+      "task": "연령 확인을 위한 본인인증",
+      "task_type": "other"
+     },
+     {
+      "name": "NICE평가정보㈜",
+      "task": "연령 확인을 위한 본인인증",
+      "task_type": "other"
+     },
+     {
+      "name": "㈜카카오",
+      "task": "인프라 운영, 데이터 분석 및 통계화 처리, 문자메시지 발송, ARS 인증, 카카오톡 선물 메시지 발송, 정산 관리, 민원 처리 등",
+      "task_type": "infrastructure"
+     },
+     {
+      "name": "㈜카카오",
+      "task": "문자 메시지 서비스 제공",
+      "task_type": "messaging"
+     },
+     {
+      "name": "㈜카카오",
+      "task": "서비스 이용대금 결제 및 정산 관련 업무 대행",
+      "task_type": "payment"
+     },
+     {
+      "name": "㈜트랜스코스모스코리아",
+      "task": "고객문의 상담시스템(CRMS) 운영, 관리, 멜론서비스, 멜론티켓 고객상담∙응대 및 민원처리, 고객설문 운영, 멜론티켓 비회원 예매",
+      "task_type": "customer_service"
+     },
+     {
+      "name": "㈜케이앤웍스",
+      "task": "멜론 이벤트 운영 대행, 고객상담 현황 관리 운영 대행, 티켓 운영",
+      "task_type": "marketing"
+     },
+     {
+      "name": "주식회사 유베이스",
+      "task": "멜론 댓글/게시글 모니터링",
+      "task_type": "other"
+     },
+     {
+      "name": "㈜DK Techin",
+      "task": "서비스 개발 및 운영",
+      "task_type": "other"
+     },
+     {
+      "name": "에프피티소프트웨어코리아㈜",
+      "task": "서비스 개발 및 운영",
+      "task_type": "other"
+     },
+     {
+      "name": "에프피티소프트웨어 유한책임회사",
+      "task": "서비스 개발 및 운영",
+      "task_type": "other"
+     },
+     {
+      "name": "에프피티소프트웨어 하노이 유한회사",
+      "task": "서비스 개발 및 운영",
+      "task_type": "other"
+     },
+     {
+      "name": "딜로이트 안진회계법인",
+      "task": "통합정산시스템 구축을 위한 시스템 기획/ 설계 등의 업무 처리",
+      "task_type": "other"
+     },
+     {
+      "name": "㈜KT",
+      "task": "서비스 내 이용자 식별, 회원관리, 이용권 정산 및 서비스 제공",
+      "task_type": "other"
+     },
+     {
+      "name": "㈜젤라블루코리아",
+      "task": "이벤트 경품 및 행사 운영(TM 포함) 대행, 경품관련 제세공과금 처리, SMS 발송",
+      "task_type": "marketing"
+     },
+     {
+      "name": "㈜제니엘시스템",
+      "task": "티켓 배송 및 처리",
+      "task_type": "delivery"
+     },
+     {
+      "name": "컬쳐웍스㈜",
+      "task": "티켓 배송 및 검수",
+      "task_type": "delivery"
+     },
+     {
+      "name": "주식회사 리브",
+      "task": "상품포장, 배송처리",
+      "task_type": "delivery"
+     },
+     {
+      "name": "㈜해밀로직스",
+      "task": "경품 배송 접수 및 처리, 민원대응",
+      "task_type": "delivery"
+     },
+     {
+      "name": "에이엑스지 주식회사",
+      "task": "대량 메일 발송 서비스",
+      "task_type": "messaging"
+     },
+     {
+      "name": "CJ대한통운㈜",
+      "task": "배송처리, 이벤트 진행 및 경품 배송",
+      "task_type": "delivery"
+     },
+     {
+      "name": "주식회사 모바일이앤엠애드",
+      "task": "이벤트 당첨 안내, 경품 발송 및 제세공과금 신고, CS대응",
+      "task_type": "marketing"
+     },
+     {
+      "name": "주식회사 부스터랩",
+      "task": "디지털 카드티켓 제공, 유효성 검증(본인확인∙활성화)",
+      "task_type": "other"
+     },
+     {
+      "name": "주식회사 에이비일팔공",
+      "task": "마케팅, 광고 성과 분석",
+      "task_type": "marketing"
+     },
+     {
+      "name": "Google LLC",
+      "task": "앱 비정상 종료 원인 분석 및 앱 서비스 품질 개선, 안정성 모니터링",
+      "task_type": "analytics"
+     },
+     {
+      "name": "Google LLC",
+      "task": "Google Workspace 인프라를 활용한 업무 데이터 처리",
+      "task_type": "infrastructure"
+     }
+    ]
+   },
+   "overseas_transfer": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "앱 비정상 종료 원인 분석, 앱 서비스 품질 및 안정성 개선, 서비스 개발·운영을 위해 개인정보를 국외로 이전하고 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "다만, 해당 국외이전은 서비스 제공을 위해 필요한 사항으로 국외이전을 거부하는 경우 서비스 이용이 불가능합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "Google Workspace 인프라를 활용한 업무 데이터 처리를 위해 개인정보를 국외로 이전하고 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "㈜카카오 (재위탁: 멜론 - Google LLC, Apple Inc., 원스토어 주식회사, ㈜다날, ㈜카카오페이, 페이레터 주식회사, ㈜케이지이니시스, 에스케이텔레콤 주식회사 / 멜론티켓 - ㈜다날, ㈜카카오페이, 토스페이먼츠 주식회사, ㈜케이지모빌리언스, ㈜케이지이니시스, PayPal Pte.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "에프피티소프트웨어코리아㈜ (재위탁: 에프피티소프트웨어 유한책임회사, 에프피티소프트웨어 하노이 유한회사)\t서비스 개발 및 운영",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "transfers": [
+     {
+      "recipient": "Google LLC",
+      "country": "미국 등",
+      "data_items": [
+       "회원 내부식별번호",
+       "기기 정보(모델명, OS 버전, 디바이스 방향)",
+       "크래시 로그 및 발생 시각"
+      ],
+      "data_types": [
+       "identity",
+       "device"
+      ],
+      "purpose": "앱 비정상 종료 원인 분석 및 앱 서비스 품질 개선, 안정성 모니터링",
+      "purpose_type": "analytics",
+      "required": true
+     },
+     {
+      "recipient": "에프피티소프트웨어 유한책임회사",
+      "country": "베트남",
+      "data_items": [
+       "회원가입 및 서비스 이용 중 수집하는 정보 일체"
+      ],
+      "data_types": [
+       "identity",
+       "contact",
+       "location",
+       "payment",
+       "account",
+       "device",
+       "behavior",
+       "sensitive"
+      ],
+      "purpose": "서비스 개발 및 운영",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "recipient": "에프피티소프트웨어 하노이 유한회사",
+      "country": "베트남",
+      "data_items": [
+       "회원가입 및 서비스 이용 중 수집하는 정보 일체"
+      ],
+      "data_types": [
+       "identity",
+       "contact",
+       "location",
+       "payment",
+       "account",
+       "device",
+       "behavior",
+       "sensitive"
+      ],
+      "purpose": "서비스 개발 및 운영",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "recipient": "Google LLC",
+      "country": "미국",
+      "data_items": [
+       "서비스 운영, 관리 업무 처리에 필요한 최소한의 개인정보"
+      ],
+      "data_types": [],
+      "purpose": "Google Workspace 인프라를 활용한 업무 데이터 처리",
+      "purpose_type": "service",
+      "required": true
+     }
+    ]
+   },
+   "ads_marketing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 카카오페이지, 카카오웹툰, 멜론, 베리즈 서비스 이용자에게 최적화된 맞춤형 서비스 및 혜택, 온라인 맞춤형 광고를 위해 제3자 쿠키 및 광고식별자를 자동 수집 장치를 통해 제3자가 수집해가도록 허용하고 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "맞춤형 광고는 카카오페이지, 카카오웹툰, 멜론, 베리즈 서비스에 대한 이용자의 방문 기록, 활동 로그 및 검색 이력과 웹사이트에 대한 방문 기록 등(이하 ‘행태정보')을 이용하여 이용자에게 유용한 광고를 제공합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "이용자는 웹브라우저의 쿠키 설정 변경 등을 통해 일괄적인 맞춤형 광고 차단, 제3자가 수집해가는 행태정보의 허용, 차단 등의 설정을 할 수 있습니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "personalized_ads": {
+     "provided": true,
+     "required": true
+    },
+    "marketing_messages": {
+     "provided": null,
+     "required": null,
+     "channels": []
+    }
+   },
+   "location": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "이용자의 위치정보에 기반하여 날씨에 맞는 음악 추천",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "회사는 멜론 내 위치기반서비스에서 개인위치정보를 일회성으로 이용 후 별도 저장없이 즉시 파기합니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "collected": true,
+    "purpose": "날씨에 맞는 음악 추천",
+    "required": false
+   },
+   "children_under_14": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 만 14세 미만 아동에 대해 개인정보를 수집하는 경우, 법정대리인의 동의를 얻어 해당 서비스 수행에 필요한 최소한의 개인정보를 수집합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "법정대리인의 휴대전화 본인인증을 통해 본인여부를 확인하는 방법",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "법정대리인에게 동의내용이 적힌 서면을 제공하여 서명날인 후 제출하게 하는 방법",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "accepts_children": true,
+    "guardian_consent": true,
+    "method": "법정대리인 휴대전화 본인인증, 서면 서명날인 제출, 전자우편 회신 등"
+   },
+   "withdrawal": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "이용자는 언제든지 서비스 내 회원 탈퇴 또는 계정 삭제 기능을 통해 개인정보의 수집・이용 및 제공에 대한 동의 철회를 할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "불가피한 사유로 직접 개인정보의 정정, 삭제 (회원 탈퇴)가 어려운 경우 회사가 제공하는 서면, 전화, 이메일을 이용하여 고객센터에 연락하면 지체없이 요청사항을 조치하도록 하겠습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "이용자는 회사에 대해 언제든지 개인정보 열람・정정・삭제・처리정지 및 동의 철회 등의 권리를 행사할 수 있습니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "methods": [
+     {
+      "channel": "in_app",
+      "detail": "서비스 내 회원 탈퇴 또는 계정 삭제 기능"
+     },
+     {
+      "channel": "customer_center",
+      "detail": "서면, 전화, 이메일로 고객센터에 연락 (멜론 고객센터 1566-7727, privacy@kakaoent.com)"
+     }
+    ]
+   }
+  },
+  "consent_items": []
+ },
+ "disclaimer": "이 결과는 법률 자문이 아니에요. 약관은 바뀔 수 있으니 분석 날짜를 함께 확인해 주세요."
+}
