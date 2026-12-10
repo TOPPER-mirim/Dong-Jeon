@@ -38,20 +38,38 @@ Future<void> _pump(
   await tester.pumpAndSettle();
 }
 
-Future<void> _openSheet(WidgetTester tester, String field) async {
-  final row = find.byKey(ValueKey('signal-$field'));
-  await tester.scrollUntilVisible(
-    row,
-    200,
-    scrollable: find.byType(Scrollable).first,
+Future<void> _openSheet(
+  WidgetTester tester,
+  String field, {
+  AnalysisResult? result,
+}) async {
+  // 위 "꼭 알아야 할 것" 상자에 있으면 거기서, 아니면 접힌 신호등을 펼쳐서 눌러요.
+  final mustKnow = mustKnowCards(result ?? _ok).any((c) => c.field == field);
+  final row = find.byKey(
+    ValueKey(mustKnow ? 'must-know-$field' : 'signal-$field'),
   );
+  final scrollable = find.byType(Scrollable).first;
+  if (mustKnow) {
+    await tester.drag(find.byType(ListView), const Offset(0, 3000));
+    await tester.pumpAndSettle();
+  } else {
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('signal-rest-toggle')),
+      200,
+      scrollable: scrollable,
+    );
+    if (find.text(SummaryTab.hideRestLabel).evaluate().isEmpty) {
+      await _expandRest(tester);
+    }
+  }
+  await tester.scrollUntilVisible(row, 200, scrollable: scrollable);
   await tester.ensureVisible(row);
   await tester.pumpAndSettle();
   await tester.tap(row);
   await tester.pumpAndSettle();
 }
 
-/// 접어 둔 보통·확인 불가 행을 펼쳐요 (T35).
+/// 접어 둔 신호등 행을 펼쳐요 (T35, T41).
 Future<void> _expandRest(WidgetTester tester) async {
   final toggle = find.byKey(const ValueKey('signal-rest-toggle'));
   await tester.scrollUntilVisible(
@@ -79,7 +97,7 @@ Future<List<String>> _rowLabels(WidgetTester tester) async {
 }
 
 void main() {
-  test('꼭 알아야 할 것: 위험·주의 제목을 먼저, 선택 항목 안내 자리를 남겨요', () {
+  test('3줄 요약: 위험·주의 제목을 먼저, 선택 항목 안내 자리를 남겨요', () {
     // ok 목업: 위험 1 · 주의 2 · 보통 2 · 확인 불가 1, 선택 항목 4개 (2026-12-11 국외 이전 위험→보통)
     expect(highlightLines(_ok), [
       _ok.cards[0].title,
@@ -93,15 +111,36 @@ void main() {
     ]);
   });
 
-  testWidgets('요약 탭: 위험·주의만 펼치고 나머지는 접어 둬요', (tester) async {
-    await _pump(tester, _ok);
-    final attention = [
+  test('꼭 알아야 할 것: 위험만, 위험이 없으면 주의를 올려요', () {
+    expect(mustKnowCards(_ok).map((c) => c.level), [RiskLevel.danger]);
+    final cautionOnly = [
       for (final c in _ok.cards)
-        if (c.level == RiskLevel.danger || c.level == RiskLevel.caution)
-          c.fieldLabel,
+        if (c.level != RiskLevel.danger) c,
     ];
-    expect(await _rowLabels(tester), attention);
-    expect(find.text(SummaryTab.showRestLabel(3)), findsOneWidget);
+    expect(cautionOnly.where((c) => c.level == RiskLevel.caution).length, 2);
+    expect(mustKnowCards(_unknown), isEmpty);
+  });
+
+  test('꼭 알아야 할 것 둘째 줄은 시트 안내를 짧게 줄여요', () {
+    expect(
+      shortNote('이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.'),
+      '선택 동의라 꺼도 가입할 수 있어요',
+    );
+    expect(
+      shortNote('이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.'),
+      '필수 항목이라 끌 수 없어요',
+    );
+    expect(
+      shortNote('이 항목은 끌 수 없어요. 법에서 정한 보관이라 선택 항목이 아니에요.'),
+      '법에서 정한 보관이라 끌 수 없어요',
+    );
+    expect(shortNote(null), isNull);
+  });
+
+  testWidgets('요약 탭: 꼭 알아야 할 것만 보이고 신호등은 모두 접어 둬요', (tester) async {
+    await _pump(tester, _ok);
+    expect(find.byKey(const ValueKey('must-know-third_party')), findsOneWidget);
+    expect(find.byType(SignalRow), findsNothing);
     // 실제로 눌러서 펼쳐요.
     final toggle = find.byKey(const ValueKey('signal-rest-toggle'));
     await tester.scrollUntilVisible(
@@ -109,6 +148,7 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
+    expect(find.text(SummaryTab.showRestLabel(5)), findsOneWidget);
     await tester.drag(find.byType(ListView), const Offset(0, -150));
     await tester.pumpAndSettle();
     await tester.tap(toggle);
@@ -116,18 +156,34 @@ void main() {
     expect(find.text(SummaryTab.hideRestLabel), findsOneWidget);
     await tester.drag(find.byType(ListView), const Offset(0, 3000));
     await tester.pumpAndSettle();
-    expect(await _rowLabels(tester), [for (final c in _ok.cards) c.fieldLabel]);
+    // 꼭 알아야 할 것에 올린 위험 카드는 아래 목록에 다시 나오지 않아요.
+    expect(await _rowLabels(tester), [
+      for (final c in _ok.cards.skip(1)) c.fieldLabel,
+    ]);
   });
 
-  testWidgets('조심할 항목이 없으면 그렇다고 알려주고 나머지는 접어 둬요', (tester) async {
+  testWidgets('위험·주의가 없으면 파란 안내 상자를 보여주고 모두 접어 둬요', (tester) async {
     await _pump(tester, _unknown);
     expect(find.text(SummaryTab.noAttentionLine), findsOneWidget);
-    expect(find.text(SummaryTab.noAttentionRow), findsOneWidget);
+    expect(find.text(SummaryTab.allClearTitle), findsOneWidget);
+    // unknown 목업은 선택 항목이 없어 "이건 꺼도 돼요 보기"를 숨겨요.
+    expect(find.text(SummaryTab.allClearLink), findsNothing);
     expect(find.byType(SignalRow), findsNothing);
-    expect(find.text(SummaryTab.showRestLabel(6)), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text(SummaryTab.showRestLabel(6)),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
   });
 
-  testWidgets('요약 탭: 종합 카드, 꼭 알아야 할 것, 집계, 안내를 보여줘요', (tester) async {
+  testWidgets('꼭 알아야 할 것 행을 누르면 근거 시트가 열려요', (tester) async {
+    await _pump(tester, _ok);
+    await tester.tap(find.byKey(const ValueKey('must-know-third_party')));
+    await tester.pumpAndSettle();
+    expect(find.byType(EvidenceSheet), findsOneWidget);
+  });
+
+  testWidgets('요약 탭: 종합 카드, 3줄 요약, 꼭 알아야 할 것, 집계, 안내를 보여줘요', (tester) async {
     await _pump(tester, _ok);
     expect(find.text(ResultScreen.title), findsOneWidget);
     // 뒤로가기는 화면 왼쪽 끝에 있어요.
@@ -138,11 +194,15 @@ void main() {
     expect(find.text('종합 위험도'), findsOneWidget);
     expect(find.text('쇼핑 · 2026.11.27'), findsOneWidget);
     expect(find.text(SummaryTab.highlightTitle), findsOneWidget);
-    expect(find.text('3줄 요약'), findsNothing);
-    // 위험 카드 제목은 꼭 알아야 할 것과 신호등 행에 한 번씩
+    expect(find.text(SummaryTab.mustKnowTitle), findsOneWidget);
+    // 위험 카드 제목은 3줄 요약과 꼭 알아야 할 것에 한 번씩
     expect(find.text(_ok.cards.first.title), findsNWidgets(2));
     expect(find.text('선택 항목 4개는 꺼도 가입할 수 있어요'), findsOneWidget);
-    expect(find.text('6개 항목 중 위험 1 · 주의 2 · 보통 2 · 확인 불가 1'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('6개 항목 중 위험 1 · 주의 2 · 보통 2 · 확인 불가 1'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text(_ok.disclaimer), findsOneWidget);
   });
 
@@ -244,7 +304,7 @@ void main() {
     await tester.tap(find.byTooltip('닫기'));
     await tester.pumpAndSettle();
     expect(find.byType(EvidenceSheet), findsNothing);
-    expect(find.byType(SignalRow), findsWidgets);
+    expect(find.byKey(const ValueKey('must-know-third_party')), findsOneWidget);
   });
 
   testWidgets('조항 번호와 안내가 없으면 줄을 숨기고, 꺼도 되는 항목이 없으면 "확인"이에요', (tester) async {
@@ -280,8 +340,7 @@ void main() {
 
   testWidgets('확인 불가 행은 눌러도 시트가 열리지 않아요', (tester) async {
     await _pump(tester, _unknown);
-    await _expandRest(tester);
-    await _openSheet(tester, 'third_party');
+    await _openSheet(tester, 'third_party', result: _unknown);
     expect(find.byType(EvidenceSheet), findsNothing);
   });
 
@@ -322,7 +381,10 @@ void main() {
         await _expandRest(tester);
         await tester.drag(find.byType(ListView), const Offset(0, 3000));
         await tester.pumpAndSettle();
-        expect(await _rowLabels(tester), hasLength(result.cards.length));
+        expect(
+          await _rowLabels(tester),
+          hasLength(result.cards.length - mustKnowCards(result).length),
+        );
         expect(tester.takeException(), isNull);
         // 확인 불가가 아닌 마지막 행의 시트도 열어 봐요.
         await tester.drag(find.byType(ListView), const Offset(0, 3000));
@@ -330,7 +392,7 @@ void main() {
         final card = result.cards.lastWhere(
           (card) => card.level != RiskLevel.unknown,
         );
-        await _openSheet(tester, card.field);
+        await _openSheet(tester, card.field, result: result);
         expect(find.byType(EvidenceSheet), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
