@@ -80,7 +80,7 @@ Future<List<String>> _rowLabels(WidgetTester tester) async {
 
 void main() {
   test('꼭 알아야 할 것: 위험·주의 제목을 먼저, 선택 항목 안내 자리를 남겨요', () {
-    // ok 목업: 위험 2 · 주의 2 · 보통 1 · 확인 불가 1, 선택 항목 4개
+    // ok 목업: 위험 1 · 주의 2 · 보통 2 · 확인 불가 1, 선택 항목 4개 (2026-12-11 국외 이전 위험→보통)
     expect(highlightLines(_ok), [
       _ok.cards[0].title,
       _ok.cards[1].title,
@@ -101,7 +101,7 @@ void main() {
           c.fieldLabel,
     ];
     expect(await _rowLabels(tester), attention);
-    expect(find.text(SummaryTab.showRestLabel(2)), findsOneWidget);
+    expect(find.text(SummaryTab.showRestLabel(3)), findsOneWidget);
     // 실제로 눌러서 펼쳐요.
     final toggle = find.byKey(const ValueKey('signal-rest-toggle'));
     await tester.scrollUntilVisible(
@@ -142,7 +142,7 @@ void main() {
     // 위험 카드 제목은 꼭 알아야 할 것과 신호등 행에 한 번씩
     expect(find.text(_ok.cards.first.title), findsNWidgets(2));
     expect(find.text('선택 항목 4개는 꺼도 가입할 수 있어요'), findsOneWidget);
-    expect(find.text('6개 항목 중 위험 2 · 주의 2 · 보통 1 · 확인 불가 1'), findsOneWidget);
+    expect(find.text('6개 항목 중 위험 1 · 주의 2 · 보통 2 · 확인 불가 1'), findsOneWidget);
     expect(find.text(_ok.disclaimer), findsOneWidget);
   });
 
@@ -182,15 +182,29 @@ void main() {
   test('관련 법: 규칙별 조항이 항목 기본값보다 먼저예요', () {
     expect(
       LegalBasis.find(ruleId: 'R-PU-01', field: 'purposes')!.citation,
-      '개인정보 보호법 제22조',
+      '개인정보 보호법 제22조 제1항·제5항',
     );
     expect(
       LegalBasis.find(ruleId: 'R-PU-90', field: 'purposes')!.citation,
-      '개인정보 보호법 제15조',
+      '개인정보 보호법 제15조 제2항',
+    );
+    // 주민등록번호(제24조의2)와 민감정보(제23조)는 나눠요 (법률 검토 2026-12-11)
+    expect(
+      LegalBasis.find(ruleId: 'R-CI-01', field: 'collected_items')!.citation,
+      '개인정보 보호법 제24조의2',
     );
     expect(
+      LegalBasis.find(ruleId: 'R-CI-03', field: 'collected_items')!.citation,
+      '개인정보 보호법 제23조',
+    );
+    // 맞춤형 광고는 개인정보 보호법, 광고 문자·알림(정보통신망법 제50조)은 설명에 함께
+    expect(
       LegalBasis.find(ruleId: 'R-AD-02', field: 'ads_marketing')!.law,
-      '정보통신망 이용촉진 및 정보보호 등에 관한 법률',
+      '개인정보 보호법',
+    );
+    expect(
+      LegalBasis.find(ruleId: 'R-AD-02', field: 'ads_marketing')!.plain,
+      contains('제50조'),
     );
     expect(LegalBasis.find(ruleId: 'R-XX-99', field: 'unknown'), isNull);
   });

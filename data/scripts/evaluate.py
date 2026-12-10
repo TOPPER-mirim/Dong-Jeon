@@ -37,7 +37,7 @@ TARGET = 0.85
 
 # 항목마다 value·value2·count가 뜻하는 것 (docs/golden-guide.md 표와 같아야 함)
 FACTS = {
-    "collected_items": {"value": ("필수 항목에 민감정보(주민번호·건강 등)", YN), "value2": ("필수 항목에 위치정보", YN),
+    "collected_items": {"value": ("필수 항목에 민감정보(주민번호·건강 등, 본인확인기관 처리는 제외)", YN), "value2": ("필수 항목에 위치정보", YN),
                         "count": "수집 항목 수"},
     "purposes": {"value": ("꼭 동의해야 하는 목적에 광고·마케팅", YN)},
     "retention": {"value": ("탈퇴 후에도 보관하는 정보가 있음", YN),
@@ -71,7 +71,8 @@ def facts_from_field(name, f):
     lst = lambda k: J._list(f.get(k))  # noqa: E731
     if name == "collected_items":
         req = [i for i in lst("items") if i.get("required") is True]
-        out.update(value=_yn(any(i.get("data_type") == "sensitive" for i in req)),
+        # 본인확인기관이 처리하는 주민등록번호(R-CI-91)는 위험이 아니라 빼고 센다 (법률 검토 2026-12-11)
+        out.update(value=_yn(rule in ("R-CI-01", "R-CI-03")),
                    value2=_yn(any(i.get("data_type") == "location" for i in req)), count=len(lst("items")))
     elif name == "purposes":
         out["value"] = _yn(any(i.get("purpose_type") in ("marketing", "ads") and i.get("required") is True

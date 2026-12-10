@@ -489,12 +489,17 @@ case("근거 검증: LLM이 위치를 못 찾았어도 '위치 서비스를 꺼�
      x["fields"]["location"]["found"] is True and x["fields"]["location"]["required"] is True)
 KK = ("서비스 이용 내역에는 단말기정보(단말기 종류 및 기기 식별값, OS 정보), IP주소, 쿠키, 방문 및 접속기록, "
       "이용자가 입력한 검색어, 위치정보 등이 포함될 수 있습니다.")
+x, rep = ver({}, "당사는 기술적 정보를 기반으로 한 귀하의 대략적인 위치 데이터(예: IP 주소)를 수집합니다.")
+case("근거 검증: '대략적인 위치 데이터(예: IP 주소)를 수집합니다'는 자동 수집 위치 (테무)", x["fields"]["location"]["required"] is True)
 x, rep = ver({}, KK)
 case("근거 검증: 자동 수집 목록(서비스 이용 내역)에 위치정보가 있으면 필수 (카카오톡)", x["fields"]["location"]["required"] is True)
 for src, why in [("서비스 이용 시\nIP주소, 쿠키, 서비스 이용 기록, 기기정보, 위치정보, 이미지 및 음성 정보", "쉼표로 나열된 표 칸"),
                  ("파트너로부터 수집하는 정보로서는 식별자, IP주소, 기기정보 일부 및 위치정보를 포함하는 고객에 관한 행동 내역 등이 있습니다.",
                   "파트너에게 받는 정보"),
-                 ("서비스 이용 과정에서 IP 주소, 쿠키, 방문 일시가 자동으로 생성되어 수집될 수 있습니다.", "위치 언급 없는 IP")]:
+                 ("서비스 이용 과정에서 IP 주소, 쿠키, 방문 일시가 자동으로 생성되어 수집될 수 있습니다.", "위치 언급 없는 IP"),
+                 ("위치 데이터. 사용자 디바이스 위치에 대한 데이터로, 정확한 위치 정보(일반적으로 GPS, 셀 타워, Wi-Fi 핫스팟 위치를 기반으로 함) "
+                  "또는 정확하지 않은 대략적인 위치 정보(예: IP 주소나 계정 프로필에 등록된 도시 또는 우편 번호를 통해 추론된 정보)일 수 있습니다.",
+                  "위치 데이터의 종류만 설명하는 문장 (마인크래프트)")]:
     x, rep = ver({}, src)
     case(f"근거 검증: {why}는 자동 수집 위치로 보지 않음", rep["auto_location"] is None and "location" not in x["fields"])
 
@@ -630,6 +635,13 @@ t = prep_n.trigger_of(judge_n.judge_field("retention", {**COUPANG_RET, "evidence
 case("요약 준비: 쿠팡 보유 기간 trigger는 '회원 가입 정보 90일, 법 근거 없음'만 (법정 보관인 결제 기록 5년은 빠짐)",
      t is not None and "회원 가입 정보" in t and "90일" in t and "대금결제" not in t)
 case("요약 준비: 법정 보존 기간 표가 판정 노드(n3_judge)와 같음", prep_n.LEGAL_MAX_MONTHS == judge_n.LEGAL_MAX_MONTHS)
+case("요약 준비: 주민등록번호 기준(RRN)이 판정 노드(n3_judge)와 같음", prep_n.RRN.pattern == judge_n.RRN.pattern)
+_ci = [{"name": "주민등록번호", "data_type": "sensitive", "required": True},
+       {"name": "건강 정보", "data_type": "sensitive", "required": True},
+       {"name": "위치", "data_type": "location", "required": True}]
+case("요약 준비: 수집 항목 규칙별로 걸린 항목이 판정 노드와 같음 (R-CI-01·02·03·91)",
+     all([i["name"] for i in prep_n._ci_hits(r, _ci)] == [i["name"] for i in judge_n._ci_hits(r, {"items": _ci})]
+         for r in ("R-CI-01", "R-CI-02", "R-CI-03", "R-CI-91")))
 
 mock_ok = json.load(open(os.path.join(ROOT, "docs", "mock", "result_ok.json"), encoding="utf-8"))
 good = {"summary": mock_ok["summary"][:2],

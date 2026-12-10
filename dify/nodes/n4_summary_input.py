@@ -28,6 +28,19 @@ def _legal_max(data):
     return None
 
 
+# 주민등록번호. n3_judge.py의 RRN과 같아야 한다 (test_nodes.py가 확인)
+RRN = re.compile(r"주민\s*(등록)?\s*번호|resident\s*registration", re.I)
+
+
+def _ci_hits(rule_id, items):
+    """n3_judge._ci_hits와 같은 기준: R-CI-01·91 주민등록번호, R-CI-03 그 밖의 민감정보, R-CI-02 위치"""
+    req = [i for i in items if i.get("required") is True]
+    if rule_id == "R-CI-02":
+        return [i for i in req if i.get("data_type") == "location"]
+    sens = [i for i in req if i.get("data_type") == "sensitive"]
+    return [i for i in sens if bool(RRN.search(str(i.get("name") or ""))) == (rule_id != "R-CI-03")]
+
+
 def _ret(i):
     basis = i.get("legal_basis") or "법 근거 없음"
     return f"{i.get('data')} — {i.get('period_text') or '기간 미상'}, {basis}"
@@ -61,9 +74,10 @@ def trigger_of(rule_id, f):
             tr = [t for t in tr if {"contact", "location"} & set(t.get("data_types") or [])]
         return "해외로: " + "; ".join(f"{t.get('recipient')}({t.get('country')}) {', '.join(t.get('data_items') or [])}"
                                        for t in tr[:3]) if tr else None
-    if rule_id in ("R-CI-01", "R-CI-02"):
-        want = "sensitive" if rule_id == "R-CI-01" else "location"
-        hot = [i.get("name") for i in items if i.get("required") is True and i.get("data_type") == want]
+    if rule_id in ("R-CI-01", "R-CI-02", "R-CI-03", "R-CI-91"):
+        hot = [i.get("name") for i in _ci_hits(rule_id, items)]
+        if rule_id == "R-CI-91":
+            return "본인확인기관이 처리: " + ", ".join(map(str, hot[:4])) if hot else None
         return "꼭 내야 하는 정보: " + ", ".join(map(str, hot[:4])) if hot else None
     if rule_id == "R-PU-01":
         hot = [i.get("purpose") for i in items if i.get("required") is True and i.get("purpose_type") in ("ads", "marketing")]

@@ -59,8 +59,8 @@ const homeFieldGuides = [
   HomeFieldGuide(
     title: '국외 이전',
     description: '내 정보가 해외 서버나 해외 회사로 옮겨지는지예요.',
-    exampleLevel: RiskLevel.danger,
-    example: '연락처나 위치정보를 해외로 옮기면 **위험**이에요.',
+    exampleLevel: RiskLevel.caution,
+    example: '어느 나라·회사로 옮기는지 적혀 있지 않으면 **주의**예요.',
   ),
   HomeFieldGuide(
     title: '맞춤형 광고 수신',
@@ -92,7 +92,7 @@ const homeFieldGuides = [
 const homeSignalGuides = {
   RiskLevel.normal: ['서비스에 필요한 최소 정보만', '받고, 목적이 분명해요.'],
   RiskLevel.caution: ['법으로 정한 기간보다 오래 보관해요.', '마케팅 수신이 선택동의에 들어있어요.'],
-  RiskLevel.danger: ['광고 목적으로 정보를 외부에 제공해요.', '연락처 · 위치정보를 해외로 옮겨요.'],
+  RiskLevel.danger: ['광고 목적으로 정보를 외부에 제공해요.', '필수 항목에 주민등록번호가 있어요.'],
 };
 
 /// "내 정보는 이렇게 다뤄져요" (제목, 설명 두 줄)
