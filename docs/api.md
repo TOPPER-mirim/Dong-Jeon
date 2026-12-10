@@ -132,7 +132,7 @@ Dify 노드 **제목 앞에 `[1]`~`[4]`를 붙이는 것이 약속**이다. 앱�
 | `cards[]` | 아래 표 | "항목별 신호등" 목록 + 근거 시트 | **이미 정렬됨** (위험→주의→보통→확인 불가). 앱은 순서를 바꾸지 않는다 |
 | `optional_items[]` | 아래 표 | "이건 꺼도 돼요" 탭 | |
 | `optional_count` | int | "선택 항목 4개는 꺼도…", "0/4개" | |
-| `withdraw_guide` | string \| null | (디자인에 자리 없음) 꺼도 돼요 탭 하단 제안 | null이면 "동의를 취소하는 방법은 약관에서 찾을 수 없어요" |
+| `withdraw_guide` | string \| null | 꺼도 돼요 탭 아래 "이미 가입했나요? 동의 철회 방법" 아코디언 (문장마다 번호, Figma `269:8099`) | null이면 "동의를 취소하는 방법은 약관에서 찾을 수 없어요" |
 | `metrics` | {collected_item_count, third_party_count} | 동종 앱 비교 탭 "이 앱" 막대 | 평균은 catalog(T14)에서 |
 | `extracted` | object | | 추출 원본 (`prompts/schema.json`). 화면에 직접 쓰지 않음 |
 | `disclaimer` | string | (디자인에 자리 없음) 결과 화면 하단 제안 | 법률 자문 아님 안내. 항상 표시 |
