@@ -90,7 +90,7 @@ docs/                  [A] API 계약, 디자인 매핑, 묶음 안내
   golden-guide.md, eval.md                       D 묶음 (정답 작성 가이드, 평가 기준)
   dify-nodes.md          B 묶음 노드 구성 (Dify에서 이대로 만듦)
   video-input.md         T29 영상 입력 방법 결정 (B+: 앱이 장면만 골라 images로)
-  deploy.md              T31 웹 빌드·배포 (Netlify, 웹 전용 키)
+  deploy.md              T31 웹 빌드·배포 (Vercel, 웹 전용 키)
   bundles.md, design-map.md
 ```
 

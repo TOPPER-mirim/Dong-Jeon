@@ -37,19 +37,27 @@ flutter build web --release --dart-define-from-file=dart_defines.web.json
 
 로컬에서 미리 보기: `cd app/build/web` → `python -m http.server 8000` → 브라우저에서 `http://localhost:8000`
 
-## 배포처: Netlify (결정 2026-12-10)
+## 배포처: Vercel (결정 2026-12-10)
+키가 들어간 빌드 결과물은 레포에 커밋하지 않으므로, **PC에서 빌드한 `build/web` 폴더를 그대로 올린다** (호스팅 서버에서 Flutter를 빌드하지 않음).
+
 | 후보 | 판단 |
 |---|---|
 | GitHub Pages | 레포가 private이라 무료 조직 플랜에서는 쓸 수 없음 |
-| Firebase Hosting | 무료지만 Node·Firebase CLI 설치와 프로젝트 설정이 필요 |
-| **Netlify** | 무료. `build/web` 폴더를 웹 화면에 **끌어다 놓기**만 하면 배포 (CLI 없음). 주소는 `○○.netlify.app` |
+| Render | Git 연결로 레포에서 빌드하는 방식 위주 → 빌드 서버에 Flutter 설치가 필요하고 키를 넣기도 번거로움 |
+| Netlify | 폴더 끌어다 놓기로 가능. 팀이 익숙하지 않아 고르지 않음 |
+| **Vercel** | 무료(Hobby). 팀이 써 본 서비스. `npx vercel deploy`로 빌드한 폴더를 바로 올림. 주소는 `○○.vercel.app` |
 
-처음 올리기
-1. netlify.com 가입 (팀 계정 하나로)
-2. Sites → "Deploy manually"(끌어다 놓기) 화면에 `app/build/web` 폴더를 놓는다
-3. Site settings → 사이트 이름을 정한다 (예: `dongjeon` → `https://dongjeon.netlify.app`)
+처음 올리기 (Node 필요)
+```powershell
+cd app\build\web
+npx vercel deploy --prod
+```
+1. 처음이면 로그인(GitHub 계정 등, 브라우저가 열림)과 프로젝트 설정을 물어본다. 기본값으로 진행해도 된다.
+2. 끝나면 `https://○○.vercel.app` 주소가 나온다. 프로젝트 이름은 Vercel 대시보드 → Settings에서 바꿀 수 있다.
+3. `build/web/.vercel` 폴더(프로젝트 연결 정보)가 생기는데, `build/`는 커밋하지 않으므로 신경 쓰지 않는다.
+   단, `flutter clean`이나 빌드로 이 폴더가 지워지면 다음 배포 때 같은 프로젝트를 다시 고르면 된다.
 
-고친 뒤 다시 올리기: 다시 빌드 → 그 사이트의 Deploys 탭에 `build/web` 폴더를 놓는다.
+고친 뒤 다시 올리기: 다시 빌드 → `app\build\web`에서 `npx vercel deploy --prod`.
 브라우저가 예전 버전을 보여 주면 새로고침(Ctrl+Shift+R).
 
 ## 확인 목록 (완료 조건)
