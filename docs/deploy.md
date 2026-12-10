@@ -38,6 +38,8 @@ flutter build web --release --dart-define-from-file=dart_defines.web.json
 로컬에서 미리 보기: `cd app/build/web` → `python -m http.server 8000` → 브라우저에서 `http://localhost:8000`
 
 ## 배포처: Vercel (결정 2026-12-10)
+**서비스 주소: https://dongjeon.vercel.app** (2026-12-10 첫 배포)
+
 키가 들어간 빌드 결과물은 레포에 커밋하지 않으므로, **PC에서 빌드한 `build/web` 폴더를 그대로 올린다** (호스팅 서버에서 Flutter를 빌드하지 않음).
 
 | 후보 | 판단 |
