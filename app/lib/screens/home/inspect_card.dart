@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -28,13 +29,23 @@ class InspectCard extends StatefulWidget {
     super.key,
     required this.onStart,
     this.pickMedia = pickMediaFromGallery,
+    this.allowVideo = !kIsWeb,
   });
 
   final ValueChanged<AnalysisInput> onStart;
   final PickMedia pickMedia;
 
+  /// 갤러리 영상을 받을지. 웹은 장면 고르기(안드로이드 네이티브)가 없어서 받지 않아요.
+  final bool allowVideo;
+
   /// 탭마다 같은 높이를 써서 탭을 옮겨도 아래 내용이 흔들리지 않게 해요.
   static const double areaHeight = 216;
+
+  /// 파일 고르기 버튼 아래 안내 (디자인 문구 그대로)
+  static const uploadHint = '비디오/이미지 업로드가 가능합니다.';
+
+  /// 웹은 영상을 받지 않아요 (T31)
+  static const uploadHintWeb = '이미지 업로드가 가능합니다.';
 
   /// 캡처·붙여넣기 전에 보여주는 안내
   static const captureNotice = '캡처하기 전에 이름·전화번호 같은 개인정보는 가려 주세요.';
@@ -83,7 +94,7 @@ class _InspectCardState extends State<InspectCard> {
       // 고르지 않고 닫으면 이전 상태를 그대로 둬요.
       if (picked != null && picked.isEmpty) return;
       if (picked != null) {
-        error = checkFiles(picked);
+        error = checkFiles(picked, allowVideo: widget.allowVideo);
         if (error == null) _files = picked;
       }
       _fileError = error;
@@ -145,7 +156,10 @@ class _InspectCardState extends State<InspectCard> {
         child: SizedBox(
           height: InspectCard.areaHeight,
           child: _files.isEmpty
-              ? _EmptyUpload(onPick: _picking ? null : _pick)
+              ? _EmptyUpload(
+                  onPick: _picking ? null : _pick,
+                  allowVideo: widget.allowVideo,
+                )
               : _SelectedFiles(
                   files: _files,
                   onRemove: _removeFile,
@@ -311,9 +325,10 @@ class _InputTabs extends StatelessWidget {
 }
 
 class _EmptyUpload extends StatelessWidget {
-  const _EmptyUpload({required this.onPick});
+  const _EmptyUpload({required this.onPick, required this.allowVideo});
 
   final VoidCallback? onPick;
+  final bool allowVideo;
 
   @override
   Widget build(BuildContext context) {
@@ -347,7 +362,7 @@ class _EmptyUpload extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.l),
           Text(
-            '비디오/이미지 업로드가 가능합니다.',
+            allowVideo ? InspectCard.uploadHint : InspectCard.uploadHintWeb,
             style: AppText.of(
               12,
               weight: AppText.medium,
