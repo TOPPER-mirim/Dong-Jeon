@@ -48,8 +48,10 @@ UNKNOWN_TITLE = {
 
 # 규칙 ID -> (등급, 판정 이유 문구). 문구는 근거 시트의 "왜 'OO'인가요?" 아래에 카드 제목 다음으로 붙는다.
 RULES = {
-    "R-CI-01": ("danger", "꼭 동의해야 하는 항목에 주민등록번호 같은 민감한 정보가 있으면 '위험'으로 분류돼요."),
+    "R-CI-01": ("danger", "꼭 동의해야 하는 항목에 주민등록번호가 있으면 '위험'으로 분류돼요."),
+    "R-CI-03": ("danger", "꼭 동의해야 하는 항목에 건강 같은 민감한 정보가 있으면 '위험'으로 분류돼요."),
     "R-CI-02": ("caution", "꼭 동의해야 하는 항목에 위치정보가 들어 있으면 '주의'로 분류돼요."),
+    "R-CI-91": ("normal", "주민등록번호를 법에서 정한 본인확인기관이 처리한다고 적혀 있으면 '보통'으로 분류돼요."),
     "R-CI-90": ("normal", "필수 정보와 선택 정보를 나눠서 받으면 '보통'으로 분류돼요."),
     "R-PU-01": ("caution", "꼭 동의해야 하는 목적에 광고가 섞여 있으면 '주의'로 분류돼요."),
     "R-PU-90": ("normal", "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요."),
@@ -62,9 +64,9 @@ RULES = {
     "R-OS-01": ("caution", "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요."),
     "R-OS-02": ("caution", "외부 업체에 맡길 수 있다고만 적혀 있고 어느 업체인지 적혀 있지 않으면 '주의'로 분류돼요."),
     "R-OS-90": ("normal", "외부 업체에 일을 맡기지 않는다고 적혀 있으면 '보통'으로 분류돼요."),
-    "R-OT-01": ("danger", "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요."),
-    "R-OT-02": ("caution", "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요."),
-    "R-OT-03": ("caution", "해외로 옮길 수 있다고만 적혀 있고 어디로 옮기는지 적혀 있지 않으면 '주의'로 분류돼요."),
+    "R-OT-01": ("normal", "연락처나 위치정보도 해외로 옮기지만, 어느 나라·회사로 무엇을 옮기는지 적혀 있으면 '보통'으로 분류돼요."),
+    "R-OT-02": ("normal", "해외로 옮기는 정보와 나라·회사가 적혀 있으면 '보통'으로 분류돼요."),
+    "R-OT-03": ("caution", "해외로 옮길 수 있다고만 적혀 있고 어느 나라·회사로 옮기는지 적혀 있지 않으면 '주의'로 분류돼요."),
     "R-OT-90": ("normal", "정보를 해외로 옮기지 않는다고 적혀 있으면 '보통'으로 분류돼요."),
     "R-AD-01": ("danger", "광고를 받는 것이 꼭 동의해야 하는 항목에 들어 있으면 '위험'으로 분류돼요."),
     "R-AD-02": ("caution", "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요."),
@@ -99,6 +101,12 @@ LEGAL_MAX_MONTHS = [
 
 CORE_FIELDS = ["purposes", "retention", "third_party", "outsourcing", "overseas_transfer", "children_under_14"]
 
+# R-CI-01/03/91: 주민등록번호는 고유식별정보라 민감정보(건강 등)와 나눠서 본다 (법률 검토 2026-12-11).
+# 휴대폰 본인인증은 본인확인기관(통신사 등)이 「정보통신망법」 제23조의2·제23조의3에 따라 주민등록번호를 처리하고
+# 가입하는 앱은 확인 결과(연계정보)만 받으므로, 그렇게 적혀 있으면 위험이 아니다.
+RRN = re.compile(r"주민\s*(등록)?\s*번호|resident\s*registration", re.I)
+IDENTITY_AGENCY = re.compile(r"본인\s*확인\s*기관|제\s*23\s*조의\s*[23]")
+
 # R-OT-03: 국외 이전 근거는 있는데 이전 대상이 비었을 때, 근거에 부정어가 있으면 "옮기지 않음"으로 본다
 NEGATIONS = ["않", "없", "아니", "never", "not "]
 
@@ -116,6 +124,16 @@ def _no_negation(f):
     """근거 문장이 있고, 어느 근거에도 부정어(않·없·아니·never·not)가 없는지 ("~할 수 있습니다"류)"""
     texts = [str(e.get("text") or "").lower() for e in _list(f.get("evidence"))]
     return bool(texts) and not any(n in t for t in texts for n in NEGATIONS)
+
+
+def _is_rrn(item):
+    return bool(RRN.search(str(item.get("name") or "")))
+
+
+def _identity_agency(f):
+    """수집 항목의 근거·이름에 본인확인기관(또는 정보통신망법 제23조의2·3)이 나오는지"""
+    texts = [str(e.get("text") or "") for e in _list(f.get("evidence"))] + [str(i.get("name") or "") for i in _list(f.get("items"))]
+    return any(IDENTITY_AGENCY.search(t) for t in texts)
 
 
 def _legal_max(data_name):
@@ -142,10 +160,16 @@ def judge_field(key, f):
 
     if key == "collected_items":
         req = [i for i in _list(f.get("items")) if i.get("required") is True]
-        if any(i.get("data_type") == "sensitive" for i in req):
+        sens = [i for i in req if i.get("data_type") == "sensitive"]
+        rrn = [i for i in sens if _is_rrn(i)]
+        if rrn and not _identity_agency(f):
             return "R-CI-01", "N-REQUIRED"
+        if len(rrn) < len(sens):
+            return "R-CI-03", "N-REQUIRED"
         if any(i.get("data_type") == "location" for i in req):
             return "R-CI-02", "N-REQUIRED"
+        if rrn:
+            return "R-CI-91", None
         return "R-CI-90", None
 
     if key == "purposes":
@@ -273,6 +297,15 @@ def _retention_score(sentence, item):
     return 4 * same_period + 3 * same_basis + 2 * _mentions(item.get("data"), sentence)
 
 
+def _ci_hits(rule_id, f):
+    """수집 항목 규칙에 걸린 필수 항목들 (R-CI-01·91: 주민등록번호, R-CI-03: 그 밖의 민감정보, R-CI-02: 위치)"""
+    req = [i for i in _list(f.get("items")) if i.get("required") is True]
+    if rule_id == "R-CI-02":
+        return [i for i in req if i.get("data_type") == "location"]
+    sens = [i for i in req if i.get("data_type") == "sensitive"]
+    return [i for i in sens if _is_rrn(i) == (rule_id != "R-CI-03")]
+
+
 def _evidence_scorer(rule_id, f):
     """문장 → 점수 함수. 순서를 바꾸지 않는 규칙이면 None"""
     if rule_id in ("R-RE-01", "R-RE-02"):
@@ -281,9 +314,10 @@ def _evidence_scorer(rule_id, f):
             hits = [i for i in hits if _kept_over_limit(i)]
         return lambda s: max((_retention_score(s, i) for i in hits), default=0)
 
-    if rule_id in ("R-CI-01", "R-CI-02"):
-        kind = "sensitive" if rule_id == "R-CI-01" else "location"
-        names = [i.get("name") for i in _list(f.get("items")) if i.get("required") is True and i.get("data_type") == kind]
+    if rule_id in ("R-CI-01", "R-CI-02", "R-CI-03", "R-CI-91"):
+        names = [i.get("name") for i in _ci_hits(rule_id, f)]
+        if rule_id == "R-CI-91":  # 본인확인기관이 처리한다는 문장이 먼저
+            return lambda s: 2 * bool(IDENTITY_AGENCY.search(s)) + sum(_mentions(n, s) for n in names)
         return lambda s: sum(_mentions(n, s) for n in names)
 
     if rule_id in ("R-PU-01", "R-TP-01"):

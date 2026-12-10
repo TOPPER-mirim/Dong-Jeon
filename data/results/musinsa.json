@@ -1,21 +1,21 @@
 {
  "schema_version": "1.0",
  "status": "ok",
- "analyzed_at": "2026-12-10",
+ "analyzed_at": "2026-12-11",
  "app_name": "무신사",
  "category": "shopping",
  "source_type": "text",
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "광고 회사 버즈빌에 생년월일 등을 줘요",
-  "탈퇴 후 부정이용 기록을 1년 보관해요",
+  "광고 식별값·생년월일을 버즈빌에 줘요",
+  "탈퇴해도 일부 기록을 1년 보관해요",
   "선택 항목 3개는 꺼도 가입할 수 있어요"
  ],
  "level_counts": {
   "danger": 1,
-  "caution": 3,
-  "normal": 2,
+  "caution": 2,
+  "normal": 3,
   "unknown": 0
  },
  "shown_count": 6,
@@ -30,16 +30,16 @@
    "note": null,
    "evidence": [
     {
-     "text": "맞춤형 광고 서비스 제공 및 제휴광고 참여에 따른 리워드 적립서비스 제공",
-     "article": "2.1"
-    },
-    {
      "text": "(주)버즈빌 맞춤형 광고 서비스 제공 및 제휴광고 참여에 따른 리워드 적립서비스 제공 암호화된 고객 식별값, 광고식별자(ADID, IDFA), 성별, 생년월일",
      "article": null
     },
     {
      "text": "회사가 정보주체의 동의를 받아 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
      "article": "2.1"
+    },
+    {
+     "text": "수집 목적과 합리적으로 관련된 범위 내에서 정보주체의 개인정보 제공이 예측 가능하고, 정보주체의 이익을 부당하게 침해하지 않으며, 안전성 확보에 필요한 조치를 하여 회사가 정보주체의 동의 없이 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
+     "article": "2.2"
     },
     {
      "text": "법률에 특별한 규정이 있거나 법령상 의무를 준수하기 위하여 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
@@ -60,21 +60,21 @@
    "field_label": "보유 기간",
    "level": "caution",
    "rule_id": "R-RE-02",
-   "title": "탈퇴해도 부정이용 기록은 1년 보관해요",
+   "title": "탈퇴해도 부정이용 기록을 1년 보관해요",
    "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
-    {
-     "text": "회사는 원칙적으로 개인정보의 수집 및 이용 목적의 달성, 보유기간의 경과 또는 회원 탈퇴 시 지체없이 파기하고 있습니다.",
-     "article": "5"
-    },
     {
      "text": "회사는 「무신사 통합 서비스 이용약관」 제7조 제9항 및 「큐레이터 서비스 이용약관」 제15조 제9항에 따라, 회원이 탈퇴하거나 회원자격을 상실한 경우에도 회원가입 승낙 거부사유의 확인, 서비스 부정이용의 재발 방지 및 다른 회원·이용자의 피해 방지를 위하여 필요한 최소한의 범위에서 다음의 정보를 보관합니다.",
      "article": "5.2"
     },
     {
-     "text": "회원 탈퇴 후에도 법령에 따라 보존하는 개인정보는 다른 개인정보와 분리하여 저장·관리하며, 보존 목적 외의 용도로 이용하지 않습니다.",
-     "article": "5.1"
+     "text": "회사는 원칙적으로 개인정보의 수집 및 이용 목적의 달성, 보유기간의 경과 또는 회원 탈퇴 시 지체없이 파기하고 있습니다.",
+     "article": "5"
+    },
+    {
+     "text": "단, 법령에서 일정 기간 보관을 규정하는 경우, 이용약관에 따라 부정이용 방지를 위해 보관하는 경우 또는 정보주체에게 별도의 동의를 얻은 경우에는 해당 기간 동안 개인정보를 안전하게 보관 후 파기합니다.",
+     "article": "5"
     },
     {
      "text": "보유 및 이용기간 : 「전자상거래 등에서의 소비자보호에 관한 법률」 제6조에 따라 계약 또는 청약철회 등에 관한 기록 5년, 대금결제 및 재화등의 공급에 관한 기록 5년",
@@ -95,7 +95,7 @@
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-01",
-   "title": "결제·배송 업무를 외부 업체에 맡겨요",
+   "title": "배송·결제 업무를 외부 업체에 맡겨요",
    "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
@@ -104,11 +104,11 @@
      "article": "4"
     },
     {
-     "text": "회사는 위탁 계약 체결 시 「개인정보 보호법」 제26조 (업무위탁에 따른 처리 제한)에 따라 위탁업무 수행목적 외 개인정보 처리금지, 기술적·관리적 보호조치, 재위탁 제한, 수탁자에 대한 관리·감독, 손해배상책임 등에 관한 사항을 계약서 등 문서에 명시하고, 수탁자가 개인정보를 안전하게 처리하는지를 감독하고 있습니다.",
+     "text": "회사는 원활한 서비스 제공을 위하여 국외에 일부 개인정보 처리업무를 위탁하고 있습니다.",
      "article": "4"
     },
     {
-     "text": "회사는 원활한 서비스 제공을 위하여 국외에 일부 개인정보 처리업무를 위탁하고 있습니다.",
+     "text": "수탁자가 회사의 개인정보 처리업무를 재위탁하는 경우 회사의 동의를 받고 있습니다.",
      "article": "4"
     },
     {
@@ -126,12 +126,35 @@
    ]
   },
   {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "normal",
+   "rule_id": "R-PU-90",
+   "title": "수집 목적을 항목마다 알려요",
+   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 다음과 같이 개인정보를 수집∙이용하고 있습니다.",
+     "article": "1"
+    },
+    {
+     "text": "수집·이용 목적 : (주)무신사의 개인 맞춤형 상품∙서비스 및 혜택 정보 제공, 이벤트 또는 광고성 정보 전달 및 참여 기회 제공, 상품∙서비스 이용 실적 정보 통계∙분석을 통한 신규 서비스 개발",
+     "article": "1.5 나"
+    },
+    {
+     "text": "수집·이용 목적 : 로그인 유지 등 이용 편의 제공, 방문 및 이용 형태 분석, 맞춤형 광고 제공",
+     "article": "1.16 라"
+    }
+   ]
+  },
+  {
    "field": "overseas_transfer",
    "field_label": "국외 이전",
-   "level": "caution",
+   "level": "normal",
    "rule_id": "R-OT-02",
-   "title": "일부 정보가 미국으로 옮겨져요",
-   "reason": "정보를 해외 서버나 해외 회사로 옮기면 '주의'로 분류돼요.",
+   "title": "일부 정보가 해외로 옮겨져요",
+   "reason": "해외로 옮기는 정보와 나라·회사가 적혀 있으면 '보통'으로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
@@ -139,7 +162,7 @@
      "article": "4"
     },
     {
-     "text": "정보주체는 \"8. 개인정보 보호책임자 및 정보주체의 권익침해 구제 방법\"에서 안내하는 개인정보 보호책임자에게 서면, 전화 또는 이메일을 통해서 국외 이전을 거부할 수 있습니다.",
+     "text": "정보주체가 개인정보의 국외 이전을 거부하는 경우 회사는 국외 이전 대상에서 제외합니다.",
      "article": "4"
     },
     {
@@ -157,29 +180,6 @@
    ]
   },
   {
-   "field": "purposes",
-   "field_label": "수집 목적",
-   "level": "normal",
-   "rule_id": "R-PU-90",
-   "title": "쓰는 목적을 항목마다 알려줘요",
-   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
-   "note": null,
-   "evidence": [
-    {
-     "text": "수집·이용 목적 : 이메일 회원 가입 및 서비스 제공, 정보주체 식별·인증, 회원자격 유지·관리",
-     "article": "1.1"
-    },
-    {
-     "text": "수집·이용 목적 : (주)무신사의 개인 맞춤형 상품∙서비스 및 혜택 정보 제공, 이벤트 또는 광고성 정보 전달 및 참여 기회 제공, 상품∙서비스 이용 실적 정보 통계∙분석을 통한 신규 서비스 개발",
-     "article": "1.5"
-    },
-    {
-     "text": "수집·이용 목적 : 로그인 유지 등 이용 편의 제공, 방문 및 이용 형태 분석, 맞춤형 광고 제공",
-     "article": "1.16"
-    }
-   ]
-  },
-  {
    "field": "children_under_14",
    "field_label": "만 14세 미만 아동",
    "level": "normal",
@@ -191,6 +191,10 @@
     {
      "text": "회사는 만14세 미만 아동의 개인정보를 보호하기 위하여 만14세 이상인 경우에만 회원 가입을 허용하며 아동의 개인정보를 수집하지 않습니다.",
      "article": "1.17"
+    },
+    {
+     "text": "회사는 만 14세 미만 아동의 행태정보를 처리하지 않습니다.",
+     "article": "10.1"
     }
    ]
   }
@@ -198,44 +202,44 @@
  "optional_items": [
   {
    "id": "c1",
-   "label": "마케팅 및 광고성 정보 제공",
+   "label": "마케팅 및 광고성 정보 제공 (선택)",
    "level": "caution",
    "related_fields": [
     "collected_items",
     "purposes",
     "ads_marketing"
    ],
-   "title": "마케팅 수신",
-   "desc": "광고성 정보와 이벤트 소식을 받아요."
+   "title": "광고 정보 받기",
+   "desc": "맞춤 혜택과 이벤트 소식을 보내요"
   },
   {
    "id": "c2",
-   "label": "이벤트 참여 및 경품 응모",
+   "label": "이벤트 참여 및 경품 응모 (선택)",
    "level": "normal",
    "related_fields": [
     "collected_items",
     "purposes"
    ],
    "title": "이벤트 응모",
-   "desc": "경품 응모와 당첨 세금 처리에 써요."
+   "desc": "경품 응모에 필요한 정보를 써요"
   },
   {
    "id": "c3",
-   "label": "대리인을 통한 상담",
+   "label": "대리인을 통한 상담 (선택)",
    "level": "normal",
    "related_fields": [
     "collected_items",
     "purposes"
    ],
    "title": "대리인 상담",
-   "desc": "대리인이 상담할 때 정보를 써요."
+   "desc": "대리인이 상담할 때 정보를 받아요"
   }
  ],
  "optional_count": 3,
- "withdraw_guide": "무신사 앱의 마이 > 설정 > 회원정보 변경에서 동의를 끌 수 있어요. privacy@musinsa.com으로 요청해도 돼요.",
+ "withdraw_guide": "무신사 앱의 마이 > 설정 > 회원정보 변경에서 동의를 끌 수 있어요. 광고 추적은 휴대폰 설정에서 광고식별자를 차단해요.",
  "metrics": {
-  "collected_item_count": 18,
-  "third_party_count": 9
+  "collected_item_count": 22,
+  "third_party_count": 10
  },
  "extracted": {
   "schema_version": "1.0",
@@ -247,18 +251,18 @@
     "found": true,
     "evidence": [
      {
-      "text": "수집 항목 : 아이디, 비밀번호, 이름, 생년월일, 휴대폰번호, 이메일 주소",
-      "article": "1.1",
+      "text": "회사는 다음과 같이 개인정보를 수집∙이용하고 있습니다.",
+      "article": "1",
       "verified": true
      },
      {
-      "text": "안전하고 안정적인 서비스 제공과 업무 처리를 위하여, 웹사이트 방문 및 앱 실행·이용 과정에서 다음의 정보가 자동으로 생성되어 수집될 수 있습니다.",
-      "article": "1.16",
+      "text": "수집 항목 : 이름, 성별, 생년월일, 휴대폰번호, CI(연계정보), DI(중복가입확인정보), 내/외국인정보, 통신사정보",
+      "article": "1.1 다",
       "verified": true
      },
      {
       "text": "수집 항목 : 주민등록번호, 신분증 사본",
-      "article": "1.5",
+      "article": "1.5 라",
       "verified": true
      }
     ],
@@ -284,6 +288,11 @@
       "required": true
      },
      {
+      "name": "성별",
+      "data_type": "identity",
+      "required": true
+     },
+     {
       "name": "휴대폰번호",
       "data_type": "contact",
       "required": true
@@ -294,8 +303,18 @@
       "required": true
      },
      {
-      "name": "본인확인 정보(CI·DI)",
+      "name": "CI(연계정보)",
       "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "DI(중복가입확인정보)",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "통신사정보",
+      "data_type": "device",
       "required": true
      },
      {
@@ -311,10 +330,25 @@
      {
       "name": "환불계좌 정보(은행명, 예금주명, 계좌번호)",
       "data_type": "payment",
+      "required": null
+     },
+     {
+      "name": "선물하기 수신인 정보(성명, 휴대폰 번호, 주소)",
+      "data_type": "contact",
       "required": false
      },
      {
-      "name": "체형/피부 정보, 제품 실측 사이즈, 관심분야 정보",
+      "name": "상담기록(상담내용, 상담일시, 음성 녹취기록, 분쟁처리 결과)",
+      "data_type": "media",
+      "required": null
+     },
+     {
+      "name": "체형/피부 정보(키, 몸무게, 피부타입, 피부톤, 피부고민)",
+      "data_type": "other",
+      "required": null
+     },
+     {
+      "name": "관심분야 정보(스타일, 카테고리, 스포츠, 키즈 정보)",
       "data_type": "behavior",
       "required": null
      },
@@ -329,27 +363,17 @@
       "required": true
      },
      {
-      "name": "서비스 이용내역 및 구매·결제 내역",
+      "name": "서비스 이용내역, 서비스 내 구매 및 결제 내역",
       "data_type": "behavior",
       "required": true
      },
      {
-      "name": "쿠키",
+      "name": "쿠키, 광고 식별자(ADID, IDFA)",
       "data_type": "device",
       "required": false
      },
      {
-      "name": "광고 식별자(ADID, IDFA)",
-      "data_type": "device",
-      "required": false
-     },
-     {
-      "name": "주민등록번호",
-      "data_type": "sensitive",
-      "required": false
-     },
-     {
-      "name": "신분증 사본",
+      "name": "주민등록번호, 신분증 사본(경품 제세공과금 처리 대상자)",
       "data_type": "sensitive",
       "required": false
      }
@@ -359,24 +383,24 @@
     "found": true,
     "evidence": [
      {
-      "text": "수집·이용 목적 : 이메일 회원 가입 및 서비스 제공, 정보주체 식별·인증, 회원자격 유지·관리",
-      "article": "1.1",
+      "text": "회사는 다음과 같이 개인정보를 수집∙이용하고 있습니다.",
+      "article": "1",
       "verified": true
      },
      {
       "text": "수집·이용 목적 : (주)무신사의 개인 맞춤형 상품∙서비스 및 혜택 정보 제공, 이벤트 또는 광고성 정보 전달 및 참여 기회 제공, 상품∙서비스 이용 실적 정보 통계∙분석을 통한 신규 서비스 개발",
-      "article": "1.5",
+      "article": "1.5 나",
       "verified": true
      },
      {
       "text": "수집·이용 목적 : 로그인 유지 등 이용 편의 제공, 방문 및 이용 형태 분석, 맞춤형 광고 제공",
-      "article": "1.16",
+      "article": "1.16 라",
       "verified": true
      }
     ],
     "items": [
      {
-      "purpose": "회원가입 및 서비스 제공, 정보주체 식별·인증, 회원자격 유지·관리",
+      "purpose": "회원가입, 정보주체 식별·인증, 회원자격 유지·관리",
       "purpose_type": "service",
       "required": true
      },
@@ -396,23 +420,18 @@
       "required": true
      },
      {
-      "purpose": "맞춤형 콘텐츠 추천 서비스 제공",
-      "purpose_type": "service",
-      "required": null
-     },
-     {
-      "purpose": "이용 통계 및 분석을 통한 상품·서비스 개선",
+      "purpose": "맞춤형 콘텐츠 추천, 이용 통계·분석, 상품·서비스 개선",
       "purpose_type": "analytics",
       "required": true
      },
      {
-      "purpose": "마케팅 및 광고성 정보 제공, 이벤트 또는 광고성 정보 전달",
-      "purpose_type": "marketing",
+      "purpose": "맞춤형 광고 제공(쿠키·광고 식별자)",
+      "purpose_type": "ads",
       "required": false
      },
      {
-      "purpose": "맞춤형 광고 제공",
-      "purpose_type": "ads",
+      "purpose": "맞춤형 상품·서비스 및 혜택 정보 제공, 이벤트·광고성 정보 전달",
+      "purpose_type": "marketing",
       "required": false
      },
      {
@@ -431,18 +450,18 @@
     "found": true,
     "evidence": [
      {
-      "text": "회사는 원칙적으로 개인정보의 수집 및 이용 목적의 달성, 보유기간의 경과 또는 회원 탈퇴 시 지체없이 파기하고 있습니다.",
-      "article": "5",
-      "verified": true
-     },
-     {
       "text": "회사는 「무신사 통합 서비스 이용약관」 제7조 제9항 및 「큐레이터 서비스 이용약관」 제15조 제9항에 따라, 회원이 탈퇴하거나 회원자격을 상실한 경우에도 회원가입 승낙 거부사유의 확인, 서비스 부정이용의 재발 방지 및 다른 회원·이용자의 피해 방지를 위하여 필요한 최소한의 범위에서 다음의 정보를 보관합니다.",
       "article": "5.2",
       "verified": true
      },
      {
-      "text": "회원 탈퇴 후에도 법령에 따라 보존하는 개인정보는 다른 개인정보와 분리하여 저장·관리하며, 보존 목적 외의 용도로 이용하지 않습니다.",
-      "article": "5.1",
+      "text": "회사는 원칙적으로 개인정보의 수집 및 이용 목적의 달성, 보유기간의 경과 또는 회원 탈퇴 시 지체없이 파기하고 있습니다.",
+      "article": "5",
+      "verified": true
+     },
+     {
+      "text": "단, 법령에서 일정 기간 보관을 규정하는 경우, 이용약관에 따라 부정이용 방지를 위해 보관하는 경우 또는 정보주체에게 별도의 동의를 얻은 경우에는 해당 기간 동안 개인정보를 안전하게 보관 후 파기합니다.",
+      "article": "5",
       "verified": true
      },
      {
@@ -463,17 +482,24 @@
     ],
     "items": [
      {
-      "data": "회원가입·본인확인 등 회원 정보",
-      "period_text": "탈퇴 요청 5일 후 지체없이 파기",
-      "period_months": null,
-      "after_withdrawal": false,
-      "legal_basis": null
-     },
-     {
-      "data": "부정이용 방지를 위한 탈퇴 사실·사유·일자, 해시 처리한 CI, 이용제한 조치 및 부정이용 행위 기록",
+      "data": "탈퇴 또는 회원자격 상실의 사실·사유 및 일자, 일방향 암호화(해시) 처리한 CI(연계정보)",
       "period_text": "탈퇴일 또는 회원자격 상실일부터 1년",
       "period_months": 12,
       "after_withdrawal": true,
+      "legal_basis": null
+     },
+     {
+      "data": "이용제한, 자격정지, 자격상실 등 조치의 내용·사유·일자 및 부정이용 행위 기록",
+      "period_text": "탈퇴일 또는 회원자격 상실일부터 1년",
+      "period_months": 12,
+      "after_withdrawal": true,
+      "legal_basis": null
+     },
+     {
+      "data": "회원가입·계정 정보 등 일반 개인정보",
+      "period_text": "탈퇴 요청 5일 후 지체없이 파기",
+      "period_months": null,
+      "after_withdrawal": false,
       "legal_basis": null
      },
      {
@@ -512,18 +538,18 @@
       "legal_basis": "특정 금융거래정보의 보고 및 이용 등에 관한 법률"
      },
      {
+      "data": "경품 제세공과금 처리용 주민등록번호, 신분증 사본",
+      "period_text": "법정신고기한이 지난 날부터 5년까지",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "소득세법, 국세기본법"
+     },
+     {
       "data": "행태정보(방문이력, 검색이력, 구매이력)",
       "period_text": "1년 보관 후 파기",
       "period_months": 12,
       "after_withdrawal": false,
       "legal_basis": null
-     },
-     {
-      "data": "이벤트 경품 제세공과금 처리용 주민등록번호 및 신분증 사본",
-      "period_text": "법정신고기한이 지난 날부터 5년까지",
-      "period_months": 60,
-      "after_withdrawal": true,
-      "legal_basis": "소득세법, 국세기본법"
      }
     ]
    },
@@ -531,13 +557,13 @@
     "found": true,
     "evidence": [
      {
-      "text": "맞춤형 광고 서비스 제공 및 제휴광고 참여에 따른 리워드 적립서비스 제공",
+      "text": "회사가 정보주체의 동의를 받아 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
       "article": "2.1",
       "verified": true
      },
      {
-      "text": "회사가 정보주체의 동의를 받아 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
-      "article": "2.1",
+      "text": "수집 목적과 합리적으로 관련된 범위 내에서 정보주체의 개인정보 제공이 예측 가능하고, 정보주체의 이익을 부당하게 침해하지 않으며, 안전성 확보에 필요한 조치를 하여 회사가 정보주체의 동의 없이 개인정보를 제3자에게 제공하는 경우는 다음과 같습니다.",
+      "article": "2.2",
       "verified": true
      },
      {
@@ -602,7 +628,7 @@
       "purpose_type": "service",
       "data_items": [
        "연동회원 해시 아이디",
-       "주문내역(주문번호, 결제일시, 브랜드명, 상품명, 수량, 주문 금액, 실 결제금액, 결제완료 시간, 구매확정 시간)"
+       "주문내역"
       ],
       "data_types": [
        "identity",
@@ -633,6 +659,7 @@
       "purpose_type": "service",
       "data_items": [
        "예매자 정보(성명, 생년월일, 휴대폰번호, 주소, 상품 구매정보)",
+       "수령자 정보",
        "예매번호"
       ],
       "data_types": [
@@ -644,7 +671,7 @@
       "period_text": "티켓 사용 완료 후 180일간 보관 후 파기"
      },
      {
-      "name": "(주)무신사페이먼츠 (동의 없이 제공: 구매·선물 처리)",
+      "name": "(주)무신사페이먼츠",
       "purpose": "구매 상품 및 서비스의 제공, 계약이행, 고객 상담 및 불만, 민원 사무 처리",
       "purpose_type": "service",
       "data_items": [
@@ -676,6 +703,22 @@
       "period_text": "상품 배송 및 관련 업무(제세공과금 안내 등) 완료 후 지체 없이 파기"
      },
      {
+      "name": "(주)무신사페이먼츠",
+      "purpose": "솔드아웃 「특정 금융거래정보의 보고 및 이용 등에 관한 법률」에 따른 판매회원 고객확인 의무 이행",
+      "purpose_type": "legal",
+      "data_items": [
+       "솔드아웃 판매회원 기본정보(회원ID, 이름, CI(연계정보), 성별, 휴대폰번호, 국적, 주소, 가입일자, 탈퇴일자)",
+       "정산금 입금계좌 정보(예금주, 은행명, 계좌번호)"
+      ],
+      "data_types": [
+       "identity",
+       "contact",
+       "payment"
+      ],
+      "required": true,
+      "period_text": "거래관계 종료 후 5년"
+     },
+     {
       "name": "국세청",
       "purpose": "주류 통신판매 주문에 대한 분기별 명세 제출",
       "purpose_type": "legal",
@@ -691,8 +734,7 @@
        "contact",
        "behavior"
       ],
-      "required": true,
-      "period_text": null
+      "required": true
      },
      {
       "name": "관할 경찰청, 검찰청",
@@ -701,11 +743,8 @@
       "data_items": [
        "요청범위의 정보"
       ],
-      "data_types": [
-       "other"
-      ],
-      "required": true,
-      "period_text": null
+      "data_types": [],
+      "required": true
      }
     ],
     "provides": true,
@@ -720,12 +759,12 @@
       "verified": true
      },
      {
-      "text": "회사는 위탁 계약 체결 시 「개인정보 보호법」 제26조 (업무위탁에 따른 처리 제한)에 따라 위탁업무 수행목적 외 개인정보 처리금지, 기술적·관리적 보호조치, 재위탁 제한, 수탁자에 대한 관리·감독, 손해배상책임 등에 관한 사항을 계약서 등 문서에 명시하고, 수탁자가 개인정보를 안전하게 처리하는지를 감독하고 있습니다.",
+      "text": "회사는 원활한 서비스 제공을 위하여 국외에 일부 개인정보 처리업무를 위탁하고 있습니다.",
       "article": "4",
       "verified": true
      },
      {
-      "text": "회사는 원활한 서비스 제공을 위하여 국외에 일부 개인정보 처리업무를 위탁하고 있습니다.",
+      "text": "수탁자가 회사의 개인정보 처리업무를 재위탁하는 경우 회사의 동의를 받고 있습니다.",
       "article": "4",
       "verified": true
      },
@@ -757,7 +796,7 @@
       "task_type": "delivery"
      },
      {
-      "name": "무신사페이먼츠",
+      "name": "(주)무신사페이먼츠",
       "task": "결제 대행 서비스, 솔드아웃 정산 대행 서비스",
       "task_type": "payment"
      },
@@ -874,17 +913,12 @@
      {
       "name": "(주)휴엔로지스",
       "task": "무신사 유즈드 상품 입고·검수·출고 및 반품 처리",
-      "task_type": "other"
+      "task_type": "delivery"
      },
      {
       "name": "(주)오내피플(캐치시큐)",
       "task": "이벤트 참여·경품 응모 및 제세공과금 처리를 위한 개인정보 수집·보관 및 파기 시스템 운영",
       "task_type": "other"
-     },
-     {
-      "name": "Braze, Inc.",
-      "task": "고객 CRM 서비스 지원을 위한 데이터 보관 업무",
-      "task_type": "infrastructure"
      }
     ]
    },
@@ -897,7 +931,7 @@
       "verified": true
      },
      {
-      "text": "정보주체는 \"8. 개인정보 보호책임자 및 정보주체의 권익침해 구제 방법\"에서 안내하는 개인정보 보호책임자에게 서면, 전화 또는 이메일을 통해서 국외 이전을 거부할 수 있습니다.",
+      "text": "정보주체가 개인정보의 국외 이전을 거부하는 경우 회사는 국외 이전 대상에서 제외합니다.",
       "article": "4",
       "verified": true
      },
@@ -947,7 +981,6 @@
        "주문 및 배송상태(주문번호, 송장번호, 주문상세내용)"
       ],
       "data_types": [
-       "other",
        "behavior"
       ],
       "purpose": "AI 상담(챗봇) 응답 생성 및 상담 내용 요약",
@@ -993,18 +1026,18 @@
     "found": true,
     "evidence": [
      {
-      "text": "나. 마케팅 및 광고성 정보 제공 (선택)",
-      "article": "1.5",
-      "verified": true
-     },
-     {
       "text": "회사는 서비스 이용과정에서 정보주체에게 최적화된 맞춤형 서비스 및 혜택, 온라인 맞춤형 광고 등을 제공하기 위하여 개인을 식별하지 않고 행태정보를 수집·이용하고 있으며 다음과 같이 행태정보를 수집합니다.",
       "article": "10.1",
       "verified": true
      },
      {
       "text": "정보주체는 모바일 단말기의 설정 변경을 통해 앱의 맞춤형 광고를 차단·허용할 수 있습니다.",
-      "article": "10.2",
+      "article": "10.2 ①",
+      "verified": true
+     },
+     {
+      "text": "나. 마케팅 및 광고성 정보 제공 (선택)",
+      "article": "1.5",
       "verified": true
      }
     ],
@@ -1019,19 +1052,8 @@
     }
    },
    "location": {
-    "found": true,
-    "evidence": [
-     {
-      "text": "회사는 「위치정보의 보호 및 이용 등에 관한 법률」에 따라 다음과 같이 정보주체의 개인위치정보를 안전하게 관리합니다.",
-      "article": "11",
-      "verified": true
-     },
-     {
-      "text": "회사는 개인위치정보의 이용 또는 제공 목적을 달성되면 해당 개인위치정보를 지체 없이 파기합니다.",
-      "article": "11.1",
-      "verified": true
-     }
-    ],
+    "found": false,
+    "evidence": [],
     "collected": null,
     "purpose": null,
     "required": null
@@ -1042,6 +1064,11 @@
      {
       "text": "회사는 만14세 미만 아동의 개인정보를 보호하기 위하여 만14세 이상인 경우에만 회원 가입을 허용하며 아동의 개인정보를 수집하지 않습니다.",
       "article": "1.17",
+      "verified": true
+     },
+     {
+      "text": "회사는 만 14세 미만 아동의 행태정보를 처리하지 않습니다.",
+      "article": "10.1",
       "verified": true
      }
     ],
@@ -1058,36 +1085,36 @@
       "verified": true
      },
      {
-      "text": "정보주체는\"8. 개인정보 보호책임자 및 정보주체의 권익침해 구제 방법\"에서 안내하는 개인정보 보호책임자에게 서면, 전화 또는 이메일을 통해서 요청할 수 있으며 이 경우 회사는 지체없이 조치하겠습니다.",
+      "text": "무신사: 마이 > 설정 > 회원정보 변경",
       "article": "7.2",
       "verified": true
      },
      {
-      "text": "1. 무신사: 마이 > 설정 > 회원정보 변경",
-      "article": "7.2",
+      "text": "정보주체는 모바일 단말기의 설정 변경을 통해 앱의 맞춤형 광고를 차단·허용할 수 있습니다.",
+      "article": "10.2 ①",
       "verified": true
      }
     ],
     "methods": [
      {
       "channel": "in_app",
-      "detail": "무신사: 마이 > 설정 > 회원정보 변경"
+      "detail": "무신사: 마이 > 설정 > 회원정보 변경 / 솔드아웃: 마이 > 설정 > 회원정보 변경 / 회원탈퇴로 동의 철회"
      },
      {
       "channel": "in_app",
       "detail": "29CM: MY PAGE > 회원정보수정"
      },
      {
-      "channel": "in_app",
-      "detail": "솔드아웃: 마이 > 설정 > 회원정보 변경"
+      "channel": "email",
+      "detail": "개인정보 보호책임자(IT Security실)에게 서면, 전화 또는 이메일로 요청 (무신사·솔드아웃 privacy@musinsa.com, 29CM customer@29cm.co.kr)"
      },
      {
       "channel": "customer_center",
-      "detail": "개인정보 보호책임자(IT Security실)에게 서면 또는 전화 (무신사·솔드아웃 1544-7199, 29CM 1660-2929)"
+      "detail": "무신사·솔드아웃 1544-7199, 29CM 1660-2929"
      },
      {
-      "channel": "email",
-      "detail": "무신사, 솔드아웃: privacy@musinsa.com / 29CM: customer@29cm.co.kr"
+      "channel": "other",
+      "detail": "모바일 단말기 설정에서 광고식별자 차단 (Android: 광고ID 재설정 또는 삭제, iOS: 앱 추적 허용 해제)"
      }
     ]
    }
@@ -1095,7 +1122,7 @@
   "consent_items": [
    {
     "id": "c1",
-    "label": "마케팅 및 광고성 정보 제공",
+    "label": "마케팅 및 광고성 정보 제공 (선택)",
     "required": false,
     "checked_by_default": null,
     "related_fields": [
@@ -1106,7 +1133,7 @@
    },
    {
     "id": "c2",
-    "label": "이벤트 참여 및 경품 응모",
+    "label": "이벤트 참여 및 경품 응모 (선택)",
     "required": false,
     "checked_by_default": null,
     "related_fields": [
@@ -1116,7 +1143,7 @@
    },
    {
     "id": "c3",
-    "label": "대리인을 통한 상담",
+    "label": "대리인을 통한 상담 (선택)",
     "required": false,
     "checked_by_default": null,
     "related_fields": [

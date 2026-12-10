@@ -635,6 +635,13 @@ t = prep_n.trigger_of(judge_n.judge_field("retention", {**COUPANG_RET, "evidence
 case("요약 준비: 쿠팡 보유 기간 trigger는 '회원 가입 정보 90일, 법 근거 없음'만 (법정 보관인 결제 기록 5년은 빠짐)",
      t is not None and "회원 가입 정보" in t and "90일" in t and "대금결제" not in t)
 case("요약 준비: 법정 보존 기간 표가 판정 노드(n3_judge)와 같음", prep_n.LEGAL_MAX_MONTHS == judge_n.LEGAL_MAX_MONTHS)
+case("요약 준비: 주민등록번호 기준(RRN)이 판정 노드(n3_judge)와 같음", prep_n.RRN.pattern == judge_n.RRN.pattern)
+_ci = [{"name": "주민등록번호", "data_type": "sensitive", "required": True},
+       {"name": "건강 정보", "data_type": "sensitive", "required": True},
+       {"name": "위치", "data_type": "location", "required": True}]
+case("요약 준비: 수집 항목 규칙별로 걸린 항목이 판정 노드와 같음 (R-CI-01·02·03·91)",
+     all([i["name"] for i in prep_n._ci_hits(r, _ci)] == [i["name"] for i in judge_n._ci_hits(r, {"items": _ci})]
+         for r in ("R-CI-01", "R-CI-02", "R-CI-03", "R-CI-91")))
 
 mock_ok = json.load(open(os.path.join(ROOT, "docs", "mock", "result_ok.json"), encoding="utf-8"))
 good = {"summary": mock_ok["summary"][:2],

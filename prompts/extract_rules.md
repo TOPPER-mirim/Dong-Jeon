@@ -48,10 +48,15 @@
      통째로 해외 서버에 저장·이전한다고 하면 수집 항목의 data_type을 모두 넣는다(연락처 contact 포함, 위치를 수집하면 location도).
    - overseas_transfer.transfers: 받는 곳의 **이름(회사명)이나 나라**가 원문에 적혀 있을 때만 원소를 만든다.
      "국외 제휴 업체", "국외 업체"처럼 누구인지 없이 해외로 옮길 수 있다고만 적혀 있으면 transfers는 []로 두고 found: true와 근거만 넣는다.
+   - collected_items (본인인증): 휴대폰 본인인증처럼 **본인확인기관(통신사 등)**이 법에 따라 주민등록번호를 처리한다는 문장이 있으면
+     그 문장을 collected_items 근거에 꼭 넣는다. 앱이 받는 연계정보(CI)·중복가입확인정보(DI)는 data_type identity (sensitive 아님).
    - children_under_14: 만 14세 미만 가입을 받지 않으면 accepts_children: false, guardian_consent: null.
      아동 계정을 만들 때 **부모(보호자)의 이메일 등을 받아 부모에게 알리고 부모가 확인·관리**하게 하면 guardian_consent: true.
    - retention.items: 법정 보관 표 말고도, **약관 위반 처리·분쟁 대비·부정 이용 방지·회사의 정당한 이익** 때문에 계정 삭제·탈퇴·제재 뒤에도
      정보를 보유할 수 있다는 문장이 있으면 그 정보도 항목으로 넣는다 (after_withdrawal: true, legal_basis: null, 기간이 없으면 period_text: null).
+   - third_party.recipients: 정보를 **넘긴다(제공한다)**는 문장이 있을 때만 받는 곳으로 넣는다. "당사 및 파트너의 맞춤형 광고에 활용"처럼
+     회사가 정보를 **쓰는 목적**에 파트너가 나오는 것은 제공이 아니다 (purposes에 넣는다).
+   - collected_items: "위치정보 이용·제공사실 확인자료"는 위치정보법에 따라 회사가 남기는 **기록**이라 수집 항목이 아니다 (보관하면 retention에).
    - location.found: 위치정보를 **수집·이용한다는 내용**이 있을 때 true. 「위치정보법」에 따른 관리 원칙(파기, 제3자 제공 통보, 관리책임자)만 있고
      무엇을 수집하는지 없으면 false.
    - retention.items[].legal_basis: 표에서 "근거 법령" 칸이 여러 줄에 걸쳐 합쳐져 있어 아래 줄이 비어 보이면 **위 줄의 법령을 그대로** 쓴다.

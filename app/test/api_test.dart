@@ -122,9 +122,9 @@ void main() {
       expect(result.overall, RiskLevel.caution);
       expect(result.summary, hasLength(3));
       expect(result.levelCounts, {
-        RiskLevel.normal: 1,
+        RiskLevel.normal: 2,
         RiskLevel.caution: 2,
-        RiskLevel.danger: 2,
+        RiskLevel.danger: 1,
         RiskLevel.unknown: 1,
       });
       expect(result.cards, hasLength(result.shownCount));
