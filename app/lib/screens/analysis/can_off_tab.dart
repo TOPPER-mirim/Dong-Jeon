@@ -146,29 +146,31 @@ class CanOffTab extends StatelessWidget {
             const SizedBox(height: 28),
             Row(
               children: [
-                Flexible(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 9.5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.sectionTint,
-                      borderRadius: BorderRadius.circular(AppRadius.m),
-                    ),
-                    child: Text(
-                      counter(agreed, all.length),
-                      style: AppText.of(
-                        17,
-                        weight: AppText.semiBold,
-                        color: AppColors.main,
-                        height: 1.2,
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 9.5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.sectionTint,
+                        borderRadius: BorderRadius.circular(AppRadius.m),
+                      ),
+                      child: Text(
+                        counter(agreed, all.length),
+                        style: AppText.of(
+                          17,
+                          weight: AppText.semiBold,
+                          color: AppColors.main,
+                          height: 1.2,
+                        ),
                       ),
                     ),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.m),
-                const Spacer(),
                 TextButton(
                   key: const ValueKey('optional-off-all'),
                   onPressed: agreed == 0 ? null : () => onChanged(const {}),
@@ -310,18 +312,21 @@ class _Pill extends StatelessWidget {
     return Container(
       height: height,
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.m),
-      alignment: Alignment.center,
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(height / 2),
       ),
-      child: Text(
-        text,
-        style: AppText.of(
-          12,
-          weight: AppText.bold,
-          color: AppColors.surface,
-          height: 1.2,
+      // Container의 alignment를 쓰면 Wrap 안에서 한 줄을 다 차지해요.
+      child: Center(
+        widthFactor: 1,
+        child: Text(
+          text,
+          style: AppText.of(
+            12,
+            weight: AppText.bold,
+            color: AppColors.surface,
+            height: 1.2,
+          ),
         ),
       ),
     );
