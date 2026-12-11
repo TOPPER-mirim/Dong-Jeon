@@ -1,16 +1,16 @@
 {
  "schema_version": "1.0",
  "status": "ok",
- "analyzed_at": "2026-11-30",
+ "analyzed_at": "2026-12-11",
  "app_name": "네이버 밴드",
  "category": "sns",
  "source_type": "text",
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "휴대전화번호가 해외 업체로 옮겨져요",
-  "탈퇴해도 기록을 최대 5년 보관해요",
-  "가입 전 약관을 꼼꼼히 확인하세요"
+  "광고·마케팅에 개인정보를 써요",
+  "정보가 다른 회사 3곳에 줘요",
+  "가입 전 광고 동의 항목을 확인해요"
  ],
  "level_counts": {
   "danger": 1,
@@ -21,25 +21,48 @@
  "shown_count": 8,
  "cards": [
   {
-   "field": "overseas_transfer",
-   "field_label": "국외 이전",
+   "field": "ads_marketing",
+   "field_label": "맞춤형 광고 수신",
    "level": "danger",
-   "rule_id": "R-OT-01",
-   "title": "휴대전화번호가 해외 업체로 옮겨져요",
-   "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
+   "rule_id": "R-AD-01",
+   "title": "광고와 마케팅에 정보를 써요",
+   "reason": "광고를 받는 것이 꼭 동의해야 하는 항목에 들어 있으면 '위험'으로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
-     "text": "회사는 개인정보 보호법 제 28 조의 8 제 1 항 제 3 호에 따라 이용자와 약속한 서비스 제공을 위해 수집한 개인정보를 아래와 같이 국외에 위탁합니다.",
-     "article": null
+     "text": "서비스 이용기록과 접속 빈도 분석, 서비스 이용에 대한 통계, 서비스 분석 및 통계에 따른 맞춤 서비스 제공 및 광고 게재 등에 개인정보를 이용합니다.",
+     "article": "2"
     },
     {
-     "text": "Vonage Business Inc.(재수탁업체: Vonage 수탁사 목록( 바로가기 )) 전화번호 문자/",
-     "article": null
+     "text": "이벤트 정보 및 참여기회 제공, 광고성 정보 제공 등 마케팅 및 프로모션 목적으로 개인정보를 이용 합니다.",
+     "article": "2"
     },
     {
-     "text": "NAVER U.Hub Inc., LINE WORKS 고객 상담,",
-     "article": null
+     "text": "회사는 '온라인 맞춤형 광고 개인정보보호 가이드 라인'에 따른 이용자 권리보장을 위한 페이지( 바로가기 )를 제공하고 있습니다.",
+     "article": "6"
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "caution",
+   "rule_id": "R-PU-01",
+   "title": "꼭 동의할 목적에 광고가 있어요",
+   "reason": "꼭 동의해야 하는 목적에 광고가 섞여 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "서비스 이용기록과 접속 빈도 분석, 서비스 이용에 대한 통계, 서비스 분석 및 통계에 따른 맞춤 서비스 제공 및 광고 게재 등에 개인정보를 이용합니다.",
+     "article": "2"
+    },
+    {
+     "text": "이벤트 정보 및 참여기회 제공, 광고성 정보 제공 등 마케팅 및 프로모션 목적으로 개인정보를 이용 합니다.",
+     "article": "2"
+    },
+    {
+     "text": "네이버 밴드 및 네이버 밴드 관련 제반 서비스(모바일 웹/앱 포함)의 회원관리, 서비스 개발·제공 및 향상, 안전한 인터넷 이용환경 구축 등 아래의 목적으로만 개인정보를 이용합니다.",
+     "article": "2"
     }
    ]
   },
@@ -47,17 +70,33 @@
    "field": "retention",
    "field_label": "보유 기간",
    "level": "caution",
-   "rule_id": "R-RE-01",
-   "title": "탈퇴해도 기록을 최대 5년 보관해요",
-   "reason": "탈퇴한 뒤에도 정보를 일정 기간 보관한다고 적혀 있으면 '주의'로 분류돼요.",
-   "note": "이 항목은 끌 수 없어요. 법에서 정한 보관이라 선택 항목이 아니에요.",
+   "rule_id": "R-RE-02",
+   "title": "탈퇴해도 중복가입 정보를 6개월 보관해요",
+   "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
+   "note": null,
    "evidence": [
     {
-     "text": "계약 또는 청약철회 등에 관한 기록 5 년",
+     "text": "밴드 비즈센터는 2025 년 4 월 1 일 운영이 종료되었으나 충전금 잔액 환불 처리를 위해 비즈센터 이용 시 수집한 사업장 정보(법인명, 대표자명, 주소, 사업자등록증 사본), 담당자 정보(이름, 휴대전화번호, 이메일 주소), 은행명, 계좌번호, 예금주명을 2030 년까지 보관합니다.",
+     "article": "1. (1)"
+    },
+    {
+     "text": "표시· 광고에 관한 기록 6 개월 통신비밀보호법 제 15 조의 2, 동법",
      "article": null
     },
     {
-     "text": "로그인 기록 3 개월",
+     "text": "부정 가입 및 이용 방지 중복가입확인정보(DI), 부정 이용 기록",
+     "article": null
+    },
+    {
+     "text": "단, 개인정보 보관기간에 대해 여러분의 별도 동의를 얻은 경우, 또는 회사 방침 및 관계 법령에 따라 보관이 필요한 경우 필요한 최소한의 기간 동안 개인정보를 안전하게 보관합니다.",
+     "article": "5"
+    },
+    {
+     "text": "여러분의 개인정보는 원칙적으로 계정삭제 시 또는 개인정보의 수집 및 이용목적이 달성되면 지체없이 파기합니다.",
+     "article": "5"
+    },
+    {
+     "text": "계약 또는 청약철회 등에 관한 기록 5 년 대금결제 및 재화 등의 공급에 관한 기록 5 년",
      "article": null
     }
    ]
@@ -67,12 +106,24 @@
    "field_label": "제3자 제공",
    "level": "caution",
    "rule_id": "R-TP-02",
-   "title": "다른 회사에 정보를 제공해요",
+   "title": "정보가 다른 회사 3곳에 제공돼요",
    "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
+     "text": "회사는 원칙적으로 이용자 본인의 사전 동의 없이 개인정보를 외부의 제 3 자에게 제공하지 않으나, 개인정보 보호법 제 17 조 제 4 항, 동법 시행령 제 14 조의 2 에 따라 당초 수집 목적과 관련이 있는 경우로서 이용자가 요청한 서비스 제공에 반드시 필요한 경우에 한하여 이용자의 동의 없이 아래와 같이 추가로 개인정보를 제공합니다.",
+     "article": "3. (2)"
+    },
+    {
      "text": "회사는 개인정보 보호법 제 17 조 제 1 항 제 1 호에 따라 이용자에게 사전에 동의를 받은 경우에 한하여 외부의 제 3 자에게 수집한 개인정보를 제공합니다.",
+     "article": "3. (1)"
+    },
+    {
+     "text": "회사는 제 17 조 제 1 항 제 2 호에 따라 관련 법령에 근거하여 회사에 개인정보 제출 의무가 발생한 경우이거나 이용자 또는 제 3 자의 생명, 신체, 재산에 대한 급박한 위험이 확인되어 이를 해소하기 위한 경우에 한하여 개인정보를 제공할 수 있습니다.",
+     "article": "3. (3)"
+    },
+    {
+     "text": "㈜윈큐브마케팅 ㈜볼록 네이버파이낸셜㈜",
      "article": null
     }
    ]
@@ -87,49 +138,54 @@
    "note": null,
    "evidence": [
     {
-     "text": "회사는 서비스 제공을 위하여 필요한 업무 중 일부를 외부 업체에 위탁하고 있으며",
-     "article": null
+     "text": "회사는 서비스 제공을 위하여 필요한 업무 중 일부를 외부 업체에 위탁하고 있으며, 위탁받은 업체가 개인정보 보호법에 따라 개인정보를 안전하게 처리하도록 필요한 사항을 규정하고 관리/감독을 하고 있습니다.",
+     "article": "4"
+    },
+    {
+     "text": "회사가 수탁업체에 위탁하는 업무와 관련된 서비스를 이용하지 않는 경우, 이용자의 개인정보가 수탁업체에 제공되지 않습니다.",
+     "article": "4"
     },
     {
      "text": "㈜인컴즈 고객 상담 그린웹서비스㈜ 서비스 운영 네이버 클라우드㈜",
      "article": null
     },
     {
-     "text": "인포뱅크 전화번호 문자 인증,",
-     "article": null
-    }
-   ]
-  },
-  {
-   "field": "ads_marketing",
-   "field_label": "맞춤형 광고 수신",
-   "level": "caution",
-   "rule_id": "R-AD-02",
-   "title": "마케팅 정보를 받을 수 있어요",
-   "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
-   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
-   "evidence": [
-    {
-     "text": "이벤트 정보 및 참여기회 제공, 광고성 정보 제공 등 마케팅 및 프로모션 목적으로 개인정보를 이용 합니다.",
-     "article": null
-    }
-   ]
-  },
-  {
-   "field": "purposes",
-   "field_label": "수집 목적",
-   "level": "normal",
-   "rule_id": "R-PU-90",
-   "title": "정보를 쓰는 목적을 알려줘요",
-   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
-   "note": null,
-   "evidence": [
-    {
-     "text": "회원 가입 의사의 확인, 연령 확인 및 법정대리인 동의 진행, 이용자 및 법정대리인의 본인 확인, 이용자 식별, 회원탈퇴 의사의 확인 등 회원관리를 위하여 개인정보를 이용합니다.",
+     "text": "NAVER U.Hub Inc., LINE WORKS 고객 상담,",
      "article": null
     },
     {
-     "text": "이벤트 정보 및 참여기회 제공, 광고성 정보 제공 등 마케팅 및 프로모션 목적으로 개인정보를 이용 합니다.",
+     "text": "N Tech Service㈜ 서비스 개발 및 테스트",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "normal",
+   "rule_id": "R-OT-01",
+   "title": "휴대전화번호가 싱가포르로 옮겨져요",
+   "reason": "연락처나 위치정보도 해외로 옮기지만, 어느 나라·회사로 무엇을 옮기는지 적혀 있으면 '보통'으로 분류돼요.",
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
+   "evidence": [
+    {
+     "text": "회사는 개인정보 보호법 제 28 조의 8 제 1 항 제 3 호에 따라 이용자와 약속한 서비스 제공을 위해 수집한 개인정보를 아래와 같이 국외에 위탁합니다.",
+     "article": "4"
+    },
+    {
+     "text": "밴드 서비스는 글로벌로 제공되고 있으며, 미국과 일본 이용자의 고객 상담 및 서비스 운영 업무 일부를 현지 법인에서 담당하고 있습니다.",
+     "article": "4"
+    },
+    {
+     "text": "미국 및 일본 법인의 담당자는 각국 이용자의 CS 처리를 위해 필요한 최소한의 회원 정보를 제한적으로 처리합니다.",
+     "article": "4"
+    },
+    {
+     "text": "Vonage Business Inc.(재수탁업체: Vonage 수탁사 목록( 바로가기 )) 전화번호 문자/",
+     "article": null
+    },
+    {
+     "text": "NAVER U.Hub Inc., LINE WORKS 고객 상담,",
      "article": null
     }
    ]
@@ -139,13 +195,17 @@
    "field_label": "위치 정보",
    "level": "normal",
    "rule_id": "R-LO-90",
-   "title": "위치 정보는 선택해서 써요",
+   "title": "위치 정보는 필요한 기능에만 써요",
    "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
      "text": "현재 위치를 확인하여야 하는 기능 이용 시 개인위치정보(위·경도)",
-     "article": null
+     "article": "1. (1)"
+    },
+    {
+     "text": "위치정보 관리책임자는 개인정보보호책임자가 겸직합니다.",
+     "article": "9"
     }
    ]
   },
@@ -154,23 +214,27 @@
    "field_label": "만 14세 미만 아동",
    "level": "normal",
    "rule_id": "R-CH-90",
-   "title": "14세 미만은 보호자 동의가 필요해요",
+   "title": "만 14세 미만은 보호자 동의를 받아요",
    "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "회사는 만 14 세 미만 아동의 개인정보를 처리하는 경우, 관련 법령에 따라 법정대리인의 동의를 받은 후 아동의 개인정보를 수집·이용합니다.",
-     "article": "제6조"
+     "article": "6"
+    },
+    {
+     "text": "회사는 법정대리인의 동의 여부를 확인하기 위하여 법정대리인의 성명, 휴대전화번호, 생년월일, 중복가입확인정보(DI)과 같은 최소한의 정보를 수집하며, 휴대전화 인증, 본인확인기관을 통한 인증, 기타 관련 법령에서 허용하는 방법을 통하여 법정대리인이 동의하였는지를 확인합니다.",
+     "article": "6"
     }
    ]
   }
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "앱 내 프로그램 정보 > 서비스 이용 동의에서 끌 수 있어요. 웹에서는 설정 > 서비스 이용 동의에서 취소해요.",
+ "withdraw_guide": "밴드 모바일 앱 프로그램 정보 > 서비스 이용 동의에서 끌 수 있어요. 웹은 밴드 웹 설정 > 서비스 이용 동의에서 끌 수 있어요. 헬프센터에 요청해도 돼요.",
  "metrics": {
-  "collected_item_count": 11,
-  "third_party_count": 1
+  "collected_item_count": 21,
+  "third_party_count": 3
  },
  "extracted": {
   "schema_version": "1.0",
@@ -182,18 +246,18 @@
     "found": true,
     "evidence": [
      {
-      "text": "회원가입 시 이름, 생년월일, 휴대전화번호, 이메일주소, 비밀번호, 프로필사진, 프로필명(닉네임), 성별",
-      "article": null,
+      "text": "회사는 개인정보 보호법 제 15 조 제 1 항 제 4 호에 따라 이용자 여러분께 제공할 것을 약속하였거나 여러분이 요청한 서비스 및 기능을 제공하기 위해 아래와 같은 개인정보를 수집 및 이용합니다.",
+      "article": "1. (1)",
       "verified": true
      },
      {
-      "text": "개인정보와 연계하여 처리하는 기기정보(디바이스 ID, 접속 IP 정보, 접속(또는 인증)로그 등) 및 서비스 이용기록(방문 일시, 부정이용 및 제재 기록, 이용자가 업로드한 정보, 검색어, 결제/송금기록, 서비스 이용 과정에서 발생하는 정상 또는 비정상 로그 일체, 쿠키 등)",
-      "article": null,
+      "text": "회사가 수집하는 개인정보 항목은 다음과 같습니다.",
+      "article": "1",
       "verified": true
      },
      {
-      "text": "현재 위치를 확인하여야 하는 기능 이용 시 개인위치정보(위·경도)",
-      "article": null,
+      "text": "회사는 개인정보 보호법 제 15 조 제 1 항 제 2 호에 따라 관련 법령을 준수하기 위해 아래와 같이 개인정보를 수집 및 이용합니다.",
+      "article": "1. (2)",
       "verified": true
      }
     ],
@@ -206,6 +270,21 @@
      {
       "name": "생년월일",
       "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "성별",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "프로필명(닉네임)",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "프로필사진",
+      "data_type": "media",
       "required": true
      },
      {
@@ -224,34 +303,69 @@
       "required": true
      },
      {
-      "name": "프로필사진",
-      "data_type": "media",
-      "required": true
-     },
-     {
-      "name": "프로필명(닉네임)",
-      "data_type": "identity",
-      "required": true
-     },
-     {
-      "name": "성별",
-      "data_type": "identity",
-      "required": true
-     },
-     {
-      "name": "기기정보(디바이스 ID, 접속 IP 정보 등)",
+      "name": "기기정보(디바이스 ID, 접속 IP 정보, 접속(또는 인증)로그)",
       "data_type": "device",
       "required": true
      },
      {
-      "name": "서비스 이용기록",
+      "name": "서비스 이용기록(방문 일시, 부정이용 및 제재 기록, 이용자가 업로드한 정보, 검색어, 쿠키 등)",
       "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "결제/송금기록",
+      "data_type": "payment",
+      "required": null
+     },
+     {
+      "name": "중복가입확인정보(DI)",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "로그인 기록",
+      "data_type": "device",
       "required": true
      },
      {
       "name": "개인위치정보(위·경도)",
       "data_type": "location",
       "required": false
+     },
+     {
+      "name": "소셜 로그인·계정 연동 시 제공받는 정보(이름, 프로필사진, 이메일주소 등)",
+      "data_type": "identity",
+      "required": false
+     },
+     {
+      "name": "(만 14세 미만 이용자) 보호자 이름, 생년월일, 통신사 정보, 내/외국인 여부, 성별, 중복가입확인정보(DI), 휴대전화번호",
+      "data_type": "identity",
+      "required": false
+     },
+     {
+      "name": "초대/등록한 지인의 이름, 휴대전화번호, 이메일주소",
+      "data_type": "contact",
+      "required": false
+     },
+     {
+      "name": "환불계좌정보(은행명, 계좌번호, 예금주명)",
+      "data_type": "payment",
+      "required": false
+     },
+     {
+      "name": "이벤트 경품 배송용 이름, 휴대전화번호, 주소",
+      "data_type": "contact",
+      "required": false
+     },
+     {
+      "name": "권리침해 신고 시 신분확인자료(주민등록번호 후반 7자리와 주소는 마스킹 처리)",
+      "data_type": "sensitive",
+      "required": false
+     },
+     {
+      "name": "주민등록번호(또는 외국인등록번호)",
+      "data_type": "sensitive",
+      "required": null
      }
     ]
    },
@@ -259,26 +373,56 @@
     "found": true,
     "evidence": [
      {
-      "text": "회원 가입 의사의 확인, 연령 확인 및 법정대리인 동의 진행, 이용자 및 법정대리인의 본인 확인, 이용자 식별, 회원탈퇴 의사의 확인 등 회원관리를 위하여 개인정보를 이용합니다.",
-      "article": null,
+      "text": "네이버 밴드 및 네이버 밴드 관련 제반 서비스(모바일 웹/앱 포함)의 회원관리, 서비스 개발·제공 및 향상, 안전한 인터넷 이용환경 구축 등 아래의 목적으로만 개인정보를 이용합니다.",
+      "article": "2",
+      "verified": true
+     },
+     {
+      "text": "서비스 이용기록과 접속 빈도 분석, 서비스 이용에 대한 통계, 서비스 분석 및 통계에 따른 맞춤 서비스 제공 및 광고 게재 등에 개인정보를 이용합니다.",
+      "article": "2",
       "verified": true
      },
      {
       "text": "이벤트 정보 및 참여기회 제공, 광고성 정보 제공 등 마케팅 및 프로모션 목적으로 개인정보를 이용 합니다.",
-      "article": null,
+      "article": "2",
       "verified": true
      }
     ],
     "items": [
      {
-      "purpose": "회원관리",
+      "purpose": "회원 가입 의사 확인, 연령 확인 및 법정대리인 동의 진행, 본인 확인, 이용자 식별, 회원탈퇴 의사 확인 등 회원관리",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "마케팅 및 프로모션",
+      "purpose": "신규 서비스 요소 발굴 및 기존 서비스 개선(인공지능(AI) 기술 연구 및 개발, 적용 포함), 맞춤형 서비스 제공",
+      "purpose_type": "analytics",
+      "required": true
+     },
+     {
+      "purpose": "이용 제한 조치, 부정 이용 방지 및 제재, 분쟁조정을 위한 기록 보존, 민원처리, 관련 법령 준수",
+      "purpose_type": "legal",
+      "required": true
+     },
+     {
+      "purpose": "유료 서비스 제공 또는 이용자 간 거래를 위한 본인인증, 구매 및 요금 결제/환불, 상품 및 서비스 배송",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "이벤트 정보 및 참여기회 제공, 광고성 정보 제공 등 마케팅 및 프로모션",
       "purpose_type": "marketing",
-      "required": false
+      "required": null
+     },
+     {
+      "purpose": "서비스 이용기록·접속 빈도 분석, 통계, 서비스 분석 및 통계에 따른 맞춤 서비스 제공 및 광고 게재",
+      "purpose_type": "ads",
+      "required": true
+     },
+     {
+      "purpose": "안심하고 이용할 수 있는 보안, 프라이버시, 안전한 서비스 이용환경 구축",
+      "purpose_type": "service",
+      "required": true
      }
     ]
    },
@@ -286,30 +430,99 @@
     "found": true,
     "evidence": [
      {
-      "text": "계약 또는 청약철회 등에 관한 기록 5 년",
+      "text": "단, 개인정보 보관기간에 대해 여러분의 별도 동의를 얻은 경우, 또는 회사 방침 및 관계 법령에 따라 보관이 필요한 경우 필요한 최소한의 기간 동안 개인정보를 안전하게 보관합니다.",
+      "article": "5",
+      "verified": true
+     },
+     {
+      "text": "여러분의 개인정보는 원칙적으로 계정삭제 시 또는 개인정보의 수집 및 이용목적이 달성되면 지체없이 파기합니다.",
+      "article": "5",
+      "verified": true
+     },
+     {
+      "text": "밴드 비즈센터는 2025 년 4 월 1 일 운영이 종료되었으나 충전금 잔액 환불 처리를 위해 비즈센터 이용 시 수집한 사업장 정보(법인명, 대표자명, 주소, 사업자등록증 사본), 담당자 정보(이름, 휴대전화번호, 이메일 주소), 은행명, 계좌번호, 예금주명을 2030 년까지 보관합니다.",
+      "article": "1. (1)",
+      "verified": true
+     },
+     {
+      "text": "부정 가입 및 이용 방지 중복가입확인정보(DI), 부정 이용 기록",
       "article": null,
       "verified": true
      },
      {
-      "text": "로그인 기록 3 개월",
+      "text": "계약 또는 청약철회 등에 관한 기록 5 년 대금결제 및 재화 등의 공급에 관한 기록 5 년",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "표시· 광고에 관한 기록 6 개월 통신비밀보호법 제 15 조의 2, 동법",
       "article": null,
       "verified": true
      }
     ],
     "items": [
      {
+      "data": "중복가입확인정보(DI), 부정 이용 기록",
+      "period_text": "회원탈퇴 후 6 개월",
+      "period_months": 6,
+      "after_withdrawal": true,
+      "legal_basis": null
+     },
+     {
       "data": "계약 또는 청약철회 등에 관한 기록",
-      "period_text": "5년",
+      "period_text": "5 년",
       "period_months": 60,
       "after_withdrawal": true,
-      "legal_basis": "전자상거래법"
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률 제 6 조, 동법 시행령 제 6 조"
+     },
+     {
+      "data": "대금결제 및 재화 등의 공급에 관한 기록",
+      "period_text": "5 년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률 제 6 조, 동법 시행령 제 6 조"
+     },
+     {
+      "data": "소비자의 불만 또는 분쟁처리에 관한 기록",
+      "period_text": "3 년",
+      "period_months": 36,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률 제 6 조, 동법 시행령 제 6 조"
+     },
+     {
+      "data": "표시·광고에 관한 기록",
+      "period_text": "6 개월",
+      "period_months": 6,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률 제 6 조, 동법 시행령 제 6 조"
      },
      {
       "data": "로그인 기록",
-      "period_text": "3개월",
+      "period_text": "3 개월",
       "period_months": 3,
       "after_withdrawal": true,
-      "legal_basis": "통신비밀보호법"
+      "legal_basis": "통신비밀보호법 제 15 조의 2, 동법 시행령 제 41 조"
+     },
+     {
+      "data": "개인위치정보주체에 대한 위치정보 이용·제공사실 확인자료",
+      "period_text": "6 개월",
+      "period_months": 6,
+      "after_withdrawal": true,
+      "legal_basis": "위치정보의 보호 및 이용 등에 관한 법률 제 16 조"
+     },
+     {
+      "data": "이름, 주민등록번호(외국인등록번호), 휴대전화번호, 이메일주소, 주소",
+      "period_text": "거래가 계속 유지되는 기간 동안 보관, 마지막 거래가 관계 법령에서 정한 기간(해당하는 과세기간에 대한 신고기한이 지난 날로부터 5 년)을 경과한 경우 파기",
+      "period_months": null,
+      "after_withdrawal": true,
+      "legal_basis": "국세기본법 제 85 조의 3, 법인세법 제 60 조, 법인세법 제 116 조, 부가가치세법 제 71 조"
+     },
+     {
+      "data": "밴드 비즈센터 이용 시 수집한 사업장 정보, 담당자 정보, 은행명, 계좌번호, 예금주명",
+      "period_text": "2030 년까지",
+      "period_months": null,
+      "after_withdrawal": true,
+      "legal_basis": null
      }
     ]
    },
@@ -317,26 +530,77 @@
     "found": true,
     "evidence": [
      {
+      "text": "회사는 원칙적으로 이용자 본인의 사전 동의 없이 개인정보를 외부의 제 3 자에게 제공하지 않으나, 개인정보 보호법 제 17 조 제 4 항, 동법 시행령 제 14 조의 2 에 따라 당초 수집 목적과 관련이 있는 경우로서 이용자가 요청한 서비스 제공에 반드시 필요한 경우에 한하여 이용자의 동의 없이 아래와 같이 추가로 개인정보를 제공합니다.",
+      "article": "3. (2)",
+      "verified": true
+     },
+     {
       "text": "회사는 개인정보 보호법 제 17 조 제 1 항 제 1 호에 따라 이용자에게 사전에 동의를 받은 경우에 한하여 외부의 제 3 자에게 수집한 개인정보를 제공합니다.",
+      "article": "3. (1)",
+      "verified": true
+     },
+     {
+      "text": "회사는 제 17 조 제 1 항 제 2 호에 따라 관련 법령에 근거하여 회사에 개인정보 제출 의무가 발생한 경우이거나 이용자 또는 제 3 자의 생명, 신체, 재산에 대한 급박한 위험이 확인되어 이를 해소하기 위한 경우에 한하여 개인정보를 제공할 수 있습니다.",
+      "article": "3. (3)",
+      "verified": true
+     },
+     {
+      "text": "㈜윈큐브마케팅 ㈜볼록 네이버파이낸셜㈜",
       "article": null,
       "verified": true
      }
     ],
     "recipients": [
      {
-      "name": "㈜윈큐브마케팅, ㈜볼록, 네이버파이낸셜㈜",
-      "purpose": "서비스 운영, 모바일 쿠폰 발송, 송금 서비스 등",
+      "name": "㈜윈큐브마케팅",
+      "purpose": "서비스 운영 및 개발, 고객 상담, 모바일 쿠폰 발송",
       "purpose_type": "service",
       "data_items": [
-       "프로필 정보",
+       "기프트샵 이용자의 개인정보(프로필 이름, 사진, 가입한 밴드 및 멤버 목록)",
+       "CI",
+       "내부식별자"
+      ],
+      "data_types": [
+       "identity",
+       "media"
+      ],
+      "required": false,
+      "period_text": "서비스 연동 해지 또는 종료 시까지"
+     },
+     {
+      "name": "㈜볼록",
+      "purpose": "밴드북/사진인화 서비스 이용",
+      "purpose_type": "service",
+      "data_items": [
+       "프로필 사진",
+       "이름",
+       "가입한 비공개 밴드 및 친구목록",
+       "밴드 내 모든 게시물 및 정보"
+      ],
+      "data_types": [
+       "identity",
+       "media",
+       "behavior"
+      ],
+      "required": false,
+      "period_text": "프로필 사진 및 이름: 밴드북 서비스 연동 해지 시까지"
+     },
+     {
+      "name": "네이버파이낸셜㈜",
+      "purpose": "네이버페이 송금 서비스 이용",
+      "purpose_type": "service",
+      "data_items": [
        "내부식별자",
-       "디바이스 ID 등"
+       "네이버 ID",
+       "프로필정보(닉네임, 이미지)",
+       "디바이스 ID(IDFV, Android ID)"
       ],
       "data_types": [
        "identity",
        "device"
       ],
-      "required": true
+      "required": true,
+      "period_text": "전자금융거래법 제 22 조에 따른 거래기록으로서 5 년간 보관"
      }
     ],
     "provides": true,
@@ -346,8 +610,13 @@
     "found": true,
     "evidence": [
      {
-      "text": "회사는 서비스 제공을 위하여 필요한 업무 중 일부를 외부 업체에 위탁하고 있으며",
-      "article": null,
+      "text": "회사는 서비스 제공을 위하여 필요한 업무 중 일부를 외부 업체에 위탁하고 있으며, 위탁받은 업체가 개인정보 보호법에 따라 개인정보를 안전하게 처리하도록 필요한 사항을 규정하고 관리/감독을 하고 있습니다.",
+      "article": "4",
+      "verified": true
+     },
+     {
+      "text": "회사가 수탁업체에 위탁하는 업무와 관련된 서비스를 이용하지 않는 경우, 이용자의 개인정보가 수탁업체에 제공되지 않습니다.",
+      "article": "4",
       "verified": true
      },
      {
@@ -356,7 +625,12 @@
       "verified": true
      },
      {
-      "text": "인포뱅크 전화번호 문자 인증,",
+      "text": "NAVER U.Hub Inc., LINE WORKS 고객 상담,",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "N Tech Service㈜ 서비스 개발 및 테스트",
       "article": null,
       "verified": true
      }
@@ -368,14 +642,134 @@
       "task_type": "customer_service"
      },
      {
+      "name": "그린웹서비스㈜",
+      "task": "서비스 운영",
+      "task_type": "other"
+     },
+     {
       "name": "네이버 클라우드㈜",
-      "task": "시스템 운영",
+      "task": "서비스 제공을 위한 시스템 운영위탁",
+      "task_type": "infrastructure"
+     },
+     {
+      "name": "NAVER U.Hub Inc.",
+      "task": "고객 상담, 서비스 운영",
+      "task_type": "customer_service"
+     },
+     {
+      "name": "LINE WORKS",
+      "task": "고객 상담, 서비스 운영",
+      "task_type": "customer_service"
+     },
+     {
+      "name": "N Tech Service㈜",
+      "task": "서비스 개발 및 테스트",
+      "task_type": "other"
+     },
+     {
+      "name": "NIT Service㈜",
+      "task": "인프라 관리",
       "task_type": "infrastructure"
      },
      {
       "name": "인포뱅크",
-      "task": "문자 인증 및 전송",
+      "task": "전화번호 문자 인증, 문자서비스 전송 시스템 운영",
       "task_type": "messaging"
+     },
+     {
+      "name": "Vonage Business Inc.",
+      "task": "전화번호 문자/음성안내 인증",
+      "task_type": "messaging"
+     },
+     {
+      "name": "㈜KG 모빌리언스",
+      "task": "휴대전화 인증을 통한 중복가입자확인 및 연계정보 확인",
+      "task_type": "other"
+     },
+     {
+      "name": "SCI 평가정보㈜",
+      "task": "휴대전화 인증을 통한 중복가입자확인 및 연계정보 확인",
+      "task_type": "other"
+     },
+     {
+      "name": "코리아크레딧뷰로㈜",
+      "task": "휴대전화 인증을 통한 중복가입자확인 및 연계정보 확인",
+      "task_type": "other"
+     },
+     {
+      "name": "(주)스마트콘",
+      "task": "이벤트 경품 배송 및 물류 업무",
+      "task_type": "delivery"
+     },
+     {
+      "name": "갤럭시아머니트리(주)",
+      "task": "이벤트 경품 배송 및 물류 업무",
+      "task_type": "delivery"
+     },
+     {
+      "name": "효성 ITX(주)",
+      "task": "이벤트 경품 배송 및 물류 업무(재수탁)",
+      "task_type": "delivery"
+     },
+     {
+      "name": "(주)윈큐브마케팅",
+      "task": "이벤트 경품 배송 및 물류 업무",
+      "task_type": "delivery"
+     },
+     {
+      "name": "에스엘엑스택배(주)",
+      "task": "이벤트 경품 배송 및 물류 업무",
+      "task_type": "delivery"
+     },
+     {
+      "name": "롯데글로벌로지스(주)",
+      "task": "이벤트 경품 배송 및 물류 업무(재수탁)",
+      "task_type": "delivery"
+     },
+     {
+      "name": "(주)비투비마켓",
+      "task": "이벤트 경품 배송 및 물류 업무",
+      "task_type": "delivery"
+     },
+     {
+      "name": "우체국택배",
+      "task": "이벤트 경품 배송 및 물류 업무(재수탁)",
+      "task_type": "delivery"
+     },
+     {
+      "name": "(주)킴파서블",
+      "task": "이벤트 경품 배송 및 물류 업무",
+      "task_type": "delivery"
+     },
+     {
+      "name": "(주)한진",
+      "task": "이벤트 경품 배송 및 물류 업무(재수탁)",
+      "task_type": "delivery"
+     },
+     {
+      "name": "이오커머스",
+      "task": "이벤트 경품 배송 및 물류 업무",
+      "task_type": "delivery"
+     },
+     {
+      "name": "(주)다우데이터",
+      "task": "이벤트 경품 배송 및 물류 업무",
+      "task_type": "delivery"
+     },
+     {
+      "name": "로젠주식회사",
+      "task": "이벤트 경품 배송 및 물류 업무(재수탁)",
+      "task_type": "delivery"
+     },
+     {
+      "name": "네이버아이앤에스(주)",
+      "task": "소화물 해외운송",
+      "task_type": "delivery"
+     },
+     {
+      "name": "(주)LX 판토스",
+      "task": "소화물 해외운송(재수탁)",
+      "task_type": "delivery"
      }
     ]
    },
@@ -384,7 +778,17 @@
     "evidence": [
      {
       "text": "회사는 개인정보 보호법 제 28 조의 8 제 1 항 제 3 호에 따라 이용자와 약속한 서비스 제공을 위해 수집한 개인정보를 아래와 같이 국외에 위탁합니다.",
-      "article": null,
+      "article": "4",
+      "verified": true
+     },
+     {
+      "text": "밴드 서비스는 글로벌로 제공되고 있으며, 미국과 일본 이용자의 고객 상담 및 서비스 운영 업무 일부를 현지 법인에서 담당하고 있습니다.",
+      "article": "4",
+      "verified": true
+     },
+     {
+      "text": "미국 및 일본 법인의 담당자는 각국 이용자의 CS 처리를 위해 필요한 최소한의 회원 정보를 제한적으로 처리합니다.",
+      "article": "4",
       "verified": true
      },
      {
@@ -403,25 +807,34 @@
       "recipient": "Vonage Business Inc.",
       "country": "싱가포르",
       "data_items": [
-       "휴대전화번호"
+       "휴대전화번호(국가번호 포함)"
       ],
       "data_types": [
        "contact"
       ],
       "purpose": "전화번호 문자/음성 인증",
       "purpose_type": "service",
-      "required": true
+      "required": false
      },
      {
       "recipient": "NAVER U.Hub Inc.",
       "country": "미국",
       "data_items": [
-       "회원 정보"
+       "미국 이용자의 고객 상담 및 서비스 운영을 위해 필요한 최소한의 회원 정보"
       ],
-      "data_types": [
-       "identity"
+      "data_types": [],
+      "purpose": "미국 이용자의 고객 상담 및 서비스 운영 업무",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "recipient": "LINE WORKS",
+      "country": "일본",
+      "data_items": [
+       "일본 이용자의 고객 상담 및 서비스 운영을 위해 필요한 최소한의 회원 정보"
       ],
-      "purpose": "고객 상담 및 서비스 운영",
+      "data_types": [],
+      "purpose": "일본 이용자의 고객 상담 및 서비스 운영 업무",
       "purpose_type": "service",
       "required": true
      }
@@ -431,23 +844,29 @@
     "found": true,
     "evidence": [
      {
+      "text": "서비스 이용기록과 접속 빈도 분석, 서비스 이용에 대한 통계, 서비스 분석 및 통계에 따른 맞춤 서비스 제공 및 광고 게재 등에 개인정보를 이용합니다.",
+      "article": "2",
+      "verified": true
+     },
+     {
       "text": "이벤트 정보 및 참여기회 제공, 광고성 정보 제공 등 마케팅 및 프로모션 목적으로 개인정보를 이용 합니다.",
-      "article": null,
+      "article": "2",
+      "verified": true
+     },
+     {
+      "text": "회사는 '온라인 맞춤형 광고 개인정보보호 가이드 라인'에 따른 이용자 권리보장을 위한 페이지( 바로가기 )를 제공하고 있습니다.",
+      "article": "6",
       "verified": true
      }
     ],
     "personalized_ads": {
      "provided": true,
-     "required": false
+     "required": true
     },
     "marketing_messages": {
      "provided": true,
-     "required": false,
-     "channels": [
-      "sms",
-      "email",
-      "push"
-     ]
+     "required": null,
+     "channels": []
     }
    },
    "location": {
@@ -455,12 +874,17 @@
     "evidence": [
      {
       "text": "현재 위치를 확인하여야 하는 기능 이용 시 개인위치정보(위·경도)",
-      "article": null,
+      "article": "1. (1)",
+      "verified": true
+     },
+     {
+      "text": "위치정보 관리책임자는 개인정보보호책임자가 겸직합니다.",
+      "article": "9",
       "verified": true
      }
     ],
     "collected": true,
-    "purpose": "현재 위치 확인 기능 제공",
+    "purpose": "현재 위치를 확인하여야 하는 기능 제공",
     "required": false
    },
    "children_under_14": {
@@ -468,31 +892,58 @@
     "evidence": [
      {
       "text": "회사는 만 14 세 미만 아동의 개인정보를 처리하는 경우, 관련 법령에 따라 법정대리인의 동의를 받은 후 아동의 개인정보를 수집·이용합니다.",
-      "article": "제6조",
+      "article": "6",
+      "verified": true
+     },
+     {
+      "text": "회사는 법정대리인의 동의 여부를 확인하기 위하여 법정대리인의 성명, 휴대전화번호, 생년월일, 중복가입확인정보(DI)과 같은 최소한의 정보를 수집하며, 휴대전화 인증, 본인확인기관을 통한 인증, 기타 관련 법령에서 허용하는 방법을 통하여 법정대리인이 동의하였는지를 확인합니다.",
+      "article": "6",
       "verified": true
      }
     ],
     "accepts_children": true,
     "guardian_consent": true,
-    "method": "휴대전화 인증, 본인확인기관을 통한 인증 등"
+    "method": "법정대리인의 성명, 휴대전화번호, 생년월일, 중복가입확인정보(DI)를 수집하고 휴대전화 인증, 본인확인기관을 통한 인증, 기타 관련 법령에서 허용하는 방법으로 동의 여부 확인"
    },
    "withdrawal": {
     "found": true,
     "evidence": [
      {
       "text": "이용자는 언제든지 ‘회원탈퇴’를 통해 또는 밴드 모바일 앱의 ‘프로그램 정보’ > ‘서비스 이용 동의’ 메뉴 및 밴드 웹의 ‘설정’ > ‘서비스 이용 동의’ 메뉴에서 개인정보의 수집 및 이용 동의를 철회할 수 있습니다.",
-      "article": "제6조",
+      "article": "6",
+      "verified": true
+     },
+     {
+      "text": "이용자 및 법정대리인의 권리는 ‘프로필 설정’ 페이지 등에서 직접 행사하거나, 헬프센터 를 통해 요청할 수 있습니다.",
+      "article": "6",
+      "verified": true
+     },
+     {
+      "text": "이용자는 언제든지 개인정보 처리의 정지를 요청할 수 있으며, 법률에 특별한 규정이 있는 등의 경우에는 처리정지 요청을 거부할 수 있습니다.",
+      "article": "6",
       "verified": true
      }
     ],
     "methods": [
      {
       "channel": "in_app",
-      "detail": "프로그램 정보 > 서비스 이용 동의"
+      "detail": "밴드 모바일 앱 프로그램 정보 > 서비스 이용 동의"
      },
      {
       "channel": "web",
-      "detail": "설정 > 서비스 이용 동의"
+      "detail": "밴드 웹 설정 > 서비스 이용 동의"
+     },
+     {
+      "channel": "in_app",
+      "detail": "회원탈퇴"
+     },
+     {
+      "channel": "in_app",
+      "detail": "프로필 설정"
+     },
+     {
+      "channel": "customer_center",
+      "detail": "헬프센터"
      }
     ]
    }

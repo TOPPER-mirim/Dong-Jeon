@@ -1,0 +1,810 @@
+{
+ "schema_version": "1.0",
+ "status": "ok",
+ "analyzed_at": "2026-12-11",
+ "app_name": "핀터레스트",
+ "category": "sns",
+ "source_type": "text",
+ "overall": "danger",
+ "overall_rule_id": "R-OV-01",
+ "summary": [
+  "광고 업체 여럿에 내 정보를 줘요",
+  "맞춤 광고에 내 정보를 써요",
+  "가입 전 광고 설정을 꼭 확인해요"
+ ],
+ "level_counts": {
+  "danger": 2,
+  "caution": 6,
+  "normal": 1,
+  "unknown": 0
+ },
+ "shown_count": 9,
+ "cards": [
+  {
+   "field": "third_party",
+   "field_label": "제3자 제공",
+   "level": "danger",
+   "rule_id": "R-TP-01",
+   "title": "광고 관련 회사에 정보가 제공돼요",
+   "reason": "광고·마케팅 목적으로 정보를 다른 회사에 제공하면 '위험'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "Pinterest는 거주지 및 개인정보 보호 설정에 따라 제3자 서비스에 Pinterest 서비스 관련 광고 표시하기, 파트너가 Pinterest 내부 및 외부 모두에 광고를 표시할 수 있게 하기, 광고주가 광고 성과를 이해할 수 있게 지원하기 등 광고 및 관련 목적을 위해 데이터를 공유합니다.",
+     "article": null
+    },
+    {
+     "text": "이를 위해 Pinterest는 쿠키 ID, IP 주소, 해시 처리된 이메일 주소를 Facebook Ads, Google Marketing Platform 등 이미 갖고 있는 회원님 관련 정보를 이러한 정보와 결합시키고 Pinterest에 대한 광고를 회원님에게 게재하는 제3자에 공개할 수 있습니다.",
+     "article": null
+    },
+    {
+     "text": "연령, 위치, 개인정보 설정에 따라 웹사이트 안팎에서의 활동을 바탕으로 회원님의 관심사를 파악하고, 동일한 사람 또는 가정과 관련이 있을 수 있는 기기를 연결하고, 광고 파트너 또는 기타 제3자로부터 받는 정보를 사용해 회원님께 맞춤형 광고가 표시됩니다.",
+     "article": null
+    },
+    {
+     "text": "Pinterest는 웹사이트, 앱에서 콘텐츠 또는 광고의 도달과 성과를 측정하거나 개선하는 데 활용되는 광고의 성과를 높이기 위해 회원님이 보거나 상호작용한 광고에 관한 정보를 Pinterest 광고주 및 제3자 회사에 공개합니다.",
+     "article": null
+    },
+    {
+     "text": "법률, 규칙, 규정에 따라 법 집행기관, 정부 기관, 연구자, 기타 당사자와 협력합니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "ads_marketing",
+   "field_label": "맞춤형 광고 수신",
+   "level": "danger",
+   "rule_id": "R-AD-01",
+   "title": "맞춤 광고는 꼭 동의해야 해요",
+   "reason": "광고를 받는 것이 꼭 동의해야 하는 항목에 들어 있으면 '위험'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "Pinterest는 또한 회원님에게 표시되는 광고를 맞춤 설정하기 위해 회원님의 정보를 사용합니다.",
+     "article": null
+    },
+    {
+     "text": "선택 해제 후에도 Pinterest 서비스에 광고가 계속 표시되나 Pinterest 외부 사이트 데이터 정보에는 근거하지 않게 됩니다.",
+     "article": null
+    },
+    {
+     "text": "언제라도 Pinterest 광고성 이메일을 수신 거부할 수 있으며 설정을 업데이트해 다른 알림 수신을 중단할 수 있습니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "collected_items",
+   "field_label": "수집 항목",
+   "level": "caution",
+   "rule_id": "R-CI-02",
+   "title": "꼭 내야 하는 정보에 위치가 있어요",
+   "reason": "꼭 동의해야 하는 항목에 위치정보가 들어 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "정확한 위치를 공유하지 않기로 선택한 경우에도 IP 주소를 이용해 대략적인 위치를 추론할 수 있으며 공유한 사진에 사진을 찍은 장소와 관련한 정보가 포함되어 있을 수 있습니다.",
+     "article": null
+    },
+    {
+     "text": "Pinterest는 회원님이 Pinterest 서비스에 가입할 때 제공한 이름, 이메일 주소, 생일, 성별, 거주 국가, 관심사, 선호 언어 등의 정보를 수집합니다.",
+     "article": null
+    },
+    {
+     "text": "사용자가 웹사이트, 모바일 애플리케이션, 커넥티드 TV, 기타 인터넷 서비스를 사용할 때 특정 인터넷 및 전자 네트워크 활동 정보가 자동으로 생성 및 기록됩니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "caution",
+   "rule_id": "R-PU-01",
+   "title": "광고 목적은 꼭 동의해야 해요",
+   "reason": "꼭 동의해야 하는 목적에 광고가 섞여 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "Pinterest는 또한 회원님에게 표시되는 광고를 맞춤 설정하기 위해 회원님의 정보를 사용합니다.",
+     "article": null
+    },
+    {
+     "text": "Pinterest는 관련성 있고 흥미로운 개인 맞춤형 콘텐츠를 제공하기 위해 최선을 다하고 있습니다.",
+     "article": null
+    },
+    {
+     "text": "Pinterest 서비스를 개선하고, 사용자 및 공공의 안전을 유지하고, 법적 권리를 보호하기 위해 회원님의 정보가 사용됩니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "retention",
+   "field_label": "보유 기간",
+   "level": "caution",
+   "rule_id": "R-RE-02",
+   "title": "위반 계정은 탈퇴 후에도 보관해요",
+   "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "약관을 위반한 계정이 비활성화된 경우 안전, 보안, 투명성을 위해 해당 사용자에 대한 정보도 함께 보관합니다.",
+     "article": null
+    },
+    {
+     "text": "때에 따라 Pinterest는 법적 및 규제상의 이유로 회원님의 정보를 보관하기도 하며, 이는 회원님의 Pinterest 계정이 삭제된 후를 포함합니다.",
+     "article": null
+    },
+    {
+     "text": "Pinterest는 일반적으로 회원님에게 서비스를 제공하고, Pinterest를 안전하게 만들고, 제품 기능을 개선하고, 회원님에게 관련성 있고 흥미로우며 맞춤화된 광고를 제공하기 위해 로그 데이터를 25개월 동안 보관합니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "outsourcing",
+   "field_label": "처리 위탁",
+   "level": "caution",
+   "rule_id": "R-OS-02",
+   "title": "일부 업무를 외부 업체에 맡겨요",
+   "reason": "외부 업체에 맡길 수 있다고만 적혀 있고 어느 업체인지 적혀 있지 않으면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "Pinterest의 지침 및 본 개인정보처리방침에 설명된 목적에 따라 Pinterest를 대신하여 정보를 처리하게 하기 위해 고용한 공급업체에 데이터를 공유합니다.",
+     "article": null
+    },
+    {
+     "text": "예를 들어 Pinterest는 스팸을 효과적으로 식별할 수 있도록 보안 컨설턴트와 데이터를 공유합니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "location",
+   "field_label": "위치 정보",
+   "level": "caution",
+   "rule_id": "R-LO-01",
+   "title": "위치 정보를 맞춤 설정에 써요",
+   "reason": "위치정보를 꼭 동의해야 한다면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "위치 정보: 정확한 위치를 공유하지 않기로 선택한 경우에도 IP 주소를 이용해 대략적인 위치를 추론할 수 있으며 공유한 사진에 사진을 찍은 장소와 관련한 정보가 포함되어 있을 수 있습니다.",
+     "article": null
+    },
+    {
+     "text": "정확한 위치를 공유하지 않기로 선택한 경우에도 IP 주소를 이용해 대략적인 위치를 추론할 수 있으며 공유한 사진에 사진을 찍은 장소와 관련한 정보가 포함되어 있을 수 있습니다.",
+     "article": null
+    },
+    {
+     "text": "거주지에 따라 회원님이 동의한 경우 회원님의 정확한 위치를 확인하고 Pinterest 서비스를 맞춤 설정합니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "children_under_14",
+   "field_label": "만 14세 미만 아동",
+   "level": "caution",
+   "rule_id": "R-CH-01",
+   "title": "만 14세 미만도 가입할 수 있어요",
+   "reason": "만 14세 미만도 가입할 수 있는데 보호자 동의 방법이 없으면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "만 13세 미만 어린이는 Pinterest를 이용할 수 없습니다.",
+     "article": null
+    },
+    {
+     "text": "이보다 연령 제한이 높은 주 또는 국가에 거주하는 경우 데이터 처리에 동의를 제공할 수 있는 연령이 넘어야만 Pinterest 서비스를 사용할 수 있습니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "normal",
+   "rule_id": "R-OT-01",
+   "title": "내 정보가 미국 회사로 옮겨져요",
+   "reason": "연락처나 위치정보도 해외로 옮기지만, 어느 나라·회사로 무엇을 옮기는지 적혀 있으면 '보통'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "Pinterest는 전 세계적인 서비스이므로 한국 거주자의 개인 데이터를 한국 외부로 이전할 수 있습니다.",
+     "article": null
+    },
+    {
+     "text": "다만, 국외 이전에 동의하지 않을 경우 Pinterest 서비스 이용이 제한될 수 있습니다.",
+     "article": null
+    },
+    {
+     "text": "Pinterest 상에 존재하는 회원님의 콘텐츠를 Instagram에 게시할 때, 회원님은 Instagram에 대하여 특정 정보의 공개를 지시하게 됩니다.",
+     "article": null
+    },
+    {
+     "text": "Pinterest Inc. 651 Brannan Street, San Francisco, CA 94107, USA. (정보보호책임자에게 연락할 수 있습니다)",
+     "article": null
+    },
+    {
+     "text": "Meta Platforms, Inc. (여기를 통해서도 Meta에게 연락할 수 있습니다)",
+     "article": null
+    }
+   ]
+  }
+ ],
+ "optional_items": [],
+ "optional_count": 0,
+ "withdraw_guide": "앱의 개인정보 보호 및 데이터 설정에서 타겟팅 광고, 공유, 판매를 선택 해제할 수 있어요. 도움말 센터에 요청해도 돼요.",
+ "metrics": {
+  "collected_item_count": 17,
+  "third_party_count": 7
+ },
+ "extracted": {
+  "schema_version": "1.0",
+  "app_name": "핀터레스트",
+  "category": "sns",
+  "source_type": "text",
+  "fields": {
+   "collected_items": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "Pinterest는 회원님이 Pinterest 서비스에 가입할 때 제공한 이름, 이메일 주소, 생일, 성별, 거주 국가, 관심사, 선호 언어 등의 정보를 수집합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "사용자가 웹사이트, 모바일 애플리케이션, 커넥티드 TV, 기타 인터넷 서비스를 사용할 때 특정 인터넷 및 전자 네트워크 활동 정보가 자동으로 생성 및 기록됩니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "정확한 위치를 공유하지 않기로 선택한 경우에도 IP 주소를 이용해 대략적인 위치를 추론할 수 있으며 공유한 사진에 사진을 찍은 장소와 관련한 정보가 포함되어 있을 수 있습니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "name": "이름",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "이메일 주소",
+      "data_type": "contact",
+      "required": null
+     },
+     {
+      "name": "생일",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "성별",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "거주 국가, 관심사, 선호 언어",
+      "data_type": "other",
+      "required": null
+     },
+     {
+      "name": "전화번호(거주지에 따라)",
+      "data_type": "contact",
+      "required": null
+     },
+     {
+      "name": "인종 및 민족 정보(Business 계정)",
+      "data_type": "sensitive",
+      "required": false
+     },
+     {
+      "name": "핀, 사진, 메시지 등 콘텐츠",
+      "data_type": "media",
+      "required": null
+     },
+     {
+      "name": "정확한 위치 정보(기기 설정으로 공유)",
+      "data_type": "location",
+      "required": false
+     },
+     {
+      "name": "IP 주소로 추론한 대략적인 위치",
+      "data_type": "location",
+      "required": true
+     },
+     {
+      "name": "고객 지원 등 Pinterest와의 의사소통 내용",
+      "data_type": "other",
+      "required": null
+     },
+     {
+      "name": "동기화한 연락처",
+      "data_type": "contact",
+      "required": false
+     },
+     {
+      "name": "기기 정보(기기 유형, 운영 시스템, 네트워크 서비스 제공업체, 설정, 고유 기기 식별자)",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "로그 데이터(IP 주소, 브라우저 유형 및 설정, 접속 날짜와 시간 등)",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "쿠키 및 유사 기술로부터 얻은 정보",
+      "data_type": "device",
+      "required": null
+     },
+     {
+      "name": "사용 데이터 및 추론(클릭한 핀, 검색어, 보드, 댓글 등)",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "사용자 선택(개인정보 설정, 알림 설정)",
+      "data_type": "other",
+      "required": true
+     }
+    ]
+   },
+   "purposes": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "Pinterest는 또한 회원님에게 표시되는 광고를 맞춤 설정하기 위해 회원님의 정보를 사용합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "Pinterest는 관련성 있고 흥미로운 개인 맞춤형 콘텐츠를 제공하기 위해 최선을 다하고 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "Pinterest 서비스를 개선하고, 사용자 및 공공의 안전을 유지하고, 법적 권리를 보호하기 위해 회원님의 정보가 사용됩니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "purpose": "맞춤형 콘텐츠(핀, 보드) 추천",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "비슷한 관심사를 지닌 사용자 추천 및 지인 찾기",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "서비스 개선 및 머신 러닝·생성형 인공지능 모델 훈련",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "약관 집행, 부정 행위 조사, 연령 인증 등 안전 유지 및 법적 권리 보호",
+      "purpose_type": "legal",
+      "required": null
+     },
+     {
+      "purpose": "서비스 이용 분석 및 연구",
+      "purpose_type": "analytics",
+      "required": null
+     },
+     {
+      "purpose": "맞춤형 광고 표시(Pinterest 내부 및 외부)",
+      "purpose_type": "ads",
+      "required": true
+     },
+     {
+      "purpose": "광고 성과 측정 및 광고 파트너에게 보고",
+      "purpose_type": "ads",
+      "required": true
+     },
+     {
+      "purpose": "이메일, 푸시 알림, SMS 등으로 업데이트 전송",
+      "purpose_type": "marketing",
+      "required": false
+     }
+    ]
+   },
+   "retention": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "때에 따라 Pinterest는 법적 및 규제상의 이유로 회원님의 정보를 보관하기도 하며, 이는 회원님의 Pinterest 계정이 삭제된 후를 포함합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "약관을 위반한 계정이 비활성화된 경우 안전, 보안, 투명성을 위해 해당 사용자에 대한 정보도 함께 보관합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "Pinterest는 일반적으로 회원님에게 서비스를 제공하고, Pinterest를 안전하게 만들고, 제품 기능을 개선하고, 회원님에게 관련성 있고 흥미로우며 맞춤화된 광고를 제공하기 위해 로그 데이터를 25개월 동안 보관합니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "data": "법적·규제상의 이유로 보관하는 정보(소송, 규제 절차, 법 집행기관 요청 대응 등)",
+      "period_text": "필요한 기간",
+      "period_months": null,
+      "after_withdrawal": true,
+      "legal_basis": "법적 및 규제 의무"
+     },
+     {
+      "data": "로그 데이터",
+      "period_text": "25개월",
+      "period_months": 25,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "고객 지원 등 Pinterest와의 의사소통",
+      "period_text": "2년",
+      "period_months": 24,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "계정 정보(이름, 이메일 주소, 비밀번호)",
+      "period_text": "계정이 존재하는 한",
+      "period_months": null,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "핀, 사진 등 콘텐츠",
+      "period_text": "수집 목적을 처리하는 데 필요한 기간",
+      "period_months": null,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "약관을 위반한 계정의 정보",
+      "period_text": null,
+      "period_months": null,
+      "after_withdrawal": true,
+      "legal_basis": null
+     }
+    ]
+   },
+   "third_party": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "Pinterest는 거주지 및 개인정보 보호 설정에 따라 제3자 서비스에 Pinterest 서비스 관련 광고 표시하기, 파트너가 Pinterest 내부 및 외부 모두에 광고를 표시할 수 있게 하기, 광고주가 광고 성과를 이해할 수 있게 지원하기 등 광고 및 관련 목적을 위해 데이터를 공유합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "이를 위해 Pinterest는 쿠키 ID, IP 주소, 해시 처리된 이메일 주소를 Facebook Ads, Google Marketing Platform 등 이미 갖고 있는 회원님 관련 정보를 이러한 정보와 결합시키고 Pinterest에 대한 광고를 회원님에게 게재하는 제3자에 공개할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "법률, 규칙, 규정에 따라 법 집행기관, 정부 기관, 연구자, 기타 당사자와 협력합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "연령, 위치, 개인정보 설정에 따라 웹사이트 안팎에서의 활동을 바탕으로 회원님의 관심사를 파악하고, 동일한 사람 또는 가정과 관련이 있을 수 있는 기기를 연결하고, 광고 파트너 또는 기타 제3자로부터 받는 정보를 사용해 회원님께 맞춤형 광고가 표시됩니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "Pinterest는 웹사이트, 앱에서 콘텐츠 또는 광고의 도달과 성과를 측정하거나 개선하는 데 활용되는 광고의 성과를 높이기 위해 회원님이 보거나 상호작용한 광고에 관한 정보를 Pinterest 광고주 및 제3자 회사에 공개합니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "recipients": [
+     {
+      "name": "광고 파트너",
+      "purpose": "광고 표시 및 광고 성과 파악 등 광고 및 관련 목적",
+      "purpose_type": "ads",
+      "data_items": [],
+      "data_types": [],
+      "required": true,
+      "period_text": null
+     },
+     {
+      "name": "Facebook Ads, Google Marketing Platform 등 Pinterest에 대한 광고를 게재하는 제3자",
+      "purpose": "다른 사이트 및 앱에서 Pinterest 상품 및 서비스 광고",
+      "purpose_type": "ads",
+      "data_items": [
+       "쿠키 ID",
+       "IP 주소",
+       "해시 처리된 이메일 주소"
+      ],
+      "data_types": [
+       "device",
+       "contact"
+      ],
+      "required": true,
+      "period_text": null
+     },
+     {
+      "name": "Pinterest 광고주 및 제3자 회사",
+      "purpose": "광고 도달과 성과 측정·개선",
+      "purpose_type": "ads",
+      "data_items": [
+       "회원님이 보거나 상호작용한 광고에 관한 정보"
+      ],
+      "data_types": [
+       "behavior"
+      ],
+      "required": true,
+      "period_text": null
+     },
+     {
+      "name": "광고주(잠재 고객 확보 광고 양식 제출 시)",
+      "purpose": "잠재 고객 확보 광고",
+      "purpose_type": "ads",
+      "data_items": [
+       "양식에 제출한 정보"
+      ],
+      "data_types": [
+       "other"
+      ],
+      "required": false,
+      "period_text": null
+     },
+     {
+      "name": "Meta Platforms, Inc.(Instagram)",
+      "purpose": "Pinterest 콘텐츠를 Instagram에 게시",
+      "purpose_type": "service",
+      "data_items": [
+       "핀 미디어",
+       "핀 설명",
+       "핀 링크"
+      ],
+      "data_types": [
+       "media"
+      ],
+      "required": false,
+      "period_text": null
+     },
+     {
+      "name": "법 집행기관, 정부 기관, 연구자, 기타 당사자",
+      "purpose": "법률·규정·법적 요청 준수 및 안전 보호",
+      "purpose_type": "legal",
+      "data_items": [],
+      "data_types": [],
+      "required": true,
+      "period_text": null
+     },
+     {
+      "name": "Pinterest 기업 제휴사(전액 출자 자회사 및 계열사) 및 합병·인수 관련 당사자",
+      "purpose": "데이터 공유",
+      "purpose_type": "other",
+      "data_items": [],
+      "data_types": [],
+      "required": null,
+      "period_text": null
+     }
+    ],
+    "provides": true,
+    "has_legal_exception": true
+   },
+   "outsourcing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "Pinterest의 지침 및 본 개인정보처리방침에 설명된 목적에 따라 Pinterest를 대신하여 정보를 처리하게 하기 위해 고용한 공급업체에 데이터를 공유합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "예를 들어 Pinterest는 스팸을 효과적으로 식별할 수 있도록 보안 컨설턴트와 데이터를 공유합니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "contractors": []
+   },
+   "overseas_transfer": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "Pinterest는 전 세계적인 서비스이므로 한국 거주자의 개인 데이터를 한국 외부로 이전할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "다만, 국외 이전에 동의하지 않을 경우 Pinterest 서비스 이용이 제한될 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "Pinterest 상에 존재하는 회원님의 콘텐츠를 Instagram에 게시할 때, 회원님은 Instagram에 대하여 특정 정보의 공개를 지시하게 됩니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "Pinterest Inc. 651 Brannan Street, San Francisco, CA 94107, USA. (정보보호책임자에게 연락할 수 있습니다)",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "Meta Platforms, Inc. (여기를 통해서도 Meta에게 연락할 수 있습니다)",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "transfers": [
+     {
+      "recipient": "Pinterest Inc.",
+      "country": "미국",
+      "data_items": [
+       "상기 열거된 정보 일체"
+      ],
+      "data_types": [
+       "identity",
+       "contact",
+       "location",
+       "media",
+       "device",
+       "behavior",
+       "sensitive",
+       "other"
+      ],
+      "purpose": "개인 맞춤형 콘텐츠 제공, 서비스 개선 및 안전 유지, 개인 맞춤형 광고 게재",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "recipient": "Meta Platforms, Inc.",
+      "country": "미국",
+      "data_items": [
+       "핀 미디어",
+       "핀 설명",
+       "핀 링크"
+      ],
+      "data_types": [
+       "media"
+      ],
+      "purpose": "Pinterest 콘텐츠를 Instagram에 게시",
+      "purpose_type": "service",
+      "required": false
+     }
+    ]
+   },
+   "ads_marketing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "Pinterest는 또한 회원님에게 표시되는 광고를 맞춤 설정하기 위해 회원님의 정보를 사용합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "선택 해제 후에도 Pinterest 서비스에 광고가 계속 표시되나 Pinterest 외부 사이트 데이터 정보에는 근거하지 않게 됩니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "언제라도 Pinterest 광고성 이메일을 수신 거부할 수 있으며 설정을 업데이트해 다른 알림 수신을 중단할 수 있습니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "personalized_ads": {
+     "provided": true,
+     "required": true
+    },
+    "marketing_messages": {
+     "provided": true,
+     "required": false,
+     "channels": [
+      "email",
+      "push",
+      "sms"
+     ]
+    }
+   },
+   "location": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "위치 정보: 정확한 위치를 공유하지 않기로 선택한 경우에도 IP 주소를 이용해 대략적인 위치를 추론할 수 있으며 공유한 사진에 사진을 찍은 장소와 관련한 정보가 포함되어 있을 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "정확한 위치를 공유하지 않기로 선택한 경우에도 IP 주소를 이용해 대략적인 위치를 추론할 수 있으며 공유한 사진에 사진을 찍은 장소와 관련한 정보가 포함되어 있을 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "거주지에 따라 회원님이 동의한 경우 회원님의 정확한 위치를 확인하고 Pinterest 서비스를 맞춤 설정합니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "collected": true,
+    "purpose": "서비스 맞춤 설정(예: 근처 소매업체의 핀 표시) 및 광고 맞춤 설정",
+    "required": true
+   },
+   "children_under_14": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "만 13세 미만 어린이는 Pinterest를 이용할 수 없습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "이보다 연령 제한이 높은 주 또는 국가에 거주하는 경우 데이터 처리에 동의를 제공할 수 있는 연령이 넘어야만 Pinterest 서비스를 사용할 수 있습니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "accepts_children": true,
+    "guardian_consent": null,
+    "method": null
+   },
+   "withdrawal": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "이러한 권리를 행사하려면 계정 설정으로 이동하거나 추가적인 도움이 필요한 경우 도움말 센터를 방문하세요.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "Pinterest가 사용자의 동의를 받아야 하는 경우 사용자는 언제든 해당 동의를 철회할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "설정에서 \"데이터 및 계정 삭제\"를 선택하고 안내를 따릅니다.",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "methods": [
+     {
+      "channel": "in_app",
+      "detail": "계정 설정"
+     },
+     {
+      "channel": "in_app",
+      "detail": "설정 > 데이터 및 계정 삭제"
+     },
+     {
+      "channel": "in_app",
+      "detail": "개인정보 보호 및 데이터 설정 (타겟팅 광고, 공유, 판매 선택 해제)"
+     },
+     {
+      "channel": "customer_center",
+      "detail": "도움말 센터"
+     },
+     {
+      "channel": "customer_center",
+      "detail": "국외 이전 거부: Pinterest 고객 센터로 연락"
+     },
+     {
+      "channel": "email",
+      "detail": "국내대리인 제네럴에이전트 주식회사 pinterest@generalagent.co.kr"
+     }
+    ]
+   }
+  },
+  "consent_items": []
+ },
+ "disclaimer": "이 결과는 법률 자문이 아니에요. 약관은 바뀔 수 있으니 분석 날짜를 함께 확인해 주세요."
+}

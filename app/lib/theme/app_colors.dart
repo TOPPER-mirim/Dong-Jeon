@@ -47,6 +47,15 @@ abstract final class AppColors {
   static const barTrack = Color(0xFFE4E4E4);
   static const barAverage = Color(0xFFBFBFBF);
 
+  // 비교 배지 바탕 (Figma `269:5967`, `269:6013`)
+  static const badgeMore = Color(0xFFFFF0F3);
+  static const badgeLess = Color(0xFFEAF4FF);
+  static const badgeSimilar = Color(0xFFF2F4F6);
+
+  /// 근거 시트의 상자·줄, 종류 고르기 칸의 테두리 (Figma `269:6706`, `269:6101`)
+  static const boxBorder = Color(0xFFECEEF0);
+  static const boxDashed = Color(0xFFD5D9DE);
+
   // 배경·선
   static const background = Color(0xFFFCFCFC);
   static const surface = Color(0xFFFFFFFF);

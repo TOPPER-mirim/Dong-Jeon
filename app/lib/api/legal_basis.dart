@@ -2,6 +2,7 @@
 ///
 /// 결과 JSON에는 없고 카드의 `rule_id`·`field`로 찾아요. 고정 표라서 AI가 조항을 지어낼 수 없고,
 /// 예전 기록과 사전 분석(catalog)에도 그대로 붙어요.
+/// 법률 검토: 2026-12-11 선생님 검토 반영 (rules.md 8절).
 class LegalBasis {
   const LegalBasis({
     required this.law,
@@ -13,7 +14,7 @@ class LegalBasis {
   /// 법 이름 (예: 개인정보 보호법)
   final String law;
 
-  /// 조문 번호 (예: 제22조의2)
+  /// 조문 번호 (예: 제22조의2, 제15조 제2항)
   final String article;
 
   /// 조문 제목 (예: 아동의 개인정보 보호)
@@ -31,7 +32,6 @@ class LegalBasis {
 
   static const _pipa = '개인정보 보호법';
   static const _location = '위치정보의 보호 및 이용 등에 관한 법률';
-  static const _network = '정보통신망 이용촉진 및 정보보호 등에 관한 법률';
 
   static const _locationUse = LegalBasis(
     law: _location,
@@ -44,16 +44,33 @@ class LegalBasis {
   static const byRule = <String, LegalBasis>{
     'R-CI-01': LegalBasis(
       law: _pipa,
+      article: '제24조의2',
+      title: '주민등록번호 처리의 제한',
+      plain: '주민등록번호는 동의를 받아도 안 되고, 법에서 허용한 경우에만 받을 수 있어요.',
+    ),
+    'R-CI-91': LegalBasis(
+      law: _pipa,
+      article: '제24조의2',
+      title: '주민등록번호 처리의 제한',
+      plain: '주민등록번호는 법에서 허용한 경우에만 받을 수 있어요. 휴대폰 본인인증은 법에서 정한 본인확인기관이 처리해요.',
+    ),
+    'R-CI-03': LegalBasis(
+      law: _pipa,
       article: '제23조',
       title: '민감정보의 처리 제한',
-      plain: '건강 같은 민감한 정보는 따로 동의를 받아야만 쓸 수 있어요.',
+      plain: '건강 같은 민감한 정보는 다른 동의와 따로 동의를 받거나 법에 근거가 있어야 쓸 수 있어요.',
     ),
-    'R-CI-02': _locationUse,
+    'R-CI-02': LegalBasis(
+      law: _location,
+      article: '제19조',
+      title: '개인위치정보의 이용 또는 제공',
+      plain: '위치정보는 약관에 적고 동의를 받아야 해요. 위치 없이도 쓸 수 있는 서비스라면 꼭 필수여야 하는지 살펴보세요.',
+    ),
     'R-PU-01': LegalBasis(
       law: _pipa,
-      article: '제22조',
+      article: '제22조 제1항·제5항',
       title: '동의를 받는 방법',
-      plain: '동의는 내용마다 나눠서 받아야 해요. 선택 동의를 안 했다고 가입을 막으면 안 돼요.',
+      plain: '광고·마케팅 동의는 다른 동의와 나눠서 받아야 하고, 동의하지 않아도 가입을 막으면 안 돼요.',
     ),
   };
 
@@ -67,9 +84,9 @@ class LegalBasis {
     ),
     'purposes': LegalBasis(
       law: _pipa,
-      article: '제15조',
+      article: '제15조 제2항',
       title: '개인정보의 수집·이용',
-      plain: '정보를 모을 때는 어디에 쓰는지, 얼마나 보관하는지 알리고 동의를 받아야 해요.',
+      plain: '동의를 받을 때는 무엇을 모으고, 어디에 쓰고, 얼마나 보관하는지 알려야 해요.',
     ),
     'retention': LegalBasis(
       law: _pipa,
@@ -81,7 +98,7 @@ class LegalBasis {
       law: _pipa,
       article: '제17조',
       title: '개인정보의 제공',
-      plain: '다른 회사에 정보를 주려면 누구에게, 무엇을, 왜 주는지 알리고 동의를 받아야 해요.',
+      plain: '다른 회사에 정보를 주려면 누구에게, 무엇을, 왜, 얼마나 오래 주는지 알리고 동의를 받아야 해요.',
     ),
     'outsourcing': LegalBasis(
       law: _pipa,
@@ -91,15 +108,16 @@ class LegalBasis {
     ),
     'overseas_transfer': LegalBasis(
       law: _pipa,
-      article: '제28조의8',
+      article: '제28조의8 제1항',
       title: '개인정보의 국외 이전',
-      plain: '정보를 해외로 옮기려면 따로 동의를 받는 등 법에서 정한 경우여야 해요.',
+      plain: '정보를 해외로 옮기려면 따로 동의를 받거나, 어느 나라, 어느 회사로 무엇을 옮기는지 처리방침 등으로 알려야 해요.',
     ),
+    // 맞춤형 광고는 개인정보 보호법, 광고 문자·알림은 정보통신망법 제50조 (카드가 하나라 설명에 함께 적어요)
     'ads_marketing': LegalBasis(
-      law: _network,
-      article: '제50조',
-      title: '영리목적의 광고성 정보 전송 제한',
-      plain: '광고 문자·알림은 미리 동의한 사람에게만 보낼 수 있고, 동의를 취소하면 더 보내면 안 돼요.',
+      law: _pipa,
+      article: '제15조·제22조',
+      title: '개인정보의 수집·이용, 동의를 받는 방법',
+      plain: '맞춤형 광고에 내 정보를 쓰려면 알리고 따로 동의를 받아야 해요. 광고 문자·알림은 미리 동의한 사람에게만 보낼 수 있어요(정보통신망법 제50조).',
     ),
     'location': _locationUse,
     'children_under_14': LegalBasis(
@@ -110,9 +128,9 @@ class LegalBasis {
     ),
     'withdrawal': LegalBasis(
       law: _pipa,
-      article: '제37조',
-      title: '개인정보의 처리정지 등',
-      plain: '동의는 언제든 철회할 수 있고, 철회하면 회사는 정보를 지체 없이 파기해야 해요.',
+      article: '제37조·제38조 제4항',
+      title: '개인정보의 처리정지 등, 권리행사의 방법 및 절차',
+      plain: '동의는 언제든 철회할 수 있고, 회사는 원칙적으로 정보를 지체 없이 파기해야 해요. 철회하는 방법이 가입할 때보다 어려우면 안 돼요.',
     ),
   };
 }

@@ -27,6 +27,9 @@ class FloatingButton extends ChangeNotifier {
   /// 캡처를 마치고 앱을 열었을 때 (T30). [FloatingAction.path]에 캡처 파일
   static const actionCapture = 'capture';
 
+  /// 녹화를 마치고 앱을 열었을 때 (T30). [FloatingAction.path]에 녹화 영상
+  static const actionRecord = 'record';
+
   final MethodChannel _channel;
   bool _supported;
 
@@ -94,6 +97,30 @@ class FloatingButton extends ChangeNotifier {
   Future<Uint8List?> readCapture(String path) =>
       _call<Uint8List>('readCapture', {'path': path});
 
+  /// 녹화에서 0.25초마다 꺼낸 비교용 흑백 후보 (T30). 못 읽으면 null
+  ///
+  /// `{times: Int64List(µs), width, height, pixels: Uint8List}`. 후보마다 width × height 바이트.
+  Future<Map<Object?, Object?>?> readRecordCandidates(
+    String path, {
+    int everyMs = 250,
+    int width = 192,
+  }) => _call<Map<Object?, Object?>>('readRecordCandidates', {
+    'path': path,
+    'everyMs': everyMs,
+    'width': width,
+  });
+
+  /// 고른 시각(µs)의 프레임을 PNG로 꺼내고 영상을 지워요. 못 꺼내면 null
+  Future<List<Object?>?> extractRecordFrames(String path, List<int> times) =>
+      _call<List<Object?>>('extractRecordFrames', {
+        'path': path,
+        'times': times,
+      });
+
+  /// 캡처·녹화 파일을 지워요 (분석하지 않고 그만둘 때)
+  Future<void> deleteCapture(String path) =>
+      _call<void>('deleteCapture', {'path': path});
+
   /// 결과를 본 뒤 가입하던 앱으로 돌아가요 (앱을 뒤로 보내요). 플로팅 버튼은 그대로예요.
   Future<void> moveToBack() => _call<bool>('moveToBack');
 
@@ -130,7 +157,7 @@ class FloatingAction {
   /// [FloatingButton.actionGuide] 등
   final String action;
 
-  /// 캡처 파일 경로 ([FloatingButton.actionCapture]일 때)
+  /// 캡처·녹화 파일 경로 ([FloatingButton.actionCapture], [FloatingButton.actionRecord]일 때)
   final String? path;
 
   /// 네이티브가 보낸 `{action, path}`

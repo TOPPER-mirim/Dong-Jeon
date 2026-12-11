@@ -4,10 +4,10 @@ import '../api/analysis_result.dart';
 import '../data/catalog.dart';
 import '../data/date_labels.dart';
 import '../data/history_filter.dart' show historyCategories;
-import '../theme/app_colors.dart';
 import '../theme/app_metrics.dart';
 import '../widgets/app_filter_chip.dart';
 import '../widgets/app_list_row.dart';
+import '../widgets/category_icon.dart';
 import '../widgets/app_search_field.dart';
 import 'analysis/result_screen.dart';
 import 'empty_message.dart';
@@ -146,13 +146,13 @@ class _ExploreScreenState extends State<ExploreScreen> {
       appName: app.appName,
       level: app.overall,
       caption: '${app.category.label} · ${dotDate(app.analyzedAt)} 기준',
+      // 아이콘 주소가 없거나 못 받으면 카테고리 아이콘을 보여줘요 (docs/catalog.schema.json).
       icon: icon == null
-          ? null
+          ? CategoryAppIcon(app.category)
           : Image.network(
               icon,
               fit: BoxFit.cover,
-              errorBuilder: (_, _, _) =>
-                  const ColoredBox(color: AppColors.iconPlaceholder),
+              errorBuilder: (_, _, _) => CategoryAppIcon(app.category),
             ),
       onTap: () => _open(app),
     );

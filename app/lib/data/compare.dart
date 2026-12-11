@@ -10,8 +10,6 @@ import 'catalog.dart';
 /// 카테고리 평균에 들어간 앱이 이보다 적으면 비교하지 않아요.
 const minAverageApps = 3;
 
-const _multipleMin = 1.95;
-const _multipleTolerance = 0.05;
 const _moreMin = 1.2;
 const _lessMax = 0.8;
 
@@ -58,16 +56,15 @@ enum CompareMetric {
   };
 }
 
-enum BadgeKind { multiple, more, similar, less }
+/// "평균의 N배"는 쓰지 않아요. AI가 센 개수가 배수까지 말할 만큼 정확하지 않아요
+/// (`docs/compare-rules.md` 4절).
+enum BadgeKind { more, similar, less }
 
 class CompareBadge {
-  const CompareBadge(this.kind, this.text, [this.times]);
+  const CompareBadge(this.kind, this.text);
 
   final BadgeKind kind;
   final String text;
-
-  /// "평균의 N배"의 N. 다른 배지는 null이에요.
-  final int? times;
 }
 
 /// 지표 카드 하나
@@ -122,12 +119,6 @@ CompareBadge compareBadge(int value, double average) {
   const more = CompareBadge(BadgeKind.more, '평균보다 많아요');
   if (average <= 0) return value <= 0 ? similar : more;
   final ratio = value / average;
-  final times = ratio.round();
-  // 부동소수점 오차(2.05 - 2 > 0.05)를 없애고 비교해요.
-  final offset = ((ratio - times).abs() * 1e6).round() / 1e6;
-  if (ratio >= _multipleMin && offset <= _multipleTolerance) {
-    return CompareBadge(BadgeKind.multiple, '평균의 $times배', times);
-  }
   if (ratio >= _moreMin) return more;
   if (ratio <= _lessMax) {
     return const CompareBadge(BadgeKind.less, '평균보다 적어요');
@@ -143,24 +134,21 @@ double averageGap(int value, double average) {
 }
 
 int _kindRank(BadgeKind kind) => switch (kind) {
-  BadgeKind.multiple => 3,
   BadgeKind.more || BadgeKind.less => 2,
   BadgeKind.similar => 1,
 };
 
-/// 한 줄 요약에 쓸 지표를 고르는 점수: 배지 순위 → N → 평균에서 먼 정도
-typedef _Score = (int, int, double);
+/// 한 줄 요약에 쓸 지표를 고르는 점수: 배지 순위 → 평균에서 먼 정도
+typedef _Score = (int, double);
 
 bool _beats(_Score a, _Score b) {
   if (a.$1 != b.$1) return a.$1 > b.$1;
-  if (a.$2 != b.$2) return a.$2 > b.$2;
-  return a.$3 > b.$3;
+  return a.$2 > b.$2;
 }
 
 String _headline(String category, CompareMetric metric, CompareBadge badge) {
   final head = '이 앱은 $category 앱 평균';
   return switch (badge.kind) {
-    BadgeKind.multiple => '$head보다 ${metric.subject} ${badge.times}배 많아요.',
     BadgeKind.more => '$head보다 ${metric.subject} 많아요.',
     BadgeKind.less => '$head보다 ${metric.subject} 적어요.',
     BadgeKind.similar => '$head과 비슷해요.',
@@ -175,12 +163,16 @@ bool _found(Map<String, dynamic> extracted, String field) {
 }
 
 /// 결과 하나를 카테고리 평균과 견줘요.
+///
+/// [category]는 비교 탭에서 직접 고른 종류예요. 없으면 결과의 카테고리를 써요.
 Comparison compareWithAverage(
   AnalysisResult result,
-  Map<AppCategory, CategoryAverage> averages,
-) {
-  final average = averages[result.category];
-  if (result.category == AppCategory.etc ||
+  Map<AppCategory, CategoryAverage> averages, {
+  AppCategory? category,
+}) {
+  final target = category ?? result.category;
+  final average = averages[target];
+  if (target == AppCategory.etc ||
       average == null ||
       average.appCount < minAverageApps) {
     return Comparison.none;
@@ -217,17 +209,13 @@ Comparison compareWithAverage(
         averageRatio: mean / top,
       ),
     );
-    final score = (
-      _kindRank(badge.kind),
-      badge.times ?? 0,
-      averageGap(value, mean),
-    );
+    final score = (_kindRank(badge.kind), averageGap(value, mean));
     // 완전히 같으면 앞 지표(수집 항목)를 써요.
     if (best == null || _beats(score, best.$1)) best = (score, metric, badge);
   }
   if (best == null) return Comparison(headline: null, cards: cards);
   return Comparison(
-    headline: _headline(result.category.label, best.$2, best.$3),
+    headline: _headline(target.label, best.$2, best.$3),
     cards: cards,
   );
 }

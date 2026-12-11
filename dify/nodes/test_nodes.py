@@ -489,12 +489,17 @@ case("근거 검증: LLM이 위치를 못 찾았어도 '위치 서비스를 꺼�
      x["fields"]["location"]["found"] is True and x["fields"]["location"]["required"] is True)
 KK = ("서비스 이용 내역에는 단말기정보(단말기 종류 및 기기 식별값, OS 정보), IP주소, 쿠키, 방문 및 접속기록, "
       "이용자가 입력한 검색어, 위치정보 등이 포함될 수 있습니다.")
+x, rep = ver({}, "당사는 기술적 정보를 기반으로 한 귀하의 대략적인 위치 데이터(예: IP 주소)를 수집합니다.")
+case("근거 검증: '대략적인 위치 데이터(예: IP 주소)를 수집합니다'는 자동 수집 위치 (테무)", x["fields"]["location"]["required"] is True)
 x, rep = ver({}, KK)
 case("근거 검증: 자동 수집 목록(서비스 이용 내역)에 위치정보가 있으면 필수 (카카오톡)", x["fields"]["location"]["required"] is True)
 for src, why in [("서비스 이용 시\nIP주소, 쿠키, 서비스 이용 기록, 기기정보, 위치정보, 이미지 및 음성 정보", "쉼표로 나열된 표 칸"),
                  ("파트너로부터 수집하는 정보로서는 식별자, IP주소, 기기정보 일부 및 위치정보를 포함하는 고객에 관한 행동 내역 등이 있습니다.",
                   "파트너에게 받는 정보"),
-                 ("서비스 이용 과정에서 IP 주소, 쿠키, 방문 일시가 자동으로 생성되어 수집될 수 있습니다.", "위치 언급 없는 IP")]:
+                 ("서비스 이용 과정에서 IP 주소, 쿠키, 방문 일시가 자동으로 생성되어 수집될 수 있습니다.", "위치 언급 없는 IP"),
+                 ("위치 데이터. 사용자 디바이스 위치에 대한 데이터로, 정확한 위치 정보(일반적으로 GPS, 셀 타워, Wi-Fi 핫스팟 위치를 기반으로 함) "
+                  "또는 정확하지 않은 대략적인 위치 정보(예: IP 주소나 계정 프로필에 등록된 도시 또는 우편 번호를 통해 추론된 정보)일 수 있습니다.",
+                  "위치 데이터의 종류만 설명하는 문장 (마인크래프트)")]:
     x, rep = ver({}, src)
     case(f"근거 검증: {why}는 자동 수집 위치로 보지 않음", rep["auto_location"] is None and "location" not in x["fields"])
 
@@ -630,6 +635,13 @@ t = prep_n.trigger_of(judge_n.judge_field("retention", {**COUPANG_RET, "evidence
 case("요약 준비: 쿠팡 보유 기간 trigger는 '회원 가입 정보 90일, 법 근거 없음'만 (법정 보관인 결제 기록 5년은 빠짐)",
      t is not None and "회원 가입 정보" in t and "90일" in t and "대금결제" not in t)
 case("요약 준비: 법정 보존 기간 표가 판정 노드(n3_judge)와 같음", prep_n.LEGAL_MAX_MONTHS == judge_n.LEGAL_MAX_MONTHS)
+case("요약 준비: 주민등록번호 기준(RRN)이 판정 노드(n3_judge)와 같음", prep_n.RRN.pattern == judge_n.RRN.pattern)
+_ci = [{"name": "주민등록번호", "data_type": "sensitive", "required": True},
+       {"name": "건강 정보", "data_type": "sensitive", "required": True},
+       {"name": "위치", "data_type": "location", "required": True}]
+case("요약 준비: 수집 항목 규칙별로 걸린 항목이 판정 노드와 같음 (R-CI-01·02·03·91)",
+     all([i["name"] for i in prep_n._ci_hits(r, _ci)] == [i["name"] for i in judge_n._ci_hits(r, {"items": _ci})]
+         for r in ("R-CI-01", "R-CI-02", "R-CI-03", "R-CI-91")))
 
 mock_ok = json.load(open(os.path.join(ROOT, "docs", "mock", "result_ok.json"), encoding="utf-8"))
 good = {"summary": mock_ok["summary"][:2],
@@ -704,6 +716,27 @@ for d in fuzz:
     prep_n.main(jo["judged"], json.dumps(dv, ensure_ascii=False))
     fz_ok.append(json.loads(asm_n.main(jo["judged"], json.dumps(dv, ensure_ascii=False), "")["result"]))
 case(f"결과 조립: 무작위 추출 출력 {len(fz_ok)}개 (판정 통과분) → 모두 result.schema.json 통과", fz_ok and all(res_ok(x) for x in fz_ok))
+
+# --- T16 9회차 보정 ---
+KEEP_T = "특정 계정이 사용 정책 위반으로 인해 차단된 경우, 당사는 서비스를 보호하기 위해 해당 데이터를 보관할 수 있습니다."
+keep_in = lambda items, t=KEEP_T: {"retention": {"found": True, "items": items, "evidence": [{"text": t, "article": None}]}}  # noqa: E731
+x, rep = ver(keep_in([]), KEEP_T)
+case("근거 검증: 위반 계정 정보를 보관한다는 근거만 있고 항목이 없으면 항목을 더함 (챗GPT)",
+     [i["after_withdrawal"] for i in x["fields"]["retention"]["items"]] == [True] and rep["auto_keep"]
+     and judge_n.judge_field("retention", x["fields"]["retention"])[0] == "R-RE-02")
+own = {"data": "부정 이용 기록", "period_text": "1년", "period_months": 12, "after_withdrawal": True, "legal_basis": None}
+x, rep = ver(keep_in([own]), KEEP_T)
+NAVER_T = "네이버는 부정 이용 행위를 탐지하기 위한 목적으로 개인정보를 일정기간 동안 보관하고 있습니다."
+y, rep2 = ver(keep_in([], NAVER_T), NAVER_T)
+case("근거 검증: 법 근거 없는 보관 항목이 이미 있거나, 계정이 끝난 뒤라는 말이 없으면 더하지 않음",
+     len(x["fields"]["retention"]["items"]) == 1 and rep["auto_keep"] is None and y["fields"]["retention"]["items"] == [])
+AD_T = "회사는 맞춤 서비스 제공 및 광고 게재 목적으로 개인정보를 이용합니다."
+ads_in = lambda r: {"purposes": {"found": True, "evidence": [{"text": AD_T, "article": None}], "items": [  # noqa: E731
+    {"purpose": "광고 게재", "purpose_type": "ads", "required": None}, {"purpose": "선택 광고", "purpose_type": "ads", "required": False}]},
+    "ads_marketing": {"found": True, "evidence": [{"text": AD_T, "article": None}],
+                      "personalized_ads": {"provided": True, "required": r}, "marketing_messages": {"provided": None, "required": None, "channels": []}}}
+reqs = lambda r: [i["required"] for i in ver(ads_in(r), AD_T)[0]["fields"]["purposes"]["items"]]  # noqa: E731
+case("근거 검증: 맞춤형 광고가 필수면 비워 둔 광고 목적도 필수로, (선택) 목적은 그대로", reqs(True) == [True, False] and reqs(False) == [None, False])
 
 # --- 영상·빈 입력 ---
 case("영상: 준비 중 코드", run(video_n.main())["error_code"] == "VIDEO_NOT_READY")

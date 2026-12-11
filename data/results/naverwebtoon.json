@@ -1,0 +1,1014 @@
+{
+ "schema_version": "1.0",
+ "status": "ok",
+ "analyzed_at": "2026-12-11",
+ "app_name": "네이버 웹툰",
+ "category": "etc",
+ "source_type": "text",
+ "overall": "danger",
+ "overall_rule_id": "R-OV-01",
+ "summary": [
+  "이용 기록이 네이버(주)에 제공돼요",
+  "탈퇴해도 아이디를 6개월 보관해요",
+  "가입 전 광고 동의를 확인해요"
+ ],
+ "level_counts": {
+  "danger": 2,
+  "caution": 3,
+  "normal": 2,
+  "unknown": 0
+ },
+ "shown_count": 7,
+ "cards": [
+  {
+   "field": "third_party",
+   "field_label": "제3자 제공",
+   "level": "danger",
+   "rule_id": "R-TP-01",
+   "title": "이용 기록이 네이버(주)에 제공돼요",
+   "reason": "광고·마케팅 목적으로 정보를 다른 회사에 제공하면 '위험'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "원활한 서비스 제공을 위해 다음의 경우 개인정보 보호법 제17조 제1항 제1호에 따라 이용자의 동의를 얻어 필요 최소한의 범위로만 제공합니다.",
+     "article": "5. 가"
+    },
+    {
+     "text": "다음과 같은 경우 이용자의 동의 없이 관계기관에 개인정보를 제공할 수 있습니다.",
+     "article": "5. 나"
+    },
+    {
+     "text": "수사 목적으로 법령에 정해진 절차와 방법에 따라 수사기관의 요구가 있는 경우 또는 정부 관계부처가 합동으로 발표한 \"긴급상황 시 개인정보 처리 및 보호수칙\"에 따라 재난, 감염병, 급박한 생명・신체 위험을 초래하는 사건・사고, 급박한 재산 손실 등의 긴급상황이 발생하는 경우 정보주체의 동의 없이 관계기관에 개인정보를 제공할 수 있습니다.",
+     "article": "5. 다"
+    },
+    {
+     "text": "네이버(주)\t· 법령 및 네이버 이용약관 또는 네이버웹툰 서비스 이용약관을 위반하는 회원에 대한 이용 제한 조치, 부정 이용 행위를 포함하여 서비스의 원활한 운영에 지장을 주는 행위에 대한 방지 및 제재, 계정도용 및 부정거래 방지 등 이용자 보호 및 서비스 운영",
+     "article": null
+    },
+    {
+     "text": "국세청\t제세공과금 납부\t주민등록번호\t개인정보 보호법 제17조제1항제2호, 제15조제1항제2호(법률에 특별한 규정), 소득세법 제21조(기타소득)/제127조(원천징수의무)/제164조(지급명세서의 제출)",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "ads_marketing",
+   "field_label": "맞춤형 광고 수신",
+   "level": "danger",
+   "rule_id": "R-AD-01",
+   "title": "맞춤형 광고는 꼭 동의해야 해요",
+   "reason": "광고를 받는 것이 꼭 동의해야 하는 항목에 들어 있으면 '위험'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "인구통계학적 분석, 서비스 방문 및 이용기록의 분석, 통계 처리를 통한 서비스 개선, 맞춤 서비스 제공, 광고 게재",
+     "article": "2"
+    },
+    {
+     "text": "이용자는 웹 브라우저 옵션 설정을 통해 쿠키 허용, 차단 등의 설정을 할 수 있습니다.",
+     "article": "9"
+    },
+    {
+     "text": "행태정보의 처리에 관한 사항은 \"행태정보 처리 안내\" 페이지를 참고해주시기 바랍니다.",
+     "article": "9"
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "caution",
+   "rule_id": "R-PU-01",
+   "title": "광고가 꼭 동의할 목적에 들어 있어요",
+   "reason": "꼭 동의해야 하는 목적에 광고가 섞여 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "인구통계학적 분석, 서비스 방문 및 이용기록의 분석, 통계 처리를 통한 서비스 개선, 맞춤 서비스 제공, 광고 게재",
+     "article": "2"
+    },
+    {
+     "text": "회사는 다음의 목적을 위하여 개인정보를 처리합니다.",
+     "article": "2"
+    },
+    {
+     "text": "웹툰, 웹소설 등 서비스 제공",
+     "article": "2"
+    }
+   ]
+  },
+  {
+   "field": "retention",
+   "field_label": "보유 기간",
+   "level": "caution",
+   "rule_id": "R-RE-02",
+   "title": "탈퇴해도 아이디를 6개월 보관해요",
+   "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "부정 이용 방지를 위한 아이디 보관: 서비스 해지 후 6개월 보관",
+     "article": "3. 가"
+    },
+    {
+     "text": "- 쿠키오븐 서비스에서 스마트스토어 이벤트 참여 시 수집한 정보: 서비스 종료 또는 이용자의 동의 철회일로부터 6개월 보관",
+     "article": null
+    },
+    {
+     "text": "일반적으로는 이용자의 개인정보를 서비스 해지 시 지체없이 파기하고 있으나, 이용자에게 개인정보 보관기간에 대해 별도의 동의를 얻은 경우, 또는 법령에서 일정 기간 정보보관 의무를 부과하는 경우에는 해당 기간 동안 개인정보를 안전하게 보관합니다.",
+     "article": "3"
+    },
+    {
+     "text": "다음의 사유에 해당하는 경우에는 해당 기간 종료 시까지 보관합니다.",
+     "article": "3. 나"
+    },
+    {
+     "text": "· 계약 또는 청약철회 등에 관한 기록 : 5년 보관 · 대금결제 및 재화 등의 공급에 관한 기록 : 5년 보관 · 소비자의 불만 또는 분쟁처리에 관한 기록 : 3년 보관",
+     "article": null
+    },
+    {
+     "text": "· 로그인 기록 : 3개월 - 국세기본법 제85조의3, 법인세법 제116조 · 세법이 규정하는 모든 거래에 관한 장부 및 증빙서류 : 5년",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "outsourcing",
+   "field_label": "처리 위탁",
+   "level": "caution",
+   "rule_id": "R-OS-01",
+   "title": "정보 처리 일을 외부 업체에 맡겨요",
+   "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 원활한 서비스 제공을 위하여 다음과 같이 개인정보 처리업무를 위탁하고 있습니다.",
+     "article": "6"
+    },
+    {
+     "text": "위탁업무의 내용이나 수탁자가 변경될 경우에는 지체없이 본 개인정보 처리방침을 통하여 공개하도록 하겠습니다.",
+     "article": "6"
+    },
+    {
+     "text": "네이버(주)\t· 법령 및 네이버 이용약관 또는 네이버웹툰 서비스 이용약관을 위반하는 회원에 대한 이용 제한 조치, 부정 이용 행위를 포함하여 서비스의 원활한 운영에 지장을 주는 행위에 대한 방지 및 제재, 계정도용 및 부정거래 방지 등 이용자 보호 및 서비스 운영",
+     "article": null
+    },
+    {
+     "text": "네이버클라우드(주) (재수탁업체: NIT Service(주))\t서비스 제공을 위한 시스템 개발 및 운영, 데이터 보관 네이버파이낸셜(주)",
+     "article": null
+    },
+    {
+     "text": "(재수탁업체: (주)KG이니시스, (주)엔에이치엔KCP, (주)토스페이먼츠, (주)KG모빌리언스, (주)다날, (주)하이픈코퍼레이션)\t결제 처리 및 부정이용 방지, 계좌인증",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "normal",
+   "rule_id": "R-OT-02",
+   "title": "일부 정보가 해외로 옮겨져요",
+   "reason": "해외로 옮기는 정보와 나라·회사가 적혀 있으면 '보통'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "회사는 Braze의 고객 관계 관리 서비스 사용을 위해 아래와 같이 개인정보를 국외에 보관하고 있습니다.",
+     "article": "7"
+    },
+    {
+     "text": "수탁업체인 (주)엔비티에서는 쿠키오븐 서비스에서의 멀티리워드 광고에 대한 이벤트 참여 정보를 관리하기 위해 아래와 같이 개인정보를 국외에 보관하고 있습니다.",
+     "article": "7"
+    },
+    {
+     "text": "고객 관계 관리 서비스는 네이버웹툰의 서비스 운영 및 최적화를 위해 사용되기 때문에 국외 이전을 거부하실 경우 서비스 이용이 어렵습니다.",
+     "article": "7"
+    },
+    {
+     "text": "이전받는 자\tBraze Inc (privacy@braze.com)",
+     "article": null
+    },
+    {
+     "text": "이전받는 자\tGoogle LLC (legal-notices@google.com)",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "children_under_14",
+   "field_label": "만 14세 미만 아동",
+   "level": "normal",
+   "rule_id": "R-CH-90",
+   "title": "14세 미만은 보호자 동의를 받아요",
+   "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "만 14세 미만 아동의 개인정보 처리에 관하여 그 법정대리인의 동의를 받을 때에는 아동에게 법정대리인의 성명, 연락처와 같이 최소한의 정보를 요구할 수 있으며, 동의 내용을 게재한 인터넷 사이트에 법정대리인이 동의 여부를 표시하도록 하고, 법정대리인의 휴대전화 본인인증 또는 아이핀 인증을 통하여 본인 여부를 확인하는 방법으로 그 사실을 확인합니다.",
+     "article": "1"
+    },
+    {
+     "text": "만 14세 미만 아동의 경우 법정대리인 정보(법정대리인의 이름, 생년월일, 성별, 중복가입확인정보(DI), 휴대전화번호)",
+     "article": "1. 나"
+    }
+   ]
+  }
+ ],
+ "optional_items": [],
+ "optional_count": 0,
+ "withdraw_guide": "서비스 해지를 통해 동의를 취소할 수 있어요. 네이버ID에서 개인정보를 직접 조회/수정/삭제할 수 있어요.",
+ "metrics": {
+  "collected_item_count": 33,
+  "third_party_count": 4
+ },
+ "extracted": {
+  "schema_version": "1.0",
+  "app_name": "네이버 웹툰",
+  "category": "etc",
+  "source_type": "text",
+  "fields": {
+   "collected_items": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "네이버웹툰의 서비스는 네이버 회원이 이용할 수 있으며, 네이버웹툰 서비스 가입 및 이용 과정에서 아래와 같은 네이버 회원정보를 제공받아 처리합니다.",
+      "article": "1. 가",
+      "verified": true
+     },
+     {
+      "text": "개인정보 항목: (개인 판매자) 매출이 발생한 경우 주민등록번호, 계좌정보(예금주, 은행명, 계좌번호)",
+      "article": "1",
+      "verified": true
+     },
+     {
+      "text": "서비스 이용 과정이나 서비스 제공 업무 처리 과정에서 아래와 같은 정보들이 자동으로 생성되거나 추가로 처리될 수 있습니다.",
+      "article": "1. 마",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "name": "네이버 아이디",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "이름",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "별명",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "생년월일",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "성별",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "휴대전화번호",
+      "data_type": "contact",
+      "required": true
+     },
+     {
+      "name": "이메일 주소",
+      "data_type": "contact",
+      "required": true
+     },
+     {
+      "name": "중복가입확인정보(DI) 해시값",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "암호화된 동일인 식별정보(CI)",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "내/외국인 여부",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "서비스 이용기록",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "접속IP주소",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "쿠키",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "기기정보",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "접속로그",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "방문 일시",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "결제 및 구매정보",
+      "data_type": "payment",
+      "required": true
+     },
+     {
+      "name": "불량 이용기록",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "블로그 ID",
+      "data_type": "identity",
+      "required": true
+     },
+     {
+      "name": "이미지",
+      "data_type": "media",
+      "required": true
+     },
+     {
+      "name": "휴대전화번호 및 통신사(휴대폰 인증시)",
+      "data_type": "contact",
+      "required": false
+     },
+     {
+      "name": "법정대리인 정보(이름, 생년월일, 성별, 중복가입확인정보(DI), 휴대전화번호)",
+      "data_type": "identity",
+      "required": false
+     },
+     {
+      "name": "개인 판매자 주소",
+      "data_type": "contact",
+      "required": false
+     },
+     {
+      "name": "미성년판매자 법정대리인 정보(가족관계증명서 포함)",
+      "data_type": "other",
+      "required": false
+     },
+     {
+      "name": "사업장 주소, 담당자 이름/전화번호/이메일 주소",
+      "data_type": "contact",
+      "required": false
+     },
+     {
+      "name": "계좌정보(예금주, 은행명, 계좌번호)",
+      "data_type": "payment",
+      "required": false
+     },
+     {
+      "name": "제출서류(사업자등록증, 대표자명 통장 사본)",
+      "data_type": "other",
+      "required": false
+     },
+     {
+      "name": "스마트스토어 상품 구매 정보, 내부식별번호",
+      "data_type": "behavior",
+      "required": false
+     },
+     {
+      "name": "신분증 사본(영문이름, 생년월일, 성별)",
+      "data_type": "sensitive",
+      "required": false
+     },
+     {
+      "name": "SNS 아이디",
+      "data_type": "identity",
+      "required": false
+     },
+     {
+      "name": "경품 배송 정보(이름, 주소, 전화번호)",
+      "data_type": "contact",
+      "required": false
+     },
+     {
+      "name": "네이버플러스 멤버십 결제 정보",
+      "data_type": "payment",
+      "required": false
+     },
+     {
+      "name": "주민등록번호",
+      "data_type": "sensitive",
+      "required": false
+     }
+    ]
+   },
+   "purposes": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "인구통계학적 분석, 서비스 방문 및 이용기록의 분석, 통계 처리를 통한 서비스 개선, 맞춤 서비스 제공, 광고 게재",
+      "article": "2",
+      "verified": true
+     },
+     {
+      "text": "회사는 다음의 목적을 위하여 개인정보를 처리합니다.",
+      "article": "2",
+      "verified": true
+     },
+     {
+      "text": "웹툰, 웹소설 등 서비스 제공",
+      "article": "2",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "purpose": "웹툰, 웹소설 등 서비스 제공",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "이용자 식별, 연령 확인 및 법정대리인 동의 진행, 이용자와 법정대리인의 본인 확인 등 회원 관리",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "서비스 부정 이용, 계정 도용 행위를 포함하여 서비스의 원활한 운영에 지장을 주는 행위에 대한 방지 및 제재",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "인구통계학적 분석, 서비스 방문 및 이용기록의 분석, 통계 처리를 통한 서비스 개선",
+      "purpose_type": "analytics",
+      "required": true
+     },
+     {
+      "purpose": "맞춤 서비스 제공, 광고 게재",
+      "purpose_type": "ads",
+      "required": true
+     },
+     {
+      "purpose": "고지사항 전달, 분쟁조정을 위한 기록 보존, 민원처리 등 이용자 보호 및 서비스 운영",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "유료 상품 구매/판매와 결제 처리, 비용과 정산 대금의 확인 및 지급, 세금 처리",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "이벤트 참여확인 및 중복 경품 제공 방지",
+      "purpose_type": "service",
+      "required": false
+     },
+     {
+      "purpose": "제휴 서비스 제공, 상품의 배송과 지급",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "보안, 프라이버시, 안전 측면에서 이용자가 안심하고 이용할 수 있는 서비스 이용환경 구축",
+      "purpose_type": "service",
+      "required": true
+     }
+    ]
+   },
+   "retention": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "일반적으로는 이용자의 개인정보를 서비스 해지 시 지체없이 파기하고 있으나, 이용자에게 개인정보 보관기간에 대해 별도의 동의를 얻은 경우, 또는 법령에서 일정 기간 정보보관 의무를 부과하는 경우에는 해당 기간 동안 개인정보를 안전하게 보관합니다.",
+      "article": "3",
+      "verified": true
+     },
+     {
+      "text": "부정 이용 방지를 위한 아이디 보관: 서비스 해지 후 6개월 보관",
+      "article": "3. 가",
+      "verified": true
+     },
+     {
+      "text": "다음의 사유에 해당하는 경우에는 해당 기간 종료 시까지 보관합니다.",
+      "article": "3. 나",
+      "verified": true
+     },
+     {
+      "text": "- 쿠키오븐 서비스에서 스마트스토어 이벤트 참여 시 수집한 정보: 서비스 종료 또는 이용자의 동의 철회일로부터 6개월 보관",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "· 계약 또는 청약철회 등에 관한 기록 : 5년 보관 · 대금결제 및 재화 등의 공급에 관한 기록 : 5년 보관 · 소비자의 불만 또는 분쟁처리에 관한 기록 : 3년 보관",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "· 로그인 기록 : 3개월 - 국세기본법 제85조의3, 법인세법 제116조 · 세법이 규정하는 모든 거래에 관한 장부 및 증빙서류 : 5년",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "data": "본인확인 및 연령확인을 위해 수집한 인증로그(휴대전화번호, 통신사 정보)",
+      "period_text": "본인확인일로부터 1년 보관",
+      "period_months": 12,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "법정대리인 정보(법정대리인 증명서류 제외)",
+      "period_text": "아동이 서비스 해지 시 또는 성년이 된 시점까지 (미성년 기간 동안 판매 이력이 있는 경우 성년이 된 후 3년이 경과한 시점까지)",
+      "period_months": null,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "쿠키오븐 서비스에서 스마트스토어 이벤트 참여 시 수집한 정보",
+      "period_text": "서비스 종료 또는 이용자의 동의 철회일로부터 6개월 보관",
+      "period_months": 6,
+      "after_withdrawal": true,
+      "legal_basis": null
+     },
+     {
+      "data": "고객센터 첨부파일",
+      "period_text": "문의 접수일로부터 1개월 보관",
+      "period_months": 1,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "이벤트 응모 및 경품 지급 정보",
+      "period_text": "개인정보 수집일 또는 이벤트 종료일로부터 최대 6개월 보관",
+      "period_months": 6,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "광고/사업 제휴 문의 정보",
+      "period_text": "문의처리 종료 후 파기",
+      "period_months": null,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "작품 투고 정보",
+      "period_text": "투고일로부터 5년 보관",
+      "period_months": 60,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "부정 이용 방지를 위한 아이디",
+      "period_text": "서비스 해지 후 6개월 보관",
+      "period_months": 6,
+      "after_withdrawal": true,
+      "legal_basis": null
+     },
+     {
+      "data": "계약 또는 청약철회 등에 관한 기록",
+      "period_text": "5년 보관",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률 제6조"
+     },
+     {
+      "data": "대금결제 및 재화 등의 공급에 관한 기록",
+      "period_text": "5년 보관",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률 제6조"
+     },
+     {
+      "data": "소비자의 불만 또는 분쟁처리에 관한 기록",
+      "period_text": "3년 보관",
+      "period_months": 36,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률 제6조"
+     },
+     {
+      "data": "로그인 기록",
+      "period_text": "3개월",
+      "period_months": 3,
+      "after_withdrawal": true,
+      "legal_basis": "통신비밀보호법 제15조의2"
+     },
+     {
+      "data": "세법이 규정하는 모든 거래에 관한 장부 및 증빙서류",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "국세기본법 제85조의3, 법인세법 제116조"
+     }
+    ]
+   },
+   "third_party": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "원활한 서비스 제공을 위해 다음의 경우 개인정보 보호법 제17조 제1항 제1호에 따라 이용자의 동의를 얻어 필요 최소한의 범위로만 제공합니다.",
+      "article": "5. 가",
+      "verified": true
+     },
+     {
+      "text": "다음과 같은 경우 이용자의 동의 없이 관계기관에 개인정보를 제공할 수 있습니다.",
+      "article": "5. 나",
+      "verified": true
+     },
+     {
+      "text": "수사 목적으로 법령에 정해진 절차와 방법에 따라 수사기관의 요구가 있는 경우 또는 정부 관계부처가 합동으로 발표한 \"긴급상황 시 개인정보 처리 및 보호수칙\"에 따라 재난, 감염병, 급박한 생명・신체 위험을 초래하는 사건・사고, 급박한 재산 손실 등의 긴급상황이 발생하는 경우 정보주체의 동의 없이 관계기관에 개인정보를 제공할 수 있습니다.",
+      "article": "5. 다",
+      "verified": true
+     },
+     {
+      "text": "네이버(주)\t· 법령 및 네이버 이용약관 또는 네이버웹툰 서비스 이용약관을 위반하는 회원에 대한 이용 제한 조치, 부정 이용 행위를 포함하여 서비스의 원활한 운영에 지장을 주는 행위에 대한 방지 및 제재, 계정도용 및 부정거래 방지 등 이용자 보호 및 서비스 운영",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "국세청\t제세공과금 납부\t주민등록번호\t개인정보 보호법 제17조제1항제2호, 제15조제1항제2호(법률에 특별한 규정), 소득세법 제21조(기타소득)/제127조(원천징수의무)/제164조(지급명세서의 제출)",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "recipients": [
+     {
+      "name": "네이버(주)",
+      "purpose": "이용 제한 및 부정 이용 방지, 서비스 이용환경 구축, 이용기록 분석·맞춤 서비스 제공 및 광고 게재",
+      "purpose_type": "ads",
+      "data_items": [
+       "네이버 아이디",
+       "접속 IP주소",
+       "콘텐츠 구매 및 이용내역",
+       "서비스 이용기록",
+       "기기정보"
+      ],
+      "data_types": [
+       "identity",
+       "device",
+       "behavior"
+      ],
+      "required": true,
+      "period_text": "개인정보의 수집 및 이용목적이 달성되면 지체 없이 파기"
+     },
+     {
+      "name": "네이버(주)",
+      "purpose": "네이버플러스 멤버십 서비스 제공, 개인화 서비스(콘텐츠) 제공 및 신규 서비스 개발, 인구통계학적 분석 및 연구 개발",
+      "purpose_type": "service",
+      "data_items": [
+       "네이버 아이디",
+       "암호화된 동일인 식별정보(CI)",
+       "네이버플러스를 통해 제공되는 제휴사 서비스의 사용 가능 여부 및 이용 내역"
+      ],
+      "data_types": [
+       "identity",
+       "behavior"
+      ],
+      "required": false,
+      "period_text": "네이버플러스 서비스 해지 시 지체 없이 파기"
+     },
+     {
+      "name": "국세청",
+      "purpose": "제세공과금 납부",
+      "purpose_type": "legal",
+      "data_items": [
+       "주민등록번호"
+      ],
+      "data_types": [
+       "sensitive"
+      ],
+      "required": true
+     },
+     {
+      "name": "국세청",
+      "purpose": "지급 명세서 발행",
+      "purpose_type": "legal",
+      "data_items": [
+       "이름",
+       "주소",
+       "주민등록번호"
+      ],
+      "data_types": [
+       "identity",
+       "contact",
+       "sensitive"
+      ],
+      "required": true
+     }
+    ],
+    "provides": true,
+    "has_legal_exception": true
+   },
+   "outsourcing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 원활한 서비스 제공을 위하여 다음과 같이 개인정보 처리업무를 위탁하고 있습니다.",
+      "article": "6",
+      "verified": true
+     },
+     {
+      "text": "위탁업무의 내용이나 수탁자가 변경될 경우에는 지체없이 본 개인정보 처리방침을 통하여 공개하도록 하겠습니다.",
+      "article": "6",
+      "verified": true
+     },
+     {
+      "text": "네이버(주)\t· 법령 및 네이버 이용약관 또는 네이버웹툰 서비스 이용약관을 위반하는 회원에 대한 이용 제한 조치, 부정 이용 행위를 포함하여 서비스의 원활한 운영에 지장을 주는 행위에 대한 방지 및 제재, 계정도용 및 부정거래 방지 등 이용자 보호 및 서비스 운영",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "네이버클라우드(주) (재수탁업체: NIT Service(주))\t서비스 제공을 위한 시스템 개발 및 운영, 데이터 보관 네이버파이낸셜(주)",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "(재수탁업체: (주)KG이니시스, (주)엔에이치엔KCP, (주)토스페이먼츠, (주)KG모빌리언스, (주)다날, (주)하이픈코퍼레이션)\t결제 처리 및 부정이용 방지, 계좌인증",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "contractors": [
+     {
+      "name": "네이버(주)",
+      "task": "서비스 제공을 위한 시스템 운영, 서비스 운영",
+      "task_type": "infrastructure"
+     },
+     {
+      "name": "네이버클라우드(주)",
+      "task": "서비스 제공을 위한 시스템 개발 및 운영, 데이터 보관",
+      "task_type": "infrastructure"
+     },
+     {
+      "name": "NIT Service(주)",
+      "task": "서비스 제공을 위한 시스템 개발 및 운영, 데이터 보관 (재수탁)",
+      "task_type": "infrastructure"
+     },
+     {
+      "name": "네이버파이낸셜(주)",
+      "task": "결제 처리 및 부정이용 방지, 계좌인증",
+      "task_type": "payment"
+     },
+     {
+      "name": "(주)KG이니시스",
+      "task": "결제 처리 및 부정이용 방지, 계좌인증 (재수탁)",
+      "task_type": "payment"
+     },
+     {
+      "name": "(주)엔에이치엔KCP",
+      "task": "결제 처리 및 부정이용 방지, 계좌인증 (재수탁)",
+      "task_type": "payment"
+     },
+     {
+      "name": "(주)토스페이먼츠",
+      "task": "결제 처리 및 부정이용 방지, 계좌인증 (재수탁)",
+      "task_type": "payment"
+     },
+     {
+      "name": "(주)KG모빌리언스",
+      "task": "결제 처리 및 부정이용 방지, 계좌인증 (재수탁)",
+      "task_type": "payment"
+     },
+     {
+      "name": "(주)다날",
+      "task": "결제 처리 및 부정이용 방지, 계좌인증 (재수탁)",
+      "task_type": "payment"
+     },
+     {
+      "name": "(주)하이픈코퍼레이션",
+      "task": "결제 처리 및 부정이용 방지, 계좌인증 (재수탁)",
+      "task_type": "payment"
+     },
+     {
+      "name": "N Tech Service(주)",
+      "task": "서비스 개발 및 테스트",
+      "task_type": "other"
+     },
+     {
+      "name": "(주)인컴즈",
+      "task": "고객상담, 서비스 운영",
+      "task_type": "customer_service"
+     },
+     {
+      "name": "(주)그린웹서비스",
+      "task": "고객상담, 서비스 운영",
+      "task_type": "customer_service"
+     },
+     {
+      "name": "(주)에버영코리아",
+      "task": "고객상담, 서비스 운영 (재수탁)",
+      "task_type": "customer_service"
+     },
+     {
+      "name": "에스엘엑스택배(주)",
+      "task": "서비스 물품 및 이벤트 경품 배송 등의 물류 업무",
+      "task_type": "delivery"
+     },
+     {
+      "name": "롯데글로벌로지스(주)",
+      "task": "서비스 물품 및 이벤트 경품 배송 등의 물류 업무 (재수탁)",
+      "task_type": "delivery"
+     },
+     {
+      "name": "(주)KG모빌리언스",
+      "task": "본인확인, 실명확인",
+      "task_type": "other"
+     },
+     {
+      "name": "SCI평가정보(주)",
+      "task": "본인확인, 실명확인",
+      "task_type": "other"
+     },
+     {
+      "name": "KCB(코리아크레딧뷰로)",
+      "task": "본인확인, 실명확인",
+      "task_type": "other"
+     },
+     {
+      "name": "(주)엔비티",
+      "task": "쿠키오븐 서비스 운영 및 고객 문의 대응",
+      "task_type": "customer_service"
+     },
+     {
+      "name": "(주)KS한국고용정보",
+      "task": "쿠키오븐 서비스 운영 및 고객 문의 대응 (재수탁)",
+      "task_type": "customer_service"
+     },
+     {
+      "name": "인포뱅크",
+      "task": "문자 발송",
+      "task_type": "messaging"
+     },
+     {
+      "name": "(주)에이비일팔공(AB180)",
+      "task": "고객 관계 관리 서비스 지원",
+      "task_type": "other"
+     }
+    ]
+   },
+   "overseas_transfer": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 Braze의 고객 관계 관리 서비스 사용을 위해 아래와 같이 개인정보를 국외에 보관하고 있습니다.",
+      "article": "7",
+      "verified": true
+     },
+     {
+      "text": "수탁업체인 (주)엔비티에서는 쿠키오븐 서비스에서의 멀티리워드 광고에 대한 이벤트 참여 정보를 관리하기 위해 아래와 같이 개인정보를 국외에 보관하고 있습니다.",
+      "article": "7",
+      "verified": true
+     },
+     {
+      "text": "고객 관계 관리 서비스는 네이버웹툰의 서비스 운영 및 최적화를 위해 사용되기 때문에 국외 이전을 거부하실 경우 서비스 이용이 어렵습니다.",
+      "article": "7",
+      "verified": true
+     },
+     {
+      "text": "이전받는 자\tBraze Inc (privacy@braze.com)",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "이전받는 자\tGoogle LLC (legal-notices@google.com)",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "transfers": [
+     {
+      "recipient": "Braze Inc",
+      "country": "미국",
+      "data_items": [
+       "서비스 이용 기록"
+      ],
+      "data_types": [
+       "behavior"
+      ],
+      "purpose": "고객 관계 관리 서비스 지원",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "recipient": "Google LLC",
+      "country": "미국",
+      "data_items": [
+       "IP주소",
+       "기기정보",
+       "쿠키오븐 이벤트 참여 정보"
+      ],
+      "data_types": [
+       "device",
+       "behavior"
+      ],
+      "purpose": "쿠키오븐 멀티리워드 이벤트 참여 정보 보관",
+      "purpose_type": "ads",
+      "required": false
+     }
+    ]
+   },
+   "ads_marketing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "인구통계학적 분석, 서비스 방문 및 이용기록의 분석, 통계 처리를 통한 서비스 개선, 맞춤 서비스 제공, 광고 게재",
+      "article": "2",
+      "verified": true
+     },
+     {
+      "text": "이용자는 웹 브라우저 옵션 설정을 통해 쿠키 허용, 차단 등의 설정을 할 수 있습니다.",
+      "article": "9",
+      "verified": true
+     },
+     {
+      "text": "행태정보의 처리에 관한 사항은 \"행태정보 처리 안내\" 페이지를 참고해주시기 바랍니다.",
+      "article": "9",
+      "verified": true
+     }
+    ],
+    "personalized_ads": {
+     "provided": true,
+     "required": true
+    },
+    "marketing_messages": {
+     "provided": null,
+     "required": null,
+     "channels": []
+    }
+   },
+   "location": {
+    "found": false,
+    "evidence": [],
+    "collected": null,
+    "purpose": null,
+    "required": null
+   },
+   "children_under_14": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "만 14세 미만 아동의 개인정보 처리에 관하여 그 법정대리인의 동의를 받을 때에는 아동에게 법정대리인의 성명, 연락처와 같이 최소한의 정보를 요구할 수 있으며, 동의 내용을 게재한 인터넷 사이트에 법정대리인이 동의 여부를 표시하도록 하고, 법정대리인의 휴대전화 본인인증 또는 아이핀 인증을 통하여 본인 여부를 확인하는 방법으로 그 사실을 확인합니다.",
+      "article": "1",
+      "verified": true
+     },
+     {
+      "text": "만 14세 미만 아동의 경우 법정대리인 정보(법정대리인의 이름, 생년월일, 성별, 중복가입확인정보(DI), 휴대전화번호)",
+      "article": "1. 나",
+      "verified": true
+     }
+    ],
+    "accepts_children": true,
+    "guardian_consent": true,
+    "method": "아동에게 법정대리인의 성명, 연락처를 받고, 동의 내용을 게재한 사이트에서 법정대리인이 동의 여부를 표시하게 한 뒤, 법정대리인의 휴대전화 본인인증 또는 아이핀 인증으로 본인 여부를 확인"
+   },
+   "withdrawal": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "또한 이용자는 언제든지 ‘서비스 해지’ 등을 통해 개인정보의 수집 및 이용 동의를 철회할 수 있습니다.",
+      "article": "8",
+      "verified": true
+     },
+     {
+      "text": "권리 행사는 고객센터를 통하여 하실 수 있으며, 회사는 이에 대해 지체없이(권리 행사를 청구받은 날로부터 10일 이내) 조치하겠습니다.",
+      "article": "8",
+      "verified": true
+     },
+     {
+      "text": "회사가 제공하는 서비스는 네이버 계정을 통해 이용하실 수 있으며, 이에 이용자는 언제든지 네이버ID에서 자신의 개인정보를 직접 조회/수정/삭제할 수 있습니다.",
+      "article": "8",
+      "verified": true
+     }
+    ],
+    "methods": [
+     {
+      "channel": "other",
+      "detail": "서비스 해지를 통해 개인정보 수집 및 이용 동의 철회"
+     },
+     {
+      "channel": "customer_center",
+      "detail": "고객센터를 통해 열람·정정·삭제·처리정지 요구 등 권리 행사"
+     },
+     {
+      "channel": "web",
+      "detail": "네이버ID에서 개인정보를 직접 조회/수정/삭제"
+     }
+    ]
+   }
+  },
+  "consent_items": []
+ },
+ "disclaimer": "이 결과는 법률 자문이 아니에요. 약관은 바뀔 수 있으니 분석 날짜를 함께 확인해 주세요."
+}

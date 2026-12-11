@@ -48,10 +48,25 @@ class _ResultScreenState extends State<ResultScreen> {
   late final Future<Map<AppCategory, CategoryAverage>> _averages = widget
       .loadAverages();
 
-  void _select(int index) => setState(() => _tab = index);
+  /// 비교 탭에서 직접 고른 종류. 결과의 카테고리는 바꾸지 않고, 화면을 닫으면 사라져요.
+  AppCategory? _compareCategory;
 
-  /// 결과 화면을 닫고, 둘러보기 탭을 이 결과의 카테고리로 열어요.
-  void _explore() => openExplore(context, category: widget.result.category);
+  /// 근거 시트의 "꺼도 되는 항목 확인하기"로 꺼도 돼요 탭에 왔을 때 그 카드의 항목
+  String? _focusField;
+
+  void _select(int index) => setState(() {
+    _tab = index;
+    _focusField = null;
+  });
+
+  void _showOptional(String? field) => setState(() {
+    _tab = ResultScreen.canOffTab;
+    _focusField = field;
+  });
+
+  /// 결과 화면을 닫고, 둘러보기 탭을 그 카테고리로 열어요. null이면 전체예요.
+  void _explore(AppCategory? category) =>
+      openExplore(context, category: category);
 
   @override
   Widget build(BuildContext context) {
@@ -72,17 +87,23 @@ class _ResultScreenState extends State<ResultScreen> {
             child: switch (_tab) {
               0 => SummaryTab(
                 result: widget.result,
-                onShowOptionalItems: () => _select(ResultScreen.canOffTab),
+                onShowOptionalItems: _showOptional,
               ),
               ResultScreen.canOffTab => CanOffTab(
                 result: widget.result,
                 agreedIds: _agreedIds,
                 onChanged: (ids) => setState(() => _agreedIds = ids),
+                onShowSummary: () => _select(0),
+                focusField: _focusField,
               ),
               _ => CompareTab(
                 result: widget.result,
                 averages: _averages,
+                category: _compareCategory ?? widget.result.category,
+                onPickCategory: (category) =>
+                    setState(() => _compareCategory = category),
                 onExplore: _explore,
+                onShowSummary: () => _select(0),
               ),
             },
           ),

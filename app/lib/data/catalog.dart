@@ -26,6 +26,7 @@ class Catalog {
         for (final e in avg.entries)
           AppCategory.fromCode(e.key): CategoryAverage.fromJson(
             (e.value as Map).cast<String, dynamic>(),
+            updatedAt: DateTime.parse(json['updated_at'] as String),
           ),
       },
       apps: List.unmodifiable(
@@ -74,14 +75,18 @@ class CategoryAverage {
     required this.appCount,
     required this.collectedItemCount,
     required this.thirdPartyCount,
+    this.updatedAt,
   });
 
-  factory CategoryAverage.fromJson(Map<String, dynamic> json) =>
-      CategoryAverage(
-        appCount: json['app_count'] as int,
-        collectedItemCount: (json['collected_item_count'] as num?)?.toDouble(),
-        thirdPartyCount: (json['third_party_count'] as num?)?.toDouble(),
-      );
+  factory CategoryAverage.fromJson(
+    Map<String, dynamic> json, {
+    DateTime? updatedAt,
+  }) => CategoryAverage(
+    updatedAt: updatedAt,
+    appCount: json['app_count'] as int,
+    collectedItemCount: (json['collected_item_count'] as num?)?.toDouble(),
+    thirdPartyCount: (json['third_party_count'] as num?)?.toDouble(),
+  );
 
   /// 평균에 들어간 앱 수. 3개 미만이면 비교하지 않아요.
   final int appCount;
@@ -89,6 +94,9 @@ class CategoryAverage {
   /// 평균을 낼 앱이 없으면 null
   final double? collectedItemCount;
   final double? thirdPartyCount;
+
+  /// 평균을 낸 날 ("2026.12 기준")
+  final DateTime? updatedAt;
 }
 
 class CatalogApp {

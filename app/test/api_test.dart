@@ -94,6 +94,12 @@ http.Client streamingClient(String body, {int status = 200, int chunk = 7}) {
   });
 }
 
+/// [first]를 보낸 뒤 [rest]를 이어 보내요.
+Stream<List<int>> _thenRest(List<int> first, Stream<List<int>> rest) async* {
+  yield first;
+  yield* rest;
+}
+
 Future<List<AnalysisEvent>> run(
   AnalysisService service, [
   AnalysisInput input = const PastedTextInput('개인정보 처리방침'),
@@ -116,9 +122,9 @@ void main() {
       expect(result.overall, RiskLevel.caution);
       expect(result.summary, hasLength(3));
       expect(result.levelCounts, {
-        RiskLevel.normal: 1,
+        RiskLevel.normal: 2,
         RiskLevel.caution: 2,
-        RiskLevel.danger: 2,
+        RiskLevel.danger: 1,
         RiskLevel.unknown: 1,
       });
       expect(result.cards, hasLength(result.shownCount));
@@ -440,6 +446,126 @@ void main() {
       expect(events.map(describe), ['1', 'timeout:INTERNAL']);
     });
 
+    group('분석 멈추기', () {
+      String started() => sse({
+        'event': 'workflow_started',
+        'task_id': 't-1',
+        'data': <String, Object>{},
+      });
+
+      /// workflows/run에는 [first]를 보내고 [rest]가 끝날 때까지 기다려요.
+      /// 멈추기 요청은 [stops]에 (주소, 본문)으로 모아요.
+      http.Client stoppable(
+        List<(String, Map<String, dynamic>)> stops,
+        String first, {
+        Stream<List<int>> rest = const Stream.empty(),
+      }) {
+        return MockClient.streaming((request, bodyStream) async {
+          final body = await bodyStream.bytesToString();
+          if (request.url.path.endsWith('/stop')) {
+            expect(request.headers['Authorization'], 'Bearer test-key');
+            stops.add((
+              request.url.path,
+              jsonDecode(body) as Map<String, dynamic>,
+            ));
+            return http.StreamedResponse(
+              Stream.value(utf8.encode('{"result": "success"}')),
+              200,
+            );
+          }
+          return http.StreamedResponse(
+            _thenRest(utf8.encode(first), rest),
+            200,
+          );
+        });
+      }
+
+      test('결과 전에 시간이 넘으면 서버에도 멈추라고 해요', () async {
+        final stops = <(String, Map<String, dynamic>)>[];
+        final hang = StreamController<List<int>>();
+        addTearDown(hang.close);
+        final events = await run(
+          service(
+            stoppable(
+              stops,
+              started() + nodeStarted('[1] 입력 판별'),
+              rest: hang.stream,
+            ),
+            timeouts: const DifyTimeouts(idle: Duration(milliseconds: 20)),
+          ),
+        );
+        expect(events.map(describe), ['1', 'timeout:INTERNAL']);
+        await pumpEventQueue();
+        expect(stops, hasLength(1));
+        expect(stops.single.$1, '/v1/workflows/tasks/t-1/stop');
+        expect(stops.single.$2, {'user': 'device-test'});
+      });
+
+      test('결과를 받았으면 멈추지 않아요', () async {
+        final stops = <(String, Map<String, dynamic>)>[];
+        final events = await run(
+          service(
+            stoppable(
+              stops,
+              started() + finished(jsonEncode(readMock('result_ok.json'))),
+            ),
+          ),
+        );
+        expect(events.map(describe), ['done']);
+        await pumpEventQueue();
+        expect(stops, isEmpty);
+      });
+
+      test('서버가 실패를 알렸으면 멈추지 않아요', () async {
+        final stops = <(String, Map<String, dynamic>)>[];
+        final events = await run(
+          service(
+            stoppable(stops, started() + finished(null, status: 'failed')),
+          ),
+        );
+        expect(events.map(describe), ['server:INTERNAL']);
+        await pumpEventQueue();
+        expect(stops, isEmpty);
+      });
+
+      test('실행이 시작되기 전(task_id 없음)이면 멈출 게 없어요', () async {
+        final stops = <(String, Map<String, dynamic>)>[];
+        final hang = StreamController<List<int>>();
+        addTearDown(hang.close);
+        await run(
+          service(
+            stoppable(stops, nodeStarted('[1] 입력 판별'), rest: hang.stream),
+            timeouts: const DifyTimeouts(idle: Duration(milliseconds: 20)),
+          ),
+        );
+        await pumpEventQueue();
+        expect(stops, isEmpty);
+      });
+
+      test('멈추기 요청이 실패해도 조용히 넘어가요', () async {
+        final hang = StreamController<List<int>>();
+        addTearDown(hang.close);
+        final client = MockClient.streaming((request, bodyStream) async {
+          await bodyStream.drain<void>();
+          if (request.url.path.endsWith('/stop')) {
+            throw http.ClientException('offline');
+          }
+          return http.StreamedResponse(
+            _thenRest(utf8.encode(started()), hang.stream),
+            200,
+          );
+        });
+        final events = await run(
+          service(
+            client,
+            timeouts: const DifyTimeouts(idle: Duration(milliseconds: 20)),
+          ),
+        );
+        expect(events.map(describe), ['timeout:INTERNAL']);
+        await pumpEventQueue();
+      });
+    });
+
     test('빈 입력과 빠진 설정은 서버를 부르지 않아요', () async {
       var calls = 0;
       final client = MockClient((_) async {
@@ -555,6 +681,44 @@ void main() {
       await first.future;
       await subscription.cancel();
       await disconnected.future.timeout(const Duration(seconds: 5));
+    });
+
+    test('화면을 나가면 서버에도 멈추라고 해요', () async {
+      final stopped = Completer<(String, String)>();
+      final dify = await serve((request) async {
+        if (request.uri.path.endsWith('/stop')) {
+          final body = await utf8.decoder.bind(request).join();
+          if (!stopped.isCompleted) stopped.complete((request.uri.path, body));
+          request.response.write('{"result": "success"}');
+          await request.response.close();
+          return;
+        }
+        await openStream(
+          request,
+          sse({
+                'event': 'workflow_started',
+                'task_id': 'task 1',
+                'data': <String, Object>{},
+              }) +
+              nodeStarted('[1] 입력 판별'),
+        );
+        // 끊길 때까지 연결을 열어 둬요.
+        await request.response.done.then((_) {}, onError: (Object _) {});
+      });
+
+      final first = Completer<void>();
+      final subscription = dify.analyze(const PastedTextInput('약관')).listen((
+        _,
+      ) {
+        if (!first.isCompleted) first.complete();
+      });
+      await first.future;
+      await subscription.cancel();
+      final (path, body) = await stopped.future.timeout(
+        const Duration(seconds: 5),
+      );
+      expect(path, '/v1/workflows/tasks/task%201/stop');
+      expect(jsonDecode(body), {'user': 'device-test'});
     });
   });
 

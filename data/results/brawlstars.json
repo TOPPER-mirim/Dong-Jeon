@@ -1,40 +1,86 @@
 {
  "schema_version": "1.0",
  "status": "ok",
- "analyzed_at": "2026-11-30",
+ "analyzed_at": "2026-12-11",
  "app_name": "브롤스타즈",
  "category": "game",
  "source_type": "url",
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "광고 업체에 내 정보를 제공해요",
-  "내 정보가 해외로 옮겨져요",
-  "가입 전에 아래 카드를 하나씩 확인해 보세요"
+  "이메일·광고 ID를 협력사에 줘요",
+  "정보를 광고 협력사와 합칠 수 있어요",
+  "가입 전 선택 동의 항목부터 확인해요"
  ],
  "level_counts": {
-  "danger": 2,
-  "caution": 3,
+  "danger": 1,
+  "caution": 5,
   "normal": 3,
   "unknown": 0
  },
- "shown_count": 8,
+ "shown_count": 9,
  "cards": [
   {
    "field": "third_party",
    "field_label": "제3자 제공",
    "level": "danger",
    "rule_id": "R-TP-01",
-   "title": "광고 업체에 내 정보를 제공해요",
+   "title": "이메일·광고 ID가 협력사에 제공돼요",
    "reason": "광고·마케팅 목적으로 정보를 다른 회사에 제공하면 '위험'으로 분류돼요.",
-   "note": null,
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
+    {
+     "text": "당사는 귀하의 이메일 또는 광고 식별자를 당사 게임을 플레이했던 사용자들의 네트워크를 보유한 당사의 협력사와 공유하고, 당사 게임에 관심이 있을 만한 사용자에게 당사 게임을 홍보하도록 요청할 수 있습니다.",
+     "article": null
+    },
     {
      "text": "당사는 당사가 귀하에 관해 수집한 정보를 제3자 광고 협력사와의 사이에서 종합하고 공유할 수도 있습니다.",
      "article": null
     },
     {
-     "text": "이러한 광고 협력사들은 자사의 네트워크 내에서 귀하가 제3자 서비스를 방문할 때 귀하에게 타겟 광고를 제공할 목적으로 이러한 정보(및 다른 서비스로부터 수집된 유사한 정보)를 사용할 수도 있습니다.",
+     "text": "결제를 검증하고(Paypal 등의 결제 서비스 제공자와 협력), 사기 및 불법 활동을 방지하기 위해, 당사는 다른 회사 및 조직과의 사이에서 정보를 처리하고 공개하며, 적법한 요청에 따라 공공 당국에 정보를 제공할 수 있습니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "collected_items",
+   "field_label": "수집 항목",
+   "level": "caution",
+   "rule_id": "R-CI-02",
+   "title": "대략적인 위치 정보는 꼭 줘야 해요",
+   "reason": "꼭 동의해야 하는 항목에 위치정보가 들어 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "IP 주소 및 모바일 장치 식별자(장치 또는 광고 ID 등)",
+     "article": null
+    },
+    {
+     "text": "서비스 이용에 관한 정보(게임 플레이 정보, 구매 내역 및 서비스 내에서 귀하가 다른 플레이어와 하는 상호작용 등)",
+     "article": null
+    },
+    {
+     "text": "연락처 정보(예: 이메일 주소)",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "outsourcing",
+   "field_label": "처리 위탁",
+   "level": "caution",
+   "rule_id": "R-OS-01",
+   "title": "서비스 운영을 외부 협력사에 맡겨요",
+   "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "Supercell은 당사의 서비스 제공을 돕기 위해 협력사를 이용합니다.",
+     "article": null
+    },
+    {
+     "text": "이러한 협력사들은 서비스를 제공하고, 호스팅, 플레이어 지원, 광고, 분석 및 사기 방지 등의 작업을 수행하기 위해, 오로지 Supercell의 지침에 따라서만 귀하의 정보를 처리합니다.",
      "article": null
     }
    ]
@@ -42,10 +88,10 @@
   {
    "field": "overseas_transfer",
    "field_label": "국외 이전",
-   "level": "danger",
-   "rule_id": "R-OT-01",
-   "title": "내 정보가 해외로 옮겨져요",
-   "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
+   "level": "caution",
+   "rule_id": "R-OT-03",
+   "title": "정보가 해외로 옮겨질 수 있어요",
+   "reason": "해외로 옮길 수 있다고만 적혀 있고 어느 나라·회사로 옮기는지 적혀 있지 않으면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
@@ -59,54 +105,39 @@
    ]
   },
   {
-   "field": "retention",
-   "field_label": "보유 기간",
-   "level": "caution",
-   "rule_id": "R-RE-01",
-   "title": "탈퇴해도 정보를 보관할 수 있어요",
-   "reason": "탈퇴한 뒤에도 정보를 일정 기간 보관한다고 적혀 있으면 '주의'로 분류돼요.",
-   "note": "이 항목은 끌 수 없어요. 법에서 정한 보관이라 선택 항목이 아니에요.",
-   "evidence": [
-    {
-     "text": "귀하의 개인정보 삭제를 귀하가 당사에 요청하는 경우, 당사는 당사의 법적 의무를 준수하거나, 분쟁을 해결하거나, 당사의 계약을 집행하기 위한 경우 등, 당사의 적법한 사업상 이익을 위해 필요한 바에 따라 귀하의 정보를 보유할 것임을 유의하시기 바랍니다.",
-     "article": null
-    },
-    {
-     "text": "당사는 귀하의 계정이 활성 상태인 동안, 또는 귀하에게 서비스를 제공하는 데 필요한 바에 따라 귀하의 정보를 보유합니다.",
-     "article": null
-    }
-   ]
-  },
-  {
-   "field": "outsourcing",
-   "field_label": "처리 위탁",
-   "level": "caution",
-   "rule_id": "R-OS-01",
-   "title": "서비스 운영을 외부 업체에 맡겨요",
-   "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
-   "note": null,
-   "evidence": [
-    {
-     "text": "Supercell은 당사의 서비스 제공을 돕기 위해 협력사를 이용합니다. 이러한 협력사들은 서비스를 제공하고, 호스팅, 플레이어 지원, 광고, 분석 및 사기 방지 등의 작업을 수행하기 위해, 오로지 Supercell의 지침에 따라서만 귀하의 정보를 처리합니다.",
-     "article": null
-    }
-   ]
-  },
-  {
    "field": "ads_marketing",
    "field_label": "맞춤형 광고 수신",
    "level": "caution",
    "rule_id": "R-AD-02",
-   "title": "맞춤형 광고를 위해 정보를 써요",
+   "title": "맞춤 광고·마케팅 알림을 받아요",
    "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
-     "text": "본 서비스 및 기타 서비스에서(이메일 포함) 귀하에게 개인별 맞춤 광고를 보여주기 위한 목적으로, 당사는 다음을 위해 필요한 정보를 처리할 수 있는 적법한 이해관계가 있습니다.",
+     "text": "귀하는 게임 설정에서 귀하의 동의를 관리하고, 귀하의 장치 설정에서 광고 추적을 제한할 수 있습니다.",
      "article": null
     },
     {
-     "text": "귀하는 게임 설정에서 귀하의 동의를 관리하고, 귀하의 장치 설정에서 광고 추적을 제한할 수 있습니다.",
+     "text": "귀하는 해당 통신물에 기재된 안내에 따르거나, 귀하의 인게임 설정을 변경함으로써, 당사로부터 제공되는 마케팅 이메일 등의 판촉 통신물 수신을 거부할 수 있습니다.",
+     "article": null
+    },
+    {
+     "text": "당사는 당사의 모바일 애플리케이션을 통해 귀하에게 푸시 알림을 발송할 수 있습니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "location",
+   "field_label": "위치 정보",
+   "level": "caution",
+   "rule_id": "R-LO-01",
+   "title": "위치 정보는 꼭 받고, 쓰임은 안 적혀요",
+   "reason": "위치정보를 꼭 동의해야 한다면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "대략적인 위치 정보(IP 주소로부터 도출됨)",
      "article": null
     }
    ]
@@ -116,35 +147,39 @@
    "field_label": "수집 목적",
    "level": "normal",
    "rule_id": "R-PU-90",
-   "title": "정보를 어디에 쓰는지 적혀 있어요",
+   "title": "수집 목적을 항목마다 알려줘요",
    "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
-     "text": "당사는 다음과 같은 경우 등의 다양한 업무상 목적을 위해 귀하의 정보를 사용합니다.\n서비스의 실행을 위해\n계약의 이행을 목적으로, 당사는 다음을 위해 필요한 정보를 처리합니다.",
-     "article": null
-    },
-    {
-     "text": "당사의 플레이어들에게 훌륭한 서비스를 제공하기 위한 목적으로, 당사는 다음을 위해 필요한 정보를 수집 및 처리할 수 있는 적법한 이해관계가 있습니다.",
+     "text": "계약의 이행을 목적으로, 당사는 다음을 위해 필요한 정보를 처리합니다.",
      "article": null
     },
     {
      "text": "본 서비스 및 기타 서비스에서(이메일 포함) 귀하에게 개인별 맞춤 광고를 보여주기 위한 목적으로, 당사는 다음을 위해 필요한 정보를 처리할 수 있는 적법한 이해관계가 있습니다.",
      "article": null
+    },
+    {
+     "text": "귀하가 동의한 경우, 추가적인 목적을 위해 귀하의 정보를 이용할 수 있습니다.",
+     "article": null
     }
    ]
   },
   {
-   "field": "location",
-   "field_label": "위치 정보",
+   "field": "retention",
+   "field_label": "보유 기간",
    "level": "normal",
-   "rule_id": "R-LO-90",
-   "title": "위치정보를 어디에 쓰는지 적혀 있어요",
-   "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
-   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
+   "rule_id": "R-RE-90",
+   "title": "계정을 쓰는 동안만 정보를 보관해요",
+   "reason": "탈퇴하면 정보를 바로 파기한다고 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
    "evidence": [
     {
-     "text": "대략적인 위치 정보(IP 주소로부터 도출됨)",
+     "text": "당사는 귀하의 계정이 활성 상태인 동안, 또는 귀하에게 서비스를 제공하는 데 필요한 바에 따라 귀하의 정보를 보유합니다.",
+     "article": null
+    },
+    {
+     "text": "귀하의 개인정보 삭제를 귀하가 당사에 요청하는 경우, 당사는 당사의 법적 의무를 준수하거나, 분쟁을 해결하거나, 당사의 계약을 집행하기 위한 경우 등, 당사의 적법한 사업상 이익을 위해 필요한 바에 따라 귀하의 정보를 보유할 것임을 유의하시기 바랍니다.",
      "article": null
     }
    ]
@@ -154,7 +189,7 @@
    "field_label": "만 14세 미만 아동",
    "level": "normal",
    "rule_id": "R-CH-90",
-   "title": "만 14세 미만 보호 방법이 적혀 있어요",
+   "title": "14세 미만은 보호자 동의를 받아요",
    "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
@@ -165,16 +200,20 @@
     {
      "text": "일반적으로, 당사의 서비스는 16세(또는 현지 법률이 정하는 연령) 미만의 아동을 대상으로 하지 않으며, 당사의 서비스는 다음 문항에 기술된 경우를 제외하고 아동으로부터 고의로 개인정보를 수집하지 않습니다.",
      "article": null
+    },
+    {
+     "text": "이러한 서비스의 경우, 플레이어가 자신은 16세(또는 해당 국가에서 정한 연령) 미만이라고 표시하는 경우, 당사는 소셜 미디어 및 채팅 기능 등의 일정한 기능과 일정한 유형의 알림 사항에 대한 액세스를 제한할 것입니다.",
+     "article": null
     }
    ]
   }
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "게임 내 고객지원 기능 또는 이메일(legal-requests@supercell.com)로 요청해 취소해요.",
+ "withdraw_guide": "게임 설정에서 동의 관리, 인게임 설정에서 마케팅 수신 거부로 끌 수 있어요. 각 Supercell 게임 내 고객지원 기능으로도 요청할 수 있어요.",
  "metrics": {
-  "collected_item_count": 14,
-  "third_party_count": 1
+  "collected_item_count": 15,
+  "third_party_count": 3
  },
  "extracted": {
   "schema_version": "1.0",
@@ -186,34 +225,29 @@
     "found": true,
     "evidence": [
      {
-      "text": "귀하가 직접 당사에 제공하는 정보\n연락처 정보(예: 이메일 주소)\n플레이어 이름이나 태그 및 비밀번호\n프로필 정보(예: 프로필 사진)\n귀하가 서비스를 이용할 때 제출하는 귀하의 메시지 및 기타 콘텐츠(예: 채팅 기록 및 플레이어 지원 티켓)",
+      "text": "IP 주소 및 모바일 장치 식별자(장치 또는 광고 ID 등)",
       "article": null,
       "verified": true
      },
      {
-      "text": "당사가 자동으로 수집하는 정보\n계정 및 게임 진척도에 관한 정보(대부분의 경우 자동으로 생성된 내부 계정 ID 포함)\nIP 주소 및 모바일 장치 식별자(장치 또는 광고 ID 등)\n장치 이름 및 운영체제, 브라우저 종류 및 언어, 인터넷 서비스 제공자, 및 이동통신사 등 귀하의 장치에 관한 정보",
+      "text": "서비스 이용에 관한 정보(게임 플레이 정보, 구매 내역 및 서비스 내에서 귀하가 다른 플레이어와 하는 상호작용 등)",
       "article": null,
       "verified": true
      },
      {
-      "text": "대략적인 위치 정보(IP 주소로부터 도출됨)\n서비스 이용에 관한 정보(게임 플레이 정보, 구매 내역 및 서비스 내에서 귀하가 다른 플레이어와 하는 상호작용 등)",
+      "text": "연락처 정보(예: 이메일 주소)",
       "article": null,
       "verified": true
      }
     ],
     "items": [
      {
-      "name": "이메일 주소",
+      "name": "이메일 주소 등 연락처 정보",
       "data_type": "contact",
       "required": null
      },
      {
-      "name": "플레이어 이름",
-      "data_type": "identity",
-      "required": null
-     },
-     {
-      "name": "플레이어 태그",
+      "name": "플레이어 이름 또는 태그",
       "data_type": "identity",
       "required": null
      },
@@ -223,54 +257,64 @@
       "required": null
      },
      {
-      "name": "프로필 사진",
-      "data_type": "media",
-      "required": null
-     },
-     {
-      "name": "채팅 기록",
-      "data_type": "media",
-      "required": null
-     },
-     {
-      "name": "플레이어 지원 티켓",
-      "data_type": "behavior",
-      "required": null
-     },
-     {
-      "name": "내부 계정 ID",
+      "name": "프로필 정보(프로필 사진 등)",
       "data_type": "identity",
       "required": null
      },
      {
-      "name": "IP 주소",
-      "data_type": "device",
+      "name": "메시지 및 기타 콘텐츠(채팅 기록, 플레이어 지원 티켓)",
+      "data_type": "other",
       "required": null
      },
      {
-      "name": "모바일 장치 식별자",
-      "data_type": "device",
-      "required": null
+      "name": "설문 조사, 프로모션, 경품 행사, 대회 및 이벤트 관련 제공 정보",
+      "data_type": "other",
+      "required": false
      },
      {
-      "name": "장치 정보",
-      "data_type": "device",
-      "required": null
+      "name": "Supercell Creators, Supercell Make, Supercell Merch 참가 시 이름 및 전화번호",
+      "data_type": "contact",
+      "required": false
      },
      {
-      "name": "대략적인 위치 정보",
-      "data_type": "location",
-      "required": null
+      "name": "음성 채팅 오디오 데이터",
+      "data_type": "media",
+      "required": false
      },
      {
-      "name": "게임 플레이 정보",
-      "data_type": "behavior",
-      "required": null
-     },
-     {
-      "name": "구매 내역",
+      "name": "결제 세부 정보(결제 서비스 제공자가 수집)",
       "data_type": "payment",
       "required": null
+     },
+     {
+      "name": "계정 및 게임 진척도 정보(내부 계정 ID 포함)",
+      "data_type": "account",
+      "required": true
+     },
+     {
+      "name": "IP 주소 및 모바일 장치 식별자(장치 또는 광고 ID 등)",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "장치 이름, 운영체제, 브라우저 종류 및 언어, 인터넷 서비스 제공자, 이동통신사",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "쿠키 및 유사한 기술을 통해 수집하는 정보",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "대략적인 위치 정보(IP 주소로부터 도출)",
+      "data_type": "location",
+      "required": true
+     },
+     {
+      "name": "서비스 이용 정보(게임 플레이 정보, 구매 내역, 다른 플레이어와의 상호작용)",
+      "data_type": "behavior",
+      "required": true
      }
     ]
    },
@@ -278,12 +322,7 @@
     "found": true,
     "evidence": [
      {
-      "text": "당사는 다음과 같은 경우 등의 다양한 업무상 목적을 위해 귀하의 정보를 사용합니다.\n서비스의 실행을 위해\n계약의 이행을 목적으로, 당사는 다음을 위해 필요한 정보를 처리합니다.",
-      "article": null,
-      "verified": true
-     },
-     {
-      "text": "당사의 플레이어들에게 훌륭한 서비스를 제공하기 위한 목적으로, 당사는 다음을 위해 필요한 정보를 수집 및 처리할 수 있는 적법한 이해관계가 있습니다.",
+      "text": "계약의 이행을 목적으로, 당사는 다음을 위해 필요한 정보를 처리합니다.",
       "article": null,
       "verified": true
      },
@@ -291,33 +330,48 @@
       "text": "본 서비스 및 기타 서비스에서(이메일 포함) 귀하에게 개인별 맞춤 광고를 보여주기 위한 목적으로, 당사는 다음을 위해 필요한 정보를 처리할 수 있는 적법한 이해관계가 있습니다.",
       "article": null,
       "verified": true
+     },
+     {
+      "text": "귀하가 동의한 경우, 추가적인 목적을 위해 귀하의 정보를 이용할 수 있습니다.",
+      "article": null,
+      "verified": true
      }
     ],
     "items": [
      {
-      "purpose": "계정 생성 및 서비스 운영",
+      "purpose": "계정 생성, 서비스 운영, 결제 검증 및 확정, 제품·서비스 제공, 서비스 관련 통신물 발송",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "결제 검증 및 확정",
+      "purpose": "플레이어 프로필 갱신, 서비스 및 플레이어 경험의 개발·개선, 소셜 기능 제공, 플레이어 지원",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "플레이어 지원 및 문의 답변",
+      "purpose": "서비스 안전·공정 유지, 사기 방지, 부정행위자 조치",
       "purpose_type": "service",
-      "required": null
+      "required": true
      },
      {
-      "purpose": "개인별 맞춤 광고 제공",
+      "purpose": "수집된 정보의 분석, 정리 및 분류",
+      "purpose_type": "analytics",
+      "required": true
+     },
+     {
+      "purpose": "개인별 맞춤 광고 표시",
       "purpose_type": "ads",
-      "required": null
+      "required": false
      },
      {
-      "purpose": "사기 방지 및 서비스 보안 유지",
-      "purpose_type": "legal",
-      "required": null
+      "purpose": "인게임 광고 표시 및 행태 기반 타깃 광고, 이탈한 플레이어 대상 게임 홍보",
+      "purpose_type": "ads",
+      "required": false
+     },
+     {
+      "purpose": "마케팅 이메일 등 판촉 통신물 발송",
+      "purpose_type": "marketing",
+      "required": false
      }
     ]
    },
@@ -337,11 +391,11 @@
     ],
     "items": [
      {
-      "data": "개인정보 전반",
-      "period_text": "계정 활성 상태 동안 또는 서비스 제공에 필요한 기간",
+      "data": "이용자 정보 전반",
+      "period_text": "계정이 활성 상태인 동안, 또는 서비스를 제공하는 데 필요한 바에 따라",
       "period_months": null,
-      "after_withdrawal": true,
-      "legal_basis": "법적 의무 준수 및 분쟁 해결"
+      "after_withdrawal": false,
+      "legal_basis": null
      }
     ]
    },
@@ -349,41 +403,69 @@
     "found": true,
     "evidence": [
      {
+      "text": "당사는 귀하의 이메일 또는 광고 식별자를 당사 게임을 플레이했던 사용자들의 네트워크를 보유한 당사의 협력사와 공유하고, 당사 게임에 관심이 있을 만한 사용자에게 당사 게임을 홍보하도록 요청할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
       "text": "당사는 당사가 귀하에 관해 수집한 정보를 제3자 광고 협력사와의 사이에서 종합하고 공유할 수도 있습니다.",
       "article": null,
       "verified": true
      },
      {
-      "text": "이러한 광고 협력사들은 자사의 네트워크 내에서 귀하가 제3자 서비스를 방문할 때 귀하에게 타겟 광고를 제공할 목적으로 이러한 정보(및 다른 서비스로부터 수집된 유사한 정보)를 사용할 수도 있습니다.",
+      "text": "결제를 검증하고(Paypal 등의 결제 서비스 제공자와 협력), 사기 및 불법 활동을 방지하기 위해, 당사는 다른 회사 및 조직과의 사이에서 정보를 처리하고 공개하며, 적법한 요청에 따라 공공 당국에 정보를 제공할 수 있습니다.",
       "article": null,
       "verified": true
      }
     ],
     "recipients": [
      {
-      "name": "제3자 광고 협력사",
-      "purpose": "타겟 광고 제공",
+      "name": "당사 게임을 플레이했던 사용자들의 네트워크를 보유한 협력사",
+      "purpose": "이탈한 플레이어 대상 게임 홍보",
       "purpose_type": "ads",
       "data_items": [
-       "IP 주소",
-       "모바일 식별자",
-       "위치 정보"
+       "이메일",
+       "광고 식별자"
       ],
       "data_types": [
-       "device",
-       "location"
+       "contact",
+       "device"
       ],
-      "required": null
+      "required": false,
+      "period_text": null
+     },
+     {
+      "name": "제3자 광고 협력사",
+      "purpose": "타깃 광고(관심 기반 광고)",
+      "purpose_type": "ads",
+      "data_items": [],
+      "data_types": [],
+      "required": false,
+      "period_text": null
+     },
+     {
+      "name": "공공 당국",
+      "purpose": "적법한 요청에 따른 정보 제공",
+      "purpose_type": "legal",
+      "data_items": [],
+      "data_types": [],
+      "required": null,
+      "period_text": null
      }
     ],
     "provides": true,
-    "has_legal_exception": false
+    "has_legal_exception": true
    },
    "outsourcing": {
     "found": true,
     "evidence": [
      {
-      "text": "Supercell은 당사의 서비스 제공을 돕기 위해 협력사를 이용합니다. 이러한 협력사들은 서비스를 제공하고, 호스팅, 플레이어 지원, 광고, 분석 및 사기 방지 등의 작업을 수행하기 위해, 오로지 Supercell의 지침에 따라서만 귀하의 정보를 처리합니다.",
+      "text": "Supercell은 당사의 서비스 제공을 돕기 위해 협력사를 이용합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "이러한 협력사들은 서비스를 제공하고, 호스팅, 플레이어 지원, 광고, 분석 및 사기 방지 등의 작업을 수행하기 위해, 오로지 Supercell의 지침에 따라서만 귀하의 정보를 처리합니다.",
       "article": null,
       "verified": true
      }
@@ -391,7 +473,7 @@
     "contractors": [
      {
       "name": "서비스 제공 협력사",
-      "task": "호스팅, 플레이어 지원, 광고, 분석, 사기 방지",
+      "task": "호스팅, 플레이어 지원, 광고, 분석 및 사기 방지 등",
       "task_type": "other"
      }
     ]
@@ -410,37 +492,23 @@
       "verified": true
      }
     ],
-    "transfers": [
-     {
-      "recipient": "해외 서비스 제공자 및 협력사",
-      "country": null,
-      "data_items": [
-       "개인정보 전반"
-      ],
-      "data_types": [
-       "identity",
-       "contact",
-       "device",
-       "location",
-       "behavior",
-       "payment"
-      ],
-      "purpose": "서비스 제공 및 운영",
-      "purpose_type": "service",
-      "required": null
-     }
-    ]
+    "transfers": []
    },
    "ads_marketing": {
     "found": true,
     "evidence": [
      {
-      "text": "본 서비스 및 기타 서비스에서(이메일 포함) 귀하에게 개인별 맞춤 광고를 보여주기 위한 목적으로, 당사는 다음을 위해 필요한 정보를 처리할 수 있는 적법한 이해관계가 있습니다.",
+      "text": "귀하는 게임 설정에서 귀하의 동의를 관리하고, 귀하의 장치 설정에서 광고 추적을 제한할 수 있습니다.",
       "article": null,
       "verified": true
      },
      {
-      "text": "귀하는 게임 설정에서 귀하의 동의를 관리하고, 귀하의 장치 설정에서 광고 추적을 제한할 수 있습니다.",
+      "text": "귀하는 해당 통신물에 기재된 안내에 따르거나, 귀하의 인게임 설정을 변경함으로써, 당사로부터 제공되는 마케팅 이메일 등의 판촉 통신물 수신을 거부할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "당사는 당사의 모바일 애플리케이션을 통해 귀하에게 푸시 알림을 발송할 수 있습니다.",
       "article": null,
       "verified": true
      }
@@ -468,32 +536,42 @@
      }
     ],
     "collected": true,
-    "purpose": "서비스 제공 및 광고 타겟팅",
-    "required": false
+    "purpose": null,
+    "required": true
    },
    "children_under_14": {
     "found": true,
     "evidence": [
+     {
+      "text": "특정 게임 플레이 기능은 부모 또는 보호자의 동의를 받은 경우에만 저연령 플레이어에게 제공될 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
      {
       "text": "일반적으로, 당사의 서비스는 16세(또는 현지 법률이 정하는 연령) 미만의 아동을 대상으로 하지 않으며, 당사의 서비스는 다음 문항에 기술된 경우를 제외하고 아동으로부터 고의로 개인정보를 수집하지 않습니다.",
       "article": null,
       "verified": true
      },
      {
-      "text": "특정 게임 플레이 기능은 부모 또는 보호자의 동의를 받은 경우에만 저연령 플레이어에게 제공될 수 있습니다.",
+      "text": "이러한 서비스의 경우, 플레이어가 자신은 16세(또는 해당 국가에서 정한 연령) 미만이라고 표시하는 경우, 당사는 소셜 미디어 및 채팅 기능 등의 일정한 기능과 일정한 유형의 알림 사항에 대한 액세스를 제한할 것입니다.",
       "article": null,
       "verified": true
      }
     ],
     "accepts_children": true,
     "guardian_consent": true,
-    "method": "부모 또는 보호자 동의"
+    "method": null
    },
    "withdrawal": {
     "found": true,
     "evidence": [
      {
       "text": "귀하는 언제든지 귀하의 동의를 철회할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "귀하는 게임 설정에서 귀하의 동의를 관리하고, 귀하의 장치 설정에서 광고 추적을 제한할 수 있습니다.",
       "article": null,
       "verified": true
      },
@@ -506,7 +584,11 @@
     "methods": [
      {
       "channel": "in_app",
-      "detail": "게임 내 고객지원 기능"
+      "detail": "게임 설정에서 동의 관리, 인게임 설정에서 마케팅 수신 거부"
+     },
+     {
+      "channel": "customer_center",
+      "detail": "각 Supercell 게임 내 고객지원 기능"
      },
      {
       "channel": "email",

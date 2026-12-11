@@ -33,3 +33,13 @@ programmers,프로그래머스,study,https://programmers.co.kr/privacy,local,,20
 duolingo,듀오링고,study,https://www.duolingo.com/privacy,file,,2026-11-29,완료,본문 붙여 넣음 (2026-05-26 개정판)
 santa,산타 토익,study,https://terms.ai.aitutorsanta.com/privacy/kr,local,,2026-11-29,완료,
 megastudy,메가스터디,study,https://www.megastudy.net/member/member_new/member_personsecure.asp?TabNo=1,local,,2026-11-29,완료,EUC-KR 페이지
+toss,토스,etc,https://toss.im/privacy-policy?id=55109,file,,2026-12-11,완료,링크는 자바스크립트 페이지라 본문을 data/policies/toss.txt에 붙여 넣음 (정답 평가용 2차 세트)
+chatgpt,ChatGPT,etc,https://openai.com/ko-KR/policies/kr-privacy-policy/,local,,2026-12-11,완료,한국 전용 처리방침 (정답 평가용 2차 세트)
+baemin,배달의민족,shopping,https://www.woowahan.com/policy/10,file,,2026-12-11,완료,링크는 자바스크립트 페이지라 본문을 data/policies/baemin.txt에 붙여 넣음 (정답 평가용 2차 세트)
+kakaot,카카오 T,etc,https://policy.kakaomobility.com/viewer/?pageCode=PRIVACY_POLICY,file,,2026-12-11,완료,링크는 자바스크립트 페이지라 본문을 data/policies/kakaot.txt에 붙여 넣음 (정답 평가용 2차 세트)
+aliexpress,알리익스프레스,shopping,https://terms.alicdn.com/legal-agreement/terms/privacy_policy_text/20221118181815479/20221118181815479.html,file,,2026-12-11,완료,최신 앱 처리방침 본문을 data/policies/aliexpress.txt에 붙여 넣음 (정답 평가용 2차 세트)
+ably,에이블리,shopping,https://m.a-bly.com/agreement/privacy,file,,2026-12-11,완료,링크가 자동 접속을 막음(403)이라 본문을 data/policies/ably.txt에 붙여 넣음 (정답 평가용 2차 세트)
+oliveyoung,올리브영,shopping,https://corp.oliveyoung.com/ko/company/privacy,file,,2026-12-11,완료,최신 앱 처리방침 본문을 data/policies/oliveyoung.txt에 붙여 넣음 (정답 평가용 2차 세트)
+melon,멜론,etc,https://info.melon.com/terms/web/terms3.html?termsType=&isPreview=Y,file,,2026-12-11,완료,링크는 자바스크립트 페이지라 본문을 data/policies/melon.txt에 붙여 넣음 (정답 평가용 2차 세트)
+naverwebtoon,네이버 웹툰,etc,https://member.webtoon.naver.com/mobile/policies/privacy,file,,2026-12-11,완료,링크는 자바스크립트 페이지라 본문을 data/policies/naverwebtoon.txt에 붙여 넣음 (정답 평가용 2차 세트)
+pinterest,핀터레스트,sns,https://policy.pinterest.com/ko/privacy-policy,local,,2026-12-11,완료,(정답 평가용 2차 세트)

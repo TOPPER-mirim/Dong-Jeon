@@ -7,10 +7,12 @@
   python data/scripts/video_frames.py 녹화.mp4                    # 장면만 골라 data/video_frames/<이름>/에 저장
   python data/scripts/video_frames.py 녹화.mp4 --analyze          # 고른 장면을 Dify에 images로 보내 끝까지 분석
   python data/scripts/video_frames.py 녹화.mp4 --every 1.0        # 비교용 방법 B (1초마다 무조건 1장)
+  python data/scripts/video_frames.py 녹화.mp4 --dump-smalls 경로  # 앱(Dart)과 같은 장면을 고르는지 확인할 데이터
+                                                                  # → DONGJEON_FRAMES_FIXTURE=경로 flutter test test/frame_select_test.dart
 --analyze는 환경 변수 DIFY_API_KEY가 필요하다 (레포·명령 기록에 남기지 않기).
 필요: pip install opencv-python-headless numpy
 
-장면 고르는 규칙 (select_frames)
+장면 고르는 규칙 (select_frames). 앱은 app/lib/floating/frame_select.dart (같은 규칙, 바꾸면 둘 다)
   1. 0.25초마다 후보 프레임을 꺼내 가로 192px 흑백으로 줄인다 (비교용. 저장은 원본 크기).
   2. 이웃 후보끼리 위아래로 밀어 보며 가장 잘 겹치는 스크롤 거리(dy)를 찾아 누적한다 (마지막 장면에서 얼마나 내려왔는지).
      위·아래 12%는 비교에서 뺀다 (상태 표시줄, 고정 제목, 하단 '동의하기' 버튼은 스크롤해도 그대로라서).
@@ -257,9 +259,25 @@ def main():
     p.add_argument("--every", type=float, help="비교용: 장면 고르기 없이 N초마다 1장 (방법 B)")
     p.add_argument("--analyze", action="store_true", help="고른 장면을 Dify에 보내 분석")
     p.add_argument("--app-name", default="")
+    p.add_argument("--dump-smalls", metavar="PATH",
+                   help="비교용 후보(0~255 정수)를 PATH.bin, 고른 결과를 PATH.json으로 저장하고 끝내기 (앱 frame_select_test 용)")
     args = p.parse_args()
 
     import cv2
+    if args.dump_smalls:
+        cands = read_candidates(args.video, SAMPLE_SEC)
+        # 앱은 0~255 정수로 비교하니, 같은 값으로 맞춰 고른다
+        smalls = [np.round(to_small(cv2.cvtColor(fr, cv2.COLOR_BGR2GRAY))).clip(0, 255).astype(np.uint8)
+                  for _, fr in cands]
+        kept, info = select_with_limit([s.astype(np.float32) for s in smalls])
+        with open(args.dump_smalls + ".bin", "wb") as f:
+            for s in smalls:
+                f.write(s.tobytes())
+        h, w = smalls[0].shape
+        with open(args.dump_smalls + ".json", "w", encoding="utf-8") as f:
+            json.dump({"w": w, "h": h, "n": len(smalls), "kept": kept, **info}, f)
+        print(f"후보 {len(smalls)}장 ({w}x{h}) → {kept} {info}")
+        return
     name = os.path.splitext(os.path.basename(args.video))[0] + (f"_every{args.every:g}" if args.every else "")
     out = os.path.join(OUT_DIR, name)
     os.makedirs(out, exist_ok=True)

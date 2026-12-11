@@ -136,6 +136,33 @@ void main() {
       expect(service.inputs.single, isA<VideoInput>());
     });
 
+    testWidgets('웹(영상 받지 않음): 영상을 고르면 안내하고 분석하지 않아요 (T31)', (tester) async {
+      tester.view.physicalSize = const Size(402, 874);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final started = <AnalysisInput>[];
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: buildAppTheme(),
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: InspectCard(
+                onStart: started.add,
+                pickMedia: () async => [_file('rec.mp4')],
+                allowVideo: false,
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(find.text(InspectCard.uploadHintWeb), findsOneWidget);
+      await tapVisible(tester, find.text('업로드 파일 선택'));
+      await tester.pumpAndSettle();
+      expect(find.text(videoNotOnWeb), findsOneWidget);
+      expect(find.text('영상 1개를 골랐어요'), findsNothing);
+      expect(started, isEmpty);
+    });
+
     testWidgets('링크: 형식이 맞을 때만 분석해요', (tester) async {
       final service = await pumpHome(tester);
       await tapVisible(tester, find.byKey(const ValueKey('inspect-tab-link')));
@@ -238,6 +265,8 @@ void main() {
     test('파일 검사', () {
       expect(checkFiles([_file('a.png'), _file('b.JPG')]), isNull);
       expect(checkFiles([_file('rec.mov')]), isNull);
+      expect(checkFiles([_file('rec.mov')], allowVideo: false), videoNotOnWeb);
+      expect(checkFiles([_file('a.png')], allowVideo: false), isNull);
       expect(checkFiles([_file('a.heic')]), contains('PNG'));
       expect(checkFiles([_file('a.mp4'), _file('b.mp4')]), contains('영상은'));
       expect(

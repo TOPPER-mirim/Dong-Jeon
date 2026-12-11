@@ -67,6 +67,9 @@ class FloatingService : Service() {
 
         /** 캡처를 분석해요 (T30). [EXTRA_CAPTURE_PATH]에 캡처 파일 경로 */
         const val LAUNCH_CAPTURE = "capture"
+
+        /** 녹화를 분석해요 (T30). [EXTRA_CAPTURE_PATH]에 녹화 파일 경로 (장면 고르기는 앱에서) */
+        const val LAUNCH_RECORD = "record"
         const val EXTRA_CAPTURE_PATH = "dongjeon_capture_path"
 
         private const val CHANNEL_ID = "floating"
@@ -660,9 +663,8 @@ class FloatingService : Service() {
             Toast.makeText(this, "녹화가 너무 짧아요. 다시 녹화해 주세요", Toast.LENGTH_SHORT).show()
             return
         }
-        // 분석으로 넘기는 건 T29(영상 분석) 뒤에 T30 흐름에 붙여요. 지금은 길이·크기만 알려요 (T28 측정용)
-        val mb = file.length() / 1024.0 / 1024.0
-        Toast.makeText(this, "녹화했어요 (%d초, %.1fMB)".format(elapsed / 1000, mb), Toast.LENGTH_LONG).show()
+        // 앱을 앞으로 가져와 장면 고르기 → 확인 → 분석 → 결과 (T30). 영상은 장면을 꺼낸 뒤 앱이 지워요
+        startActivity(launchIntent(LAUNCH_RECORD).putExtra(EXTRA_CAPTURE_PATH, file.absolutePath))
     }
 
     /** 버튼을 숨기고 → 찍고 → 다시 보여 줘요. 캡처에는 버튼이 찍히지 않아요 */

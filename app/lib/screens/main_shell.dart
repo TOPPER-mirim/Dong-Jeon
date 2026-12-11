@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import '../api/analysis_service.dart';
 import '../floating/capture_preview_screen.dart';
 import '../floating/floating_button.dart';
+import '../floating/record_frames.dart';
+import '../floating/record_preview_screen.dart';
 import '../widgets/app_bottom_sheet.dart';
 import '../widgets/app_gnb.dart';
 import 'analysis/analysis_screen.dart';
@@ -40,6 +42,7 @@ class MainShell extends StatefulWidget {
     this.initialTab = AppTab.home,
     this.floating,
     this.createService = AnalysisService.fromConfig,
+    this.loadRecording,
   });
 
   final AppTab initialTab;
@@ -49,6 +52,9 @@ class MainShell extends StatefulWidget {
 
   /// 플로팅 캡처를 분석할 때 써요.
   final AnalysisService Function() createService;
+
+  /// 녹화에서 장면 고르기 (T30). 비우면 [loadRecordingFrames]
+  final LoadRecording? loadRecording;
 
   @override
   State<MainShell> createState() => _MainShellState();
@@ -99,6 +105,8 @@ class _MainShellState extends State<MainShell> with RouteAware {
         );
       case FloatingButton.actionCapture:
         if (action.path != null) _analyzeCapture(action.path!);
+      case FloatingButton.actionRecord:
+        if (action.path != null) _analyzeRecording(action.path!);
     }
   }
 
@@ -119,11 +127,38 @@ class _MainShellState extends State<MainShell> with RouteAware {
       return;
     }
     final analyze = await navigator.push<bool>(
-      MaterialPageRoute(builder: (_) => CapturePreviewScreen(image: bytes)),
+      MaterialPageRoute(builder: (_) => CapturePreviewScreen(images: [bytes])),
     );
-    if (!mounted || analyze == null) return; // 뒤로 가기: 앱에 머물러요
+    _afterPreview(navigator, analyze, [bytes], 'capture');
+  }
+
+  /// 녹화 → 장면 고르기 → 확인 → 분석 → 결과 (T30). 캡처와 같은 흐름이고, 장면 여러 장을 images로 보내요.
+  Future<void> _analyzeRecording(String path) async {
+    final navigator = Navigator.of(context);
+    _returnToCaller = false;
+    navigator.popUntil((route) => route.isFirst);
+    _select(AppTab.home);
+    // 영상은 장면을 꺼낸 뒤(또는 실패하면) 네이티브가 지워요.
+    final frames =
+        (widget.loadRecording ??
+        (p) => loadRecordingFrames(p, floating: _floating))(path);
+    final analyze = await navigator.push<bool>(
+      MaterialPageRoute(builder: (_) => RecordPreviewScreen(frames: frames)),
+    );
+    final images = (await frames)?.images ?? const [];
+    _afterPreview(navigator, analyze, images, 'record');
+  }
+
+  /// 확인 화면에서 고른 대로: 검사하기(true) → 분석, 다시 찍기(false) → 가입하던 앱으로, 뒤로(null) → 앱에 머묾
+  void _afterPreview(
+    NavigatorState navigator,
+    bool? analyze,
+    List<Uint8List> images,
+    String name,
+  ) {
+    if (!mounted || analyze == null) return;
     if (!analyze) {
-      await _floating.moveToBack(); // 다시 찍기: 가입하던 앱으로
+      _floating.moveToBack();
       return;
     }
     _returnToCaller = true;
@@ -131,11 +166,14 @@ class _MainShellState extends State<MainShell> with RouteAware {
       MaterialPageRoute<void>(
         builder: (_) => AnalysisScreen(
           input: ImagesInput([
-            UploadFile(
-              bytes: bytes,
-              filename: 'capture.png',
-              mimeType: 'image/png',
-            ),
+            for (final (i, bytes) in images.indexed)
+              UploadFile(
+                bytes: bytes,
+                filename: images.length == 1
+                    ? '$name.png'
+                    : '${name}_${(i + 1).toString().padLeft(2, '0')}.png',
+                mimeType: 'image/png',
+              ),
           ]),
           service: widget.createService(),
         ),

@@ -1,0 +1,673 @@
+{
+ "schema_version": "1.0",
+ "status": "ok",
+ "analyzed_at": "2026-12-11",
+ "app_name": "카카오 T",
+ "category": "etc",
+ "source_type": "text",
+ "overall": "caution",
+ "overall_rule_id": "R-OV-02",
+ "summary": [
+  "맞춤형 광고 받기에 꼭 동의해야 해요",
+  "기사와 카카오뱅크에 정보를 줘요",
+  "가입 전 맞춤형 광고 동의를 확인해요"
+ ],
+ "level_counts": {
+  "danger": 1,
+  "caution": 5,
+  "normal": 2,
+  "unknown": 0
+ },
+ "shown_count": 8,
+ "cards": [
+  {
+   "field": "ads_marketing",
+   "field_label": "맞춤형 광고 수신",
+   "level": "danger",
+   "rule_id": "R-AD-01",
+   "title": "맞춤형 광고 받기에 꼭 동의해야 해요",
+   "reason": "광고를 받는 것이 꼭 동의해야 하는 항목에 들어 있으면 '위험'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "또한, 이용자의 웹사이트 방문 기록, 이용 형태를 통해서 최적화된 광고 등 맞춤형 정보를 제공하기 위해 활용됩니다.",
+     "article": "제11조"
+    },
+    {
+     "text": "회사는 「온라인 맞춤형 광고 개인정보보호 가이드라인」에 따라 이용자 권리 보호를 위한 안내를 제공하고 있습니다.",
+     "article": "제12조"
+    },
+    {
+     "text": "따라서, 이용자는 웹 브라우저에서 옵션을 설정함으로써 모든 쿠키를 허용하거나, 쿠키가 저장될 때 확인을 거치거나, 모든 쿠키의 저장을 거부할 수도 있습니다.",
+     "article": "제11조"
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "caution",
+   "rule_id": "R-PU-01",
+   "title": "맞춤형 광고 목적에 꼭 동의해야 해요",
+   "reason": "꼭 동의해야 하는 목적에 광고가 섞여 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "또한, 이용자의 웹사이트 방문 기록, 이용 형태를 통해서 최적화된 광고 등 맞춤형 정보를 제공하기 위해 활용됩니다.",
+     "article": "제11조"
+    },
+    {
+     "text": "모빌리티서비스 제공자와 회원을 연결해주는 서비스 제공",
+     "article": null
+    },
+    {
+     "text": "서비스 이용 과정에서 서비스 안정성 확보, 안전한 서비스 제공, 법률 및 서비스 이용약관 위반 행위 제한 등의 목적으로 다음과 같은 정보가 자동으로 생성 또는 수집 될 수 있습니다.",
+     "article": "제1조"
+    }
+   ]
+  },
+  {
+   "field": "retention",
+   "field_label": "보유 기간",
+   "level": "caution",
+   "rule_id": "R-RE-02",
+   "title": "탈퇴해도 부정이용 기록을 3년 보관해요",
+   "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "또한 이용자의 안전 확보, 서비스 부정이용 예방, 분쟁 대응을 위해 부정이용 기록은 최대 3년간 보관될 수 있습니다.",
+     "article": "제9조"
+    },
+    {
+     "text": "소비자의 불만 또는 분쟁처리에 관한 기록\t3년\t전자상거래 등에서의 소비자보호에 관한 법률 제6조(거래기록의 보존 등) · 같은 법 시행령 제6조(사업자가 보존하는 거래 기록의 대상 등)",
+     "article": null
+    },
+    {
+     "text": "회사는 부정이용 방지 및 명의도용으로 인한 피해를 최소화하기 위해, 회원 탈퇴 후에도 개인 식별에 필요한 최소한의 정보를 내부 정책에 따라 일정 기간 보관할 수 있습니다.",
+     "article": "제9조"
+    },
+    {
+     "text": "이외에도 관련 법령에서 일정 기간 보관을 요구하는 정보는 아래와 같이 보관하며, 보관 기간 종료 후 즉시 파기합니다.",
+     "article": "제9조"
+    },
+    {
+     "text": "서비스 로그인기록\t3개월\t통신비밀보호법 제15조의2(전기사업자의 협조의무) · 같은 법 시행령 제41조에 따른 통신사실확인자료 보관(전기통신사업자의 협조의무 등)",
+     "article": null
+    },
+    {
+     "text": "계약 또는 청약철회 등에 관한 기록/대금결제 및 재화 등의 공급에 관한 기록\t5년",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "third_party",
+   "field_label": "제3자 제공",
+   "level": "caution",
+   "rule_id": "R-TP-02",
+   "title": "기사와 카카오뱅크에 정보를 줘요",
+   "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "기사, (주)카카오뱅크 등",
+     "article": null
+    },
+    {
+     "text": "회사는 원활한 서비스 제공을 위해 다음의 경우 「개인정보 보호법」 제17조 제1항 제1호에 따라 정보주체의 동의를 얻어 필요 최소한의 범위로만 제공합니다.",
+     "article": "제3조"
+    },
+    {
+     "text": "회사는 이용자의 동의 없이 개인정보를 제3자에게 제공하지 않으며, 법률에 특별한 규정이 있거나 「개인정보 보호법」 제17조에서 허용한 경우에 한해 처리 목적 범위 내에서 제공합니다.",
+     "article": "제3조"
+    }
+   ]
+  },
+  {
+   "field": "outsourcing",
+   "field_label": "처리 위탁",
+   "level": "caution",
+   "rule_id": "R-OS-01",
+   "title": "일부 업무를 외부 업체 2곳에 맡겨요",
+   "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 이용자에게 더 나은 서비스를 제공하기 위해 필요한 일부 업무를 외부 전문업체에게 위탁하여 수행하고 있습니다.",
+     "article": "제2조"
+    },
+    {
+     "text": "(주)카카오, (주)트랜스코스모스코리아 등",
+     "article": null
+    },
+    {
+     "text": "개인정보 처리 업무를 국외에 위탁하는 경우는 '제4조 개인정보의 국외이전'에서 별도로 안내하고 있습니다.",
+     "article": "제2조"
+    }
+   ]
+  },
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "caution",
+   "rule_id": "R-OT-03",
+   "title": "해외로 옮길 수 있다고만 적혀 있어요",
+   "reason": "해외로 옮길 수 있다고만 적혀 있고 어느 나라·회사로 옮기는지 적혀 있지 않으면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "다만, 다음의 경우에는 관련 법령에 따라 개인정보를 국외로 이전할 수 있으며, 이 경우 회사는 기술적·관리적 보호조치를 적용하여 안전하게 개인정보를 이전합니다.",
+     "article": "제4조"
+    },
+    {
+     "text": "회사는 원칙적으로 이용자의 사전 동의 없이 개인정보를 국외의 사업자에게 이전하지 않습니다.",
+     "article": "제4조"
+    },
+    {
+     "text": "단, 개인정보 국외 이전이 필수적으로 수반되는 서비스는 해당 이전에 동의하지 않을 경우 이용이 제한될 수 있습니다.",
+     "article": "제4조"
+    }
+   ]
+  },
+  {
+   "field": "location",
+   "field_label": "위치 정보",
+   "level": "normal",
+   "rule_id": "R-LO-90",
+   "title": "위치 정보는 위치 서비스 제공에 써요",
+   "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 위치정보의 보호 및 이용 등에 관한 법률에 따라 위치정보사업 및 위치기반서비스 제공을 위하여 개인위치정보를 수집합니다.",
+     "article": "제6조"
+    },
+    {
+     "text": "개인위치정보는 이용자의 통신단말장치로부터 위치정보사업자가 제공하는 위치정보 또는 GPS, Wi-Fi, 기지국 기반 위치정보 등을 통하여 수집될 수 있습니다.",
+     "article": "제6조"
+    }
+   ]
+  },
+  {
+   "field": "children_under_14",
+   "field_label": "만 14세 미만 아동",
+   "level": "normal",
+   "rule_id": "R-CH-90",
+   "title": "만 14세 미만은 원칙적으로 안 받아요",
+   "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "다만, 만 14세 미만 아동의 개인정보 처리가 필요한 경우에는 해당 아동의 법정대리인으로부터 동의를 받습니다.",
+     "article": "제10조"
+    },
+    {
+     "text": "회사는 만 14세 미만 이용자의 개인정보를 원칙적으로 수집하지 않습니다.",
+     "article": "제10조"
+    },
+    {
+     "text": "법정대리인의 동의를 받는 과정에서 회사는 아동에게 법정대리인의 성명, 휴대전화번호 등 최소한의 정보만을 요구할 수 있습니다.",
+     "article": "제10조"
+    }
+   ]
+  }
+ ],
+ "optional_items": [],
+ "optional_count": 0,
+ "withdraw_guide": "동의만 끄는 방법은 약관에 없어요 대신 앱의 회원탈퇴 메뉴나 고객센터에서 탈퇴할 수 있어요",
+ "metrics": {
+  "collected_item_count": 13,
+  "third_party_count": 2
+ },
+ "extracted": {
+  "schema_version": "1.0",
+  "app_name": "카카오 T",
+  "category": "etc",
+  "source_type": "text",
+  "fields": {
+   "collected_items": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "서비스 이용 과정에서 서비스 안정성 확보, 안전한 서비스 제공, 법률 및 서비스 이용약관 위반 행위 제한 등의 목적으로 다음과 같은 정보가 자동으로 생성 또는 수집 될 수 있습니다.",
+      "article": "제1조",
+      "verified": true
+     },
+     {
+      "text": "서비스 이용기록, 접속 로그, 거래기록, IP 정보, 쿠키, 불량 및 부정 이용기록, 모바일 기기정보 (모델명, 이동통신사 정보, OS정보, 화면사이즈, 언어 및 국가정보, 광고 ID, 디바이스 식별정보 등), 헤드유닛 기기정보 (모델명, OS정보, 디바이스 식별정보(앱에서 생성하는 식별값) 등)",
+      "article": "제1조",
+      "verified": true
+     },
+     {
+      "text": "닉네임, 휴대폰번호, 차량번호, 예약정보 등",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "name": "닉네임",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "휴대폰번호",
+      "data_type": "contact",
+      "required": null
+     },
+     {
+      "name": "차량번호",
+      "data_type": "other",
+      "required": null
+     },
+     {
+      "name": "예약정보",
+      "data_type": "behavior",
+      "required": null
+     },
+     {
+      "name": "서비스 이용기록",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "접속 로그",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "거래기록",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "IP 정보",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "쿠키",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "불량 및 부정 이용기록",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "모바일 기기정보 (모델명, 이동통신사 정보, OS정보, 화면사이즈, 언어 및 국가정보, 디바이스 식별정보 등)",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "광고 ID",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "헤드유닛 기기정보",
+      "data_type": "device",
+      "required": true
+     }
+    ]
+   },
+   "purposes": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "모빌리티서비스 제공자와 회원을 연결해주는 서비스 제공",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "서비스 이용 과정에서 서비스 안정성 확보, 안전한 서비스 제공, 법률 및 서비스 이용약관 위반 행위 제한 등의 목적으로 다음과 같은 정보가 자동으로 생성 또는 수집 될 수 있습니다.",
+      "article": "제1조",
+      "verified": true
+     },
+     {
+      "text": "또한, 이용자의 웹사이트 방문 기록, 이용 형태를 통해서 최적화된 광고 등 맞춤형 정보를 제공하기 위해 활용됩니다.",
+      "article": "제11조",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "purpose": "모빌리티서비스 제공자와 회원을 연결해주는 서비스 제공",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "문의사항 또는 불만·분쟁처리",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "유료 서비스 결제 및 정산, 환불",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "서비스 안정성 확보, 안전한 서비스 제공",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "법률 및 서비스 이용약관 위반 행위 제한",
+      "purpose_type": "legal",
+      "required": true
+     },
+     {
+      "purpose": "최적화된 광고 등 맞춤형 정보 제공",
+      "purpose_type": "ads",
+      "required": true
+     }
+    ]
+   },
+   "retention": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "또한 이용자의 안전 확보, 서비스 부정이용 예방, 분쟁 대응을 위해 부정이용 기록은 최대 3년간 보관될 수 있습니다.",
+      "article": "제9조",
+      "verified": true
+     },
+     {
+      "text": "회사는 부정이용 방지 및 명의도용으로 인한 피해를 최소화하기 위해, 회원 탈퇴 후에도 개인 식별에 필요한 최소한의 정보를 내부 정책에 따라 일정 기간 보관할 수 있습니다.",
+      "article": "제9조",
+      "verified": true
+     },
+     {
+      "text": "이외에도 관련 법령에서 일정 기간 보관을 요구하는 정보는 아래와 같이 보관하며, 보관 기간 종료 후 즉시 파기합니다.",
+      "article": "제9조",
+      "verified": true
+     },
+     {
+      "text": "서비스 로그인기록\t3개월\t통신비밀보호법 제15조의2(전기사업자의 협조의무) · 같은 법 시행령 제41조에 따른 통신사실확인자료 보관(전기통신사업자의 협조의무 등)",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "소비자의 불만 또는 분쟁처리에 관한 기록\t3년\t전자상거래 등에서의 소비자보호에 관한 법률 제6조(거래기록의 보존 등) · 같은 법 시행령 제6조(사업자가 보존하는 거래 기록의 대상 등)",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "계약 또는 청약철회 등에 관한 기록/대금결제 및 재화 등의 공급에 관한 기록\t5년",
+      "article": null,
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "data": "부정이용 기록",
+      "period_text": "최대 3년간",
+      "period_months": 36,
+      "after_withdrawal": true,
+      "legal_basis": null
+     },
+     {
+      "data": "서비스 로그인기록",
+      "period_text": "3개월",
+      "period_months": 3,
+      "after_withdrawal": true,
+      "legal_basis": "통신비밀보호법 제15조의2"
+     },
+     {
+      "data": "소비자의 불만 또는 분쟁처리에 관한 기록",
+      "period_text": "3년",
+      "period_months": 36,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률 제6조"
+     },
+     {
+      "data": "계약 또는 청약철회 등에 관한 기록/대금결제 및 재화 등의 공급에 관한 기록",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률 제6조"
+     },
+     {
+      "data": "표시/광고에 관한 기록",
+      "period_text": "6개월",
+      "period_months": 6,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률 제6조"
+     },
+     {
+      "data": "세법이 규정하는 모든 거래에 관한 장부 및 증빙서류",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "국세기본법 제85조의3"
+     },
+     {
+      "data": "전자금융 거래에 관한 기록",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "전자금융거래법 제22조"
+     },
+     {
+      "data": "실지명의 확인 및 보고 대상이 된 금융거래 등 자료, 고객확인자료",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "특정금융정보법 제5조의4"
+     },
+     {
+      "data": "위치정보 수집·이용·제공 확인자료",
+      "period_text": "최소 6개월",
+      "period_months": 6,
+      "after_withdrawal": false,
+      "legal_basis": "위치정보의 보호 및 이용 등에 관한 법률 제16조 제2항"
+     }
+    ]
+   },
+   "third_party": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "기사, (주)카카오뱅크 등",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "회사는 원활한 서비스 제공을 위해 다음의 경우 「개인정보 보호법」 제17조 제1항 제1호에 따라 정보주체의 동의를 얻어 필요 최소한의 범위로만 제공합니다.",
+      "article": "제3조",
+      "verified": true
+     },
+     {
+      "text": "회사는 이용자의 동의 없이 개인정보를 제3자에게 제공하지 않으며, 법률에 특별한 규정이 있거나 「개인정보 보호법」 제17조에서 허용한 경우에 한해 처리 목적 범위 내에서 제공합니다.",
+      "article": "제3조",
+      "verified": true
+     }
+    ],
+    "recipients": [
+     {
+      "name": "기사",
+      "purpose": "원활한 서비스 제공",
+      "purpose_type": "service",
+      "data_items": [],
+      "data_types": [],
+      "required": null
+     },
+     {
+      "name": "(주)카카오뱅크",
+      "purpose": "원활한 서비스 제공",
+      "purpose_type": "service",
+      "data_items": [],
+      "data_types": [],
+      "required": null
+     }
+    ],
+    "provides": true,
+    "has_legal_exception": true
+   },
+   "outsourcing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 이용자에게 더 나은 서비스를 제공하기 위해 필요한 일부 업무를 외부 전문업체에게 위탁하여 수행하고 있습니다.",
+      "article": "제2조",
+      "verified": true
+     },
+     {
+      "text": "(주)카카오, (주)트랜스코스모스코리아 등",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "개인정보 처리 업무를 국외에 위탁하는 경우는 '제4조 개인정보의 국외이전'에서 별도로 안내하고 있습니다.",
+      "article": "제2조",
+      "verified": true
+     }
+    ],
+    "contractors": [
+     {
+      "name": "(주)카카오",
+      "task": "업무 위탁",
+      "task_type": "other"
+     },
+     {
+      "name": "(주)트랜스코스모스코리아",
+      "task": "업무 위탁",
+      "task_type": "other"
+     }
+    ]
+   },
+   "overseas_transfer": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "다만, 다음의 경우에는 관련 법령에 따라 개인정보를 국외로 이전할 수 있으며, 이 경우 회사는 기술적·관리적 보호조치를 적용하여 안전하게 개인정보를 이전합니다.",
+      "article": "제4조",
+      "verified": true
+     },
+     {
+      "text": "회사는 원칙적으로 이용자의 사전 동의 없이 개인정보를 국외의 사업자에게 이전하지 않습니다.",
+      "article": "제4조",
+      "verified": true
+     },
+     {
+      "text": "단, 개인정보 국외 이전이 필수적으로 수반되는 서비스는 해당 이전에 동의하지 않을 경우 이용이 제한될 수 있습니다.",
+      "article": "제4조",
+      "verified": true
+     }
+    ],
+    "transfers": []
+   },
+   "ads_marketing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "또한, 이용자의 웹사이트 방문 기록, 이용 형태를 통해서 최적화된 광고 등 맞춤형 정보를 제공하기 위해 활용됩니다.",
+      "article": "제11조",
+      "verified": true
+     },
+     {
+      "text": "회사는 「온라인 맞춤형 광고 개인정보보호 가이드라인」에 따라 이용자 권리 보호를 위한 안내를 제공하고 있습니다.",
+      "article": "제12조",
+      "verified": true
+     },
+     {
+      "text": "따라서, 이용자는 웹 브라우저에서 옵션을 설정함으로써 모든 쿠키를 허용하거나, 쿠키가 저장될 때 확인을 거치거나, 모든 쿠키의 저장을 거부할 수도 있습니다.",
+      "article": "제11조",
+      "verified": true
+     }
+    ],
+    "personalized_ads": {
+     "provided": true,
+     "required": true
+    },
+    "marketing_messages": {
+     "provided": null,
+     "required": null,
+     "channels": []
+    }
+   },
+   "location": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "회사는 위치정보의 보호 및 이용 등에 관한 법률에 따라 위치정보사업 및 위치기반서비스 제공을 위하여 개인위치정보를 수집합니다.",
+      "article": "제6조",
+      "verified": true
+     },
+     {
+      "text": "개인위치정보는 이용자의 통신단말장치로부터 위치정보사업자가 제공하는 위치정보 또는 GPS, Wi-Fi, 기지국 기반 위치정보 등을 통하여 수집될 수 있습니다.",
+      "article": "제6조",
+      "verified": true
+     }
+    ],
+    "collected": true,
+    "purpose": "위치정보사업 및 위치기반서비스 제공",
+    "required": null
+   },
+   "children_under_14": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "다만, 만 14세 미만 아동의 개인정보 처리가 필요한 경우에는 해당 아동의 법정대리인으로부터 동의를 받습니다.",
+      "article": "제10조",
+      "verified": true
+     },
+     {
+      "text": "회사는 만 14세 미만 이용자의 개인정보를 원칙적으로 수집하지 않습니다.",
+      "article": "제10조",
+      "verified": true
+     },
+     {
+      "text": "법정대리인의 동의를 받는 과정에서 회사는 아동에게 법정대리인의 성명, 휴대전화번호 등 최소한의 정보만을 요구할 수 있습니다.",
+      "article": "제10조",
+      "verified": true
+     }
+    ],
+    "accepts_children": null,
+    "guardian_consent": true,
+    "method": "아동에게 법정대리인의 성명, 휴대전화번호 등을 받고, 문자메시지 등 적정한 방법으로 법정대리인의 동의를 확인"
+   },
+   "withdrawal": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "이용자는 서비스 내 제공되는 기능을 통해 직접 권리를 행사하거나, 고객센터를 통해 요청할 수 있습니다.",
+      "article": "제10조",
+      "verified": true
+     },
+     {
+      "text": "이용자 및 법정대리인은 언제든지 수집된 개인정보에 대해 열람, 정정·삭제, 처리정지, 동의 철회를 요청할 수 있습니다.",
+      "article": "제10조",
+      "verified": true
+     },
+     {
+      "text": "이용자는 서비스 탈퇴 시 개인정보 국외이전에 대한 동의를 철회할 수 있으며, 홈페이지 또는 모바일 앱의 회원탈퇴 메뉴를 통해 직접 탈퇴하거나 고객센터를 통해 탈퇴 및 동의 철회를 요청할 수 있습니다.",
+      "article": "제4조",
+      "verified": true
+     }
+    ],
+    "methods": [
+     {
+      "channel": "in_app",
+      "detail": "서비스 내 제공되는 기능"
+     },
+     {
+      "channel": "in_app",
+      "detail": "모바일 앱의 회원탈퇴 메뉴"
+     },
+     {
+      "channel": "web",
+      "detail": "홈페이지의 회원탈퇴 메뉴"
+     },
+     {
+      "channel": "customer_center",
+      "detail": "고객센터"
+     }
+    ]
+   }
+  },
+  "consent_items": []
+ },
+ "disclaimer": "이 결과는 법률 자문이 아니에요. 약관은 바뀔 수 있으니 분석 날짜를 함께 확인해 주세요."
+}

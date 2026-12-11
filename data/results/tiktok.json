@@ -1,40 +1,79 @@
 {
  "schema_version": "1.0",
  "status": "ok",
- "analyzed_at": "2026-11-30",
+ "analyzed_at": "2026-12-11",
  "app_name": "틱톡",
  "category": "sns",
  "source_type": "text",
- "overall": "caution",
- "overall_rule_id": "R-OV-02",
+ "overall": "danger",
+ "overall_rule_id": "R-OV-01",
  "summary": [
-  "내 정보를 싱가포르 등 해외로 옮겨요",
-  "대략적인 위치 정보를 꼭 받아서 써요",
-  "탈퇴해도 결제 기록 등은 5년 보관해요"
+  "광고 회사 등 다른 회사에 줘요",
+  "맞춤형 광고를 꼭 받아야 해요",
+  "가입 전 광고 설정을 꼭 확인해요"
  ],
  "level_counts": {
-  "danger": 1,
-  "caution": 6,
+  "danger": 2,
+  "caution": 5,
   "normal": 2,
   "unknown": 0
  },
  "shown_count": 9,
  "cards": [
   {
-   "field": "overseas_transfer",
-   "field_label": "국외 이전",
+   "field": "third_party",
+   "field_label": "제3자 제공",
    "level": "danger",
-   "rule_id": "R-OT-01",
-   "title": "내 정보를 싱가포르 등 해외로 옮겨요",
-   "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
+   "rule_id": "R-TP-01",
+   "title": "광고 회사 등 다른 회사에 정보를 줘요",
+   "reason": "광고·마케팅 목적으로 정보를 다른 회사에 제공하면 '위험'으로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
-     "text": "당사는 귀하에게 당사의 서비스를 제공하기 위하여 국외인 싱가포르에서 귀하의 개인 정보를 직접 수집하여 처리합니다.",
+     "text": "귀하가 TikTok Lite 버전을 사용하는 경우, 당사는 TikTok Lite 앱 및 기타 온라인에서 귀하에게 맞춤화된 광고를 표시하기 위해 광고 네트워크와 정보를 공유합니다.",
      "article": null
     },
     {
-     "text": "당사는 경우에 따라 귀하의 동의를 받거나 귀하에게 통지하여 귀하의 정보를 당사의 계열사, 클라우드 서비스 제공업체 및 IT 서비스 제공업체에 처리위탁하며, 수탁사 중 일부는 국외에 소재합니다",
+     "text": "당사는 광고를 보거나 클릭한 플랫폼 사용자의 수와 사용자를 표시하기 위해 광고주 및 제3자인 측정 서비스 제공업체와 정보를 공유합니다.",
+     "article": null
+    },
+    {
+     "text": "TikTok은 관련 법령에 따라 다음의 경우에 필요한 범위 내에서 개인정보를 제3자에게 제공합니다.",
+     "article": null
+    },
+    {
+     "text": "당사는 법상 요구되거나 또는 다음과 같은 목적을 위해 합리적으로 필요한 경우, 법 집행 기관, 공공 기관 또는 기타 조직과 귀하의 정보를 공유합니다.",
+     "article": null
+    },
+    {
+     "text": "수신사:Naver Financial Corporation(국내 법인)",
+     "article": null
+    },
+    {
+     "text": "여기에는 귀하에게 상품을 판매하는 판매자와 소통할 때 당사의 채팅 기능을 통해 귀하가 전송 또는 수신하는 메시지와 귀하가 플랫폼을 통해 물품을 구매 시 가상 도우미(virtual assistant)의 사용이 포함됩니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "ads_marketing",
+   "field_label": "맞춤형 광고 수신",
+   "level": "danger",
+   "rule_id": "R-AD-01",
+   "title": "맞춤형 광고를 꼭 받아야 해요",
+   "reason": "광고를 받는 것이 꼭 동의해야 하는 항목에 들어 있으면 '위험'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "당사는 때때로 귀하에게 무료로 플랫폼을 제공하기 위해 플랫폼에서 맞춤형 광고를 제공할 수 있습니다.",
+     "article": null
+    },
+    {
+     "text": "당사가 귀하 및 다른 사람들에게 제공하는 광고 및 기타 콘텐츠의 효과를 측정 및 이해하고, 타겟 광고를 포함한 광고를 플랫폼에서 귀하에게 제공하기 위해.",
+     "article": null
+    },
+    {
+     "text": "당사가 또는 당사의 계열사 및 신뢰할 수 있는 제3자를 대신하여 인스턴트 메시지 또는 이메일을 포함한 수단으로 홍보 자료를 발송하기 위해.",
      "article": null
     }
    ]
@@ -44,20 +83,43 @@
    "field_label": "수집 항목",
    "level": "caution",
    "rule_id": "R-CI-02",
-   "title": "대략적인 위치 정보를 꼭 받아서 써요",
+   "title": "대략적인 위치 정보를 꼭 내야 해요",
    "reason": "꼭 동의해야 하는 항목에 위치정보가 들어 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
-     "text": "귀하의 프로필 정보. 귀하는 플랫폼에 등록할 때 사용자 이름, 비밀번호, 생년월일(해당되는 경우), 이메일 주소 및/또는 전화번호, 사용자 프로필에 공개한 정보, 사진 또는 프로필 동영상을 포함한 정보를 당사에 제공합니다.",
+     "text": "귀하는 플랫폼에 등록할 때 사용자 이름, 비밀번호, 생년월일(해당되는 경우), 이메일 주소 및/또는 전화번호, 사용자 프로필에 공개한 정보, 사진 또는 프로필 동영상을 포함한 정보를 당사에 제공합니다.",
      "article": null
     },
     {
-     "text": "구매 정보. 귀하가 TikTok 코인을 구매하거나 당사의 쇼핑 기능을 통해 상품을 구매하는 경우를 포함하여 플랫폼에서 또는 플랫폼을 통해 구매 또는 결제하는 경우, 당사는 결제 카드 정보, 청구, 배송 및 연락처 정보, 및 귀하가 구매한 품목과 같은 구매 또는 결제 거래에 대한 정보를 수집합니다.",
+     "text": "당사는 귀하의 IP 주소, 사용자 에이전트, 이동통신사, 시간대 설정, 광고 목적의 식별자, 장치 모델, 장치 시스템, 네트워크 유형, 장치 ID, 화면 해상도 및 운영 체제, 앱 및 파일 이름과 유형, 키 입력 패턴 또는 리듬, 배터리 상태, 오디오 설정 및 연결된 오디오 기기 등 귀하가 플랫폼에 액세스하기 위해 사용하는 장치에 대한 특정 정보를 수집합니다.",
      "article": null
     },
     {
-     "text": "당사가 귀하에 대해 수집하는 기술 정보. 당사는 귀하의 IP 주소, 사용자 에이전트, 이동통신사, 시간대 설정, 광고 목적의 식별자, 장치 모델, 장치 시스템, 네트워크 유형, 장치 ID, 화면 해상도 및 운영 체제, 앱 및 파일 이름과 유형, 키 입력 패턴 또는 리듬, 배터리 상태, 오디오 설정 및 연결된 오디오 기기 등 귀하가 플랫폼에 액세스하기 위해 사용하는 장치에 대한 특정 정보를 수집합니다.",
+     "text": "귀하가 TikTok 코인을 구매하거나 당사의 쇼핑 기능을 통해 상품을 구매하는 경우를 포함하여 플랫폼에서 또는 플랫폼을 통해 구매 또는 결제하는 경우, 당사는 결제 카드 정보, 청구, 배송 및 연락처 정보, 및 귀하가 구매한 품목과 같은 구매 또는 결제 거래에 대한 정보를 수집합니다.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "caution",
+   "rule_id": "R-PU-01",
+   "title": "타겟 광고 목적으로도 정보를 써요",
+   "reason": "꼭 동의해야 하는 목적에 광고가 섞여 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "당사가 귀하 및 다른 사람들에게 제공하는 광고 및 기타 콘텐츠의 효과를 측정 및 이해하고, 타겟 광고를 포함한 광고를 플랫폼에서 귀하에게 제공하기 위해.",
+     "article": null
+    },
+    {
+     "text": "또한 당사는 귀하가 플랫폼에서 보는 콘텐츠를 맞춤화하고, 플랫폼을 홍보하며, 귀하의 광고 경험을 맞춤화하는 등의 여러 목적을 위해 귀하의 정보를 사용할 수 있습니다.",
+     "article": null
+    },
+    {
+     "text": "당사가 또는 당사의 계열사 및 신뢰할 수 있는 제3자를 대신하여 인스턴트 메시지 또는 이메일을 포함한 수단으로 홍보 자료를 발송하기 위해.",
      "article": null
     }
    ]
@@ -66,36 +128,25 @@
    "field": "retention",
    "field_label": "보유 기간",
    "level": "caution",
-   "rule_id": "R-RE-01",
-   "title": "탈퇴해도 결제 기록은 5년 보관해요",
-   "reason": "탈퇴한 뒤에도 정보를 일정 기간 보관한다고 적혀 있으면 '주의'로 분류돼요.",
-   "note": "이 항목은 끌 수 없어요. 법에서 정한 보관이라 선택 항목이 아니에요.",
+   "rule_id": "R-RE-02",
+   "title": "약관 위반 계정은 기간 안 적혀 있어요",
+   "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
+   "note": null,
    "evidence": [
     {
-     "text": "전자상거래 등에서의 소비자보호에 관한 법률 제 6조. 귀하의 주문취소 기록, 구매 아이템에 대한 지불 기록, 당사의 상품/서비스 공급 에 관한 기록: 5년. 소비자 불만 또는 분쟁 처리에 관한 기록: 3년. 광고 및 표시에 관한 기록: 6개월",
+     "text": "귀하의 주문취소 기록, 구매 아이템에 대한 지불 기록, 당사의 상품/서비스 공급 에 관한 기록: 5년.",
      "article": null
     },
     {
-     "text": "통신비밀보호법 제 15-2조. 당사 웹사이트 방문 기록: 3개월",
-     "article": null
-    }
-   ]
-  },
-  {
-   "field": "third_party",
-   "field_label": "제3자 제공",
-   "level": "caution",
-   "rule_id": "R-TP-02",
-   "title": "포인트 출금을 위해 다른 회사에 정보를 줘요",
-   "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
-   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
-   "evidence": [
-    {
-     "text": "개인정보의 제3자 제공. TikTok은 관련 법령에 따라 다음의 경우에 필요한 범위 내에서 개인정보를 제3자에게 제공합니다.",
+     "text": "당사의 서비스 약관, 커뮤니티 가이드라인 또는 기타 약관이나 방침을 위반하는 경우, 당사는 귀하의 프로필과 사용자 콘텐츠를 공개 표시에서 즉시 제거할 수 있지만, 해당 위반의 처리 목적으로 귀하에 대한 기타 정보를 보유할 수 있습니다.",
      "article": null
     },
     {
-     "text": "수신사:Naver Financial Corporation(국내 법인)",
+     "text": "또한 당사는 계약상 의무와 법적 의무 준수를 위해 필요한 경우를 비롯하여 정당한 사업상의 이익(예: 플랫폼의 개선 및 개발, 플랫폼의 안전, 보안 및 안정성 향상)이 있는 경우, 그리고 법적 청구권의 행사 또는 방어 목적으로 정보를 보유합니다.",
+     "article": null
+    },
+    {
+     "text": "광고 및 표시에 관한 기록: 6개월 통신비밀보호법 제 15-2조. 당사 웹사이트 방문 기록: 3개월",
      "article": null
     }
    ]
@@ -104,32 +155,17 @@
    "field": "outsourcing",
    "field_label": "처리 위탁",
    "level": "caution",
-   "rule_id": "R-OS-01",
-   "title": "서비스 운영을 외부 업체에 맡겨요",
-   "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
+   "rule_id": "R-OS-02",
+   "title": "외부 업체에 정보를 맡길 수 있어요",
+   "reason": "외부 업체에 맡길 수 있다고만 적혀 있고 어느 업체인지 적혀 있지 않으면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
-     "text": "당사는 경우에 따라 귀하의 동의를 받거나 귀하에게 통지하여 귀하의 정보를 당사의 계열사, 클라우드 서비스 제공업체 및 IT 서비스 제공업체에 처리위탁하며, 수탁사 중 일부는 국외에 소재합니다",
-     "article": null
-    }
-   ]
-  },
-  {
-   "field": "ads_marketing",
-   "field_label": "맞춤형 광고 수신",
-   "level": "caution",
-   "rule_id": "R-AD-02",
-   "title": "맞춤형 광고와 홍보 메시지를 보내요",
-   "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
-   "note": null,
-   "evidence": [
-    {
-     "text": "맞춤형 광고. 당사는 때때로 귀하에게 무료로 플랫폼을 제공하기 위해 플랫폼에서 맞춤형 광고를 제공할 수 있습니다.",
+     "text": "당사는 경우에 따라 귀하의 동의를 받거나 귀하에게 통지하여 귀하의 정보를 당사의 계열 사, 클라우드 서비스 제공업체 및 IT 서비스 제공업체에 처리위탁하며, 수탁사 중 일부는 국외에 소재합니다 （ 수탁자 리스트는 여기를 참조해 주십시오 ）.",
      "article": null
     },
     {
-     "text": "당사가 또는 당사의 계열사 및 신뢰할 수 있는 제3자를 대신하여 인스턴트 메시지 또는 이메일을 포함한 수단으로 홍보 자료를 발송하기 위해.",
+     "text": "당사는 당사의 사업을 지원하는 서비스 제공업체에 정보와 콘텐츠를 제공합니다.",
      "article": null
     }
    ]
@@ -139,35 +175,43 @@
    "field_label": "위치 정보",
    "level": "caution",
    "rule_id": "R-LO-01",
-   "title": "대략적인 위치 정보를 수집해요",
+   "title": "정밀 위치는 동의하면 받아요",
    "reason": "위치정보를 꼭 동의해야 한다면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
      "text": "당사는 SIM 카드 및/또는 IP 주소에 기반한 위치 정보를 포함하여 귀하의 대략적인 위치에 대한 정보를 수집합니다.",
      "article": null
+    },
+    {
+     "text": "또한 귀하의 동의를 받은 경우 당사는 정밀 위치 데이터(GPS 등)를 수집할 수 있습니다.",
+     "article": null
+    },
+    {
+     "text": "귀하의 동의를 받아 귀하에게 광고 및 기타 맞춤화된 콘텐츠와 같은 위치 기반 서비스를 제공하기 위해.",
+     "article": null
     }
    ]
   },
   {
-   "field": "purposes",
-   "field_label": "수집 목적",
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
    "level": "normal",
-   "rule_id": "R-PU-90",
-   "title": "서비스 제공과 홍보를 위해 정보를 써요",
-   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
-   "note": null,
+   "rule_id": "R-OT-01",
+   "title": "일부 정보가 해외 서버로 옮겨져요",
+   "reason": "연락처나 위치정보도 해외로 옮기지만, 어느 나라·회사로 무엇을 옮기는지 적혀 있으면 '보통'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
-     "text": "당사는 플랫폼을 개선, 지원 및 관리하고, 귀하가 그 기능을 사용할 수 있도록 하며, 당사의 서비스 약관을 이행하고 시행하는 데 귀하의 정보를 사용합니다.",
+     "text": "귀하의 정보는 싱가포르, 말레이시아, 아일랜드 및 미국과 같이 귀하가 거주하는 국가 외부에 위치한 서버에 저장될 수 있습니다.",
      "article": null
     },
     {
-     "text": "당사가 또는 당사의 계열사 및 신뢰할 수 있는 제3자를 대신하여 인스턴트 메시지 또는 이메일을 포함한 수단으로 홍보 자료를 발송하기 위해.",
+     "text": "당사는 귀하에게 당사의 서비스를 제공하기 위하여 국외인 싱가포르에서 귀하의 개인 정보를 직접 수집하여 처리합니다.",
      "article": null
     },
     {
-     "text": "당사가 귀하 및 다른 사람들에게 제공하는 광고 및 기타 콘텐츠의 효과를 측정 및 이해하고, 타겟 광고를 포함한 광고를 플랫폼에서 귀하에게 제공하기 위해.",
+     "text": "당사는 경우에 따라 귀하의 동의를 받거나 귀하에게 통지하여 귀하의 정보를 당사의 계열 사, 클라우드 서비스 제공업체 및 IT 서비스 제공업체에 처리위탁하며, 수탁사 중 일부는 국외에 소재합니다 （ 수탁자 리스트는 여기를 참조해 주십시오 ）.",
      "article": null
     }
    ]
@@ -177,12 +221,20 @@
    "field_label": "만 14세 미만 아동",
    "level": "normal",
    "rule_id": "R-CH-90",
-   "title": "만 14세 미만은 가입할 수 없어요",
+   "title": "만 14세 미만은 대상이 아니에요",
    "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "TikTokS 만 14세 미만의 아동을 대상으로 하지 않습니다.",
+     "article": null
+    },
+    {
+     "text": "TikTok은 만 13세 미만의 아동을 대상으로 하지 않습니다.",
+     "article": null
+    },
+    {
+     "text": "특정한 경우에 현지 규제 요건으로 인해 이 연령이 더 높을 수 있습니다.",
      "article": null
     }
    ]
@@ -190,10 +242,10 @@
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "앱의 설정 메뉴에서 계정 삭제를 통해 탈퇴할 수 있어요.",
+ "withdraw_guide": "설정에서 전체 계정을 삭제할 수 있어요. https://www.tiktok.com/legal/report/privacy 에서 권리 행사를 요청해요.",
  "metrics": {
-  "collected_item_count": 9,
-  "third_party_count": 1
+  "collected_item_count": 20,
+  "third_party_count": 6
  },
  "extracted": {
   "schema_version": "1.0",
@@ -205,17 +257,17 @@
     "found": true,
     "evidence": [
      {
-      "text": "귀하의 프로필 정보. 귀하는 플랫폼에 등록할 때 사용자 이름, 비밀번호, 생년월일(해당되는 경우), 이메일 주소 및/또는 전화번호, 사용자 프로필에 공개한 정보, 사진 또는 프로필 동영상을 포함한 정보를 당사에 제공합니다.",
+      "text": "귀하는 플랫폼에 등록할 때 사용자 이름, 비밀번호, 생년월일(해당되는 경우), 이메일 주소 및/또는 전화번호, 사용자 프로필에 공개한 정보, 사진 또는 프로필 동영상을 포함한 정보를 당사에 제공합니다.",
       "article": null,
       "verified": true
      },
      {
-      "text": "구매 정보. 귀하가 TikTok 코인을 구매하거나 당사의 쇼핑 기능을 통해 상품을 구매하는 경우를 포함하여 플랫폼에서 또는 플랫폼을 통해 구매 또는 결제하는 경우, 당사는 결제 카드 정보, 청구, 배송 및 연락처 정보, 및 귀하가 구매한 품목과 같은 구매 또는 결제 거래에 대한 정보를 수집합니다.",
+      "text": "당사는 귀하의 IP 주소, 사용자 에이전트, 이동통신사, 시간대 설정, 광고 목적의 식별자, 장치 모델, 장치 시스템, 네트워크 유형, 장치 ID, 화면 해상도 및 운영 체제, 앱 및 파일 이름과 유형, 키 입력 패턴 또는 리듬, 배터리 상태, 오디오 설정 및 연결된 오디오 기기 등 귀하가 플랫폼에 액세스하기 위해 사용하는 장치에 대한 특정 정보를 수집합니다.",
       "article": null,
       "verified": true
      },
      {
-      "text": "당사가 귀하에 대해 수집하는 기술 정보. 당사는 귀하의 IP 주소, 사용자 에이전트, 이동통신사, 시간대 설정, 광고 목적의 식별자, 장치 모델, 장치 시스템, 네트워크 유형, 장치 ID, 화면 해상도 및 운영 체제, 앱 및 파일 이름과 유형, 키 입력 패턴 또는 리듬, 배터리 상태, 오디오 설정 및 연결된 오디오 기기 등 귀하가 플랫폼에 액세스하기 위해 사용하는 장치에 대한 특정 정보를 수집합니다.",
+      "text": "귀하가 TikTok 코인을 구매하거나 당사의 쇼핑 기능을 통해 상품을 구매하는 경우를 포함하여 플랫폼에서 또는 플랫폼을 통해 구매 또는 결제하는 경우, 당사는 결제 카드 정보, 청구, 배송 및 연락처 정보, 및 귀하가 구매한 품목과 같은 구매 또는 결제 거래에 대한 정보를 수집합니다.",
       "article": null,
       "verified": true
      }
@@ -224,12 +276,12 @@
      {
       "name": "사용자 이름",
       "data_type": "identity",
-      "required": true
+      "required": null
      },
      {
       "name": "비밀번호",
       "data_type": "account",
-      "required": true
+      "required": null
      },
      {
       "name": "생년월일",
@@ -237,33 +289,88 @@
       "required": null
      },
      {
-      "name": "이메일 주소",
+      "name": "이메일 주소 및/또는 전화번호",
       "data_type": "contact",
       "required": null
      },
      {
-      "name": "전화번호",
-      "data_type": "contact",
+      "name": "프로필 사진 또는 프로필 동영상",
+      "data_type": "media",
       "required": null
+     },
+     {
+      "name": "사용자 콘텐츠(사진, 오디오, 동영상, 댓글 등)와 관련 메타데이터",
+      "data_type": "media",
+      "required": null
+     },
+     {
+      "name": "메시지 내용 및 메시지 관련 정보",
+      "data_type": "other",
+      "required": null
+     },
+     {
+      "name": "클립보드 콘텐츠",
+      "data_type": "media",
+      "required": false
      },
      {
       "name": "결제 카드 정보",
       "data_type": "payment",
-      "required": null
+      "required": false
      },
      {
-      "name": "IP 주소",
+      "name": "청구, 배송 및 연락처 정보",
+      "data_type": "contact",
+      "required": false
+     },
+     {
+      "name": "구매한 품목",
+      "data_type": "behavior",
+      "required": false
+     },
+     {
+      "name": "전화 연락처(이름, 전화번호, 이메일 주소) 및 SNS 친구 목록",
+      "data_type": "contact",
+      "required": false
+     },
+     {
+      "name": "신원 또는 연령 증명",
+      "data_type": "identity",
+      "required": false
+     },
+     {
+      "name": "이용 정보(시청 기록, 검색 이력, 상호작용 등)",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "추론된 정보(관심사, 성별, 연령대)",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "IP 주소, 장치 ID, 광고 목적의 식별자 등 기술 정보",
       "data_type": "device",
       "required": true
      },
      {
-      "name": "위치 정보",
-      "data_type": "location",
-      "required": null
+      "name": "쿠키 및 유사 기술로 수집되는 정보",
+      "data_type": "device",
+      "required": true
      },
      {
-      "name": "대략적인 위치 (IP 주소 등으로 추정)",
+      "name": "SIM 카드·IP 주소 기반 대략적인 위치",
       "data_type": "location",
+      "required": true
+     },
+     {
+      "name": "정밀 위치 데이터(GPS 등)",
+      "data_type": "location",
+      "required": false
+     },
+     {
+      "name": "이미지 및 오디오 정보(얼굴·신체 특징, 오디오 특성 등)",
+      "data_type": "media",
       "required": true
      }
     ]
@@ -272,12 +379,7 @@
     "found": true,
     "evidence": [
      {
-      "text": "당사는 플랫폼을 개선, 지원 및 관리하고, 귀하가 그 기능을 사용할 수 있도록 하며, 당사의 서비스 약관을 이행하고 시행하는 데 귀하의 정보를 사용합니다.",
-      "article": null,
-      "verified": true
-     },
-     {
-      "text": "당사가 또는 당사의 계열사 및 신뢰할 수 있는 제3자를 대신하여 인스턴트 메시지 또는 이메일을 포함한 수단으로 홍보 자료를 발송하기 위해.",
+      "text": "또한 당사는 귀하가 플랫폼에서 보는 콘텐츠를 맞춤화하고, 플랫폼을 홍보하며, 귀하의 광고 경험을 맞춤화하는 등의 여러 목적을 위해 귀하의 정보를 사용할 수 있습니다.",
       "article": null,
       "verified": true
      },
@@ -285,23 +387,78 @@
       "text": "당사가 귀하 및 다른 사람들에게 제공하는 광고 및 기타 콘텐츠의 효과를 측정 및 이해하고, 타겟 광고를 포함한 광고를 플랫폼에서 귀하에게 제공하기 위해.",
       "article": null,
       "verified": true
+     },
+     {
+      "text": "당사가 또는 당사의 계열사 및 신뢰할 수 있는 제3자를 대신하여 인스턴트 메시지 또는 이메일을 포함한 수단으로 홍보 자료를 발송하기 위해.",
+      "article": null,
+      "verified": true
      }
     ],
     "items": [
      {
-      "purpose": "서비스 제공 및 관리",
+      "purpose": "제품·서비스·플랫폼 기능 제공 및 지원",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "홍보 자료 발송",
+      "purpose": "쇼핑 기능 제공 및 구매·배송 처리",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "플랫폼에서 보는 콘텐츠 맞춤화",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "소셜 기능 및 메시징 서비스 지원",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "타겟 광고 제공 및 광고 효과 측정",
+      "purpose_type": "ads",
+      "required": true
+     },
+     {
+      "purpose": "인스턴트 메시지·이메일 등으로 홍보 자료 발송",
       "purpose_type": "marketing",
       "required": null
      },
      {
-      "purpose": "타겟 광고 제공",
-      "purpose_type": "ads",
+      "purpose": "광고 및 마케팅 캠페인에 사용자 콘텐츠 사용",
+      "purpose_type": "marketing",
       "required": null
+     },
+     {
+      "purpose": "플랫폼 개선·개발, 데이터 분석, 통계",
+      "purpose_type": "analytics",
+      "required": true
+     },
+     {
+      "purpose": "신원 또는 연령 확인",
+      "purpose_type": "legal",
+      "required": true
+     },
+     {
+      "purpose": "남용·사기·불법 활동 탐지 및 약관 시행, 안전·보안 증진",
+      "purpose_type": "other",
+      "required": true
+     },
+     {
+      "purpose": "머신 러닝 모델 및 알고리즘 교육·개선",
+      "purpose_type": "other",
+      "required": true
+     },
+     {
+      "purpose": "독립적인 연구자의 연구 지원",
+      "purpose_type": "other",
+      "required": null
+     },
+     {
+      "purpose": "위치 기반 서비스 제공",
+      "purpose_type": "service",
+      "required": false
      }
     ]
    },
@@ -309,37 +466,68 @@
     "found": true,
     "evidence": [
      {
-      "text": "전자상거래 등에서의 소비자보호에 관한 법률 제 6조. 귀하의 주문취소 기록, 구매 아이템에 대한 지불 기록, 당사의 상품/서비스 공급 에 관한 기록: 5년. 소비자 불만 또는 분쟁 처리에 관한 기록: 3년. 광고 및 표시에 관한 기록: 6개월",
+      "text": "귀하의 주문취소 기록, 구매 아이템에 대한 지불 기록, 당사의 상품/서비스 공급 에 관한 기록: 5년.",
       "article": null,
       "verified": true
      },
      {
-      "text": "통신비밀보호법 제 15-2조. 당사 웹사이트 방문 기록: 3개월",
+      "text": "당사의 서비스 약관, 커뮤니티 가이드라인 또는 기타 약관이나 방침을 위반하는 경우, 당사는 귀하의 프로필과 사용자 콘텐츠를 공개 표시에서 즉시 제거할 수 있지만, 해당 위반의 처리 목적으로 귀하에 대한 기타 정보를 보유할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "또한 당사는 계약상 의무와 법적 의무 준수를 위해 필요한 경우를 비롯하여 정당한 사업상의 이익(예: 플랫폼의 개선 및 개발, 플랫폼의 안전, 보안 및 안정성 향상)이 있는 경우, 그리고 법적 청구권의 행사 또는 방어 목적으로 정보를 보유합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "광고 및 표시에 관한 기록: 6개월 통신비밀보호법 제 15-2조. 당사 웹사이트 방문 기록: 3개월",
       "article": null,
       "verified": true
      }
     ],
     "items": [
      {
-      "data": "주문취소 기록, 구매 아이템 지불 기록, 상품/서비스 공급 기록",
+      "data": "프로필 정보 등 서비스 제공에 필요한 정보",
+      "period_text": "계정을 유지하는 기간",
+      "period_months": null,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "주문취소 기록, 지불 기록, 상품/서비스 공급 기록",
       "period_text": "5년",
       "period_months": 60,
       "after_withdrawal": true,
-      "legal_basis": "전자상거래법"
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률 제6조"
      },
      {
-      "data": "소비자 불만 또는 분쟁 처리에 관한 기록",
+      "data": "소비자 불만 또는 분쟁 처리 기록",
       "period_text": "3년",
       "period_months": 36,
       "after_withdrawal": true,
-      "legal_basis": "전자상거래법"
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률 제6조"
+     },
+     {
+      "data": "광고 및 표시에 관한 기록",
+      "period_text": "6개월",
+      "period_months": 6,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률 제6조"
      },
      {
       "data": "웹사이트 방문 기록",
       "period_text": "3개월",
       "period_months": 3,
       "after_withdrawal": true,
-      "legal_basis": "통신비밀보호법"
+      "legal_basis": "통신비밀보호법 제15조의2"
+     },
+     {
+      "data": "약관을 위반한 계정의 정보",
+      "period_text": null,
+      "period_months": null,
+      "after_withdrawal": true,
+      "legal_basis": null
      }
     ]
    },
@@ -347,7 +535,22 @@
     "found": true,
     "evidence": [
      {
-      "text": "개인정보의 제3자 제공. TikTok은 관련 법령에 따라 다음의 경우에 필요한 범위 내에서 개인정보를 제3자에게 제공합니다.",
+      "text": "귀하가 TikTok Lite 버전을 사용하는 경우, 당사는 TikTok Lite 앱 및 기타 온라인에서 귀하에게 맞춤화된 광고를 표시하기 위해 광고 네트워크와 정보를 공유합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "TikTok은 관련 법령에 따라 다음의 경우에 필요한 범위 내에서 개인정보를 제3자에게 제공합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "당사는 법상 요구되거나 또는 다음과 같은 목적을 위해 합리적으로 필요한 경우, 법 집행 기관, 공공 기관 또는 기타 조직과 귀하의 정보를 공유합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "당사는 광고를 보거나 클릭한 플랫폼 사용자의 수와 사용자를 표시하기 위해 광고주 및 제3자인 측정 서비스 제공업체와 정보를 공유합니다.",
       "article": null,
       "verified": true
      },
@@ -355,9 +558,32 @@
       "text": "수신사:Naver Financial Corporation(국내 법인)",
       "article": null,
       "verified": true
+     },
+     {
+      "text": "여기에는 귀하에게 상품을 판매하는 판매자와 소통할 때 당사의 채팅 기능을 통해 귀하가 전송 또는 수신하는 메시지와 귀하가 플랫폼을 통해 물품을 구매 시 가상 도우미(virtual assistant)의 사용이 포함됩니다.",
+      "article": null,
+      "verified": true
      }
     ],
     "recipients": [
+     {
+      "name": "광고 네트워크(TikTok Lite 사용 시)",
+      "purpose": "맞춤화된 광고 표시",
+      "purpose_type": "ads",
+      "data_items": [],
+      "data_types": [],
+      "required": true,
+      "period_text": null
+     },
+     {
+      "name": "광고주 및 제3자인 측정 서비스 제공업체",
+      "purpose": "광고를 보거나 클릭한 사용자 수와 사용자 표시",
+      "purpose_type": "ads",
+      "data_items": [],
+      "data_types": [],
+      "required": true,
+      "period_text": null
+     },
      {
       "name": "Naver Financial Corporation",
       "purpose": "포인트 출금 결제",
@@ -367,64 +593,125 @@
        "암호화된 거래 금액"
       ],
       "data_types": [
-       "identity",
+       "account",
        "payment"
       ],
-      "required": true
+      "required": null,
+      "period_text": "관련 법령에 별도 규정이 없는 한 서비스 이용 기간"
+     },
+     {
+      "name": "판매자",
+      "purpose": "쇼핑 기능을 통한 구매 거래 처리",
+      "purpose_type": "service",
+      "data_items": [
+       "주문 품목",
+       "연락처 정보",
+       "배송 정보"
+      ],
+      "data_types": [
+       "behavior",
+       "contact"
+      ],
+      "required": false,
+      "period_text": null
+     },
+     {
+      "name": "독립적인 연구자",
+      "purpose": "특정 기준을 충족하는 연구 지원",
+      "purpose_type": "other",
+      "data_items": [],
+      "data_types": [],
+      "required": null,
+      "period_text": null
+     },
+     {
+      "name": "법 집행 기관, 공공 기관 또는 기타 조직",
+      "purpose": "법적 의무 준수, 약관 집행, 보안·사기 방지 등",
+      "purpose_type": "legal",
+      "data_items": [],
+      "data_types": [],
+      "required": true,
+      "period_text": null
      }
     ],
     "provides": true,
-    "has_legal_exception": false
+    "has_legal_exception": true
    },
    "outsourcing": {
     "found": true,
     "evidence": [
      {
-      "text": "당사는 경우에 따라 귀하의 동의를 받거나 귀하에게 통지하여 귀하의 정보를 당사의 계열사, 클라우드 서비스 제공업체 및 IT 서비스 제공업체에 처리위탁하며, 수탁사 중 일부는 국외에 소재합니다",
+      "text": "당사는 경우에 따라 귀하의 동의를 받거나 귀하에게 통지하여 귀하의 정보를 당사의 계열 사, 클라우드 서비스 제공업체 및 IT 서비스 제공업체에 처리위탁하며, 수탁사 중 일부는 국외에 소재합니다 （ 수탁자 리스트는 여기를 참조해 주십시오 ）.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "당사는 당사의 사업을 지원하는 서비스 제공업체에 정보와 콘텐츠를 제공합니다.",
       "article": null,
       "verified": true
      }
     ],
-    "contractors": [
-     {
-      "name": "계열사, 클라우드 서비스 제공업체, IT 서비스 제공업체",
-      "task": "서비스 제공 및 운영",
-      "task_type": "infrastructure"
-     }
-    ]
+    "contractors": []
    },
    "overseas_transfer": {
     "found": true,
     "evidence": [
+     {
+      "text": "귀하의 정보는 싱가포르, 말레이시아, 아일랜드 및 미국과 같이 귀하가 거주하는 국가 외부에 위치한 서버에 저장될 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
      {
       "text": "당사는 귀하에게 당사의 서비스를 제공하기 위하여 국외인 싱가포르에서 귀하의 개인 정보를 직접 수집하여 처리합니다.",
       "article": null,
       "verified": true
      },
      {
-      "text": "당사는 경우에 따라 귀하의 동의를 받거나 귀하에게 통지하여 귀하의 정보를 당사의 계열사, 클라우드 서비스 제공업체 및 IT 서비스 제공업체에 처리위탁하며, 수탁사 중 일부는 국외에 소재합니다",
+      "text": "당사는 경우에 따라 귀하의 동의를 받거나 귀하에게 통지하여 귀하의 정보를 당사의 계열 사, 클라우드 서비스 제공업체 및 IT 서비스 제공업체에 처리위탁하며, 수탁사 중 일부는 국외에 소재합니다 （ 수탁자 리스트는 여기를 참조해 주십시오 ）.",
       "article": null,
       "verified": true
      }
     ],
     "transfers": [
      {
-      "recipient": "TikTok Pte. Ltd. 및 수탁사",
-      "country": "싱가포르 등",
+      "recipient": "TikTok Pte. Ltd.",
+      "country": "싱가포르",
       "data_items": [
-       "수집된 개인정보 전반"
+       "귀하의 개인 정보"
       ],
       "data_types": [
        "identity",
        "contact",
-       "payment",
-       "device",
        "location",
-       "behavior"
+       "payment",
+       "account",
+       "device",
+       "behavior",
+       "media"
       ],
-      "purpose": "서비스 제공 및 운영",
+      "purpose": "서비스 제공",
       "purpose_type": "service",
       "required": true
+     },
+     {
+      "recipient": "TikTok 해외 서버",
+      "country": "싱가포르, 말레이시아, 아일랜드, 미국",
+      "data_items": [
+       "귀하의 정보"
+      ],
+      "data_types": [
+       "identity",
+       "contact",
+       "location",
+       "payment",
+       "account",
+       "device",
+       "behavior",
+       "media"
+      ],
+      "purpose": "전세계적인 서비스 제공을 위한 서버 저장",
+      "purpose_type": "service",
+      "required": null
      }
     ]
    },
@@ -432,7 +719,12 @@
     "found": true,
     "evidence": [
      {
-      "text": "맞춤형 광고. 당사는 때때로 귀하에게 무료로 플랫폼을 제공하기 위해 플랫폼에서 맞춤형 광고를 제공할 수 있습니다.",
+      "text": "당사는 때때로 귀하에게 무료로 플랫폼을 제공하기 위해 플랫폼에서 맞춤형 광고를 제공할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "당사가 귀하 및 다른 사람들에게 제공하는 광고 및 기타 콘텐츠의 효과를 측정 및 이해하고, 타겟 광고를 포함한 광고를 플랫폼에서 귀하에게 제공하기 위해.",
       "article": null,
       "verified": true
      },
@@ -444,14 +736,14 @@
     ],
     "personalized_ads": {
      "provided": true,
-     "required": null
+     "required": true
     },
     "marketing_messages": {
      "provided": true,
      "required": null,
      "channels": [
-      "sms",
-      "email"
+      "email",
+      "other"
      ]
     }
    },
@@ -462,10 +754,20 @@
       "text": "당사는 SIM 카드 및/또는 IP 주소에 기반한 위치 정보를 포함하여 귀하의 대략적인 위치에 대한 정보를 수집합니다.",
       "article": null,
       "verified": true
+     },
+     {
+      "text": "또한 귀하의 동의를 받은 경우 당사는 정밀 위치 데이터(GPS 등)를 수집할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "귀하의 동의를 받아 귀하에게 광고 및 기타 맞춤화된 콘텐츠와 같은 위치 기반 서비스를 제공하기 위해.",
+      "article": null,
+      "verified": true
      }
     ],
     "collected": true,
-    "purpose": "서비스 제공 및 맞춤형 콘텐츠 제공",
+    "purpose": "대략적인 위치는 자동 수집, 정밀 위치는 동의 시 수집하여 광고 및 맞춤화된 콘텐츠 등 위치 기반 서비스 제공",
     "required": true
    },
    "children_under_14": {
@@ -473,6 +775,16 @@
     "evidence": [
      {
       "text": "TikTokS 만 14세 미만의 아동을 대상으로 하지 않습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "TikTok은 만 13세 미만의 아동을 대상으로 하지 않습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "특정한 경우에 현지 규제 요건으로 인해 이 연령이 더 높을 수 있습니다.",
       "article": null,
       "verified": true
      }
@@ -485,15 +797,33 @@
     "found": true,
     "evidence": [
      {
+      "text": "귀하는 https://www.tiktok.com/legal/report/privacy으로 해당 법률에 따른 귀하의 권리 행사를 요청할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
       "text": "귀하의 선택에 따라, 설정에서 귀하의 전체 계정을 삭제할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "장치 브라우저 설정을 조정하여 쿠키를 거부하거나 비활성화할 수 있습니다.",
       "article": null,
       "verified": true
      }
     ],
     "methods": [
      {
+      "channel": "web",
+      "detail": "https://www.tiktok.com/legal/report/privacy 에서 권리 행사 요청"
+     },
+     {
       "channel": "in_app",
-      "detail": "설정 메뉴에서 계정 삭제"
+      "detail": "설정에서 전체 계정 삭제"
+     },
+     {
+      "channel": "other",
+      "detail": "장치 브라우저 설정, 장치 설정 또는 모바일 앱 권한에서 쿠키·타겟 광고 거부"
      }
     ]
    }

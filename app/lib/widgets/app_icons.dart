@@ -27,8 +27,16 @@ abstract final class AppIconAssets {
   /// 동종 앱 비교의 쇼핑 카테고리 아이콘 (33×33)
   static const categoryShopping = '$_dir/category_shopping.svg';
 
-  /// 비교 배지의 ▲ (16×16). 색을 바꾸거나 뒤집어서도 써요.
+  /// 나머지 카테고리 아이콘 (32×32, Figma `269:6101`)
+  static const categorySns = '$_dir/category_sns.svg';
+  static const categoryGame = '$_dir/category_game.svg';
+  static const categoryStudy = '$_dir/category_study.svg';
+  static const categoryEtc = '$_dir/category_etc.svg';
+
+  /// 비교 배지의 ▲ ▼ = (16×16)
   static const badgeTriangle = '$_dir/badge_triangle.svg';
+  static const badgeTriangleDown = '$_dir/badge_triangle_down.svg';
+  static const badgeEqual = '$_dir/badge_equal.svg';
 }
 
 /// 목록 행 오른쪽의 `>` 아이콘 (24×24)

@@ -1,0 +1,708 @@
+{
+ "schema_version": "1.0",
+ "status": "ok",
+ "analyzed_at": "2026-12-11",
+ "app_name": "ChatGPT",
+ "category": "etc",
+ "source_type": "text",
+ "overall": "caution",
+ "overall_rule_id": "R-OV-02",
+ "summary": [
+  "탈퇴 뒤에도 일부를 더 보관해요",
+  "다른 회사에 정보를 줄 수 있어요",
+  "가입 전에 약관을 꼭 읽어 보세요"
+ ],
+ "level_counts": {
+  "danger": 0,
+  "caution": 6,
+  "normal": 3,
+  "unknown": 0
+ },
+ "shown_count": 9,
+ "cards": [
+  {
+   "field": "collected_items",
+   "field_label": "수집 항목",
+   "level": "caution",
+   "rule_id": "R-CI-02",
+   "title": "IP로 대략적인 지역 정보를 받아요",
+   "reason": "꼭 동의해야 하는 항목에 위치정보가 들어 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "귀하가 OpenAI에 계정을 생성할 때, OpenAI는 귀하의 성명, 연락처, 계정 자격증명, 생년월일, 결제 정보 및 거래 내역을 포함한 귀하의 계정과 관련된 정보(총칭하여 “계정 정보”)를 수집합니다.",
+     "article": "1"
+    },
+    {
+     "text": "OpenAI는 사용자가 서비스를 이용할 때 사용자의 브라우저 또는 기기가 자동으로 전송하는 정보를 수집합니다.",
+     "article": "1"
+    },
+    {
+     "text": "OpenAI는 다음과 같이 귀하에 관한 개인정보(“개인정보”)를 수집합니다.",
+     "article": "1"
+    }
+   ]
+  },
+  {
+   "field": "retention",
+   "field_label": "보유 기간",
+   "level": "caution",
+   "rule_id": "R-RE-01",
+   "title": "탈퇴해도 법에 따라 일부 보관돼요",
+   "reason": "탈퇴한 뒤에도 정보를 일정 기간 보관한다고 적혀 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 끌 수 없어요. 법에서 정한 보관이라 선택 항목이 아니에요.",
+   "evidence": [
+    {
+     "text": "일부 경우에는 법적 의무, 사기 및 남용 대응, 보안 사유, 또는 재무 기록 보관 목적 등으로 인해 개인 데이터를 삭제 후에도 더 오래 보관해야 할 수 있습니다.",
+     "article": "4"
+    },
+    {
+     "text": "개인 데이터를 삭제하기로 선택하면, 아래 설명된 사유로 더 오래 보관해야 하는 경우이거나 콘텐츠를 모델 개선⁠(새 창에서 열기)에 사용하도록 허용하여 이미 비식별화되어 계정과 분리된 경우를 제외하고, 30일 이내에 당사 시스템에서 삭제됩니다.",
+     "article": "4"
+    },
+    {
+     "text": "당사가 금융 거래의 당사자인 경우(예: ChatGPT Plus 또는 Pro 계정 결제를 처리하거나 ChatGPT에서 구매를 중개하는 경우), 회계, 분쟁 해결 및 규제 준수 목적을 충족하기 위해 결제 및 거래 관련 정보를 보관할 수 있습니다.",
+     "article": "4"
+    }
+   ]
+  },
+  {
+   "field": "third_party",
+   "field_label": "제3자 제공",
+   "level": "caution",
+   "rule_id": "R-TP-02",
+   "title": "다른 회사에 정보를 줄 수 있어요",
+   "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "예를 들어 ChatGPT 대화⁠(새 창에서 열기)와 같은 콘텐츠를 공유하거나, 제3자 검색⁠(새 창에서 열기) 및 쇼핑⁠(새 창에서 열기) 파트너와 정보를 공유할 수 있습니다.",
+     "article": "3"
+    },
+    {
+     "text": "당사는 OpenAI를 지배하거나, OpenAI의 지배를 받거나, OpenAI와 공동의 지배하에 있는 법인, 즉 계열사에 개인정보를 공개할 수 있습니다.",
+     "article": "3"
+    },
+    {
+     "text": "OpenAI는 (i) 법적 의무를 준수하기 위해 요구되거나 법적 의무를 준수하기 위하여 그러한 조치가 필요하다고 선의로 판단한 경우, (ii) OpenAI의 권리 또는 재산을 보호 및 방어하기 위한 경우, (iii) OpenAI의 단독 재량에 따라 OpenAI의 조건, 정책 또는 법률에 위배되는 사항이 있다고 판단하는 경우, (iv) 사기 또는 기타 불법 행위를 감지하거나 방지하기 위한 경우, (v) OpenAI의 제품, 직원, 사용자 또는 공공의 안전, 보안 및 무결성을 보호하기 위한 경우, 또는 (vi) 법적 책임으로부터 보호하기 위한 경우, 귀하가 서비스와 상호작용한 정보를 포함한 개인정보를 법률에 따라 정부 당국, 동종업계 또는 기타 제3자에 공유할 수 있습니다.",
+     "article": "3"
+    }
+   ]
+  },
+  {
+   "field": "outsourcing",
+   "field_label": "처리 위탁",
+   "level": "caution",
+   "rule_id": "R-OS-02",
+   "title": "호스팅·결제 등을 외부 업체에 맡겨요",
+   "reason": "외부 업체에 맡길 수 있다고만 적혀 있고 어느 업체인지 적혀 있지 않으면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "비즈니스 운영상의 필요를 충족하고 특정 서비스와 기능을 수행하기 위해 당사는 호스팅 서비스 제공업체, 고객 서비스 공급업체, 클라우드 서비스, 콘텐츠 전송 서비스, 지원 및 안전 서비스, 이메일 커뮤니케이션 소프트웨어, 웹 분석 서비스, 결제 및 거래 처리업체, 검색 및 쇼핑 제공업체, 마케팅 서비스 제공업체, 기타 정보 기술 제공업체를 포함한 공급업체 및 서비스 제공업체에 개인 데이터를 공개합니다.",
+     "article": "3"
+    },
+    {
+     "text": "당사의 지침에 따라, 이러한 업체는 당사를 위한 업무를 수행하는 범위 내에서만 개인정보에 액세스, 처리 또는 저장합니다.",
+     "article": "3"
+    }
+   ]
+  },
+  {
+   "field": "ads_marketing",
+   "field_label": "맞춤형 광고 수신",
+   "level": "caution",
+   "rule_id": "R-AD-02",
+   "title": "맞춤형 광고는 선택 사항이에요",
+   "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
+   "evidence": [
+    {
+     "text": "Free 및 Go 사용자는 계정 설정의 광고 제어를 사용해 서비스에서 표시되는 광고를 개인 맞춤화하는 데 사용하는 데이터를 관리할 수 있습니다.",
+     "article": "5"
+    },
+    {
+     "text": "마케팅 커뮤니케이션에 포함된 선택 옵션을 사용해 수신을 거부할 수 있습니다.",
+     "article": "5"
+    },
+    {
+     "text": "Free 및 Go 사용자의 경우, 선택한 설정 및 제어 사항에 따라 당사 서비스에 표시되는 광고를 개인화하고 당사 서비스에 표시된 광고의 효과를 측정하기 위해 사용됩니다.",
+     "article": "2"
+    }
+   ]
+  },
+  {
+   "field": "location",
+   "field_label": "위치 정보",
+   "level": "caution",
+   "rule_id": "R-LO-01",
+   "title": "GPS 위치 정보는 선택 사항이에요",
+   "reason": "위치정보를 꼭 동의해야 한다면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "위치 정보: 당사는 비정상적인 로그인 활동을 감지하여 귀하의 계정을 보호하기 위한 목적 등 보안상의 이유와 귀하에게 더 정확한 응답을 제공하는 등 제품 경험을 개선하기 위한 이유로, 장치의 IP 주소와 같은 정보를 기반으로 귀하의 장치가 서비스에 액세스하는 대략적인 지역 정보를 확인할 수 있습니다.",
+     "article": null
+    },
+    {
+     "text": "당사는 비정상적인 로그인 활동을 감지하여 귀하의 계정을 보호하기 위한 목적 등 보안상의 이유와 귀하에게 더 정확한 응답을 제공하는 등 제품 경험을 개선하기 위한 이유로, 장치의 IP 주소와 같은 정보를 기반으로 귀하의 장치가 서비스에 액세스하는 대략적인 지역 정보를 확인할 수 있습니다.",
+     "article": "1"
+    },
+    {
+     "text": "또한, 일부 서비스의 경우 귀하는 장치의 GPS 위치 정보와 같이 보다 정확한 위치 정보를 제공할 것을 선택할 수 있습니다.",
+     "article": "1"
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "normal",
+   "rule_id": "R-PU-90",
+   "title": "정보 쓰는 목적을 항목마다 알려줘요",
+   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "Free 및 Go 사용자의 경우, 선택한 설정 및 제어 사항에 따라 당사 서비스에 표시되는 광고를 개인화하고 당사 서비스에 표시된 광고의 효과를 측정하기 위해 사용됩니다.",
+     "article": "2"
+    },
+    {
+     "text": "위에서 설명한 바와 같이, OpenAI는 ChatGPT의 기반이 되는 모델을 학습시키는 등 서비스를 개선하기 위해 사용자가 당사에 제공하는 콘텐츠를 이용할 수 있습니다.",
+     "article": "2"
+    },
+    {
+     "text": "OpenAI는 다음과 같은 목적으로 개인정보를 사용할 수 있습니다.",
+     "article": "2"
+    }
+   ]
+  },
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "normal",
+   "rule_id": "R-OT-01",
+   "title": "정보가 미국 서버로 옮겨져요",
+   "reason": "연락처나 위치정보도 해외로 옮기지만, 어느 나라·회사로 무엇을 옮기는지 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "OpenAI는 본 정책에 설명된 목적을 위해 여러 관할 지역에 위치한 서버에서 개인정보를 처리하며, 여기에는 미국에 있는 당사의 시설 및 서버 또는 당사의 계열사와 파트너, 공급업체 및 서비스 제공업체가 위치한 국가나 지역에서 개인정보를 처리하고 저장하는 것이 포함됩니다.",
+     "article": "6"
+    },
+    {
+     "text": "정보보호 법률은 국가마다 다르지만, 처리 위치와 상관없이 본 정책에 명시된 보호조치를 귀하의 개인정보에 적용하며, 법적으로 유효한 전송 메커니즘에 따라서만 해당 데이터를 전송합니다.",
+     "article": "6"
+    }
+   ]
+  },
+  {
+   "field": "children_under_14",
+   "field_label": "만 14세 미만 아동",
+   "level": "normal",
+   "rule_id": "R-CH-90",
+   "title": "18세 미만은 보호자 허가가 필요해요",
+   "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "만 18세 미만의 사용자는 부모나 보호자의 허가를 받아야만 당사 서비스를 이용할 수 있습니다.",
+     "article": "7"
+    },
+    {
+     "text": "당사의 서비스는 만 13세 미만의 아동을 대상으로 하거나 만 13세 미만 아동을 위한 것이 아닙니다.",
+     "article": "7"
+    },
+    {
+     "text": "당사는 만 13세 미만 아동으로부터 고의로 개인정보를 수집하지 않습니다.",
+     "article": "7"
+    }
+   ]
+  }
+ ],
+ "optional_items": [],
+ "optional_count": 0,
+ "withdraw_guide": "계정의 데이터 제어 및 계정 설정의 광고 제어에서 바꿀 수 있어요. privacy.openai.com에서도 요청할 수 있어요.",
+ "metrics": {
+  "collected_item_count": 17,
+  "third_party_count": 5
+ },
+ "extracted": {
+  "schema_version": "1.0",
+  "app_name": "ChatGPT",
+  "category": "etc",
+  "source_type": "text",
+  "fields": {
+   "collected_items": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "귀하가 OpenAI에 계정을 생성할 때, OpenAI는 귀하의 성명, 연락처, 계정 자격증명, 생년월일, 결제 정보 및 거래 내역을 포함한 귀하의 계정과 관련된 정보(총칭하여 “계정 정보”)를 수집합니다.",
+      "article": "1",
+      "verified": true
+     },
+     {
+      "text": "OpenAI는 사용자가 서비스를 이용할 때 사용자의 브라우저 또는 기기가 자동으로 전송하는 정보를 수집합니다.",
+      "article": "1",
+      "verified": true
+     },
+     {
+      "text": "OpenAI는 다음과 같이 귀하에 관한 개인정보(“개인정보”)를 수집합니다.",
+      "article": "1",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "name": "성명",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "연락처",
+      "data_type": "contact",
+      "required": null
+     },
+     {
+      "name": "계정 자격증명",
+      "data_type": "account",
+      "required": null
+     },
+     {
+      "name": "생년월일",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "결제 정보 및 거래 내역",
+      "data_type": "payment",
+      "required": null
+     },
+     {
+      "name": "사용자 콘텐츠(프롬프트, 파일, 이미지, 오디오 및 동영상 등)",
+      "data_type": "media",
+      "required": null
+     },
+     {
+      "name": "커뮤니케이션 정보(성명, 연락처, 메시지 내용)",
+      "data_type": "other",
+      "required": null
+     },
+     {
+      "name": "기기 주소록의 연락처 데이터",
+      "data_type": "contact",
+      "required": false
+     },
+     {
+      "name": "행사·설문 참여 정보, 신원·연령 확인 정보",
+      "data_type": "identity",
+      "required": null
+     },
+     {
+      "name": "로그 데이터(IP 주소, 브라우저 유형 및 설정, 요청 일시, 서비스 상호작용 방식)",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "사용량 데이터(조회·참여 콘텐츠 유형, 사용 기능, 시간대, 국가, 접속 날짜 및 시간 등)",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "광고 기록 및 관심사(Free 및 Go 사용자)",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "장치 정보(장치 명칭, 운영체제, 장치 식별 정보, 브라우저)",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "IP 주소 기반의 대략적인 지역 정보",
+      "data_type": "location",
+      "required": true
+     },
+     {
+      "name": "GPS 위치 정보 등 정확한 위치 정보",
+      "data_type": "location",
+      "required": false
+     },
+     {
+      "name": "쿠키 및 유사 기술을 통한 정보",
+      "data_type": "device",
+      "required": null
+     },
+     {
+      "name": "보안·안전 파트너, 마케팅 공급자, 광고주 및 데이터 파트너로부터 받는 정보(구매 내역 등)",
+      "data_type": "other",
+      "required": null
+     }
+    ]
+   },
+   "purposes": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "Free 및 Go 사용자의 경우, 선택한 설정 및 제어 사항에 따라 당사 서비스에 표시되는 광고를 개인화하고 당사 서비스에 표시된 광고의 효과를 측정하기 위해 사용됩니다.",
+      "article": "2",
+      "verified": true
+     },
+     {
+      "text": "위에서 설명한 바와 같이, OpenAI는 ChatGPT의 기반이 되는 모델을 학습시키는 등 서비스를 개선하기 위해 사용자가 당사에 제공하는 콘텐츠를 이용할 수 있습니다.",
+      "article": "2",
+      "verified": true
+     },
+     {
+      "text": "OpenAI는 다음과 같은 목적으로 개인정보를 사용할 수 있습니다.",
+      "article": "2",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "purpose": "ChatGPT에 대한 질문에 답변하는 등의 서비스 제공, 분석 및 유지",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "신규 제품 기능 개발 등 서비스 개선, 개발 및 연구 수행",
+      "purpose_type": "analytics",
+      "required": null
+     },
+     {
+      "purpose": "사용자 콘텐츠를 이용한 모델 학습",
+      "purpose_type": "other",
+      "required": false
+     },
+     {
+      "purpose": "서비스 전반의 경험 개인화 및 맞춤화",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "Free 및 Go 사용자 대상 광고 개인화 및 광고 효과 측정",
+      "purpose_type": "ads",
+      "required": false
+     },
+     {
+      "purpose": "질문 응답, 서비스 변경·개선 사항 및 이벤트 정보 전달 등 소통",
+      "purpose_type": "marketing",
+      "required": false
+     },
+     {
+      "purpose": "연락처 연결 시 서비스 이용 연락처 식별 및 알림",
+      "purpose_type": "service",
+      "required": false
+     },
+     {
+      "purpose": "사기, 불법 행위 또는 서비스 오용 방지(콘텐츠 모니터링 포함)",
+      "purpose_type": "other",
+      "required": null
+     },
+     {
+      "purpose": "법적 의무 준수 및 사용자·OpenAI·제3자의 권리, 안전 또는 재산 보호(연령 추정 포함)",
+      "purpose_type": "legal",
+      "required": null
+     },
+     {
+      "purpose": "비식별화·총계화한 정보를 이용한 서비스 이용 분석, 기능 개선 및 연구",
+      "purpose_type": "analytics",
+      "required": null
+     }
+    ]
+   },
+   "retention": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "일부 경우에는 법적 의무, 사기 및 남용 대응, 보안 사유, 또는 재무 기록 보관 목적 등으로 인해 개인 데이터를 삭제 후에도 더 오래 보관해야 할 수 있습니다.",
+      "article": "4",
+      "verified": true
+     },
+     {
+      "text": "개인 데이터를 삭제하기로 선택하면, 아래 설명된 사유로 더 오래 보관해야 하는 경우이거나 콘텐츠를 모델 개선⁠(새 창에서 열기)에 사용하도록 허용하여 이미 비식별화되어 계정과 분리된 경우를 제외하고, 30일 이내에 당사 시스템에서 삭제됩니다.",
+      "article": "4",
+      "verified": true
+     },
+     {
+      "text": "당사가 금융 거래의 당사자인 경우(예: ChatGPT Plus 또는 Pro 계정 결제를 처리하거나 ChatGPT에서 구매를 중개하는 경우), 회계, 분쟁 해결 및 규제 준수 목적을 충족하기 위해 결제 및 거래 관련 정보를 보관할 수 있습니다.",
+      "article": "4",
+      "verified": true
+     }
+    ],
+    "items": [
+     {
+      "data": "삭제를 선택한 개인 데이터(대화, 메모리, 계정)",
+      "period_text": "삭제 선택 후 30일 이내 삭제",
+      "period_months": 1,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "임시 채팅",
+      "period_text": "30일 이내 자동 삭제",
+      "period_months": 1,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "법적으로 보관해야 하는 데이터(예: 적법한 소환장을 받은 경우)",
+      "period_text": "관련 법적 또는 규제상 의무가 지속되는 기간",
+      "period_months": null,
+      "after_withdrawal": true,
+      "legal_basis": "관련 법적 또는 규제상 의무"
+     }
+    ]
+   },
+   "third_party": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "예를 들어 ChatGPT 대화⁠(새 창에서 열기)와 같은 콘텐츠를 공유하거나, 제3자 검색⁠(새 창에서 열기) 및 쇼핑⁠(새 창에서 열기) 파트너와 정보를 공유할 수 있습니다.",
+      "article": "3",
+      "verified": true
+     },
+     {
+      "text": "당사는 OpenAI를 지배하거나, OpenAI의 지배를 받거나, OpenAI와 공동의 지배하에 있는 법인, 즉 계열사에 개인정보를 공개할 수 있습니다.",
+      "article": "3",
+      "verified": true
+     },
+     {
+      "text": "OpenAI는 (i) 법적 의무를 준수하기 위해 요구되거나 법적 의무를 준수하기 위하여 그러한 조치가 필요하다고 선의로 판단한 경우, (ii) OpenAI의 권리 또는 재산을 보호 및 방어하기 위한 경우, (iii) OpenAI의 단독 재량에 따라 OpenAI의 조건, 정책 또는 법률에 위배되는 사항이 있다고 판단하는 경우, (iv) 사기 또는 기타 불법 행위를 감지하거나 방지하기 위한 경우, (v) OpenAI의 제품, 직원, 사용자 또는 공공의 안전, 보안 및 무결성을 보호하기 위한 경우, 또는 (vi) 법적 책임으로부터 보호하기 위한 경우, 귀하가 서비스와 상호작용한 정보를 포함한 개인정보를 법률에 따라 정부 당국, 동종업계 또는 기타 제3자에 공유할 수 있습니다.",
+      "article": "3",
+      "verified": true
+     }
+    ],
+    "recipients": [
+     {
+      "name": "제3자 검색 및 쇼핑 파트너",
+      "purpose": "검색·쇼핑 기능 이용 시 정보 공유",
+      "purpose_type": "service",
+      "data_items": [],
+      "data_types": [],
+      "required": null,
+      "period_text": null
+     },
+     {
+      "name": "계열사",
+      "purpose": "본 정책과 일치하는 방식의 개인정보 사용",
+      "purpose_type": "other",
+      "data_items": [],
+      "data_types": [],
+      "required": null,
+      "period_text": null
+     },
+     {
+      "name": "정부 당국, 동종업계 또는 기타 제3자",
+      "purpose": "법적 의무 준수, 권리·재산 보호, 사기·불법 행위 방지, 안전 보호",
+      "purpose_type": "legal",
+      "data_items": [],
+      "data_types": [],
+      "required": null,
+      "period_text": null
+     },
+     {
+      "name": "거래 상대방 및 거래를 지원하는 기타 주체, 양수인 또는 계열사",
+      "purpose": "전략적 거래, 구조조정, 파산 등 비즈니스 전송",
+      "purpose_type": "other",
+      "data_items": [],
+      "data_types": [],
+      "required": null,
+      "period_text": null
+     },
+     {
+      "name": "고용주 또는 조직(비즈니스 계정 관리자)",
+      "purpose": "비즈니스 계정 추가 등 계정 관리",
+      "purpose_type": "service",
+      "data_items": [
+       "계정 보유 사실",
+       "이메일 주소",
+       "특정 계정 정보"
+      ],
+      "data_types": [
+       "account",
+       "contact"
+      ],
+      "required": null,
+      "period_text": null
+     }
+    ],
+    "provides": true,
+    "has_legal_exception": true
+   },
+   "outsourcing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "비즈니스 운영상의 필요를 충족하고 특정 서비스와 기능을 수행하기 위해 당사는 호스팅 서비스 제공업체, 고객 서비스 공급업체, 클라우드 서비스, 콘텐츠 전송 서비스, 지원 및 안전 서비스, 이메일 커뮤니케이션 소프트웨어, 웹 분석 서비스, 결제 및 거래 처리업체, 검색 및 쇼핑 제공업체, 마케팅 서비스 제공업체, 기타 정보 기술 제공업체를 포함한 공급업체 및 서비스 제공업체에 개인 데이터를 공개합니다.",
+      "article": "3",
+      "verified": true
+     },
+     {
+      "text": "당사의 지침에 따라, 이러한 업체는 당사를 위한 업무를 수행하는 범위 내에서만 개인정보에 액세스, 처리 또는 저장합니다.",
+      "article": "3",
+      "verified": true
+     }
+    ],
+    "contractors": []
+   },
+   "overseas_transfer": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "OpenAI는 본 정책에 설명된 목적을 위해 여러 관할 지역에 위치한 서버에서 개인정보를 처리하며, 여기에는 미국에 있는 당사의 시설 및 서버 또는 당사의 계열사와 파트너, 공급업체 및 서비스 제공업체가 위치한 국가나 지역에서 개인정보를 처리하고 저장하는 것이 포함됩니다.",
+      "article": "6",
+      "verified": true
+     },
+     {
+      "text": "정보보호 법률은 국가마다 다르지만, 처리 위치와 상관없이 본 정책에 명시된 보호조치를 귀하의 개인정보에 적용하며, 법적으로 유효한 전송 메커니즘에 따라서만 해당 데이터를 전송합니다.",
+      "article": "6",
+      "verified": true
+     }
+    ],
+    "transfers": [
+     {
+      "recipient": "미국에 있는 OpenAI의 시설 및 서버",
+      "country": "미국",
+      "data_items": [
+       "수집한 개인정보 전반"
+      ],
+      "data_types": [
+       "identity",
+       "contact",
+       "location",
+       "payment",
+       "account",
+       "device",
+       "behavior",
+       "media"
+      ],
+      "purpose": "본 정책에 설명된 목적을 위한 개인정보 처리 및 저장",
+      "purpose_type": "other",
+      "required": null
+     }
+    ]
+   },
+   "ads_marketing": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "Free 및 Go 사용자는 계정 설정의 광고 제어를 사용해 서비스에서 표시되는 광고를 개인 맞춤화하는 데 사용하는 데이터를 관리할 수 있습니다.",
+      "article": "5",
+      "verified": true
+     },
+     {
+      "text": "마케팅 커뮤니케이션에 포함된 선택 옵션을 사용해 수신을 거부할 수 있습니다.",
+      "article": "5",
+      "verified": true
+     },
+     {
+      "text": "Free 및 Go 사용자의 경우, 선택한 설정 및 제어 사항에 따라 당사 서비스에 표시되는 광고를 개인화하고 당사 서비스에 표시된 광고의 효과를 측정하기 위해 사용됩니다.",
+      "article": "2",
+      "verified": true
+     }
+    ],
+    "personalized_ads": {
+     "provided": true,
+     "required": false
+    },
+    "marketing_messages": {
+     "provided": true,
+     "required": false,
+     "channels": []
+    }
+   },
+   "location": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "위치 정보: 당사는 비정상적인 로그인 활동을 감지하여 귀하의 계정을 보호하기 위한 목적 등 보안상의 이유와 귀하에게 더 정확한 응답을 제공하는 등 제품 경험을 개선하기 위한 이유로, 장치의 IP 주소와 같은 정보를 기반으로 귀하의 장치가 서비스에 액세스하는 대략적인 지역 정보를 확인할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "당사는 비정상적인 로그인 활동을 감지하여 귀하의 계정을 보호하기 위한 목적 등 보안상의 이유와 귀하에게 더 정확한 응답을 제공하는 등 제품 경험을 개선하기 위한 이유로, 장치의 IP 주소와 같은 정보를 기반으로 귀하의 장치가 서비스에 액세스하는 대략적인 지역 정보를 확인할 수 있습니다.",
+      "article": "1",
+      "verified": true
+     },
+     {
+      "text": "또한, 일부 서비스의 경우 귀하는 장치의 GPS 위치 정보와 같이 보다 정확한 위치 정보를 제공할 것을 선택할 수 있습니다.",
+      "article": "1",
+      "verified": true
+     }
+    ],
+    "collected": true,
+    "purpose": "계정 보호 등 보안 및 더 정확한 응답 제공 등 제품 경험 개선",
+    "required": true
+   },
+   "children_under_14": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "만 18세 미만의 사용자는 부모나 보호자의 허가를 받아야만 당사 서비스를 이용할 수 있습니다.",
+      "article": "7",
+      "verified": true
+     },
+     {
+      "text": "당사의 서비스는 만 13세 미만의 아동을 대상으로 하거나 만 13세 미만 아동을 위한 것이 아닙니다.",
+      "article": "7",
+      "verified": true
+     },
+     {
+      "text": "당사는 만 13세 미만 아동으로부터 고의로 개인정보를 수집하지 않습니다.",
+      "article": "7",
+      "verified": true
+     }
+    ],
+    "accepts_children": true,
+    "guardian_consent": true,
+    "method": "만 18세 미만은 부모나 보호자의 허가를 받아야 이용 가능하며, 청소년과 부모 또는 보호자가 계정을 연결할 수 있음"
+   },
+   "withdrawal": {
+    "found": true,
+    "evidence": [
+     {
+      "text": "OpenAI 계정에서 데이터 제어 섹션에 설명된 툴을 사용하여 이러한 권리 중 일부를 행사할 수 있으며, privacy.openai.com⁠(새 창에서 열기) 또는 dsar@openai.com⁠⁠으로 요청을 제출할 수 있습니다.",
+      "article": "6",
+      "verified": true
+     },
+     {
+      "text": "귀하의 동의를 철회할 권리(당사가 동의를 개인정보 처리에 대한 법적 근거로 사용하는 경우).",
+      "article": "6",
+      "verified": true
+     },
+     {
+      "text": "이러한 설정은 언제든지 계정에서 변경할 수 있습니다.",
+      "article": "5",
+      "verified": true
+     }
+    ],
+    "methods": [
+     {
+      "channel": "in_app",
+      "detail": "계정의 데이터 제어(모델 개선·학습 사용 여부, 대화 삭제, 계정 삭제) 및 계정 설정의 광고 제어"
+     },
+     {
+      "channel": "web",
+      "detail": "privacy.openai.com"
+     },
+     {
+      "channel": "email",
+      "detail": "dsar@openai.com"
+     },
+     {
+      "channel": "email",
+      "detail": "dpo@openai.com (데이터 보호 책임자)"
+     },
+     {
+      "channel": "other",
+      "detail": "마케팅 커뮤니케이션에 포함된 수신 거부 선택 옵션"
+     }
+    ]
+   }
+  },
+  "consent_items": []
+ },
+ "disclaimer": "이 결과는 법률 자문이 아니에요. 약관은 바뀔 수 있으니 분석 날짜를 함께 확인해 주세요."
+}
