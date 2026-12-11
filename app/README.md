@@ -51,8 +51,7 @@ service.analyze(UrlInput(url)).listen((event) {
 flutter run --dart-define-from-file=dart_defines.json
 ```
 
-- `--dart-define` 값은 빌드 결과물 안에 들어가요. 특히 **웹 빌드는 누구나 키를 볼 수 있으니** 배포 방식은 T31에서 확인해요.
-- 실제 Dify 호출은 아직 확인하지 못했어요 (T09 이후). 웹에서의 호출(CORS)도 그때 확인해요.
+- `--dart-define` 값은 빌드 결과물 안에 들어가요. 특히 **웹 빌드는 누구나 키를 볼 수 있어서** 웹 전용 키(`dart_defines.web.json`)를 따로 써요. 웹 빌드·배포는 `docs/deploy.md`.
 
 ## 폴더 구조
 

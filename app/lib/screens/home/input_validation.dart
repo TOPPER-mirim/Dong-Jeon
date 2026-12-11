@@ -9,8 +9,13 @@ const _videoTypes = {'video/mp4', 'video/quicktime', 'video/webm'};
 bool isVideoFile(UploadFile file) =>
     _videoTypes.contains(file.resolvedMimeType);
 
-/// 고른 파일 묶음에 문제가 있으면 안내 문구, 없으면 null
-String? checkFiles(List<UploadFile> files) {
+/// 웹에서 영상을 골랐을 때. 장면 고르기가 안드로이드에서만 돼요 (T31).
+const videoNotOnWeb = '웹에서는 영상을 넣을 수 없어요. 약관 화면을 캡처한 사진으로 넣어 주세요.';
+
+/// 고른 파일 묶음에 문제가 있으면 안내 문구, 없으면 null.
+/// [allowVideo]가 false면(웹) 영상을 받지 않아요.
+String? checkFiles(List<UploadFile> files, {bool allowVideo = true}) {
+  if (!allowVideo && files.any(isVideoFile)) return videoNotOnWeb;
   if (files.any(
     (f) => !isVideoFile(f) && !_imageTypes.contains(f.resolvedMimeType),
   )) {

@@ -54,6 +54,28 @@ void main() {
     expect(find.text('무엇을 분석할까요?'), findsOneWidget);
   });
 
+  testWidgets('웹: PC처럼 넓으면 모바일 폭으로 가운데, 휴대폰 폭이면 꽉 채워요 (T31)', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    tester.view.physicalSize = const Size(1280, 800);
+    await tester.pumpWidget(
+      const DongjeonApp(splashDuration: Duration.zero, mobileFrame: true),
+    );
+    await tester.pumpAndSettle();
+    final home = find.text('무엇을 분석할까요?');
+    expect(home, findsOneWidget);
+    final scaffold = tester.getRect(find.byType(Scaffold).first);
+    expect(scaffold.width, MobileFrame.maxWidth);
+    expect(scaffold.center.dx, 640);
+    expect(tester.takeException(), isNull);
+
+    tester.view.physicalSize = const Size(390, 844);
+    await tester.pumpAndSettle();
+    expect(tester.getRect(find.byType(Scaffold).first).width, 390);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('공통 위젯 미리보기가 좁은 화면에서도 깨지지 않아요', (tester) async {
     tester.view.physicalSize = const Size(320, 640);
     tester.view.devicePixelRatio = 1;
