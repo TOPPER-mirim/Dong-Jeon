@@ -9,71 +9,155 @@ import '../../theme/app_metrics.dart';
 import '../../theme/app_text.dart';
 import '../../widgets/app_icons.dart';
 import '../../widgets/category_icon.dart';
+import '../../widgets/dashed_border.dart';
 
-/// 결과의 "동종 앱 비교" 탭 (Figma `56:1398`): 카테고리 카드 + 한 줄 요약 + 지표 카드 2개
-class CompareTab extends StatelessWidget {
+/// 결과의 "동종 앱 비교" 탭 (Figma `269:5967`): 카테고리 카드 + 한 줄 요약 + 지표 카드 2개.
+///
+/// 비교할 앱이 없는 종류면 안내(`269:6149`)를 보여주고, 다른 종류를 고를 수 있어요(`269:6101`).
+class CompareTab extends StatefulWidget {
   const CompareTab({
     super.key,
     required this.result,
     required this.averages,
+    required this.category,
+    required this.onPickCategory,
     required this.onExplore,
+    required this.onShowSummary,
   });
 
-  static const subtitle = '미리 분석해 둔 앱의 평균과 견줘 본 결과예요.';
-  static const noneTitle = '비교할 앱이 없어요';
-  static const noneText = '이 결과는 다른 앱의 평균과 견줘 볼 수 없어요.';
   static const loadErrorTitle = '비교 데이터를 불러오지 못했어요';
   static const loadErrorText = '앱을 다시 켠 뒤에 확인해 주세요.';
   static const thisApp = '이 앱';
   static const average = '평균';
+  static const noneText =
+      '동전이 미리 분석해 둔 앱은 SNS·쇼핑·게임·학습 위주예요. '
+      '다른 종류로 비교하거나, 분석된 앱을 둘러볼 수 있어요.';
+  static const pickOtherLabel = '다른 종류로 비교하기';
+  static const openExploreLabel = '둘러보기 열기';
+  static const pickTitle = '어떤 종류의 앱인지 골라 주세요';
+  static const pickText = '같은 종류 앱의 평균과 비교해 드려요.';
+  static const notCompared = '비교 안함';
+  static const nothingFound = '약관에서 비교할 내용을 찾지 못했어요.';
 
-  static String title(AppCategory category) => '${category.label} 앱들과 비교했어요';
+  static String title(AppCategory category, int appCount) =>
+      '${category.label} 앱 $appCount개와 비교했어요';
+
+  static String subtitle(DateTime? updatedAt) => updatedAt == null
+      ? '미리 분석한 앱의 평균'
+      : '미리 분석한 앱의 평균 · ${updatedAt.year}.'
+            '${'${updatedAt.month}'.padLeft(2, '0')} 기준';
+
+  static String noneTitle(AppCategory category) =>
+      "아직 비교할 '${category.label}' 앱이 없어요";
 
   static String exploreLabel(AppCategory category) =>
       '다른 ${category.label} 앱과 비교해 보기';
+
+  static String missingText(CompareMetric metric) => switch (metric) {
+    CompareMetric.collectedItems => '약관에서 항목 수를 찾지 못해 비교하지 않았어요.',
+    CompareMetric.thirdParty => '약관에서 업체 수를 찾지 못해 비교하지 않았어요.',
+  };
+
+  static String summaryLabel(CompareMetric metric) => switch (metric) {
+    CompareMetric.collectedItems => '요약에서 수집 항목 보기',
+    CompareMetric.thirdParty => '요약에서 제 3자 제공 보기',
+  };
 
   final AnalysisResult result;
 
   /// 카테고리 평균. 결과 화면이 한 번만 읽어요.
   final Future<Map<AppCategory, CategoryAverage>> averages;
 
-  /// "다른 ○○ 앱과 비교해 보기"를 눌렀을 때
-  final VoidCallback onExplore;
+  /// 비교할 종류 (결과의 카테고리 또는 직접 고른 종류)
+  final AppCategory category;
+
+  /// 종류 고르기에서 하나를 골랐을 때
+  final ValueChanged<AppCategory> onPickCategory;
+
+  /// "다른 ○○ 앱과 비교해 보기"(그 종류), "둘러보기 열기"(null)를 눌렀을 때
+  final ValueChanged<AppCategory?> onExplore;
+
+  /// "요약에서 … 보기"를 눌렀을 때
+  final VoidCallback onShowSummary;
+
+  @override
+  State<CompareTab> createState() => _CompareTabState();
+}
+
+class _CompareTabState extends State<CompareTab> {
+  var _picking = false;
 
   @override
   Widget build(BuildContext context) {
+    final category = widget.category;
     return FutureBuilder(
-      future: averages,
+      future: widget.averages,
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           return const _Body(
-            children: [_Notice(title: loadErrorTitle, text: loadErrorText)],
+            children: [
+              _Notice(
+                title: CompareTab.loadErrorTitle,
+                text: CompareTab.loadErrorText,
+              ),
+            ],
           );
         }
         final data = snapshot.data;
         if (data == null) {
           return const Center(child: CircularProgressIndicator());
         }
-        final comparison = compareWithAverage(result, data);
-        final headline = comparison.headline;
-        if (headline == null) {
-          return const _Body(
-            children: [_Notice(title: noneTitle, text: noneText)],
+        if (_picking) {
+          return _Body(
+            children: [
+              _CategoryPicker(
+                onPick: (picked) {
+                  setState(() => _picking = false);
+                  widget.onPickCategory(picked);
+                },
+              ),
+            ],
           );
         }
+        final comparison = compareWithAverage(
+          widget.result,
+          data,
+          category: category,
+        );
+        if (comparison.cards.isEmpty) {
+          return _Body(
+            children: [
+              _NoAppsCard(
+                category: category,
+                onPickOther: () => setState(() => _picking = true),
+                onExplore: () => widget.onExplore(null),
+              ),
+            ],
+          );
+        }
+        final headline = comparison.headline;
         return _Body(
           children: [
-            _CategoryCard(result.category),
-            const SizedBox(height: 40),
-            Text(headline, style: AppText.of(17, weight: AppText.semiBold)),
-            _ExploreLink(
-              label: exploreLabel(result.category),
-              onTap: onExplore,
+            if (headline != null) ...[
+              _CategoryCard(category, data[category]!),
+              const SizedBox(height: 40),
+            ],
+            Text(
+              headline ?? CompareTab.nothingFound,
+              style: AppText.of(17, weight: AppText.semiBold),
+            ),
+            _ArrowLink(
+              label: CompareTab.exploreLabel(category),
+              onTap: () => widget.onExplore(category),
             ),
             const SizedBox(height: AppSpacing.xl),
             for (final (index, card) in comparison.cards.indexed) ...[
               if (index > 0) const SizedBox(height: AppSpacing.xl),
-              _MetricCard(card, key: ValueKey('metric-${card.metric.field}')),
+              _MetricCard(
+                card,
+                key: ValueKey('metric-${card.metric.field}'),
+                onShowSummary: widget.onShowSummary,
+              ),
             ],
           ],
         );
@@ -101,17 +185,18 @@ class _Body extends StatelessWidget {
   }
 }
 
-BoxDecoration _cardDecoration() => BoxDecoration(
+BoxDecoration _cardDecoration({double radius = AppRadius.m}) => BoxDecoration(
   color: AppColors.surface,
-  borderRadius: BorderRadius.circular(AppRadius.m),
+  borderRadius: BorderRadius.circular(radius),
   boxShadow: const [BoxShadow(color: AppColors.cardShadow, blurRadius: 20)],
 );
 
-/// 카테고리 아이콘 + "○○ 앱들과 비교했어요"
+/// 카테고리 아이콘 + "○○ 앱 N개와 비교했어요"
 class _CategoryCard extends StatelessWidget {
-  const _CategoryCard(this.category);
+  const _CategoryCard(this.category, this.average);
 
   final AppCategory category;
+  final CategoryAverage average;
 
   @override
   Widget build(BuildContext context) {
@@ -122,17 +207,15 @@ class _CategoryCard extends StatelessWidget {
       ),
       decoration: _cardDecoration(),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CategoryBadge(category),
           const SizedBox(width: AppSpacing.l),
-          Flexible(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  CompareTab.title(category),
+                  CompareTab.title(category, average.appCount),
                   style: AppText.of(
                     20,
                     weight: AppText.bold,
@@ -142,7 +225,7 @@ class _CategoryCard extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
-                  CompareTab.subtitle,
+                  CompareTab.subtitle(average.updatedAt),
                   style: AppText.of(15, color: AppColors.textMuted),
                 ),
               ],
@@ -154,16 +237,187 @@ class _CategoryCard extends StatelessWidget {
   }
 }
 
-class _ExploreLink extends StatelessWidget {
-  const _ExploreLink({required this.label, required this.onTap});
+/// 비교할 앱이 없을 때: 안내 + "다른 종류로 비교하기" + "둘러보기 열기"
+class _NoAppsCard extends StatelessWidget {
+  const _NoAppsCard({
+    required this.category,
+    required this.onPickOther,
+    required this.onExplore,
+  });
 
-  final String label;
+  final AppCategory category;
+  final VoidCallback onPickOther;
+  final VoidCallback onExplore;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 36, 20, 28),
+      decoration: _cardDecoration(radius: AppRadius.l),
+      child: Column(
+        children: [
+          CategoryBadge(category),
+          const SizedBox(height: 18),
+          Text(
+            CompareTab.noneTitle(category),
+            textAlign: TextAlign.center,
+            style: AppText.of(22, weight: AppText.bold),
+          ),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 276),
+            child: Text(
+              CompareTab.noneText,
+              textAlign: TextAlign.center,
+              style: AppText.of(16, color: AppColors.textMuted),
+            ),
+          ),
+          const SizedBox(height: 38),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 300),
+            child: OutlinedButton(
+              onPressed: onPickOther,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.main,
+                side: const BorderSide(color: AppColors.main),
+                minimumSize: const Size.fromHeight(54),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppRadius.m),
+                ),
+              ),
+              child: Text(
+                CompareTab.pickOtherLabel,
+                textAlign: TextAlign.center,
+                style: AppText.of(
+                  17,
+                  weight: AppText.bold,
+                  color: AppColors.main,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.l),
+          _ArrowLink(
+            label: CompareTab.openExploreLabel,
+            onTap: onExplore,
+            alignment: Alignment.center,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 앱 종류 고르기 (Figma `269:6101`). 한 줄에 3칸이에요.
+class _CategoryPicker extends StatelessWidget {
+  const _CategoryPicker({required this.onPick});
+
+  static const _columns = 3;
+  static const _order = [
+    AppCategory.sns,
+    AppCategory.shopping,
+    AppCategory.game,
+    AppCategory.study,
+    AppCategory.etc,
+  ];
+
+  final ValueChanged<AppCategory> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 32, 20, 38),
+      decoration: _cardDecoration(radius: AppRadius.l),
+      child: Column(
+        children: [
+          Text(
+            CompareTab.pickTitle,
+            textAlign: TextAlign.center,
+            style: AppText.of(22, weight: AppText.bold),
+          ),
+          Text(
+            CompareTab.pickText,
+            textAlign: TextAlign.center,
+            style: AppText.of(16, color: AppColors.textMuted),
+          ),
+          const SizedBox(height: AppSpacing.xxxl),
+          for (var row = 0; row < _order.length; row += _columns) ...[
+            if (row > 0) const SizedBox(height: AppSpacing.ml),
+            Row(
+              children: [
+                for (var i = row; i < row + _columns; i++) ...[
+                  if (i > row) const SizedBox(width: AppSpacing.m),
+                  Expanded(
+                    child: i < _order.length
+                        ? _CategoryTile(
+                            _order[i],
+                            onTap: () => onPick(_order[i]),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+                ],
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _CategoryTile extends StatelessWidget {
+  const _CategoryTile(this.category, {required this.onTap});
+
+  final AppCategory category;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(14);
+    return Semantics(
+      button: true,
+      child: InkWell(
+        key: ValueKey('pick-${category.name}'),
+        onTap: onTap,
+        borderRadius: radius,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 4),
+          decoration: BoxDecoration(
+            border: Border.all(color: AppColors.boxBorder),
+            borderRadius: radius,
+          ),
+          child: Column(
+            children: [
+              CategoryBadge(category),
+              const SizedBox(height: AppSpacing.s),
+              Text(
+                category.label,
+                textAlign: TextAlign.center,
+                style: AppText.of(14, weight: AppText.semiBold, height: 1.2),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 파란 글 + `>` 링크
+class _ArrowLink extends StatelessWidget {
+  const _ArrowLink({
+    required this.label,
+    required this.onTap,
+    this.alignment = Alignment.centerLeft,
+  });
+
+  final String label;
+  final VoidCallback onTap;
+  final Alignment alignment;
+
+  @override
+  Widget build(BuildContext context) {
     return Align(
-      alignment: Alignment.centerLeft,
+      alignment: alignment,
       child: Semantics(
         button: true,
         child: InkWell(
@@ -196,9 +450,10 @@ class _ExploreLink extends StatelessWidget {
 
 /// 지표 카드: 제목 + 배지, "이 앱"·"평균" 막대
 class _MetricCard extends StatelessWidget {
-  const _MetricCard(this.card, {super.key});
+  const _MetricCard(this.card, {super.key, required this.onShowSummary});
 
   final CompareCard card;
+  final VoidCallback onShowSummary;
 
   @override
   Widget build(BuildContext context) {
@@ -219,11 +474,16 @@ class _MetricCard extends StatelessWidget {
                 card.metric.title,
                 style: AppText.of(18, weight: AppText.bold, height: 1.3),
               ),
-              if (badge != null) _Badge(badge),
+              if (badge != null) _Badge(badge) else const _NotComparedBadge(),
             ],
           ),
-          const SizedBox(height: 18),
-          if (card.valueRatio == null) _MissingValue(card) else _Bars(card),
+          if (card.valueRatio == null) ...[
+            const SizedBox(height: AppSpacing.l),
+            _MissingValue(card, onShowSummary: onShowSummary),
+          ] else ...[
+            const SizedBox(height: 18),
+            _Bars(card),
+          ],
         ],
       ),
     );
@@ -237,49 +497,78 @@ class _Badge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // 디자인에는 "많아요(▲ 빨강)"만 있어요. 나머지는 docs/compare-rules.md의 가정이에요.
-    final (color, quarterTurns) = switch (badge.kind) {
-      BadgeKind.multiple || BadgeKind.more => (AppColors.red, 0),
-      BadgeKind.less => (AppColors.main, 2),
-      BadgeKind.similar => (AppColors.textMuted, null),
+    final (color, background, icon) = switch (badge.kind) {
+      BadgeKind.more => (
+        AppColors.red,
+        AppColors.badgeMore,
+        AppIconAssets.badgeTriangle,
+      ),
+      BadgeKind.less => (
+        AppColors.main,
+        AppColors.badgeLess,
+        AppIconAssets.badgeTriangleDown,
+      ),
+      BadgeKind.similar => (
+        AppColors.textDesc,
+        AppColors.badgeSimilar,
+        AppIconAssets.badgeEqual,
+      ),
     };
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (quarterTurns != null) ...[
-          RotatedBox(
-            quarterTurns: quarterTurns,
-            child: SvgPicture.asset(
-              AppIconAssets.badgeTriangle,
-              colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+    return Container(
+      padding: const EdgeInsets.fromLTRB(6, 4, 8, 4),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SvgPicture.asset(icon),
+          const SizedBox(width: 3),
+          Flexible(
+            child: Text(
+              badge.text,
+              style: AppText.of(
+                14,
+                weight: AppText.semiBold,
+                color: color,
+                height: 1.3,
+              ),
             ),
           ),
-          const SizedBox(width: AppSpacing.xs),
         ],
-        Flexible(
-          child: Text(
-            badge.text,
-            style: AppText.of(
-              14,
-              weight: AppText.semiBold,
-              color: color,
-              height: 1.3,
-            ),
-          ),
-        ),
-      ],
+      ),
     );
   }
 }
 
-TextStyle _thisAppStyle() => AppText.of(18, weight: AppText.bold, height: 1.3);
+/// 약관에서 못 찾은 지표의 점선 배지 "비교 안함"
+class _NotComparedBadge extends StatelessWidget {
+  const _NotComparedBadge();
 
-TextStyle _averageStyle() => AppText.of(
-  18,
-  weight: AppText.semiBold,
-  color: AppColors.textMuted,
-  height: 1.3,
-);
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      foregroundPainter: const DashedBorderPainter(
+        color: AppColors.textHint,
+        radius: AppRadius.pill,
+        strokeWidth: 1.2,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+        child: Text(
+          CompareTab.notCompared,
+          style: AppText.of(
+            14,
+            weight: AppText.bold,
+            color: AppColors.textBody,
+            height: 1.3,
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 /// 두 막대의 시작과 끝이 맞도록 표로 그려요.
 class _Bars extends StatelessWidget {
@@ -299,7 +588,7 @@ class _Bars extends StatelessWidget {
       children: [
         _row(
           label: CompareTab.thisApp,
-          style: _thisAppStyle(),
+          style: AppText.of(18, weight: AppText.bold, height: 1.3),
           bar: _Bar(ratio: card.valueRatio!, color: AppColors.main),
           value: card.valueText,
         ),
@@ -312,12 +601,13 @@ class _Bars extends StatelessWidget {
         ),
         _row(
           label: CompareTab.average,
-          style: _averageStyle(),
-          bar: _Bar(
-            ratio: card.averageRatio!,
-            color: AppColors.barAverage,
-            trackColor: AppColors.barTrack,
+          style: AppText.of(
+            18,
+            weight: AppText.semiBold,
+            color: AppColors.textMuted,
+            height: 1.3,
           ),
+          bar: _Bar(ratio: card.averageRatio!, color: AppColors.barAverage),
           value: card.averageText!,
         ),
       ],
@@ -348,11 +638,10 @@ class _Bars extends StatelessWidget {
 
 /// 높이 20의 막대. 길이는 칸 너비의 [ratio]배예요.
 class _Bar extends StatelessWidget {
-  const _Bar({required this.ratio, required this.color, this.trackColor});
+  const _Bar({required this.ratio, required this.color});
 
   final double ratio;
   final Color color;
-  final Color? trackColor;
 
   @override
   Widget build(BuildContext context) {
@@ -360,7 +649,10 @@ class _Bar extends StatelessWidget {
     return Container(
       height: 20,
       alignment: Alignment.centerLeft,
-      decoration: BoxDecoration(color: trackColor, borderRadius: radius),
+      decoration: BoxDecoration(
+        color: AppColors.barTrack,
+        borderRadius: radius,
+      ),
       child: FractionallySizedBox(
         widthFactor: ratio.clamp(0, 1),
         heightFactor: 1,
@@ -372,32 +664,38 @@ class _Bar extends StatelessWidget {
   }
 }
 
-/// 약관에서 못 찾은 지표: 막대 없이 글만 보여줘요.
+/// 약관에서 못 찾은 지표: 막대 없이 이유와 요약 링크를 보여줘요 (Figma `270:5357`).
 class _MissingValue extends StatelessWidget {
-  const _MissingValue(this.card);
+  const _MissingValue(this.card, {required this.onShowSummary});
 
   final CompareCard card;
+  final VoidCallback onShowSummary;
 
   @override
   Widget build(BuildContext context) {
-    final averageText = card.averageText;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '${CompareTab.thisApp}  ${card.valueText}',
-          style: _thisAppStyle(),
+          CompareTab.missingText(card.metric),
+          style: AppText.of(
+            16,
+            weight: AppText.semiBold,
+            color: AppColors.textMuted,
+            height: 1.3,
+          ),
         ),
-        if (averageText != null) ...[
-          const SizedBox(height: AppSpacing.l),
-          Text('${CompareTab.average}  $averageText', style: _averageStyle()),
-        ],
+        const SizedBox(height: AppSpacing.l),
+        _ArrowLink(
+          label: CompareTab.summaryLabel(card.metric),
+          onTap: onShowSummary,
+        ),
       ],
     );
   }
 }
 
-/// 비교할 수 없을 때의 안내 카드
+/// 평균을 읽지 못했을 때의 안내 카드
 class _Notice extends StatelessWidget {
   const _Notice({required this.title, required this.text});
 

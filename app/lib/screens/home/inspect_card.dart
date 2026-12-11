@@ -6,6 +6,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_metrics.dart';
 import '../../theme/app_text.dart';
 import '../../widgets/app_primary_button.dart';
+import '../../widgets/dashed_border.dart';
 import 'home_assets.dart';
 import 'input_validation.dart';
 import 'media_picker.dart';
@@ -141,7 +142,10 @@ class _InspectCardState extends State<InspectCard> {
   List<Widget> _fileTab() {
     return [
       CustomPaint(
-        foregroundPainter: const _DashedBorderPainter(),
+        foregroundPainter: const DashedBorderPainter(
+          color: AppColors.dashedBorder,
+          radius: AppRadius.xl,
+        ),
         child: SizedBox(
           height: InspectCard.areaHeight,
           child: _files.isEmpty
@@ -548,34 +552,4 @@ class _ErrorText extends StatelessWidget {
       ),
     );
   }
-}
-
-/// 파일 첨부 영역의 점선 테두리
-class _DashedBorderPainter extends CustomPainter {
-  const _DashedBorderPainter();
-
-  static const double _dash = 4;
-  static const double _gap = 4;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = AppColors.dashedBorder
-      ..style = PaintingStyle.stroke;
-    final outline = Path()
-      ..addRRect(
-        RRect.fromRectAndRadius(
-          (Offset.zero & size).deflate(0.5),
-          const Radius.circular(AppRadius.xl),
-        ),
-      );
-    for (final metric in outline.computeMetrics()) {
-      for (var start = 0.0; start < metric.length; start += _dash + _gap) {
-        canvas.drawPath(metric.extractPath(start, start + _dash), paint);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_DashedBorderPainter oldDelegate) => false;
 }
