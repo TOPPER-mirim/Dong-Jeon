@@ -5,17 +5,17 @@
  "app_name": "당근",
  "category": "shopping",
  "source_type": "text",
- "overall": "danger",
- "overall_rule_id": "R-OV-01",
+ "overall": "caution",
+ "overall_rule_id": "R-OV-02",
  "summary": [
   "이름·전화번호를 광고주에게 줘요",
-  "탈퇴해도 전화번호를 6개월 보관해요",
-  "가입 전 광고 제공 동의를 확인해요"
+  "탈퇴해도 가입 정보를 6개월 보관해요",
+  "가입 전에 선택 동의 항목을 살펴봐요"
  ],
  "level_counts": {
-  "danger": 2,
-  "caution": 4,
-  "normal": 3,
+  "danger": 1,
+  "caution": 6,
+  "normal": 2,
   "unknown": 0
  },
  "shown_count": 9,
@@ -31,15 +31,15 @@
    "evidence": [
     {
      "text": "회사는 원활한 서비스 제공을 위해 다음의 경우 개인정보 보호법 제17조 제1항 제1호에 따라 이용자의 동의를 얻어 이용자의 개인정보를 필요 최소한의 범위로만 제공합니다.",
-     "article": null
+     "article": "06"
     },
     {
      "text": "회사는 원활한 서비스 제공을 위해 수집한 목적과 합리적으로 관련된 범위 내에서 이용자의 동의 없이 필요 최소한의 범위로 안전한 방식으로 아래와 같이 이용자의 개인정보를 제공합니다.",
-     "article": null
+     "article": "06"
     },
     {
-     "text": "회사는 아래의 경우 이용자의 동의 없이 관계기관에 개인정보를 제공할 수 있습니다.",
-     "article": null
+     "text": "3. 회사는 아래의 경우 이용자의 동의 없이 관계기관에 개인정보를 제공할 수 있습니다.",
+     "article": "06"
     },
     {
      "text": "(주)당근페이 | •회원 가입, 개인 식별, 본인 확인 등 회원 관리",
@@ -56,71 +56,25 @@
    ]
   },
   {
-   "field": "ads_marketing",
-   "field_label": "맞춤형 광고 수신",
-   "level": "danger",
-   "rule_id": "R-AD-01",
-   "title": "내 기록으로 맞춤 광고를 보여줘요",
-   "reason": "광고를 받는 것이 꼭 동의해야 하는 항목에 들어 있으면 '위험'으로 분류돼요.",
-   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
-   "evidence": [
-    {
-     "text": "회사는 서비스 이용과정에서 이용자에게 최적화된 맞춤형 서비스 및 혜택 온라인 맞춤형 광고 등을 제공하기 위하여 쿠키를 활용하여 개인을 식별하는 방식으로 다음과 같은 행태정보를 수집합니다.",
-     "article": null
-    },
-    {
-     "text": "회사는 모바일 앱에서 온라인 맞춤형 광고를 위하여 광고식별자를 수집/이용 합니다.",
-     "article": null
-    },
-    {
-     "text": "이용자는 아래와 같이 모바일 단말기의 설정 변경을 통해 앱의 맞춤형 광고를 차단·허용 할 수 있습니다.",
-     "article": null
-    }
-   ]
-  },
-  {
    "field": "collected_items",
    "field_label": "수집 항목",
    "level": "caution",
    "rule_id": "R-CI-02",
-   "title": "위치·지역 정보는 동의 없이 받아요",
+   "title": "위치·지역 정보를 꼭 내야 해요",
    "reason": "꼭 동의해야 하는 항목에 위치정보가 들어 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
      "text": "회사는 다음의 개인정보 항목을 「개인정보 보호법」 제15조 제1항 제4호('계약이행')에 따라 이용자의 동의를 받지 않고 처리하고 있습니다.",
-     "article": null
-    },
-    {
-     "text": "회사는 서비스 제공을 위해 최소한의 범위에서 개인정보를 수집・이용 합니다.",
-     "article": null
+     "article": "02"
     },
     {
      "text": "서비스 이용과정에서 검색이력, 거래기록, 방문기록, 콘텐츠 생성・열람・추천을 포함한 서비스 이용기록, IP주소, 운영체제 정보・인터페이스・언어 설정과 같은 단말기 정보, 광고식별자가 생성되어 수집될 수 있습니다.",
-     "article": null
-    }
-   ]
-  },
-  {
-   "field": "purposes",
-   "field_label": "수집 목적",
-   "level": "caution",
-   "rule_id": "R-PU-01",
-   "title": "맞춤 광고 목적도 꼭 동의해야 해요",
-   "reason": "꼭 동의해야 하는 목적에 광고가 섞여 있으면 '주의'로 분류돼요.",
-   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
-   "evidence": [
-    {
-     "text": "회사는 다음의 목적을 위하여 개인정보를 처리합니다.",
-     "article": null
+     "article": "02"
     },
     {
-     "text": "물품배송, 서비스 제공, 혜택·이벤트 정보 및 참여 기회 제공, 계약서・청구서 발송, 관심사・성향・위치에 기반한 콘텐츠 및 맞춤서비스 제공, 본인인증, 연령인증, 요금결제・정산의 목적으로 개인정보를 처리합니다.",
-     "article": null
-    },
-    {
-     "text": "서비스 부정이용 방지, 관계 법령 및 당근 이용약관 위반 이용자에 대한 이용 제한 조치 목적으로 개인정보를 처리합니다.",
-     "article": null
+     "text": "회사는 다음의 개인정보 항목을 「개인정보 보호법」 제15조 제1항 제1호, 제23조 제1항 제1호에 따라 이용자의 동의를 받아 처리하고 있습니다.",
+     "article": "02"
     }
    ]
   },
@@ -129,28 +83,28 @@
    "field_label": "보유 기간",
    "level": "caution",
    "rule_id": "R-RE-02",
-   "title": "탈퇴해도 전화번호를 6개월 보관해요",
+   "title": "탈퇴해도 가입 정보를 6개월 보관해요",
    "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
-     "text": "회원가입 및 관리 : 회원탈퇴 후 6개월까지(휴대전화 변경에 따른 탈퇴 처리 및 계정 복구요청, 부정이용 이력 확인 및 재발방지를 위하여 필요한 최소한의 정보((휴대)전화번호, 암호화된 중복가입확인정보(DI)만을 보관)",
-     "article": null
+     "text": "1. 회원가입 및 관리 : 회원탈퇴 후 6개월까지(휴대전화 변경에 따른 탈퇴 처리 및 계정 복구요청, 부정이용 이력 확인 및 재발방지를 위하여 필요한 최소한의 정보((휴대)전화번호, 암호화된 중복가입확인정보(DI)만을 보관)",
+     "article": "03"
     },
     {
      "text": "(휴대)전화번호, IP, 단말기정보(OS 종류, OS Version, 디바이스 종류, 디바이스 식별값, 앱 Version), 광고식별자, 지역정보, 암호화된 중복가입확인정보(DI) : 회원탈퇴 후 6개월 또는 제재 적용에 따른 제재기간 종료 시까지(제재기간 중 탈퇴 시 탈퇴시점으로부터 최대 5년)",
+     "article": "03"
+    },
+    {
+     "text": "거래기록(판매 게시물 및 채팅내용) : 5년 2) 회사의 이용약관에 따른 서비스 재가입 확인·제재 발생 시 동일인 식별 및 부정이용 방지에 필요한 경우 (휴대)전화번호, IP, 단말기정보(OS 종류, OS Version, 디바이스 종류, 디바이스 식별값, 앱 Version), 광고식별자, 지역정보, 암호화된 중복가입확인정보(DI), 부정이용기록, 거래계좌(부정이용기록과 연관된 계좌), 채팅기록 중 부정이용기록과 관계 있는 정보(SNS계정, 피싱사이트, 계좌정보와 같은 정보를 포함함) : 회원탈퇴 후 6개월 또는 제재 적용에 따른 제재기간 종료 시까지(제재기간 중 탈퇴 시 탈퇴시점으로부터 최대 5년)",
      "article": null
     },
     {
      "text": "계약 또는 청약철회, 대금결제, 재화 등의 공급기록 : 5년",
-     "article": null
+     "article": "03"
     },
     {
      "text": "소비자 불만 또는 분쟁처리에 관한 기록 : 3년 표시・광고에 관한 기록 : 6개월 4) 「통신비밀보호법」 제15조의2(전기통신사업자의 협조의무)",
-     "article": null
-    },
-    {
-     "text": "세법이 규정하는 모든 거래에 관한 장부 및 증빙서류 : 5년",
      "article": null
     },
     {
@@ -160,71 +114,109 @@
    ]
   },
   {
-   "field": "location",
-   "field_label": "위치 정보",
-   "level": "caution",
-   "rule_id": "R-LO-01",
-   "title": "위치는 동네 서비스에만 쓰고 지워요",
-   "reason": "위치정보를 꼭 동의해야 한다면 '주의'로 분류돼요.",
-   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
-   "evidence": [
-    {
-     "text": "서비스 이용과정에서 위치정보가 수집될 수 있습니다.",
-     "article": null
-    },
-    {
-     "text": "회사에서 수집하는 위치정보의 대부분은 하이퍼로컬 서비스(동네 생활권에 기반을 둔 서비스를 의미합니다)제공을 목적으로 이용되며, 회사는 위치정보를 보관하지 않고 일회성으로 이용한 후 파기합니다.",
-     "article": null
-    },
-    {
-     "text": "회사는 개인위치정보의 수집시 「위치정보의 보호 및 이용 등에 관한 법률」 제18조에 따라 개인위치이용자의 동의를 얻어 처리하고 있습니다.",
-     "article": null
-    }
-   ]
-  },
-  {
    "field": "outsourcing",
    "field_label": "처리 위탁",
-   "level": "normal",
-   "rule_id": "R-OS-90",
-   "title": "일부 업무를 외부 업체에 맡겨요",
-   "reason": "외부 업체에 일을 맡기지 않는다고 적혀 있으면 '보통'으로 분류돼요.",
+   "level": "caution",
+   "rule_id": "R-OS-02",
+   "title": "정보 처리를 외부 업체에 맡겨요",
+   "reason": "외부 업체에 맡길 수 있다고만 적혀 있고 어느 업체인지 적혀 있지 않으면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "회사는 서비스의 원활한 제공을 위해 필요한 범위 내에서 개인정보의 처리를 일부 위탁하고 있습니다.",
-     "article": null
+     "article": "08"
     },
     {
      "text": "또한 회사는 생성형 AI를 활용하여 제공하는 서비스와 관련하여 수탁자와 기업용(Enterprise) 계약을 체결하여, 전송된 데이터가 수탁자의 대형언어모델(LLM) 학습에 무단으로 사용되지 않고 답변 생성 직후 즉각 또는 수탁자의 모니터링 목적 내에서만 최대 90일 동안 보관 후 파기되도록 하고 있습니다.",
-     "article": null
-    },
-    {
-     "text": "개인정보 처리 업무를 국외에 위탁하는 경우는 \"09 개인정보의 국외 이전\" 에서 안내 하고 있습니다.",
-     "article": null
+     "article": "08"
     }
    ]
   },
   {
    "field": "overseas_transfer",
    "field_label": "국외 이전",
-   "level": "normal",
-   "rule_id": "R-OT-90",
-   "title": "일부 정보가 해외 서버로 옮겨져요",
-   "reason": "정보를 해외로 옮기지 않는다고 적혀 있으면 '보통'으로 분류돼요.",
+   "level": "caution",
+   "rule_id": "R-OT-03",
+   "title": "일부 정보가 해외로 옮겨져요",
+   "reason": "해외로 옮길 수 있다고만 적혀 있고 어느 나라·회사로 옮기는지 적혀 있지 않으면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "회사는 서비스 이용자로부터 수집한 개인정보를 아래와 같이 국외에 위탁하고 있습니다.",
-     "article": null
+     "article": "09"
     },
     {
      "text": "서비스 제공을 위한 데이터 보관 및 인프라 운영을 위해 필수적으로 수반되는 업무들을 국외 서비스를 활용하여 제공하고 있으므로, 개인정보의 국외이전을 거부하실 경우 서비스 이용이 불가능합니다.",
-     "article": null
+     "article": "09"
+    }
+   ]
+  },
+  {
+   "field": "ads_marketing",
+   "field_label": "맞춤형 광고 수신",
+   "level": "caution",
+   "rule_id": "R-AD-02",
+   "title": "맞춤 광고에 내 활동 기록을 써요",
+   "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "회사는 모바일 앱에서 온라인 맞춤형 광고를 위하여 광고식별자를 수집/이용 합니다.",
+     "article": "11"
     },
     {
-     "text": "국외 이전을 원치 않으실 경우 앱(나의당근 > 설정 > 탈퇴하기)에서 회원탈퇴를 진행 또는 고객센터에 문의 주시기 바랍니다.",
-     "article": null
+     "text": "[광고성 정보 발송] 닉네임, (휴대)전화번호, 이용자식별값, (본인인증한 회원의 경우) 성명, 생년월일, (등록 시) 이메일, [맞춤형 광고 설정] 연령, 성별, 검색이력, 거래기록, 방문기록, 콘텐츠 생성・열람・추천을 포함한 서비스 이용기록, IP주소, 운영체제 정보・인터페이스・언어 설정과 같은 단말기 정보, 광고식별자, 서비스 내 구매 및 결제 내역, 위치정보, (등록 시) 이메일",
+     "article": "02"
+    },
+    {
+     "text": "이용자는 아래와 같이 모바일 단말기의 설정 변경을 통해 앱의 맞춤형 광고를 차단·허용 할 수 있습니다.",
+     "article": "11"
+    }
+   ]
+  },
+  {
+   "field": "location",
+   "field_label": "위치 정보",
+   "level": "caution",
+   "rule_id": "R-LO-01",
+   "title": "위치를 동네 인증 등에 써요",
+   "reason": "위치정보를 꼭 동의해야 한다면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "서비스 이용과정에서 위치정보가 수집될 수 있습니다.",
+     "article": "02"
+    },
+    {
+     "text": "회사에서 수집하는 위치정보의 대부분은 하이퍼로컬 서비스(동네 생활권에 기반을 둔 서비스를 의미합니다)제공을 목적으로 이용되며, 회사는 위치정보를 보관하지 않고 일회성으로 이용한 후 파기합니다.",
+     "article": "14"
+    },
+    {
+     "text": "회사는 개인위치정보의 수집시 「위치정보의 보호 및 이용 등에 관한 법률」 제18조 에 따라 개인위치이용자의 동의를 얻어 처리하고 있습니다.",
+     "article": "02"
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "normal",
+   "rule_id": "R-PU-90",
+   "title": "수집 목적을 항목마다 분명히 알려줘요",
+   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "물품배송, 서비스 제공, 혜택·이벤트 정보 및 참여 기회 제공, 계약서・청구서 발송, 관심사・성향・위치에 기반한 콘텐츠 및 맞춤서비스 제공, 본인인증, 연령인증, 요금결제・정산의 목적으로 개인정보를 처리합니다.",
+     "article": "01"
+    },
+    {
+     "text": "기존 서비스 제공에 더하여 서비스 이용기록, 인구통계학적 분석 및 이용자의 관심을 바탕으로 다양한 서비스 기능을 강화하고, 이용자 경험을 개선하기 위해 개인정보를 처리합니다.",
+     "article": "01"
+    },
+    {
+     "text": "회사는 서비스 이용과정에서 이용자에게 최적화된 맞춤형 서비스 및 혜택 온라인 맞춤형 광고 등을 제공하기 위하여 쿠키를 활용하여 개인을 식별하는 방식으로 다음과 같은 행태정보를 수집합니다.",
+     "article": "11"
     }
    ]
   },
@@ -233,13 +225,13 @@
    "field_label": "만 14세 미만 아동",
    "level": "normal",
    "rule_id": "R-CH-90",
-   "title": "만14세 미만은 원칙적으로 안 받아요",
+   "title": "만 14세 미만 정보는 받지 않아요",
    "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "회사는 원칙적으로 만14세 미만 아동에 대한 정보를 수집 및 이용하지 않습니다.",
-     "article": null
+     "article": "04"
     }
    ]
   }
@@ -248,8 +240,8 @@
  "optional_count": 0,
  "withdraw_guide": "이런 곳에서 동의를 끌 수 있어요: 나의당근 > 설정 > 탈퇴하기, privacy@daangnservice.com, 나의당근 > 자주묻는 질문 > 고객센터 문의하기",
  "metrics": {
-  "collected_item_count": 28,
-  "third_party_count": 21
+  "collected_item_count": 27,
+  "third_party_count": 18
  },
  "extracted": {
   "schema_version": "1.0",
@@ -262,17 +254,17 @@
     "evidence": [
      {
       "text": "회사는 다음의 개인정보 항목을 「개인정보 보호법」 제15조 제1항 제4호('계약이행')에 따라 이용자의 동의를 받지 않고 처리하고 있습니다.",
-      "article": null,
-      "verified": true
-     },
-     {
-      "text": "회사는 서비스 제공을 위해 최소한의 범위에서 개인정보를 수집・이용 합니다.",
-      "article": null,
+      "article": "02",
       "verified": true
      },
      {
       "text": "서비스 이용과정에서 검색이력, 거래기록, 방문기록, 콘텐츠 생성・열람・추천을 포함한 서비스 이용기록, IP주소, 운영체제 정보・인터페이스・언어 설정과 같은 단말기 정보, 광고식별자가 생성되어 수집될 수 있습니다.",
-      "article": null,
+      "article": "02",
+      "verified": true
+     },
+     {
+      "text": "회사는 다음의 개인정보 항목을 「개인정보 보호법」 제15조 제1항 제1호, 제23조 제1항 제1호에 따라 이용자의 동의를 받아 처리하고 있습니다.",
+      "article": "02",
       "verified": true
      }
     ],
@@ -283,8 +275,8 @@
       "required": true
      },
      {
-      "name": "성명",
-      "data_type": "identity",
+      "name": "지역정보",
+      "data_type": "location",
       "required": true
      },
      {
@@ -298,8 +290,23 @@
       "required": true
      },
      {
-      "name": "지역정보",
-      "data_type": "location",
+      "name": "프로필 사진",
+      "data_type": "media",
+      "required": false
+     },
+     {
+      "name": "이메일",
+      "data_type": "contact",
+      "required": false
+     },
+     {
+      "name": "비밀번호",
+      "data_type": "account",
+      "required": false
+     },
+     {
+      "name": "성명",
+      "data_type": "identity",
       "required": true
      },
      {
@@ -323,18 +330,18 @@
       "required": true
      },
      {
-      "name": "이메일",
-      "data_type": "contact",
-      "required": false
-     },
-     {
-      "name": "비밀번호",
-      "data_type": "account",
-      "required": false
-     },
-     {
-      "name": "프로필 사진",
+      "name": "얼굴사진, 실시간 촬영얼굴(셀카)",
       "data_type": "media",
+      "required": false
+     },
+     {
+      "name": "안면 정보(얼굴 특징정보)",
+      "data_type": "sensitive",
+      "required": false
+     },
+     {
+      "name": "주민등록등본상 주소",
+      "data_type": "contact",
       "required": false
      },
      {
@@ -343,7 +350,12 @@
       "required": false
      },
      {
-      "name": "결제정보(카드사·일부 카드번호 식별자, 결제수단정보)",
+      "name": "공동현관 비밀번호",
+      "data_type": "account",
+      "required": false
+     },
+     {
+      "name": "결제정보, 결제수단정보",
       "data_type": "payment",
       "required": false
      },
@@ -353,9 +365,19 @@
       "required": false
      },
      {
-      "name": "채팅 내용(채팅방ID, 메시지 원문)",
+      "name": "채팅 내용",
       "data_type": "other",
       "required": true
+     },
+     {
+      "name": "러닝 기록(이동 경로 포함)",
+      "data_type": "sensitive",
+      "required": false
+     },
+     {
+      "name": "대화창·게시글 입력 내용, 업로드 이미지, 음성대화",
+      "data_type": "media",
+      "required": false
      },
      {
       "name": "검색이력, 거래기록, 방문기록, 서비스 이용기록",
@@ -368,7 +390,7 @@
       "required": true
      },
      {
-      "name": "단말기 정보(운영체제 정보・인터페이스・언어 설정, 디바이스 식별값)",
+      "name": "단말기 정보",
       "data_type": "device",
       "required": true
      },
@@ -381,41 +403,6 @@
       "name": "위치정보",
       "data_type": "location",
       "required": true
-     },
-     {
-      "name": "러닝 기록(이동 경로 포함)",
-      "data_type": "location",
-      "required": false
-     },
-     {
-      "name": "건강·운동 앱 달리기 기록(운동 시작·종료 시각, 운동 시간, 이동거리)",
-      "data_type": "sensitive",
-      "required": false
-     },
-     {
-      "name": "본인확인가능 증명서에서 발췌한 얼굴사진, 실시간 촬영얼굴(셀카)",
-      "data_type": "media",
-      "required": false
-     },
-     {
-      "name": "안면 정보(얼굴 특징정보)",
-      "data_type": "sensitive",
-      "required": false
-     },
-     {
-      "name": "주민등록등본상 주소",
-      "data_type": "sensitive",
-      "required": false
-     },
-     {
-      "name": "생성형 AI 서비스 이용 시 입력 내용, 업로드 이미지, 음성대화",
-      "data_type": "media",
-      "required": false
-     },
-     {
-      "name": "알바 학력·자격·경력정보",
-      "data_type": "other",
-      "required": false
      }
     ]
    },
@@ -423,18 +410,18 @@
     "found": true,
     "evidence": [
      {
-      "text": "회사는 다음의 목적을 위하여 개인정보를 처리합니다.",
-      "article": null,
-      "verified": true
-     },
-     {
       "text": "물품배송, 서비스 제공, 혜택·이벤트 정보 및 참여 기회 제공, 계약서・청구서 발송, 관심사・성향・위치에 기반한 콘텐츠 및 맞춤서비스 제공, 본인인증, 연령인증, 요금결제・정산의 목적으로 개인정보를 처리합니다.",
-      "article": null,
+      "article": "01",
       "verified": true
      },
      {
-      "text": "서비스 부정이용 방지, 관계 법령 및 당근 이용약관 위반 이용자에 대한 이용 제한 조치 목적으로 개인정보를 처리합니다.",
-      "article": null,
+      "text": "기존 서비스 제공에 더하여 서비스 이용기록, 인구통계학적 분석 및 이용자의 관심을 바탕으로 다양한 서비스 기능을 강화하고, 이용자 경험을 개선하기 위해 개인정보를 처리합니다.",
+      "article": "01",
+      "verified": true
+     },
+     {
+      "text": "회사는 서비스 이용과정에서 이용자에게 최적화된 맞춤형 서비스 및 혜택 온라인 맞춤형 광고 등을 제공하기 위하여 쿠키를 활용하여 개인을 식별하는 방식으로 다음과 같은 행태정보를 수집합니다.",
+      "article": "11",
       "verified": true
      }
     ],
@@ -445,28 +432,28 @@
       "required": true
      },
      {
-      "purpose": "재화 또는 서비스 제공(물품배송, 결제·정산, 맞춤서비스 제공)",
+      "purpose": "재화 또는 서비스 제공(물품배송, 요금결제·정산, 본인인증 등)",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "서비스 개선 및 신규 서비스 개발(AI 기술 적용 가능)",
+      "purpose": "혜택·이벤트 정보 및 참여 기회 제공",
+      "purpose_type": "marketing",
+      "required": null
+     },
+     {
+      "purpose": "서비스 개선 및 신규 서비스 개발(AI 기술 활용 포함)",
       "purpose_type": "analytics",
       "required": null
      },
      {
-      "purpose": "서비스 부정이용 방지 및 이용 제한 조치",
+      "purpose": "서비스 부정이용 방지, 이용 제한 조치",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "온라인 맞춤형 광고",
+      "purpose": "관심사・성향・위치에 기반한 온라인 맞춤형 광고 제공",
       "purpose_type": "ads",
-      "required": true
-     },
-     {
-      "purpose": "광고성 정보 발송",
-      "purpose_type": "marketing",
       "required": false
      }
     ]
@@ -475,17 +462,22 @@
     "found": true,
     "evidence": [
      {
-      "text": "회원가입 및 관리 : 회원탈퇴 후 6개월까지(휴대전화 변경에 따른 탈퇴 처리 및 계정 복구요청, 부정이용 이력 확인 및 재발방지를 위하여 필요한 최소한의 정보((휴대)전화번호, 암호화된 중복가입확인정보(DI)만을 보관)",
-      "article": null,
+      "text": "1. 회원가입 및 관리 : 회원탈퇴 후 6개월까지(휴대전화 변경에 따른 탈퇴 처리 및 계정 복구요청, 부정이용 이력 확인 및 재발방지를 위하여 필요한 최소한의 정보((휴대)전화번호, 암호화된 중복가입확인정보(DI)만을 보관)",
+      "article": "03",
       "verified": true
      },
      {
       "text": "(휴대)전화번호, IP, 단말기정보(OS 종류, OS Version, 디바이스 종류, 디바이스 식별값, 앱 Version), 광고식별자, 지역정보, 암호화된 중복가입확인정보(DI) : 회원탈퇴 후 6개월 또는 제재 적용에 따른 제재기간 종료 시까지(제재기간 중 탈퇴 시 탈퇴시점으로부터 최대 5년)",
-      "article": null,
+      "article": "03",
       "verified": true
      },
      {
       "text": "계약 또는 청약철회, 대금결제, 재화 등의 공급기록 : 5년",
+      "article": "03",
+      "verified": true
+     },
+     {
+      "text": "거래기록(판매 게시물 및 채팅내용) : 5년 2) 회사의 이용약관에 따른 서비스 재가입 확인·제재 발생 시 동일인 식별 및 부정이용 방지에 필요한 경우 (휴대)전화번호, IP, 단말기정보(OS 종류, OS Version, 디바이스 종류, 디바이스 식별값, 앱 Version), 광고식별자, 지역정보, 암호화된 중복가입확인정보(DI), 부정이용기록, 거래계좌(부정이용기록과 연관된 계좌), 채팅기록 중 부정이용기록과 관계 있는 정보(SNS계정, 피싱사이트, 계좌정보와 같은 정보를 포함함) : 회원탈퇴 후 6개월 또는 제재 적용에 따른 제재기간 종료 시까지(제재기간 중 탈퇴 시 탈퇴시점으로부터 최대 5년)",
       "article": null,
       "verified": true
      },
@@ -498,30 +490,25 @@
       "text": "컴퓨터통신, 인터넷 로그기록자료, 접속지 추적자료 : 3개월",
       "article": null,
       "verified": true
-     },
-     {
-      "text": "세법이 규정하는 모든 거래에 관한 장부 및 증빙서류 : 5년",
-      "article": null,
-      "verified": true
      }
     ],
     "items": [
      {
-      "data": "(휴대)전화번호, 암호화된 중복가입확인정보(DI)",
+      "data": "회원가입 및 관리 정보((휴대)전화번호, 암호화된 중복가입확인정보(DI))",
       "period_text": "회원탈퇴 후 6개월까지",
       "period_months": 6,
       "after_withdrawal": true,
       "legal_basis": null
      },
      {
-      "data": "(휴대)전화번호, IP, 단말기정보, 광고식별자, 지역정보, DI (재가입 확인·제재 시 부정이용 방지)",
+      "data": "재가입 확인·제재 대비 정보((휴대)전화번호, IP, 단말기정보, 광고식별자, 지역정보, DI 등)",
       "period_text": "회원탈퇴 후 6개월 또는 제재기간 종료 시까지(제재기간 중 탈퇴 시 탈퇴시점으로부터 최대 5년)",
-      "period_months": null,
+      "period_months": 60,
       "after_withdrawal": true,
       "legal_basis": null
      },
      {
-      "data": "거래기록(판매 게시물 및 채팅내용) (개인간 거래 분쟁 해결)",
+      "data": "거래기록(판매 게시물 및 채팅내용)",
       "period_text": "5년",
       "period_months": 60,
       "after_withdrawal": true,
@@ -563,18 +550,18 @@
       "legal_basis": "국세기본법"
      },
      {
-      "data": "위치정보 수집∙이용∙제공 사실 확인자료",
-      "period_text": "6개월 이상",
-      "period_months": 6,
-      "after_withdrawal": true,
-      "legal_basis": "위치정보의 보호 및 이용 등에 관한 법률"
-     },
-     {
       "data": "러닝 기록(이동 경로 포함)",
       "period_text": "이용자가 해당 기록을 삭제하거나 서비스에서 탈퇴할 때까지",
       "period_months": null,
       "after_withdrawal": false,
       "legal_basis": null
+     },
+     {
+      "data": "위치정보 수집·이용·제공 사실 확인자료",
+      "period_text": "6개월 이상",
+      "period_months": 6,
+      "after_withdrawal": true,
+      "legal_basis": "위치정보의 보호 및 이용 등에 관한 법률"
      }
     ]
    },
@@ -583,17 +570,17 @@
     "evidence": [
      {
       "text": "회사는 원활한 서비스 제공을 위해 다음의 경우 개인정보 보호법 제17조 제1항 제1호에 따라 이용자의 동의를 얻어 이용자의 개인정보를 필요 최소한의 범위로만 제공합니다.",
-      "article": null,
+      "article": "06",
       "verified": true
      },
      {
       "text": "회사는 원활한 서비스 제공을 위해 수집한 목적과 합리적으로 관련된 범위 내에서 이용자의 동의 없이 필요 최소한의 범위로 안전한 방식으로 아래와 같이 이용자의 개인정보를 제공합니다.",
-      "article": null,
+      "article": "06",
       "verified": true
      },
      {
-      "text": "회사는 아래의 경우 이용자의 동의 없이 관계기관에 개인정보를 제공할 수 있습니다.",
-      "article": null,
+      "text": "3. 회사는 아래의 경우 이용자의 동의 없이 관계기관에 개인정보를 제공할 수 있습니다.",
+      "article": "06",
       "verified": true
      },
      {
@@ -615,22 +602,18 @@
     "recipients": [
      {
       "name": "(주)당근페이",
-      "purpose": "회원 관리, 서비스 개선 및 신규 서비스 연구·개발, 결제·송금 및 리워드 등 서비스 이용 혜택 제공, 부정 이용 방지",
+      "purpose": "회원 관리, 서비스 개선, 당근페이 결제·리워드 등 혜택 제공, 부정이용 방지",
       "purpose_type": "service",
       "data_items": [
        "이용자식별값",
-       "CI",
-       "DI",
+       "동일인식별정보(CI)",
+       "중복가입확인정보(DI)",
        "성명",
        "(휴대)전화번호",
        "생년월일",
        "성별",
-       "통신사",
        "프로필사진",
        "닉네임",
-       "검색이력",
-       "거래기록",
-       "방문기록",
        "서비스 이용기록",
        "IP주소",
        "단말기 정보"
@@ -638,6 +621,7 @@
       "data_types": [
        "identity",
        "contact",
+       "media",
        "behavior",
        "device"
       ],
@@ -646,7 +630,7 @@
      },
      {
       "name": "농협은행(주)",
-      "purpose": "안심거래 API서비스를 통한 가상계좌 생성 및 관리, 입금 확인, 정산금 지급 처리, 예치금관리",
+      "purpose": "안심거래 가상계좌 생성·관리, 입금 확인, 정산금 지급 처리",
       "purpose_type": "service",
       "data_items": [
        "입금(환불)·정산계좌정보",
@@ -655,8 +639,8 @@
        "거래정보"
       ],
       "data_types": [
-       "identity",
-       "payment"
+       "payment",
+       "identity"
       ],
       "required": null,
       "period_text": "「전자금융거래법」 제22조에 따라 거래 종료 후 5년간 보관"
@@ -672,7 +656,8 @@
       ],
       "data_types": [
        "identity",
-       "contact"
+       "contact",
+       "account"
       ],
       "required": null,
       "period_text": "거래완료 시까지"
@@ -695,8 +680,21 @@
       "period_text": "제한된 기간동안(최대 2년) 제공됨"
      },
      {
+      "name": "당근알바 사장님",
+      "purpose": "지원자의 지원 요청에 따른 지원서 전달 및 채용절차 진행",
+      "purpose_type": "service",
+      "data_items": [
+       "지원자 프로필 및 지원서 내 기재 사항"
+      ],
+      "data_types": [
+       "identity",
+       "contact"
+      ],
+      "required": true,
+      "period_text": "지원 완료 후 3개월까지"
+     },
+     {
       "name": "자격증 발급기관(대한상공회의소, 한국교통안전공단)",
-      "count": 2,
       "purpose": "자격증 취득자 본인확인, 취득 자격정보 및 진위 확인",
       "purpose_type": "service",
       "data_items": [
@@ -710,7 +708,6 @@
      },
      {
       "name": "DB손해보험(주), (주)다성 보험중개",
-      "count": 2,
       "purpose": "이웃알바 보험(영문영업배상책임보험) 가입",
       "purpose_type": "service",
       "data_items": [
@@ -718,8 +715,7 @@
        "성별",
        "생년월일",
        "(휴대)전화번호",
-       "암호화된 이용자식별값(CI)",
-       "피보험자의 구직정보",
+       "구직정보",
        "보험계약정보"
       ],
       "data_types": [
@@ -732,7 +728,6 @@
      },
      {
       "name": "당근예약 사업자, (주)헤렌",
-      "count": 2,
       "purpose": "사업자와 이용자의 원활한 예약진행, 고객상담 및 관리, 분쟁해결",
       "purpose_type": "service",
       "data_items": [
@@ -754,20 +749,21 @@
       "purpose_type": "service",
       "data_items": [
        "방문지 정보",
-       "공동현관 비밀번호(해당 시)",
        "출발/도착지주소",
-       "요청자 프로필 정보"
+       "요청자 프로필 정보",
+       "공동현관 비밀번호(해당 시)"
       ],
       "data_types": [
        "contact",
-       "identity"
+       "identity",
+       "account"
       ],
       "required": null,
       "period_text": "이용자 요청에 따른 전문가 서비스 제공 완료 시까지"
      },
      {
       "name": "(주)크린토피아",
-      "purpose": "세탁 서비스의 진행(수거·배송) 및 이용내역 확인을 포함한 서비스 제공",
+      "purpose": "세탁 서비스의 진행(수거·배송) 및 이용내역 확인",
       "purpose_type": "service",
       "data_items": [
        "수거/배송지 정보(성명・주소・(휴대)전화번호)",
@@ -775,7 +771,8 @@
       ],
       "data_types": [
        "identity",
-       "contact"
+       "contact",
+       "account"
       ],
       "required": null,
       "period_text": "세탁 서비스 완료 시까지"
@@ -797,7 +794,7 @@
      },
      {
       "name": "포장주문 업체",
-      "purpose": "이용자의 요청에 따른 서비스 제공과 사업자간의 소통 및 고객·이력관리, 분쟁해결",
+      "purpose": "이용자의 요청에 따른 서비스 제공, 고객·이력관리, 분쟁해결",
       "purpose_type": "service",
       "data_items": [
        "(휴대)전화번호",
@@ -812,7 +809,7 @@
      },
      {
       "name": "(주)갓차모빌라이즈",
-      "purpose": "세차서비스의 진행(방문세차) 및 이용내역 확인을 포함한 서비스 제공",
+      "purpose": "세차서비스의 진행(방문세차) 및 이용내역 확인",
       "purpose_type": "service",
       "data_items": [
        "(휴대)전화번호",
@@ -829,7 +826,7 @@
      },
      {
       "name": "당근초특가 판매자",
-      "purpose": "이용자의 요청에 따른 서비스 또는 물품 제공과 고객·이력관리, 분쟁해결",
+      "purpose": "이용자의 요청에 따른 서비스 또는 물품 제공, 고객·이력관리, 분쟁해결",
       "purpose_type": "service",
       "data_items": [
        "이용자 정보(닉네임)",
@@ -844,7 +841,7 @@
      },
      {
       "name": "행정안전부(전자문서지갑 포털)",
-      "purpose": "이용자가 신청한 전자문서지갑 주소 확인 및 발급",
+      "purpose": "전자문서지갑 주소 확인 및 발급, 전자증명서 발급",
       "purpose_type": "service",
       "data_items": [
        "암호화된 동일인식별정보(CI)",
@@ -852,12 +849,15 @@
        "성명",
        "생년월일",
        "(휴대)전화번호",
-       "성별"
+       "성별",
+       "주소",
+       "세대 구성원 성명, 구성원 주민등록번호"
       ],
       "data_types": [
        "identity",
        "contact",
-       "device"
+       "device",
+       "sensitive"
       ],
       "required": null,
       "period_text": "전자문서지갑 주소 폐기시(또는 유효기간 경과 시), 또는 서비스 해지까지"
@@ -891,7 +891,8 @@
       ],
       "data_types": [
        "identity",
-       "contact"
+       "contact",
+       "behavior"
       ],
       "required": null,
       "period_text": "배송 완료일로부터 5년간 보관 후 파기"
@@ -914,21 +915,6 @@
       ],
       "required": null,
       "period_text": "회원 탈퇴 후 90일간 보관 후 파기"
-     },
-     {
-      "name": "당근알바 사장님(동의 없이 제공)",
-      "purpose": "지원자의 지원 요청에 따른 지원서 전달 및 구인자의 채용 기준을 고려한 채용절차 진행",
-      "purpose_type": "service",
-      "data_items": [
-       "지원자 프로필 및 지원서 내 기재 사항"
-      ],
-      "data_types": [
-       "identity",
-       "contact",
-       "other"
-      ],
-      "required": true,
-      "period_text": "지원 완료 후 3개월까지"
      }
     ],
     "provides": true,
@@ -939,17 +925,12 @@
     "evidence": [
      {
       "text": "회사는 서비스의 원활한 제공을 위해 필요한 범위 내에서 개인정보의 처리를 일부 위탁하고 있습니다.",
-      "article": null,
+      "article": "08",
       "verified": true
      },
      {
       "text": "또한 회사는 생성형 AI를 활용하여 제공하는 서비스와 관련하여 수탁자와 기업용(Enterprise) 계약을 체결하여, 전송된 데이터가 수탁자의 대형언어모델(LLM) 학습에 무단으로 사용되지 않고 답변 생성 직후 즉각 또는 수탁자의 모니터링 목적 내에서만 최대 90일 동안 보관 후 파기되도록 하고 있습니다.",
-      "article": null,
-      "verified": true
-     },
-     {
-      "text": "개인정보 처리 업무를 국외에 위탁하는 경우는 \"09 개인정보의 국외 이전\" 에서 안내 하고 있습니다.",
-      "article": null,
+      "article": "08",
       "verified": true
      }
     ],
@@ -960,17 +941,12 @@
     "evidence": [
      {
       "text": "회사는 서비스 이용자로부터 수집한 개인정보를 아래와 같이 국외에 위탁하고 있습니다.",
-      "article": null,
+      "article": "09",
       "verified": true
      },
      {
       "text": "서비스 제공을 위한 데이터 보관 및 인프라 운영을 위해 필수적으로 수반되는 업무들을 국외 서비스를 활용하여 제공하고 있으므로, 개인정보의 국외이전을 거부하실 경우 서비스 이용이 불가능합니다.",
-      "article": null,
-      "verified": true
-     },
-     {
-      "text": "국외 이전을 원치 않으실 경우 앱(나의당근 > 설정 > 탈퇴하기)에서 회원탈퇴를 진행 또는 고객센터에 문의 주시기 바랍니다.",
-      "article": null,
+      "article": "09",
       "verified": true
      }
     ],
@@ -980,28 +956,28 @@
     "found": true,
     "evidence": [
      {
-      "text": "회사는 서비스 이용과정에서 이용자에게 최적화된 맞춤형 서비스 및 혜택 온라인 맞춤형 광고 등을 제공하기 위하여 쿠키를 활용하여 개인을 식별하는 방식으로 다음과 같은 행태정보를 수집합니다.",
-      "article": null,
+      "text": "회사는 모바일 앱에서 온라인 맞춤형 광고를 위하여 광고식별자를 수집/이용 합니다.",
+      "article": "11",
       "verified": true
      },
      {
-      "text": "회사는 모바일 앱에서 온라인 맞춤형 광고를 위하여 광고식별자를 수집/이용 합니다.",
-      "article": null,
+      "text": "[광고성 정보 발송] 닉네임, (휴대)전화번호, 이용자식별값, (본인인증한 회원의 경우) 성명, 생년월일, (등록 시) 이메일, [맞춤형 광고 설정] 연령, 성별, 검색이력, 거래기록, 방문기록, 콘텐츠 생성・열람・추천을 포함한 서비스 이용기록, IP주소, 운영체제 정보・인터페이스・언어 설정과 같은 단말기 정보, 광고식별자, 서비스 내 구매 및 결제 내역, 위치정보, (등록 시) 이메일",
+      "article": "02",
       "verified": true
      },
      {
       "text": "이용자는 아래와 같이 모바일 단말기의 설정 변경을 통해 앱의 맞춤형 광고를 차단·허용 할 수 있습니다.",
-      "article": null,
+      "article": "11",
       "verified": true
      }
     ],
     "personalized_ads": {
      "provided": true,
-     "required": true
+     "required": false
     },
     "marketing_messages": {
      "provided": true,
-     "required": false,
+     "required": null,
      "channels": []
     }
    },
@@ -1010,22 +986,22 @@
     "evidence": [
      {
       "text": "서비스 이용과정에서 위치정보가 수집될 수 있습니다.",
-      "article": null,
+      "article": "02",
       "verified": true
      },
      {
       "text": "회사에서 수집하는 위치정보의 대부분은 하이퍼로컬 서비스(동네 생활권에 기반을 둔 서비스를 의미합니다)제공을 목적으로 이용되며, 회사는 위치정보를 보관하지 않고 일회성으로 이용한 후 파기합니다.",
-      "article": null,
+      "article": "14",
       "verified": true
      },
      {
-      "text": "회사는 개인위치정보의 수집시 「위치정보의 보호 및 이용 등에 관한 법률」 제18조에 따라 개인위치이용자의 동의를 얻어 처리하고 있습니다.",
-      "article": null,
+      "text": "회사는 개인위치정보의 수집시 「위치정보의 보호 및 이용 등에 관한 법률」 제18조 에 따라 개인위치이용자의 동의를 얻어 처리하고 있습니다.",
+      "article": "02",
       "verified": true
      }
     ],
     "collected": true,
-    "purpose": "동네 인증, 지도 서비스 등 이용 편의 제공, 콘텐츠 제공·추천, 서비스 고도화, 부정 이용 방지",
+    "purpose": "동네 인증, 지도 표시 등 서비스 이용 편의 제공, 콘텐츠·광고성 소재 추천, 서비스 고도화, 부정 이용 방지",
     "required": true
    },
    "children_under_14": {
@@ -1033,11 +1009,11 @@
     "evidence": [
      {
       "text": "회사는 원칙적으로 만14세 미만 아동에 대한 정보를 수집 및 이용하지 않습니다.",
-      "article": null,
+      "article": "04",
       "verified": true
      }
     ],
-    "accepts_children": false,
+    "accepts_children": null,
     "guardian_consent": null,
     "method": null
    },
@@ -1046,17 +1022,17 @@
     "evidence": [
      {
       "text": "이용자는 서비스 내 설정기능을 통해 직접 개인정보를 조회・변경 할 수 있으며 가입해지(동의철회)를 위해서 아래의 경로를 따를 수 있습니다.",
-      "article": null,
+      "article": "12",
       "verified": true
      },
      {
       "text": "동의철회 : 나의당근 > 설정 > 탈퇴하기",
-      "article": null,
+      "article": "12",
       "verified": true
      },
      {
-      "text": "혹은 고객센터로 문의주시면 지체없이 조치해 드리도록 하겠습니다.",
-      "article": null,
+      "text": "권리행사는 회사에 대해 「개인정보 보호법 시행령」 제41조 제1항에 따라 서면, 전자우편, 모사전송(FAX) 등을 통하여 하실 수 있으며, 회사는 이에 대해 지체없이 조치하겠습니다.",
+      "article": "12",
       "verified": true
      }
     ],

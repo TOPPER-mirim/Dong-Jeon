@@ -8,38 +8,61 @@
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "맞춤 광고에 내 정보를 필수로 써요",
-  "외부 제휴사에 정보를 줄 수 있어요",
-  "가입 전 광고 동의를 꼭 확인하세요"
+  "맞춤 광고에 내 활동 기록을 써요",
+  "위치정보를 꼭 내야 해요",
+  "가입 전 동의 항목을 꼭 확인해요"
  ],
  "level_counts": {
   "danger": 1,
-  "caution": 3,
-  "normal": 3,
+  "caution": 6,
+  "normal": 1,
   "unknown": 1
  },
- "shown_count": 8,
+ "shown_count": 9,
  "cards": [
   {
    "field": "ads_marketing",
    "field_label": "맞춤형 광고 수신",
    "level": "danger",
    "rule_id": "R-AD-01",
-   "title": "맞춤형 광고에 내 정보를 필수로 써요",
+   "title": "맞춤 광고에 내 활동 기록을 써요",
    "reason": "광고를 받는 것이 꼭 동의해야 하는 항목에 들어 있으면 '위험'으로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
      "text": "또한 이용자에게 정보로서 가치있는 개인 맞춤 광고를 제공 및 표시하는 데에 개인정보를 이용합니다.",
-     "article": "3."
+     "article": null
+    },
+    {
+     "text": "네이버는 이용자에게 무의미하고 불필요한 광고 노출을 줄이고, 이용자의 관심 및 흥미 등을 반영하여 ‘정보로 가치있는 광고’를 노출하기 위해 행태정보를 활용하는 경우가 있습니다.",
+     "article": null
     },
     {
      "text": "단, 마케팅·프로모션 과정에서의 개인정보 처리는 필요할 경우, 관련 법령에 따라 이용자의 별도 동의를 받고 진행합니다.",
-     "article": "3."
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "collected_items",
+   "field_label": "수집 항목",
+   "level": "caution",
+   "rule_id": "R-CI-02",
+   "title": "위치정보를 꼭 내야 하는 정보로 받아요",
+   "reason": "꼭 동의해야 하는 항목에 위치정보가 들어 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "IP주소, 쿠키, 서비스 이용 기록, 기기정보, 위치정보, 이미지 및 음성 정보(이미지나 음성을 이용한 서비스를 이용 하는 경우)",
+     "article": null
     },
     {
-     "text": "이용자는 쿠키에 대한 선택권을 가지고 있으며, 웹브라우저에서 옵션을 설정함으로써 모든 쿠키를 허용하거나, 쿠키가 저장될 때마다 확인을 거치거나, 아니면 모든 쿠키의 저장을 거부할 수도 있습니다.",
-     "article": "11."
+     "text": "아이디, 비밀번호, 이름, 생년월일, 성별, 휴대전화번호, 이메일 주소(본인확인 이메일 주소 등록 시)",
+     "article": null
+    },
+    {
+     "text": "연계정보(CI), 중복가입 확인정보(DI), 내외국인 정보",
+     "article": null
     }
    ]
   },
@@ -48,21 +71,21 @@
    "field_label": "수집 목적",
    "level": "caution",
    "rule_id": "R-PU-01",
-   "title": "광고가 필수 동의 목적에 들어 있어요",
+   "title": "맞춤 광고 목적은 꼭 동의해야 해요",
    "reason": "꼭 동의해야 하는 목적에 광고가 섞여 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
      "text": "또한 이용자에게 정보로서 가치있는 개인 맞춤 광고를 제공 및 표시하는 데에 개인정보를 이용합니다.",
-     "article": "3."
+     "article": null
     },
     {
      "text": "또한 검색 결과를 포함한 기존 네이버 콘텐츠 및 서비스(광고 포함) 제공을 위해 개인정보를 이용하며, 이용자에게 유용한 이벤트 정보와 참여 기회 제공, 마케팅·프로모션을 목적으로도 개인정보를 이용합니다.",
-     "article": "3."
+     "article": null
     },
     {
-     "text": "회사가 제공하는 네이버 웹사이트 및 응용프로그램(어플리케이션, 앱) 서비스에서의 회원관리, 맞춤 서비스 제공 및 개선, 신규 기술ㆍ서비스의 발굴 및 개발, 안전한 이용환경 구축 등을 위하여 개인정보를 이용합니다.",
-     "article": "3."
+     "text": "네이버 서비스 제공 및 개선, 새로운 기술 개발과 신규 서비스 요소의 발굴, 서비스 경험 향상, 개인 맞춤형 서비스(광고 포함) 제공 등 네이버 서비스 전반에 인공지능(AI) 기술이 적용되며, 인공지능 기술 개발을 위하여 개인정보를 이용합니다.",
+     "article": null
     }
    ]
   },
@@ -71,10 +94,14 @@
    "field_label": "보유 기간",
    "level": "caution",
    "rule_id": "R-RE-01",
-   "title": "탈퇴해도 광고 기록은 6개월 보관해요",
+   "title": "탈퇴해도 결제·계약 기록은 5년 보관해요",
    "reason": "탈퇴한 뒤에도 정보를 일정 기간 보관한다고 적혀 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 끌 수 없어요. 법에서 정한 보관이라 선택 항목이 아니에요.",
    "evidence": [
+    {
+     "text": "네이버는 위치정보의 보호 및 이용 등에 관한 법률 제16조 제2항에 근거하여 이용자의 위치정보 수집ㆍ이용ㆍ제공사실 확인자료를 위치정보시스템에 자동으로 기록하며, 6개월 이상 보관합니다.",
+     "article": null
+    },
     {
      "text": "표시·광고에 관한 기록 | 6개월 | 계약 또는 청약철회 등에 관한 기록",
      "article": null
@@ -89,15 +116,11 @@
     },
     {
      "text": "아래와 같이 관련 법령에서 일정기간 정보 보관을 규정하고 있는 경우가 있으며, 네이버는 이 기간 동안 법령의 규정에 따라 개인정보를 보관하고, 다른 목적으로는 절대 이용하지 않습니다.",
-     "article": "8."
+     "article": null
     },
     {
      "text": "네이버는 안전한 서비스 이용 환경을 제공하기 위하여, 비정상적인 접속 시도나 부정 이용 행위를 탐지・방지하기 위한 목적으로 개인정보를 일정기간 동안 보관・분석하는 경우가 있습니다.",
-     "article": "8."
-    },
-    {
-     "text": "네이버는 개인정보의 이용목적이 달성되면 지체없이 파기하고 있습니다.",
-     "article": "8."
+     "article": null
     }
    ]
   },
@@ -106,67 +129,63 @@
    "field_label": "제3자 제공",
    "level": "caution",
    "rule_id": "R-TP-02",
-   "title": "외부 제휴사에 동의하면 정보를 줘요",
+   "title": "제휴사 서비스 이용 시 정보를 줘요",
    "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
      "text": "네이버는 이용자가 외부 제휴사의 서비스를 이용하기 위하여 개인정보 제공에 직접 동의를 한 경우, 그리고 관련 법령에 의거해 네이버에 개인정보 제출 의무가 발생한 경우, 이용자의 생명이나 안전에 급박한 위험이 확인되어 이를 해소하기 위한 경우에 한하여 개인정보를 제공합니다.",
-     "article": "4."
+     "article": null
     },
     {
      "text": "네이버는 적법 근거 없이 이용자의 개인정보를 외부에 제공하지 않습니다.",
-     "article": "4."
+     "article": null
     },
     {
      "text": "네이버는 서비스 이용 과정에서 행태정보를 위탁하거나 제3자에 제공하는 경우가 있습니다.",
-     "article": "11."
+     "article": null
     }
    ]
   },
   {
    "field": "outsourcing",
    "field_label": "처리 위탁",
-   "level": "normal",
-   "rule_id": "R-OS-90",
-   "title": "일부 업무를 외부 업체에 맡겨요",
-   "reason": "외부 업체에 일을 맡기지 않는다고 적혀 있으면 '보통'으로 분류돼요.",
+   "level": "caution",
+   "rule_id": "R-OS-02",
+   "title": "정보 처리 일부를 외부 업체에 맡겨요",
+   "reason": "외부 업체에 맡길 수 있다고만 적혀 있고 어느 업체인지 적혀 있지 않으면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "네이버는 서비스 제공을 위하여 필요한 업무 중 일부를 외부 업체에 위탁하고 있으며, 위탁받은 업체가 개인정보 보호법에 따라 개인정보를 안전하게 처리하도록 필요한 사항을 규정하고 관리/감독을 하고 있습니다.",
-     "article": "7."
+     "article": null
     },
     {
      "text": "네이버는 편리하고 더 나은 서비스를 제공하기 위해 업무 중 일부를 외부에 위탁하고 있습니다.",
-     "article": "7."
-    },
-    {
-     "text": "네이버가 수탁업체에 위탁하는 업무와 관련된 서비스를 이용하지 않는 경우, 이용자의 개인정보가 수탁업체에 제공되지 않습니다.",
-     "article": "7."
+     "article": null
     }
    ]
   },
   {
    "field": "location",
    "field_label": "위치 정보",
-   "level": "normal",
-   "rule_id": "R-LO-90",
-   "title": "위치 정보는 검색·길 안내 등에 써요",
-   "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
-   "note": null,
+   "level": "caution",
+   "rule_id": "R-LO-01",
+   "title": "위치정보를 받아서 광고·길 안내에 써요",
+   "reason": "위치정보를 꼭 동의해야 한다면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
-     "text": "네이버가 위치기반서비스를 제공하기 위해 개인위치정보를 처리하는 목적은 아래와 같습니다.",
-     "article": "10."
+     "text": "IP주소, 쿠키, 서비스 이용 기록, 기기정보, 위치정보, 이미지 및 음성 정보(이미지나 음성을 이용한 서비스를 이용 하는 경우)",
+     "article": null
     },
     {
-     "text": "검색결과 또는 기타 서비스 이용 과정에서 개인위치정보주체 또는 이동성 있는 기기의 위치를 이용하여 광고소재를 제시합니다.",
-     "article": "10."
+     "text": "네이버가 위치기반서비스를 제공하기 위해 개인위치정보를 처리하는 목적은 아래와 같습니다.",
+     "article": null
     },
     {
      "text": "네이버는 대부분의 위치기반서비스에서 개인위치정보를 일회성 또는 임시로 이용 후 지체없이 파기합니다.",
-     "article": "10."
+     "article": null
     }
    ]
   },
@@ -175,21 +194,21 @@
    "field_label": "만 14세 미만 아동",
    "level": "normal",
    "rule_id": "R-CH-90",
-   "title": "14세 미만은 보호자 동의를 받아요",
+   "title": "만 14세 미만은 보호자 동의를 받아요",
    "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "네이버는 만 14세 미만 아동의 개인정보 수집 시 아동 보호를 위해 법정대리인(부모 등 아동의 보호자)의 동의를 받고 있습니다.",
-     "article": "2."
+     "article": null
+    },
+    {
+     "text": "법정대리인 동의 확인",
+     "article": null
     },
     {
      "text": "법정대리인의 정보(법정대리인의 이름, 중복가입확인정보(DI), 휴대전화번호(아이핀 인증인 경우 아이핀 번호)",
-     "article": "2."
-    },
-    {
-     "text": "네이버가 수집한 법정대리인 정보는 아동이 만 14세가 되는 시점에 파기합니다.",
-     "article": "2."
+     "article": null
     }
    ]
   },
@@ -206,7 +225,7 @@
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "앱의 개인정보 이용현황에서 이용 중지를 요청할 수 있어요. 고객센터의 문의하기를 통해 삭제를 요청할 수도 있어요.",
+ "withdraw_guide": "이런 곳에서 동의를 끌 수 있어요: 개인정보 이용현황 확인 후 이용 중지 요청, 회원탈퇴, privacy@naver.com, 문의하기를 통해 열람 또는 삭제 요청",
  "metrics": {
   "collected_item_count": 19,
   "third_party_count": 1
@@ -221,18 +240,18 @@
     "found": true,
     "evidence": [
      {
-      "text": "네이버는 회원가입 및 서비스 이용 과정에서 개인정보 보호법 제15조 제1항 제4호에 따라 ‘정보주체와 체결한 계약을 이행하거나 계약을 체결하는 과정에서 정보주체의 요청에 따른 조치를 이행(이하 계약 체결 및 이행)’하기 위하여 아래의 개인정보를 수집합니다.",
-      "article": "2.",
-      "verified": true
-     },
-     {
       "text": "아이디, 비밀번호, 이름, 생년월일, 성별, 휴대전화번호, 이메일 주소(본인확인 이메일 주소 등록 시)",
-      "article": "2.",
+      "article": null,
       "verified": true
      },
      {
       "text": "IP주소, 쿠키, 서비스 이용 기록, 기기정보, 위치정보, 이미지 및 음성 정보(이미지나 음성을 이용한 서비스를 이용 하는 경우)",
-      "article": "2.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "연계정보(CI), 중복가입 확인정보(DI), 내외국인 정보",
+      "article": null,
       "verified": true
      }
     ],
@@ -275,25 +294,25 @@
      {
       "name": "연계정보(CI)",
       "data_type": "identity",
-      "required": false
+      "required": true
      },
      {
       "name": "중복가입 확인정보(DI)",
       "data_type": "identity",
-      "required": false
+      "required": true
      },
      {
       "name": "내외국인 정보",
       "data_type": "identity",
-      "required": false
+      "required": true
      },
      {
-      "name": "프로필 정보(별명)",
+      "name": "별명",
       "data_type": "identity",
       "required": false
      },
      {
-      "name": "프로필 정보(프로필 사진)",
+      "name": "프로필 사진",
       "data_type": "media",
       "required": false
      },
@@ -320,7 +339,7 @@
      {
       "name": "위치정보",
       "data_type": "location",
-      "required": null
+      "required": true
      },
      {
       "name": "이미지 및 음성 정보",
@@ -338,61 +357,66 @@
     "found": true,
     "evidence": [
      {
-      "text": "회사가 제공하는 네이버 웹사이트 및 응용프로그램(어플리케이션, 앱) 서비스에서의 회원관리, 맞춤 서비스 제공 및 개선, 신규 기술ㆍ서비스의 발굴 및 개발, 안전한 이용환경 구축 등을 위하여 개인정보를 이용합니다.",
-      "article": "3.",
-      "verified": true
-     },
-     {
       "text": "또한 이용자에게 정보로서 가치있는 개인 맞춤 광고를 제공 및 표시하는 데에 개인정보를 이용합니다.",
-      "article": "3.",
+      "article": null,
       "verified": true
      },
      {
       "text": "또한 검색 결과를 포함한 기존 네이버 콘텐츠 및 서비스(광고 포함) 제공을 위해 개인정보를 이용하며, 이용자에게 유용한 이벤트 정보와 참여 기회 제공, 마케팅·프로모션을 목적으로도 개인정보를 이용합니다.",
-      "article": "3.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "네이버 서비스 제공 및 개선, 새로운 기술 개발과 신규 서비스 요소의 발굴, 서비스 경험 향상, 개인 맞춤형 서비스(광고 포함) 제공 등 네이버 서비스 전반에 인공지능(AI) 기술이 적용되며, 인공지능 기술 개발을 위하여 개인정보를 이용합니다.",
+      "article": null,
       "verified": true
      }
     ],
     "items": [
      {
-      "purpose": "회원 관리(가입 의사·연령·본인 확인, 법정대리인 동의 진행, 탈퇴 확인)",
+      "purpose": "회원 관리(가입 의사 확인, 연령 확인, 법정대리인 동의 진행, 본인 확인 등)",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "이용자 보호 및 안전한 서비스 이용환경 구축(이용 제한, 부정 이용 방지)",
+      "purpose": "이용자 보호 및 안전한 서비스 이용환경 구축(부정 이용 방지, 이용 제한 등)",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "서비스 제공과 운영(고지사항 전달, 분쟁조정 기록 보존, 민원처리, 콘텐츠·서비스 제공)",
+      "purpose": "서비스 제공과 운영(약관 개정 고지, 분쟁조정 기록 보존, 민원처리 등)",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "유료 서비스 제공(본인인증, 결제·정산, 세금계산서 발행, 배송, 채권추심)",
+      "purpose": "유료 서비스 제공(본인인증, 요금 결제 및 정산, 배송, 채권추심 등)",
       "purpose_type": "service",
-      "required": false
+      "required": true
      },
      {
-      "purpose": "서비스 개선, 기술 개발, 신규 서비스 요소 발굴, 서비스 경험 향상",
+      "purpose": "서비스 개선, 기술 개발, 신규 서비스 요소 발굴(이용 통계·접속 빈도 분석 등)",
       "purpose_type": "analytics",
       "required": true
      },
      {
-      "purpose": "콘텐츠와 광고를 포함한 맞춤 서비스 제공",
-      "purpose_type": "ads",
+      "purpose": "맞춤 콘텐츠·서비스 추천 및 검색 결과 제공",
+      "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "인공지능(AI) 기술 개발",
-      "purpose_type": "other",
+      "purpose": "개인 맞춤 광고 제공 및 표시",
+      "purpose_type": "ads",
       "required": true
      },
      {
       "purpose": "이벤트 정보 제공, 마케팅·프로모션",
       "purpose_type": "marketing",
       "required": false
+     },
+     {
+      "purpose": "인공지능(AI) 기술 개발",
+      "purpose_type": "other",
+      "required": true
      }
     ]
    },
@@ -401,17 +425,17 @@
     "evidence": [
      {
       "text": "아래와 같이 관련 법령에서 일정기간 정보 보관을 규정하고 있는 경우가 있으며, 네이버는 이 기간 동안 법령의 규정에 따라 개인정보를 보관하고, 다른 목적으로는 절대 이용하지 않습니다.",
-      "article": "8.",
+      "article": null,
       "verified": true
      },
      {
       "text": "네이버는 안전한 서비스 이용 환경을 제공하기 위하여, 비정상적인 접속 시도나 부정 이용 행위를 탐지・방지하기 위한 목적으로 개인정보를 일정기간 동안 보관・분석하는 경우가 있습니다.",
-      "article": "8.",
+      "article": null,
       "verified": true
      },
      {
-      "text": "네이버는 개인정보의 이용목적이 달성되면 지체없이 파기하고 있습니다.",
-      "article": "8.",
+      "text": "네이버는 위치정보의 보호 및 이용 등에 관한 법률 제16조 제2항에 근거하여 이용자의 위치정보 수집ㆍ이용ㆍ제공사실 확인자료를 위치정보시스템에 자동으로 기록하며, 6개월 이상 보관합니다.",
+      "article": null,
       "verified": true
      },
      {
@@ -436,63 +460,56 @@
       "period_text": "6개월",
       "period_months": 6,
       "after_withdrawal": true,
-      "legal_basis": "전자상거래 등에서의 소비자 보호에 관한 법률"
+      "legal_basis": "전자상거래 등에서의 소비자 보호에 관한 법률 제6조"
      },
      {
       "data": "계약 또는 청약철회 등에 관한 기록",
       "period_text": "5년",
       "period_months": 60,
       "after_withdrawal": true,
-      "legal_basis": "전자상거래 등에서의 소비자 보호에 관한 법률"
+      "legal_basis": "전자상거래 등에서의 소비자 보호에 관한 법률 제6조"
      },
      {
       "data": "대금결제 및 재화 등의 공급에 관한 기록",
       "period_text": "5년",
       "period_months": 60,
       "after_withdrawal": true,
-      "legal_basis": "전자상거래 등에서의 소비자 보호에 관한 법률"
+      "legal_basis": "전자상거래 등에서의 소비자 보호에 관한 법률 제6조"
      },
      {
       "data": "소비자의 불만 또는 분쟁처리에 관한 기록",
       "period_text": "3년",
       "period_months": 36,
       "after_withdrawal": true,
-      "legal_basis": "전자상거래 등에서의 소비자 보호에 관한 법률"
+      "legal_basis": "전자상거래 등에서의 소비자 보호에 관한 법률 제6조"
      },
      {
       "data": "공인전자주소를 통한 전자문서 유통에 관한 기록",
       "period_text": "10년",
       "period_months": 120,
       "after_withdrawal": true,
-      "legal_basis": "전자문서 및 전자거래 기본법"
+      "legal_basis": "전자문서 및 전자거래 기본법 제18조의5"
      },
      {
       "data": "세법이 규정하는 모든 거래에 관한 장부 및 증거서류",
       "period_text": "5년",
       "period_months": 60,
       "after_withdrawal": true,
-      "legal_basis": "국세기본법"
+      "legal_basis": "국세기본법 제85조의3"
      },
      {
       "data": "로그인 기록",
       "period_text": "3개월",
       "period_months": 3,
       "after_withdrawal": true,
-      "legal_basis": "통신비밀보호법"
+      "legal_basis": "통신비밀보호법 제15조의2"
      },
      {
-      "data": "위치정보 수집·이용·제공사실 확인자료",
+      "data": "위치정보 수집ㆍ이용ㆍ제공사실 확인자료",
       "period_text": "6개월 이상",
       "period_months": 6,
       "after_withdrawal": true,
-      "legal_basis": "위치정보의 보호 및 이용 등에 관한 법률"
-     },
-     {
-      "data": "법정대리인 정보",
-      "period_text": "아동이 만 14세가 되는 시점",
-      "period_months": null,
-      "after_withdrawal": false,
-      "legal_basis": null
+      "legal_basis": "위치정보의 보호 및 이용 등에 관한 법률 제16조 제2항"
      }
     ]
    },
@@ -501,28 +518,29 @@
     "evidence": [
      {
       "text": "네이버는 이용자가 외부 제휴사의 서비스를 이용하기 위하여 개인정보 제공에 직접 동의를 한 경우, 그리고 관련 법령에 의거해 네이버에 개인정보 제출 의무가 발생한 경우, 이용자의 생명이나 안전에 급박한 위험이 확인되어 이를 해소하기 위한 경우에 한하여 개인정보를 제공합니다.",
-      "article": "4.",
+      "article": null,
       "verified": true
      },
      {
       "text": "네이버는 적법 근거 없이 이용자의 개인정보를 외부에 제공하지 않습니다.",
-      "article": "4.",
+      "article": null,
       "verified": true
      },
      {
       "text": "네이버는 서비스 이용 과정에서 행태정보를 위탁하거나 제3자에 제공하는 경우가 있습니다.",
-      "article": "11.",
+      "article": null,
       "verified": true
      }
     ],
     "recipients": [
      {
       "name": "외부 제휴사",
-      "purpose": "외부 제휴사의 서비스 이용",
+      "purpose": "이용자가 이용하려는 외부 제휴사 서비스 이용",
       "purpose_type": "service",
       "data_items": [],
       "data_types": [],
-      "required": false
+      "required": false,
+      "period_text": null
      }
     ],
     "provides": true,
@@ -533,17 +551,12 @@
     "evidence": [
      {
       "text": "네이버는 서비스 제공을 위하여 필요한 업무 중 일부를 외부 업체에 위탁하고 있으며, 위탁받은 업체가 개인정보 보호법에 따라 개인정보를 안전하게 처리하도록 필요한 사항을 규정하고 관리/감독을 하고 있습니다.",
-      "article": "7.",
+      "article": null,
       "verified": true
      },
      {
       "text": "네이버는 편리하고 더 나은 서비스를 제공하기 위해 업무 중 일부를 외부에 위탁하고 있습니다.",
-      "article": "7.",
-      "verified": true
-     },
-     {
-      "text": "네이버가 수탁업체에 위탁하는 업무와 관련된 서비스를 이용하지 않는 경우, 이용자의 개인정보가 수탁업체에 제공되지 않습니다.",
-      "article": "7.",
+      "article": null,
       "verified": true
      }
     ],
@@ -559,17 +572,17 @@
     "evidence": [
      {
       "text": "또한 이용자에게 정보로서 가치있는 개인 맞춤 광고를 제공 및 표시하는 데에 개인정보를 이용합니다.",
-      "article": "3.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "네이버는 이용자에게 무의미하고 불필요한 광고 노출을 줄이고, 이용자의 관심 및 흥미 등을 반영하여 ‘정보로 가치있는 광고’를 노출하기 위해 행태정보를 활용하는 경우가 있습니다.",
+      "article": null,
       "verified": true
      },
      {
       "text": "단, 마케팅·프로모션 과정에서의 개인정보 처리는 필요할 경우, 관련 법령에 따라 이용자의 별도 동의를 받고 진행합니다.",
-      "article": "3.",
-      "verified": true
-     },
-     {
-      "text": "이용자는 쿠키에 대한 선택권을 가지고 있으며, 웹브라우저에서 옵션을 설정함으로써 모든 쿠키를 허용하거나, 쿠키가 저장될 때마다 확인을 거치거나, 아니면 모든 쿠키의 저장을 거부할 수도 있습니다.",
-      "article": "11.",
+      "article": null,
       "verified": true
      }
     ],
@@ -587,41 +600,41 @@
     "found": true,
     "evidence": [
      {
-      "text": "네이버가 위치기반서비스를 제공하기 위해 개인위치정보를 처리하는 목적은 아래와 같습니다.",
-      "article": "10.",
+      "text": "IP주소, 쿠키, 서비스 이용 기록, 기기정보, 위치정보, 이미지 및 음성 정보(이미지나 음성을 이용한 서비스를 이용 하는 경우)",
+      "article": null,
       "verified": true
      },
      {
-      "text": "검색결과 또는 기타 서비스 이용 과정에서 개인위치정보주체 또는 이동성 있는 기기의 위치를 이용하여 광고소재를 제시합니다.",
-      "article": "10.",
+      "text": "네이버가 위치기반서비스를 제공하기 위해 개인위치정보를 처리하는 목적은 아래와 같습니다.",
+      "article": null,
       "verified": true
      },
      {
       "text": "네이버는 대부분의 위치기반서비스에서 개인위치정보를 일회성 또는 임시로 이용 후 지체없이 파기합니다.",
-      "article": "10.",
+      "article": null,
       "verified": true
      }
     ],
     "collected": true,
-    "purpose": "위치기반서비스 제공(GeoTagging, 위치 기반 검색결과·콘텐츠 제공, 위치 기반 광고 제공, 이용자 보호 및 부정 이용 방지, 길 안내 등 생활편의 서비스)",
-    "required": null
+    "purpose": "위치정보를 활용한 검색결과·콘텐츠 제공, 위치 기반 광고정보 제공, 이용자 보호 및 부정 이용 방지, 길 안내 등 생활편의 서비스 제공, GeoTagging",
+    "required": true
    },
    "children_under_14": {
     "found": true,
     "evidence": [
      {
       "text": "네이버는 만 14세 미만 아동의 개인정보 수집 시 아동 보호를 위해 법정대리인(부모 등 아동의 보호자)의 동의를 받고 있습니다.",
-      "article": "2.",
+      "article": null,
       "verified": true
      },
      {
       "text": "법정대리인의 정보(법정대리인의 이름, 중복가입확인정보(DI), 휴대전화번호(아이핀 인증인 경우 아이핀 번호)",
-      "article": "2.",
+      "article": null,
       "verified": true
      },
      {
-      "text": "네이버가 수집한 법정대리인 정보는 아동이 만 14세가 되는 시점에 파기합니다.",
-      "article": "2.",
+      "text": "법정대리인 동의 확인",
+      "article": null,
       "verified": true
      }
     ],
@@ -634,36 +647,32 @@
     "evidence": [
      {
       "text": "이용자는 언제든지 ‘개인정보 이용현황’을 확인하고 이용 중지를 요청할 수 있으며, 더 이상 네이버 서비스 이용을 원치 않는 경우에는 ‘회원탈퇴’를 요청할 수 있습니다.",
-      "article": "9.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "회원은 개인정보 이용현황을 확인하고 개인정보 동의를 철회하거나 서비스를 해지할 수 있으며, 더 이상 네이버 서비스 이용을 원치 않으시는 경우에는 회원탈퇴를 할 수 있습니다.",
+      "article": null,
       "verified": true
      },
      {
       "text": "이용자는 언제든지 네이버ID에서 개인정보를 직접 조회ㆍ수정하거나, 문의하기를 통해 열람 또는 삭제를 요청할 수 있습니다.",
-      "article": "9.",
-      "verified": true
-     },
-     {
-      "text": "네이버는 권리 행사를 한 자가 본인이거나 정당한 대리인인지를 확인하며, 이용자는 ’13. 개인정보 보호책임자 및 담당자 안내’에 안내된 부서를 통해 권리 행사를 할 수 있습니다.",
-      "article": "9.",
+      "article": null,
       "verified": true
      }
     ],
     "methods": [
      {
       "channel": "in_app",
-      "detail": "개인정보 이용현황에서 이용 중지 요청, 회원탈퇴 요청"
-     },
-     {
-      "channel": "web",
-      "detail": "네이버ID에서 개인정보 직접 조회·수정"
+      "detail": "개인정보 이용현황 확인 후 이용 중지 요청, 회원탈퇴"
      },
      {
       "channel": "customer_center",
-      "detail": "문의하기를 통한 열람·삭제 요청"
+      "detail": "문의하기를 통해 열람 또는 삭제 요청"
      },
      {
       "channel": "email",
-      "detail": "개인정보 보호책임자 문의 privacy@naver.com"
+      "detail": "privacy@naver.com"
      }
     ]
    }
