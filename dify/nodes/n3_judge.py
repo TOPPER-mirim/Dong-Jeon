@@ -382,7 +382,7 @@ def _is_active(key, f):
 
 
 def overall_of(counts):
-    if counts["danger"] >= 3:
+    if counts["danger"] >= 2:
         return "danger", "R-OV-01"
     if counts["danger"] >= 1 or counts["caution"] >= 1:
         return "caution", "R-OV-02"

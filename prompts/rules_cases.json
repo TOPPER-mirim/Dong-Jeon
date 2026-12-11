@@ -772,20 +772,20 @@
   ],
   "overall_cases": [
     {
-      "name": "위험 3개 이상이면 위험",
+      "name": "위험 2개 이상이면 위험",
       "counts": {
-        "danger": 3,
-        "caution": 0,
-        "normal": 3,
+        "danger": 2,
+        "caution": 2,
+        "normal": 2,
         "unknown": 0
       },
       "expect": "danger"
     },
     {
-      "name": "위험 2개면 주의 (디자인 예시)",
+      "name": "위험 1개면 주의",
       "counts": {
-        "danger": 2,
-        "caution": 2,
+        "danger": 1,
+        "caution": 3,
         "normal": 1,
         "unknown": 1
       },

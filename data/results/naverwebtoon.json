@@ -5,8 +5,8 @@
  "app_name": "네이버 웹툰",
  "category": "etc",
  "source_type": "text",
- "overall": "caution",
- "overall_rule_id": "R-OV-02",
+ "overall": "danger",
+ "overall_rule_id": "R-OV-01",
  "summary": [
   "내 기록을 네이버(주)에 광고로 줘요",
   "탈퇴해도 아이디 등을 6개월 보관해요",

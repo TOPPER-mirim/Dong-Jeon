@@ -5,8 +5,8 @@
  "app_name": "틱톡",
  "category": "sns",
  "source_type": "text",
- "overall": "caution",
- "overall_rule_id": "R-OV-02",
+ "overall": "danger",
+ "overall_rule_id": "R-OV-01",
  "summary": [
   "광고 목적으로 정보를 다른 회사와 나눠요",
   "맞춤형 광고는 거절할 수 없어요",

@@ -1,21 +1,21 @@
 {
  "schema_version": "1.0",
  "status": "ok",
- "analyzed_at": "2026-12-10",
+ "analyzed_at": "2026-12-11",
  "app_name": "디스코드",
  "category": "sns",
  "source_type": "text",
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "가입·설치 사실이 광고 플랫폼에 가요",
-  "정보가 미국 등 해외로 옮겨져요",
+  "광고 플랫폼 등 다른 회사에 정보 줘요",
+  "생년월일·위치 정보는 꼭 줘야 해요",
   "가입 전 광고 수신 설정을 확인해요"
  ],
  "level_counts": {
-  "danger": 2,
-  "caution": 5,
-  "normal": 1,
+  "danger": 1,
+  "caution": 4,
+  "normal": 3,
   "unknown": 1
  },
  "shown_count": 9,
@@ -25,7 +25,7 @@
    "field_label": "제3자 제공",
    "level": "danger",
    "rule_id": "R-TP-01",
-   "title": "광고 플랫폼 등 다른 회사에 줘요",
+   "title": "광고 플랫폼 등에 정보가 제공돼요",
    "reason": "광고·마케팅 목적으로 정보를 다른 회사에 제공하면 '위험'으로 분류돼요.",
    "note": null,
    "evidence": [
@@ -44,34 +44,11 @@
    ]
   },
   {
-   "field": "overseas_transfer",
-   "field_label": "국외 이전",
-   "level": "danger",
-   "rule_id": "R-OT-01",
-   "title": "정보가 미국 등 해외로 옮겨져요",
-   "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
-   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
-   "evidence": [
-    {
-     "text": "We are based in the United States, and we process and store information on servers located in the United States.",
-     "article": null
-    },
-    {
-     "text": "We may also store information on servers and equipment in other countries depending on a variety of factors, including the locations of our users and service providers.",
-     "article": null
-    },
-    {
-     "text": "By accessing or using our services or otherwise providing information to us, you understand that your information will be processed, transferred, and stored in the U.S. and other countries, where different data protection standards may apply and/or you may not have the same rights as you do under local law.",
-     "article": null
-    }
-   ]
-  },
-  {
    "field": "collected_items",
    "field_label": "수집 항목",
    "level": "caution",
    "rule_id": "R-CI-02",
-   "title": "이용 지역 정보는 꼭 내야 해요",
+   "title": "꼭 줘야 하는 위치 정보가 있어요",
    "reason": "꼭 동의해야 하는 항목에 위치정보가 들어 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
@@ -84,30 +61,7 @@
      "article": null
     },
     {
-     "text": "We collect information about the device you are using to access the services.",
-     "article": null
-    }
-   ]
-  },
-  {
-   "field": "retention",
-   "field_label": "보유 기간",
-   "level": "caution",
-   "rule_id": "R-RE-02",
-   "title": "탈퇴 후에도 법적 기록을 보관해요",
-   "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
-   "note": null,
-   "evidence": [
-    {
-     "text": "We retain personal information until we determine it is no longer needed for the processing purposes for which we collected or retain it or for legal compliance.",
-     "article": null
-    },
-    {
-     "text": "Also, in limited circumstances, we may have a legal obligation to retain certain information, even if you delete the information or your account.",
-     "article": null
-    },
-    {
-     "text": "Deleting your account permanently deletes identifying information and anonymizes other data as described in our data retention policy.",
+     "text": "We also collect your IP address and limited device information to help us determine the region you’re in when you’re using Discord.",
      "article": null
     }
    ]
@@ -117,7 +71,7 @@
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-01",
-   "title": "기술·보안·결제 업체에 맡겨요",
+   "title": "결제 처리 등을 외부 업체에 맡겨요",
    "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
@@ -126,11 +80,11 @@
      "article": null
     },
     {
-     "text": "We may also provide information to vendors who carry out specific work for us, such as to verify your email address or phone number and process payments.",
+     "text": "Our payment processors, like Stripe and PayPal, receive and process your payment information.",
      "article": null
     },
     {
-     "text": "Our payment processors, like Stripe and PayPal, receive and process your payment information.",
+     "text": "It may also include age verification providers who process verification information solely to determine age or age category, and then must delete that information.",
      "article": null
     }
    ]
@@ -140,7 +94,7 @@
    "field_label": "맞춤형 광고 수신",
    "level": "caution",
    "rule_id": "R-AD-02",
-   "title": "광고 알림·문자는 선택이에요",
+   "title": "맞춤 광고·마케팅 소식은 선택이에요",
    "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
@@ -153,7 +107,7 @@
      "article": null
     },
     {
-     "text": "For example, depending on where you live and how old you are, we may deliver personalized sponsored content after you provide consent.",
+     "text": "We may also collect and use personal information with your consent, such as to send you marketing communications and personalize sponsored content where legally required.",
      "article": null
     }
    ]
@@ -163,7 +117,7 @@
    "field_label": "위치 정보",
    "level": "caution",
    "rule_id": "R-LO-01",
-   "title": "IP 주소로 이용 지역을 파악해요",
+   "title": "IP 주소로 있는 지역을 파악해요",
    "reason": "위치정보를 꼭 동의해야 한다면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
@@ -178,7 +132,7 @@
    "field_label": "수집 목적",
    "level": "normal",
    "rule_id": "R-PU-90",
-   "title": "수집 목적을 항목마다 알려줘요",
+   "title": "수집 목적을 항목마다 적어 두었어요",
    "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
@@ -197,6 +151,52 @@
    ]
   },
   {
+   "field": "retention",
+   "field_label": "보유 기간",
+   "level": "normal",
+   "rule_id": "R-RE-90",
+   "title": "필요 없으면 지우지만 법적 예외가 있어요",
+   "reason": "탈퇴하면 정보를 바로 파기한다고 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "We retain personal information until we determine it is no longer needed for the processing purposes for which we collected or retain it or for legal compliance.",
+     "article": null
+    },
+    {
+     "text": "Also, in limited circumstances, we may have a legal obligation to retain certain information, even if you delete the information or your account.",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "normal",
+   "rule_id": "R-OT-01",
+   "title": "개인정보 전반이 미국 회사로 옮겨져요",
+   "reason": "연락처나 위치정보도 해외로 옮기지만, 어느 나라·회사로 무엇을 옮기는지 적혀 있으면 '보통'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "By accessing or using our services or otherwise providing information to us, you understand that your information will be processed, transferred, and stored in the U.S. and other countries, where different data protection standards may apply and/or you may not have the same rights as you do under local law.",
+     "article": null
+    },
+    {
+     "text": "We are based in the United States, and we process and store information on servers located in the United States.",
+     "article": null
+    },
+    {
+     "text": "We may also store information on servers and equipment in other countries depending on a variety of factors, including the locations of our users and service providers.",
+     "article": null
+    },
+    {
+     "text": "For everyone else, Discord Inc.",
+     "article": null
+    }
+   ]
+  },
+  {
    "field": "children_under_14",
    "field_label": "만 14세 미만 아동",
    "level": "unknown",
@@ -209,10 +209,10 @@
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "디스코드 설정의 “Notifications”에서 마케팅 수신을 끌 수 있고, privacy@discord.com으로 요청해도 돼요.",
+ "withdraw_guide": "이런 곳에서 동의를 끌 수 있어요: 디스코드 설정 > Account (계정 비활성화·삭제), 디스코드 설정 > Notifications (마케팅 수신 설정) 또는 수신 거부 링크, privacy@discord.com",
  "metrics": {
-  "collected_item_count": 15,
-  "third_party_count": 4
+  "collected_item_count": 19,
+  "third_party_count": 5
  },
  "extracted": {
   "schema_version": "1.0",
@@ -234,7 +234,7 @@
       "verified": true
      },
      {
-      "text": "We collect information about the device you are using to access the services.",
+      "text": "We also collect your IP address and limited device information to help us determine the region you’re in when you’re using Discord.",
       "article": null,
       "verified": true
      }
@@ -243,76 +243,96 @@
      {
       "name": "사용자 이름",
       "data_type": "identity",
-      "required": true
+      "required": null
      },
      {
       "name": "비밀번호",
       "data_type": "account",
-      "required": true
+      "required": null
      },
      {
-      "name": "이메일 주소 및/또는 전화번호",
+      "name": "이메일 주소·전화번호",
       "data_type": "contact",
-      "required": true
+      "required": null
      },
      {
-      "name": "이름 또는 표시 이름",
+      "name": "표시 이름(이름)",
       "data_type": "identity",
       "required": false
      },
      {
-      "name": "생일",
+      "name": "생년월일",
       "data_type": "identity",
       "required": true
      },
      {
-      "name": "IP 주소 및 제한된 기기 정보",
+      "name": "IP 주소",
       "data_type": "device",
       "required": true
      },
      {
-      "name": "이용 지역 정보",
+      "name": "기기 정보(운영체제, 브라우저, 마이크·카메라 등 기기 설정)",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "IP 주소와 기기 정보로 파악한 지역",
       "data_type": "location",
       "required": true
      },
      {
-      "name": "작성한 콘텐츠(메시지, 음성 메시지, 파일, 프로필 정보 등)",
-      "data_type": "other",
-      "required": null
+      "name": "쿠키 및 유사 기술 정보",
+      "data_type": "device",
+      "required": true
      },
      {
-      "name": "결제 수단 및 청구 정보",
+      "name": "메시지·게시물·프로필 정보",
+      "data_type": "other",
+      "required": false
+     },
+     {
+      "name": "업로드한 파일·음성 메시지",
+      "data_type": "media",
+      "required": false
+     },
+     {
+      "name": "친구, 서버, 앱·봇 이용 및 구매·판매 활동 정보",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "서비스 이용 로그·이벤트 정보",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "기기 ID·광고 ID(후원 콘텐츠 이용 시)",
+      "data_type": "device",
+      "required": false
+     },
+     {
+      "name": "결제 수단·청구 정보(이름, 청구지 주소, 세금 정보, 카드 끝 4자리)",
       "data_type": "payment",
       "required": false
      },
      {
-      "name": "이용 활동 정보(추가한 친구, 참여한 서버, 구매·판매 내역 등)",
-      "data_type": "behavior",
+      "name": "판매자 은행 계좌 정보",
+      "data_type": "payment",
       "required": false
      },
      {
-      "name": "연락처 동기화 등 선택 기능 이용 시 정보",
+      "name": "정부 발급 신분증 사본(판매 시)",
+      "data_type": "sensitive",
+      "required": false
+     },
+     {
+      "name": "연락처 동기화 등 선택 기능 정보",
       "data_type": "contact",
       "required": false
      },
      {
-      "name": "기기 정보(IP 주소, 운영체제, 브라우저, 기기 설정)",
-      "data_type": "device",
-      "required": true
-     },
-     {
-      "name": "광고 ID 등 기기 식별자(스폰서 콘텐츠 상호작용 시)",
-      "data_type": "device",
-      "required": false
-     },
-     {
-      "name": "로그 및 이벤트 정보(방문 페이지, 서버, 채널, 사용 기능 등)",
+      "name": "연동한 계정 정보(듣는 음악, 플레이 중인 게임)",
       "data_type": "behavior",
-      "required": true
-     },
-     {
-      "name": "쿠키 및 유사 기술을 통한 정보",
-      "data_type": "device",
       "required": false
      }
     ]
@@ -338,57 +358,57 @@
     ],
     "items": [
      {
-      "purpose": "서비스 제공 및 계정 관리",
+      "purpose": "서비스 제공, 계정 관리, 구매 지원",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "커뮤니티 안전 확보 및 약관 위반 모니터링",
+      "purpose": "약관 위반 콘텐츠·이용자 모니터링 및 안전 유지",
+      "purpose_type": "other",
+      "required": true
+     },
+     {
+      "purpose": "계정 관련 연락(2단계 인증, 정책 변경, 구매 정보 안내)",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "계정 관련 연락(2단계 인증, 중요 변경 안내 등)",
+      "purpose": "고객 지원",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "고객 서비스 제공",
-      "purpose_type": "service",
+      "purpose": "서비스 보호(오남용 방지, 연령대 판단)",
+      "purpose_type": "other",
       "required": true
      },
      {
-      "purpose": "서비스 보호 및 부정 이용 방지",
-      "purpose_type": "service",
-      "required": true
-     },
-     {
-      "purpose": "회사 성과 보고 및 지표 추적",
+      "purpose": "회사 실적 보고 및 결제 문제 해결",
       "purpose_type": "analytics",
-      "required": true
+      "required": null
      },
      {
-      "purpose": "서비스 개선",
-      "purpose_type": "analytics",
+      "purpose": "제품 개인화",
+      "purpose_type": "other",
       "required": false
      },
      {
-      "purpose": "맞춤형 서비스 제공",
-      "purpose_type": "service",
-      "required": false
-     },
-     {
-      "purpose": "맞춤형 스폰서 콘텐츠 제공",
+      "purpose": "맞춤형 후원 콘텐츠 제공",
       "purpose_type": "ads",
       "required": false
      },
      {
-      "purpose": "디스코드 서비스 광고 및 광고 효과 측정",
+      "purpose": "서비스 개선 및 이용 분석",
+      "purpose_type": "analytics",
+      "required": false
+     },
+     {
+      "purpose": "디스코드 서비스를 다른 플랫폼에서 광고하고 광고 효과 측정",
       "purpose_type": "ads",
       "required": null
      },
      {
-      "purpose": "신제품·기능 안내 및 피드백 요청",
+      "purpose": "신제품·기능 안내 등 마케팅 연락",
       "purpose_type": "marketing",
       "required": false
      },
@@ -411,27 +431,15 @@
       "text": "Also, in limited circumstances, we may have a legal obligation to retain certain information, even if you delete the information or your account.",
       "article": null,
       "verified": true
-     },
-     {
-      "text": "Deleting your account permanently deletes identifying information and anonymizes other data as described in our data retention policy.",
-      "article": null,
-      "verified": true
      }
     ],
     "items": [
      {
       "data": "개인정보 전반",
-      "period_text": "수집·보유 목적에 더 이상 필요하지 않다고 판단할 때까지 또는 법적 준수를 위해 필요한 기간",
+      "period_text": "처리 목적에 더 이상 필요하지 않다고 판단할 때까지 또는 법적 준수를 위해",
       "period_months": null,
       "after_withdrawal": false,
       "legal_basis": null
-     },
-     {
-      "data": "법적 의무에 따라 보존해야 하는 정보(개인정보 권리 요청 기록, 연령 확인 로그, 거래·청구 기록 등)",
-      "period_text": "법적 의무가 있는 동안(계정 삭제 후에도 보존될 수 있음)",
-      "period_months": null,
-      "after_withdrawal": true,
-      "legal_basis": "관계 법령"
      }
     ]
    },
@@ -457,11 +465,11 @@
     "recipients": [
      {
       "name": "광고 플랫폼",
-      "purpose": "디스코드 광고 대상 도달 및 광고 성과 측정",
+      "purpose": "광고 도달 및 광고 성과 측정",
       "purpose_type": "ads",
       "data_items": [
        "앱 설치 사실",
-       "서비스 가입 사실"
+       "디스코드 가입 사실"
       ],
       "data_types": [
        "behavior"
@@ -471,7 +479,7 @@
      },
      {
       "name": "분석·측정 파트너",
-      "purpose": "스폰서 콘텐츠 효과 측정",
+      "purpose": "후원 콘텐츠 효과 측정",
       "purpose_type": "ads",
       "data_items": [],
       "data_types": [],
@@ -479,21 +487,30 @@
       "period_text": null
      },
      {
-      "name": "계열사(모회사, 자회사 등 관련 회사)",
+      "name": "디스코드에서 상품·서비스를 판매하는 다른 이용자",
+      "purpose": "구매한 상품·서비스의 전달 지원",
+      "purpose_type": "service",
+      "data_items": [],
+      "data_types": [],
+      "required": false,
+      "period_text": null
+     },
+     {
+      "name": "연동한 제3자 서비스 및 다른 이용자",
+      "purpose": "연동 콘텐츠·서비스·기능 운영",
+      "purpose_type": "service",
+      "data_items": [],
+      "data_types": [],
+      "required": false,
+      "period_text": null
+     },
+     {
+      "name": "관련 회사(모회사, 계열사, 자회사 등)",
       "purpose": "관련 회사에 정보 제공",
       "purpose_type": "other",
       "data_items": [],
       "data_types": [],
       "required": null,
-      "period_text": null
-     },
-     {
-      "name": "디스코드에서 물품·서비스를 구매한 상대 이용자(판매자)",
-      "purpose": "구매한 물품·서비스의 전달 지원 및 사업 이해·개선 지원",
-      "purpose_type": "service",
-      "data_items": [],
-      "data_types": [],
-      "required": false,
       "period_text": null
      }
     ],
@@ -509,27 +526,17 @@
       "verified": true
      },
      {
-      "text": "We may also provide information to vendors who carry out specific work for us, such as to verify your email address or phone number and process payments.",
+      "text": "Our payment processors, like Stripe and PayPal, receive and process your payment information.",
       "article": null,
       "verified": true
      },
      {
-      "text": "Our payment processors, like Stripe and PayPal, receive and process your payment information.",
+      "text": "It may also include age verification providers who process verification information solely to determine age or age category, and then must delete that information.",
       "article": null,
       "verified": true
      }
     ],
     "contractors": [
-     {
-      "name": "기술 인프라 지원 업체",
-      "task": "정보 처리 및 호스팅",
-      "task_type": "infrastructure"
-     },
-     {
-      "name": "보안 지원 업체",
-      "task": "서비스 보안 지원",
-      "task_type": "other"
-     },
      {
       "name": "Stripe",
       "task": "결제 처리",
@@ -541,7 +548,12 @@
       "task_type": "payment"
      },
      {
-      "name": "연령 확인 제공업체",
+      "name": "기술 인프라 지원 업체",
+      "task": "정보 처리·호스팅",
+      "task_type": "infrastructure"
+     },
+     {
+      "name": "연령 확인 업체",
       "task": "연령 또는 연령대 확인",
       "task_type": "other"
      }
@@ -550,6 +562,11 @@
    "overseas_transfer": {
     "found": true,
     "evidence": [
+     {
+      "text": "By accessing or using our services or otherwise providing information to us, you understand that your information will be processed, transferred, and stored in the U.S. and other countries, where different data protection standards may apply and/or you may not have the same rights as you do under local law.",
+      "article": null,
+      "verified": true
+     },
      {
       "text": "We are based in the United States, and we process and store information on servers located in the United States.",
       "article": null,
@@ -561,17 +578,17 @@
       "verified": true
      },
      {
-      "text": "By accessing or using our services or otherwise providing information to us, you understand that your information will be processed, transferred, and stored in the U.S. and other countries, where different data protection standards may apply and/or you may not have the same rights as you do under local law.",
+      "text": "For everyone else, Discord Inc.",
       "article": null,
       "verified": true
      }
     ],
     "transfers": [
      {
-      "recipient": "Discord Inc. (미국 서버)",
+      "recipient": "Discord Inc.",
       "country": "미국",
       "data_items": [
-       "수집한 정보 전반"
+       "수집한 개인정보 전반"
       ],
       "data_types": [
        "identity",
@@ -582,30 +599,9 @@
        "device",
        "behavior",
        "media",
-       "other"
+       "sensitive"
       ],
-      "purpose": "서비스 제공",
-      "purpose_type": "service",
-      "required": true
-     },
-     {
-      "recipient": "다른 국가의 서버 및 장비(이용자·서비스 제공업체 위치에 따라)",
-      "country": null,
-      "data_items": [
-       "수집한 정보 전반"
-      ],
-      "data_types": [
-       "identity",
-       "contact",
-       "location",
-       "payment",
-       "account",
-       "device",
-       "behavior",
-       "media",
-       "other"
-      ],
-      "purpose": "서비스 제공",
+      "purpose": "서비스 제공을 위한 정보 처리·저장",
       "purpose_type": "service",
       "required": true
      }
@@ -625,7 +621,7 @@
       "verified": true
      },
      {
-      "text": "For example, depending on where you live and how old you are, we may deliver personalized sponsored content after you provide consent.",
+      "text": "We may also collect and use personal information with your consent, such as to send you marketing communications and personalize sponsored content where legally required.",
       "article": null,
       "verified": true
      }
@@ -638,8 +634,7 @@
      "provided": true,
      "required": false,
      "channels": [
-      "push",
-      "email"
+      "other"
      ]
     }
    },
@@ -685,11 +680,11 @@
     "methods": [
      {
       "channel": "in_app",
-      "detail": "디스코드 설정의 “Account” 설정에서 계정 비활성화 또는 삭제"
+      "detail": "디스코드 설정 > Account (계정 비활성화·삭제)"
      },
      {
       "channel": "in_app",
-      "detail": "디스코드 “Notifications” 설정 또는 수신 거부 링크로 마케팅 수신 조절"
+      "detail": "디스코드 설정 > Notifications (마케팅 수신 설정) 또는 수신 거부 링크"
      },
      {
       "channel": "email",

@@ -1,16 +1,16 @@
 {
  "schema_version": "1.0",
  "status": "ok",
- "analyzed_at": "2026-11-30",
+ "analyzed_at": "2026-12-11",
  "app_name": "클래스카드",
  "category": "study",
  "source_type": "text",
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "결제 기록은 탈퇴 후에도 5년 보관돼요",
-  "문자 발송 업무를 외부 업체에 맡겨요",
-  "가입 전 약관을 꼼꼼히 확인해 보세요"
+  "탈퇴해도 결제 기록은 5년 보관돼요",
+  "문자 발송을 외부 업체 2곳에 맡겨요",
+  "가입 전 광고 수신 동의를 확인해요"
  ],
  "level_counts": {
   "danger": 0,
@@ -25,7 +25,7 @@
    "field_label": "보유 기간",
    "level": "caution",
    "rule_id": "R-RE-01",
-   "title": "탈퇴해도 결제 기록은 5년 보관돼요",
+   "title": "탈퇴해도 일부 기록을 3~5년 보관해요",
    "reason": "탈퇴한 뒤에도 정보를 일정 기간 보관한다고 적혀 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 끌 수 없어요. 법에서 정한 보관이라 선택 항목이 아니에요.",
    "evidence": [
@@ -34,7 +34,23 @@
      "article": "제2조 ①"
     },
     {
+     "text": "1) 신용정보의 수집/처리 및 이용 등에 관한 기록 : 3년",
+     "article": null
+    },
+    {
+     "text": "2) 소비자의 불만 또는 분쟁처리에 관한 기록 : 3년",
+     "article": null
+    },
+    {
+     "text": "4) 계약 또는 청약철회 등에 관한 기록 : 5년 5) 표시/광고에 관한 기록 : 6개월 제3조 (개인정보처리 위탁)",
+     "article": null
+    },
+    {
      "text": "(주)클래스카드는 원활한 서비스 제공을 위해 원칙적으로 회원의 개인정보를 회원탈퇴시까지 보유합니다.",
+     "article": "제2조 ①"
+    },
+    {
+     "text": "단, 다음의 정보에 대해서는 아래의 이유로 명시한 기간 동안 보존합니다.",
      "article": "제2조 ①"
     }
    ]
@@ -44,17 +60,25 @@
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-01",
-   "title": "문자 발송 업무를 외부 업체에 맡겨요",
+   "title": "문자 발송을 외부 업체 2곳에 맡겨요",
    "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
-     "text": "문자메세지 발송 | 아이원 네트웍스 | 회원탈퇴 시 혹은 위탁계약 종료시까지",
+     "text": "(주)클래스카드는 원활한 서비스 제공을 위해 아래와 같이 업무를 위탁하여 운영하고 있습니다.",
      "article": "제3조 ③"
     },
     {
-     "text": "문자/카카오 알림톡 자동 메세지 발송 | 카카오 알림톡 (엠엔와이즈)",
-     "article": "제3조 ③"
+     "text": "(주)클래스카드는 원활한 개인정보 업무처리를 위하여 이벤트 등의 개인정보 처리업무를 일시적으로 위탁할 수 있습니다.",
+     "article": "제3조 ①"
+    },
+    {
+     "text": "아이원 네트웍스 | 회원탈퇴 시 혹은 위탁계약 종료시까지 | 문자/카카오 알림톡 자동 메세지 발송",
+     "article": null
+    },
+    {
+     "text": "카카오 알림톡 (엠엔와이즈) 제4조 (정보주체와 법정대리인의 권리·의무 및 그 행사방법) ① 정보주체는 (주)클래스카드에 대해 언제든지 개인정보 열람·정정·삭제·처리정지 요구 등의 권리를 행사할 수 있습니다.",
+     "article": null
     }
    ]
   },
@@ -63,13 +87,17 @@
    "field_label": "맞춤형 광고 수신",
    "level": "caution",
    "rule_id": "R-AD-02",
-   "title": "이벤트와 광고성 정보를 보내줘요",
+   "title": "내 활동 기록으로 맞춤 광고를 보여줘요",
    "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
-     "text": "이벤트 및 광고성 정보 제공 및 참여기회 제공 , 인구통계학적 특성에 따른 서비스 제공 및 광고 게재",
-     "article": "제1조 3."
+     "text": "신규 서비스(제품) 개발 및 맞춤 서비스 제공, 이벤트 및 광고성 정보 제공 및 참여기회 제공 , 인구통계학적 특성에 따른 서비스 제공 및 광고 게재 , 접속빈도 파악 또는 회원의 서비스 이용에 대한 통계 등을 목적으로 개인정보를 처리합니다.",
+     "article": "제1조"
+    },
+    {
+     "text": "가. 쿠키의 사용 목적 : 회원이 방문한 각 서비스와 웹 사이트들에 대한 방문 및 이용형태, 인기 검색어, 보안접속 여부, 등을 파악하여 회원에게 최적화된 정보 제공을 위해 사용됩니다.",
+     "article": "제8조 ②"
     }
    ]
   },
@@ -78,21 +106,21 @@
    "field_label": "수집 목적",
    "level": "normal",
    "rule_id": "R-PU-90",
-   "title": "서비스 제공과 본인 인증을 위해 정보를 써요",
+   "title": "수집 목적을 항목마다 분명히 알려줘요",
    "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
-     "text": "회원 가입의사 확인, 회원제 서비스 제공에 따른 본인 식별·인증, 회원자격 유지·관리, 서비스 부정이용 방지, 만14세 미만 아동의 개인정보 처리 시 법정대리인의 동의여부 확인 목적으로 개인정보를 처리합니다.",
-     "article": "제1조 1."
-    },
-    {
-     "text": "서비스 제공, 콘텐츠 제공, 맞춤서비스 제공, 본인인증, 요금결제·정산을 목적으로 개인정보를 처리합니다.",
-     "article": "제1조 2."
+     "text": "(주)클래스카드는 다음의 목적을 위하여 개인정보를 처리합니다.",
+     "article": "제1조"
     },
     {
      "text": "신규 서비스(제품) 개발 및 맞춤 서비스 제공, 이벤트 및 광고성 정보 제공 및 참여기회 제공 , 인구통계학적 특성에 따른 서비스 제공 및 광고 게재 , 접속빈도 파악 또는 회원의 서비스 이용에 대한 통계 등을 목적으로 개인정보를 처리합니다.",
-     "article": "제1조 3."
+     "article": "제1조"
+    },
+    {
+     "text": "서비스 제공, 콘텐츠 제공, 맞춤서비스 제공, 본인인증, 요금결제·정산을 목적으로 개인정보를 처리합니다.",
+     "article": "제1조"
     }
    ]
   },
@@ -101,13 +129,13 @@
    "field_label": "만 14세 미만 아동",
    "level": "normal",
    "rule_id": "R-CH-90",
-   "title": "14세 미만은 보호자 동의를 받아야 해요",
+   "title": "만 14세 미만은 보호자 동의를 받아요",
    "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "회원 가입의사 확인, 회원제 서비스 제공에 따른 본인 식별·인증, 회원자격 유지·관리, 서비스 부정이용 방지, 만14세 미만 아동의 개인정보 처리 시 법정대리인의 동의여부 확인 목적으로 개인정보를 처리합니다.",
-     "article": "제1조 1."
+     "article": "제1조"
     }
    ]
   },
@@ -134,9 +162,9 @@
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "서면, 전자우편, 모사전송(FAX)으로 탈퇴를 요청할 수 있어요.",
+ "withdraw_guide": "동의 취소는 전자우편 또는 서면, 모사전송(FAX)으로 요청할 수 있어요.",
  "metrics": {
-  "collected_item_count": 10,
+  "collected_item_count": 16,
   "third_party_count": 0
  },
  "extracted": {
@@ -149,17 +177,17 @@
     "found": true,
     "evidence": [
      {
-      "text": "선생님 회원 필수항목: 아이디, 이름, 비밀번호, 이메일 혹은 휴대 전화번호 중 한 개",
-      "article": "제5조 ①",
-      "verified": true
-     },
-     {
       "text": "학생 회원 필수항목: 아이디, 이름, 비밀번호, 이메일 혹은 휴대 전화번호 중 한 개",
       "article": "제5조 ①",
       "verified": true
      },
      {
       "text": "서비스 이용과정이나 사업처리 과정에서 다음과 같은 정보들이 자동으로 생성되어 수집될 수 있습니다. : IP Address, 쿠키, 방문 일시, 서비스 이용 기록, 불량 이용 기록",
+      "article": "제5조 ①",
+      "verified": true
+     },
+     {
+      "text": "선생님 회원 선택항목 : 소속교육기관명(학교, 학원 등)",
       "article": "제5조 ①",
       "verified": true
      }
@@ -181,14 +209,29 @@
       "required": true
      },
      {
-      "name": "이메일",
+      "name": "이메일(이메일 혹은 휴대전화번호 중 한 개)",
       "data_type": "contact",
       "required": true
      },
      {
-      "name": "휴대전화번호",
+      "name": "휴대전화번호(이메일 혹은 휴대전화번호 중 한 개)",
       "data_type": "contact",
       "required": true
+     },
+     {
+      "name": "소속교육기관명",
+      "data_type": "identity",
+      "required": false
+     },
+     {
+      "name": "Alist, NE능률, YBM, 동아출판, 키출판사, 다락원 교사 ID",
+      "data_type": "identity",
+      "required": false
+     },
+     {
+      "name": "학생 회원 이메일",
+      "data_type": "contact",
+      "required": false
      },
      {
       "name": "IP Address",
@@ -214,6 +257,21 @@
       "name": "불량 이용 기록",
       "data_type": "behavior",
       "required": true
+     },
+     {
+      "name": "휴대폰번호(이벤트 응모자)",
+      "data_type": "contact",
+      "required": false
+     },
+     {
+      "name": "소속(이벤트 응모자)",
+      "data_type": "identity",
+      "required": false
+     },
+     {
+      "name": "상세주소(이벤트 응모자)",
+      "data_type": "contact",
+      "required": false
      }
     ]
    },
@@ -221,36 +279,56 @@
     "found": true,
     "evidence": [
      {
-      "text": "회원 가입의사 확인, 회원제 서비스 제공에 따른 본인 식별·인증, 회원자격 유지·관리, 서비스 부정이용 방지, 만14세 미만 아동의 개인정보 처리 시 법정대리인의 동의여부 확인 목적으로 개인정보를 처리합니다.",
-      "article": "제1조 1.",
-      "verified": true
-     },
-     {
-      "text": "서비스 제공, 콘텐츠 제공, 맞춤서비스 제공, 본인인증, 요금결제·정산을 목적으로 개인정보를 처리합니다.",
-      "article": "제1조 2.",
+      "text": "(주)클래스카드는 다음의 목적을 위하여 개인정보를 처리합니다.",
+      "article": "제1조",
       "verified": true
      },
      {
       "text": "신규 서비스(제품) 개발 및 맞춤 서비스 제공, 이벤트 및 광고성 정보 제공 및 참여기회 제공 , 인구통계학적 특성에 따른 서비스 제공 및 광고 게재 , 접속빈도 파악 또는 회원의 서비스 이용에 대한 통계 등을 목적으로 개인정보를 처리합니다.",
-      "article": "제1조 3.",
+      "article": "제1조",
+      "verified": true
+     },
+     {
+      "text": "서비스 제공, 콘텐츠 제공, 맞춤서비스 제공, 본인인증, 요금결제·정산을 목적으로 개인정보를 처리합니다.",
+      "article": "제1조",
       "verified": true
      }
     ],
     "items": [
      {
-      "purpose": "회원 가입의사 확인 및 본인 식별·인증",
+      "purpose": "회원 가입의사 확인, 본인 식별·인증, 회원자격 유지·관리, 서비스 부정이용 방지",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "요금결제·정산",
+      "purpose": "만14세 미만 아동의 법정대리인 동의여부 확인",
+      "purpose_type": "legal",
+      "required": true
+     },
+     {
+      "purpose": "서비스 제공, 콘텐츠 제공, 맞춤서비스 제공, 본인인증, 요금결제·정산",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "이벤트 및 광고성 정보 제공",
+      "purpose": "신규 서비스(제품) 개발 및 맞춤 서비스 제공",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "purpose": "이벤트 및 광고성 정보 제공 및 참여기회 제공",
       "purpose_type": "marketing",
-      "required": false
+      "required": null
+     },
+     {
+      "purpose": "인구통계학적 특성에 따른 서비스 제공 및 광고 게재",
+      "purpose_type": "ads",
+      "required": null
+     },
+     {
+      "purpose": "접속빈도 파악 또는 회원의 서비스 이용에 대한 통계",
+      "purpose_type": "analytics",
+      "required": null
      }
     ]
    },
@@ -263,25 +341,73 @@
       "verified": true
      },
      {
+      "text": "단, 다음의 정보에 대해서는 아래의 이유로 명시한 기간 동안 보존합니다.",
+      "article": "제2조 ①",
+      "verified": true
+     },
+     {
       "text": "3) 대금결제 및 재화 등의 공급에 관한 기록 : 5년",
       "article": "제2조 ①",
+      "verified": true
+     },
+     {
+      "text": "1) 신용정보의 수집/처리 및 이용 등에 관한 기록 : 3년",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "2) 소비자의 불만 또는 분쟁처리에 관한 기록 : 3년",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "4) 계약 또는 청약철회 등에 관한 기록 : 5년 5) 표시/광고에 관한 기록 : 6개월 제3조 (개인정보처리 위탁)",
+      "article": null,
       "verified": true
      }
     ],
     "items": [
      {
-      "data": "회원 정보",
+      "data": "회원 개인정보",
       "period_text": "회원탈퇴시까지",
       "period_months": null,
       "after_withdrawal": false,
       "legal_basis": null
      },
      {
+      "data": "신용정보의 수집/처리 및 이용 등에 관한 기록",
+      "period_text": "3년",
+      "period_months": 36,
+      "after_withdrawal": true,
+      "legal_basis": "관계 법령"
+     },
+     {
+      "data": "소비자의 불만 또는 분쟁처리에 관한 기록",
+      "period_text": "3년",
+      "period_months": 36,
+      "after_withdrawal": true,
+      "legal_basis": "관계 법령"
+     },
+     {
       "data": "대금결제 및 재화 등의 공급에 관한 기록",
       "period_text": "5년",
       "period_months": 60,
       "after_withdrawal": true,
-      "legal_basis": "전자상거래법"
+      "legal_basis": "관계 법령"
+     },
+     {
+      "data": "계약 또는 청약철회 등에 관한 기록",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "관계 법령"
+     },
+     {
+      "data": "표시/광고에 관한 기록",
+      "period_text": "6개월",
+      "period_months": 6,
+      "after_withdrawal": true,
+      "legal_basis": "관계 법령"
      }
     ]
    },
@@ -296,13 +422,23 @@
     "found": true,
     "evidence": [
      {
-      "text": "문자메세지 발송 | 아이원 네트웍스 | 회원탈퇴 시 혹은 위탁계약 종료시까지",
+      "text": "(주)클래스카드는 원활한 서비스 제공을 위해 아래와 같이 업무를 위탁하여 운영하고 있습니다.",
       "article": "제3조 ③",
       "verified": true
      },
      {
-      "text": "문자/카카오 알림톡 자동 메세지 발송 | 카카오 알림톡 (엠엔와이즈)",
-      "article": "제3조 ③",
+      "text": "(주)클래스카드는 원활한 개인정보 업무처리를 위하여 이벤트 등의 개인정보 처리업무를 일시적으로 위탁할 수 있습니다.",
+      "article": "제3조 ①",
+      "verified": true
+     },
+     {
+      "text": "아이원 네트웍스 | 회원탈퇴 시 혹은 위탁계약 종료시까지 | 문자/카카오 알림톡 자동 메세지 발송",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "카카오 알림톡 (엠엔와이즈) 제4조 (정보주체와 법정대리인의 권리·의무 및 그 행사방법) ① 정보주체는 (주)클래스카드에 대해 언제든지 개인정보 열람·정정·삭제·처리정지 요구 등의 권리를 행사할 수 있습니다.",
+      "article": null,
       "verified": true
      }
     ],
@@ -328,8 +464,13 @@
     "found": true,
     "evidence": [
      {
-      "text": "이벤트 및 광고성 정보 제공 및 참여기회 제공 , 인구통계학적 특성에 따른 서비스 제공 및 광고 게재",
-      "article": "제1조 3.",
+      "text": "신규 서비스(제품) 개발 및 맞춤 서비스 제공, 이벤트 및 광고성 정보 제공 및 참여기회 제공 , 인구통계학적 특성에 따른 서비스 제공 및 광고 게재 , 접속빈도 파악 또는 회원의 서비스 이용에 대한 통계 등을 목적으로 개인정보를 처리합니다.",
+      "article": "제1조",
+      "verified": true
+     },
+     {
+      "text": "가. 쿠키의 사용 목적 : 회원이 방문한 각 서비스와 웹 사이트들에 대한 방문 및 이용형태, 인기 검색어, 보안접속 여부, 등을 파악하여 회원에게 최적화된 정보 제공을 위해 사용됩니다.",
+      "article": "제8조 ②",
       "verified": true
      }
     ],
@@ -339,11 +480,8 @@
     },
     "marketing_messages": {
      "provided": true,
-     "required": false,
-     "channels": [
-      "sms",
-      "other"
-     ]
+     "required": null,
+     "channels": []
     }
    },
    "location": {
@@ -358,7 +496,7 @@
     "evidence": [
      {
       "text": "회원 가입의사 확인, 회원제 서비스 제공에 따른 본인 식별·인증, 회원자격 유지·관리, 서비스 부정이용 방지, 만14세 미만 아동의 개인정보 처리 시 법정대리인의 동의여부 확인 목적으로 개인정보를 처리합니다.",
-      "article": "제1조 1.",
+      "article": "제1조",
       "verified": true
      }
     ],
@@ -373,12 +511,21 @@
       "text": "정보주체는 (주)클래스카드에 대해 언제든지 개인정보 열람·정정·삭제·처리정지 요구 등의 권리를 행사할 수 있습니다.",
       "article": "제4조 ①",
       "verified": true
+     },
+     {
+      "text": "제1항에 따른 권리 행사는(주)클래스카드에 대해 「개인정보 보호법」 시행령 제41조제1항에 따라 서면, 전자우편, 모사전송(FAX) 등을 통하여 하실 수 있으며 (주)클래스카드는 이에 대해 지체 없이 조치하겠습니다.",
+      "article": "제4조 ②",
+      "verified": true
      }
     ],
     "methods": [
      {
+      "channel": "email",
+      "detail": "전자우편"
+     },
+     {
       "channel": "other",
-      "detail": "서면, 전자우편, 모사전송(FAX)"
+      "detail": "서면, 모사전송(FAX)"
      }
     ]
    }
