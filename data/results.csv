@@ -9,7 +9,7 @@ brawlstars,2026-12-11,ok,caution,15,3,true,true,,data/results/brawlstars.json
 chatgpt,2026-12-11,ok,caution,17,5,true,true,,data/results/chatgpt.json
 classcard,2026-12-11,ok,caution,16,0,true,false,,data/results/classcard.json
 coupang,2026-12-11,ok,caution,21,23,true,true,,data/results/coupang.json
-daangn,2026-12-11,ok,danger,28,21,true,true,,data/results/daangn.json
+daangn,2026-12-11,ok,caution,27,18,true,true,,data/results/daangn.json
 discord,2026-12-11,ok,caution,19,5,true,true,,data/results/discord.json
 duolingo,2026-12-11,ok,caution,13,3,true,true,,data/results/duolingo.json
 elice,2026-12-11,ok,caution,37,6,true,true,,data/results/elice.json
@@ -39,5 +39,5 @@ ssfshop,2026-12-11,ok,caution,20,0,true,true,,data/results/ssfshop.json
 temu,2026-12-11,ok,danger,15,7,true,true,,data/results/temu.json
 tiktok,2026-12-11,ok,danger,20,6,true,true,,data/results/tiktok.json
 toss,2026-12-11,ok,caution,16,2,true,true,,data/results/toss.json
-x,2026-12-11,ok,caution,24,6,true,true,,data/results/x.json
+x,2026-12-11,ok,caution,15,4,true,true,,data/results/x.json
 youtube,2026-12-11,ok,caution,11,1,true,true,,data/results/youtube.json
