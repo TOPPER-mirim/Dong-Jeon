@@ -5,17 +5,17 @@
  "app_name": "인스타그램",
  "category": "sns",
  "source_type": "text",
- "overall": "caution",
- "overall_rule_id": "R-OV-02",
+ "overall": "danger",
+ "overall_rule_id": "R-OV-01",
  "summary": [
-  "광고 업체에 기기 정보를 줘요",
-  "탈퇴해도 90일까지 보관해요",
-  "가입 전 광고·위치 설정을 확인해요"
+  "관심사·기기 정보를 광고 회사에 줘요",
+  "광고 받기 동의가 꼭 필요해요",
+  "가입 전 광고 설정을 꼭 확인해요"
  ],
  "level_counts": {
-  "danger": 1,
+  "danger": 2,
   "caution": 5,
-  "normal": 2,
+  "normal": 1,
   "unknown": 1
  },
  "shown_count": 9,
@@ -25,20 +25,24 @@
    "field_label": "제3자 제공",
    "level": "danger",
    "rule_id": "R-TP-01",
-   "title": "기기 정보가 광고 업체에 제공돼요",
+   "title": "관심사·기기 정보를 광고 회사에 줘요",
    "reason": "광고·마케팅 목적으로 정보를 다른 회사에 제공하면 '위험'으로 분류돼요.",
-   "note": null,
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
      "text": "예를 들어 저희는 회원님에게 회원님의 관심사와 가장 관련성 높은 광고를 게재하기 위해 회원님의 기기 식별자 또는 다른 식별자를 마케팅 벤더와 공유합니다.",
      "article": null
     },
     {
-     "text": "회원님에게 퍼블리셔의 앱 및 웹사이트에서 광고를 표시하기 위해 저희는 Audience Network를 사용하는 퍼블리셔 및 이러한 사용을 지원하는 벤더에게 정보를 공유합니다.",
+     "text": "저희는 광고주에게 해당 광고주의 광고 및 상업적 콘텐츠를 보고 참여하는 사람의 수와 유형에 관한 보고서를 제공합니다.",
      "article": null
     },
     {
      "text": "Meta는 광고주 및 광고주의 벤더에 다음에 관한 정보도 제공합니다.",
+     "article": null
+    },
+    {
+     "text": "저희는 파트너[21], 측정 벤더, 마케팅 벤더, 기타 제3자[22]로부터 저희 제품[3] 안팎에서 발생하는 회원님의 다양한 정보 및 활동에 관한 정보를 수집하고 제공받습니다.",
      "article": null
     },
     {
@@ -48,9 +52,28 @@
     {
      "text": "Audience Network 퍼블리셔 및 퍼블리셔의 벤더",
      "article": null
+    }
+   ]
+  },
+  {
+   "field": "ads_marketing",
+   "field_label": "맞춤형 광고 수신",
+   "level": "danger",
+   "rule_id": "R-AD-01",
+   "title": "광고 받기 동의가 꼭 필요해요",
+   "reason": "광고를 받는 것이 꼭 동의해야 하는 항목에 들어 있으면 '위험'으로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "저희는 회원님의 정보를 이용하여 광고주, 비즈니스, 단체 등이 비용을 지불한 광고를 회원님에게 표시합니다.",
+     "article": null
     },
     {
-     "text": "통합 파트너 통합 파트너[24]도 저희 제품, 구체적으로 회원님이 통합 파트너와 연결하는 데 도움이 되는 기술을 사용합니다. 예를 들어 회원님은 Facebook 로그인을 사용하여 파트너의 앱이나 웹사이트에 로그인할 수 있습니다.",
+     "text": "회원님의 설정에 따라 회원님이 좋아할 만한 제품에 관한 마케팅 커뮤니케이션을 전송합니다.",
+     "article": null
+    },
+    {
+     "text": "만약 미영이 저희가 다른 웹사이트 및 앱에서의 활동을 기반으로 광고를 보여주지 않기를 원한다면 광고 기본 설정에서 해당 설정을 해제할 수 있습니다.",
      "article": null
     }
    ]
@@ -60,20 +83,43 @@
    "field_label": "수집 항목",
    "level": "caution",
    "rule_id": "R-CI-02",
-   "title": "IP로 추측한 대략적 위치를 받아요",
+   "title": "위치 정보를 꼭 내야 해요",
    "reason": "꼭 동의해야 하는 항목에 위치정보가 들어 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
-     "text": "예를 들어 Facebook 계정을 만들 때 회원님은 비밀번호, 이메일 주소 또는 전화번호와 같은 정보를 제공해야 합니다.",
+     "text": "회원님이 제품에 가입하고 프로필을 만들 때 저희에게 제공하는 정보(예: 이메일 주소, 전화번호 또는 연령)",
      "article": null
     },
     {
-     "text": "저희는 다음과 같은 기기 정보를 수집하고 제공받습니다.",
+     "text": "신용카드 또는 직불카드 번호, 기타 금융 계정 정보",
      "article": null
     },
     {
-     "text": "또한 회원님이 연락처 또는 연결 정보(예를 들어 이름, 이메일 주소 또는 전화번호)를 기기[11]에서 업로드 또는 가져오기로 선택하는 경우 해당 연락처 정보를 수집합니다.",
+     "text": "일부 위치 관련 정보(기기 설정에서 위치 서비스가 꺼져 있는 경우에도 관련 정보를 수집하고 제공 받음).",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "caution",
+   "rule_id": "R-PU-01",
+   "title": "광고 목적 동의가 꼭 필요해요",
+   "reason": "꼭 동의해야 하는 목적에 광고가 섞여 있으면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "evidence": [
+    {
+     "text": "저희는 저희가 수집한 정보를 회원님에게 광고 등 맞춤화된 환경을 제공하기 위해, 그리고 아래 자세히 설명된 다른 목적으로 이용합니다.",
+     "article": null
+    },
+    {
+     "text": "저희는 회원님의 정보를 이용하여 광고주, 비즈니스, 단체 등이 비용을 지불한 광고를 회원님에게 표시합니다.",
+     "article": null
+    },
+    {
+     "text": "저희는 보유한 정보를 이용하여 저희 제품[29]을 제공하고 개선합니다.",
      "article": null
     }
    ]
@@ -83,20 +129,20 @@
    "field_label": "보유 기간",
    "level": "caution",
    "rule_id": "R-RE-02",
-   "title": "탈퇴 후에도 최대 90일 보관해요",
+   "title": "약관 위반 계정은 탈퇴 후에도 보관해요",
    "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
+    {
+     "text": "저희는 저희 제품을 제공하거나, 법적 의무를 준수하거나 저희 또는 다른 사람의 이익을 보호하기 위해 필요한 동안 정보를 보유합니다.",
+     "article": null
+    },
     {
      "text": "경우에 따라 저희는 회원님이 회원님의 계정 또는 일부 콘텐츠의 삭제를 요청한 후에도 위의 이유를 기반으로 회원님의 정보를 보존할 수 있습니다.",
      "article": null
     },
     {
      "text": "저희는 비활성화된 계정 및 저희 약관과 방침을 위반하여 삭제된 콘텐츠의 정보를 보존할 수 있습니다.",
-     "article": null
-    },
-    {
-     "text": "저희는 저희 제품을 제공하거나, 법적 의무를 준수하거나 저희 또는 다른 사람의 이익을 보호하기 위해 필요한 동안 정보를 보유합니다.",
      "article": null
     }
    ]
@@ -105,9 +151,9 @@
    "field": "outsourcing",
    "field_label": "처리 위탁",
    "level": "caution",
-   "rule_id": "R-OS-01",
-   "title": "결제·고객 응대를 외부 업체에 맡겨요",
-   "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
+   "rule_id": "R-OS-02",
+   "title": "외부 업체에 맡기지만 업체명은 없어요",
+   "reason": "외부 업체에 맡길 수 있다고만 적혀 있고 어느 업체인지 적혀 있지 않으면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
@@ -117,28 +163,9 @@
     {
      "text": "저희는 다음과 같은 서비스를 받기 위해 회원님에 관한 정보를 공유합니다.",
      "article": null
-    }
-   ]
-  },
-  {
-   "field": "ads_marketing",
-   "field_label": "맞춤형 광고 수신",
-   "level": "caution",
-   "rule_id": "R-AD-02",
-   "title": "맞춤형 광고 받기는 선택이에요",
-   "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
-   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
-   "evidence": [
-    {
-     "text": "저희는 회원님의 정보를 이용하여 광고주, 비즈니스, 단체 등이 비용을 지불한 광고를 회원님에게 표시합니다.",
-     "article": null
     },
     {
-     "text": "만약 미영이 저희가 다른 웹사이트 및 앱에서의 활동을 기반으로 광고를 보여주지 않기를 원한다면 광고 기본 설정에서 해당 설정을 해제할 수 있습니다.",
-     "article": null
-    },
-    {
-     "text": "회원님의 설정에 따라 회원님이 좋아할 만한 제품에 관한 마케팅 커뮤니케이션을 전송합니다.",
+     "text": "저희의 검토자는 Meta, Meta Companies 또는 신뢰하는 서비스 제공업체[41]에서 일하는 사람입니다.",
      "article": null
     }
    ]
@@ -148,7 +175,7 @@
    "field_label": "위치 정보",
    "level": "caution",
    "rule_id": "R-LO-01",
-   "title": "위치 정보는 꼭 받아서 써요",
+   "title": "위치 서비스를 꺼도 위치 정보를 받아요",
    "reason": "위치정보를 꼭 동의해야 한다면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
@@ -157,34 +184,11 @@
      "article": null
     },
     {
-     "text": "회원님이 위치 서비스 기기 설정을 켜기로 선택하는 경우 저희는 회원님이 저희에게 수신을 허용하는 위치 관련 정보를 이용합니다.",
-     "article": null
-    },
-    {
      "text": "또한 저희는 위치 서비스 기능이 해제된 경우에도 일부 위치 관련 정보를 수신하고 이용합니다.",
      "article": null
-    }
-   ]
-  },
-  {
-   "field": "purposes",
-   "field_label": "수집 목적",
-   "level": "normal",
-   "rule_id": "R-PU-90",
-   "title": "수집 목적을 항목마다 알려줘요",
-   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
-   "note": null,
-   "evidence": [
-    {
-     "text": "저희는 저희가 수집한 정보를 회원님에게 광고 등 맞춤화된 환경을 제공하기 위해, 그리고 아래 자세히 설명된 다른 목적으로 이용합니다.",
-     "article": null
     },
     {
-     "text": "저희는 보유한 정보를 이용하여 저희 제품[29]을 제공하고 개선합니다.",
-     "article": null
-    },
-    {
-     "text": "저희는 수집하는 정보를 이용하여 사람들을 피해로부터 보호하고 안전한 제품을 제공합니다.",
+     "text": "회원님이 위치 서비스 기기 설정을 켜기로 선택하는 경우 저희는 회원님이 저희에게 수신을 허용하는 위치 관련 정보를 이용합니다.",
      "article": null
     }
    ]
@@ -194,7 +198,7 @@
    "field_label": "국외 이전",
    "level": "normal",
    "rule_id": "R-OT-01",
-   "title": "정보 전반이 미국 등 해외로 옮겨져요",
+   "title": "정보가 미국 등 해외로 옮겨져요",
    "reason": "연락처나 위치정보도 해외로 옮기지만, 어느 나라·회사로 무엇을 옮기는지 적혀 있으면 '보통'으로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
@@ -225,10 +229,10 @@
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "Facebook·Instagram 설정에서 광고 기본 설정을 바꾸거나 정보를 삭제할 수 있어요. 고객 센터에 요청해도 돼요.",
+ "withdraw_guide": "Facebook·Instagram 설정(광고 기본 설정, 정보 또는 계정 삭제 등) 및 기기 기반 설정에서 바꿔요. Facebook·Instagram 고객 센터에 요청해도 돼요.",
  "metrics": {
-  "collected_item_count": 18,
-  "third_party_count": 7
+  "collected_item_count": 14,
+  "third_party_count": 8
  },
  "extracted": {
   "schema_version": "1.0",
@@ -240,17 +244,17 @@
     "found": true,
     "evidence": [
      {
-      "text": "예를 들어 Facebook 계정을 만들 때 회원님은 비밀번호, 이메일 주소 또는 전화번호와 같은 정보를 제공해야 합니다.",
+      "text": "회원님이 제품에 가입하고 프로필을 만들 때 저희에게 제공하는 정보(예: 이메일 주소, 전화번호 또는 연령)",
       "article": null,
       "verified": true
      },
      {
-      "text": "저희는 다음과 같은 기기 정보를 수집하고 제공받습니다.",
+      "text": "신용카드 또는 직불카드 번호, 기타 금융 계정 정보",
       "article": null,
       "verified": true
      },
      {
-      "text": "또한 회원님이 연락처 또는 연결 정보(예를 들어 이름, 이메일 주소 또는 전화번호)를 기기[11]에서 업로드 또는 가져오기로 선택하는 경우 해당 연락처 정보를 수집합니다.",
+      "text": "일부 위치 관련 정보(기기 설정에서 위치 서비스가 꺼져 있는 경우에도 관련 정보를 수집하고 제공 받음).",
       "article": null,
       "verified": true
      }
@@ -272,79 +276,59 @@
       "required": true
      },
      {
-      "name": "프로필 사진",
-      "data_type": "media",
-      "required": false
-     },
-     {
-      "name": "결제 정보",
-      "data_type": "payment",
-      "required": false
-     },
-     {
-      "name": "게시물, 댓글, 오디오 등 회원이 만든 콘텐츠",
+      "name": "게시물, 댓글, 사진, 동영상, 오디오 등 회원님이 만든 콘텐츠",
       "data_type": "media",
       "required": null
      },
      {
-      "name": "회원이 주고받는 메시지",
+      "name": "주고받는 메시지",
       "data_type": "other",
       "required": null
      },
      {
-      "name": "클릭·좋아요 등 제품 내 활동, 활동 시간·빈도·기간",
+      "name": "제품에서의 활동(클릭, 좋아요, 이용 시간·빈도·기간 등)",
       "data_type": "behavior",
       "required": true
      },
      {
-      "name": "기기 유형, 운영 체제, 브라우저 유형, 기기 식별자",
+      "name": "기기 정보(기기 유형, 운영 체제, 모델, 식별자 등)",
       "data_type": "device",
       "required": true
      },
      {
-      "name": "IP 주소, 네트워크·연결 정보, 쿠키 및 유사 기술 정보",
+      "name": "IP 주소 및 네트워크·연결 정보",
       "data_type": "device",
       "required": true
      },
      {
-      "name": "IP 주소로 추측한 대략적인 위치",
+      "name": "쿠키 및 유사 기술에서 얻은 정보",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "위치 관련 정보(IP 주소 기반 대략적인 위치, GPS 위치)",
       "data_type": "location",
       "required": true
      },
      {
-      "name": "GPS 위치 등 기기 설정을 통해 공유한 위치 정보",
-      "data_type": "location",
-      "required": false
-     },
-     {
-      "name": "기기에서 업로드·가져오기한 연락처 정보",
-      "data_type": "contact",
-      "required": false
-     },
-     {
-      "name": "신용카드 또는 직불카드 번호, 기타 금융 계정 정보, 청구·배송 정보",
+      "name": "신용카드·직불카드 번호 등 결제 및 거래 정보",
       "data_type": "payment",
       "required": false
      },
      {
-      "name": "구매한 품목과 수량 등 구매·거래 정보",
-      "data_type": "behavior",
+      "name": "기기에서 업로드한 연락처 정보",
+      "data_type": "contact",
+      "required": false
+     },
+     {
+      "name": "셀카 사진 또는 셀카 동영상(계정 지원 문의 시)",
+      "data_type": "media",
       "required": false
      },
      {
       "name": "종교관, 성적 지향, 정치관, 건강 등 특별히 보호되는 정보",
       "data_type": "sensitive",
       "required": false
-     },
-     {
-      "name": "계정 지원 문의 시 제공한 셀카 사진 또는 셀카 동영상",
-      "data_type": "media",
-      "required": false
-     },
-     {
-      "name": "파트너로부터 제공받는 방문 웹사이트, 사용 앱, 광고 상호 작용 정보",
-      "data_type": "behavior",
-      "required": true
      }
     ]
    },
@@ -357,12 +341,12 @@
       "verified": true
      },
      {
-      "text": "저희는 보유한 정보를 이용하여 저희 제품[29]을 제공하고 개선합니다.",
+      "text": "저희는 회원님의 정보를 이용하여 광고주, 비즈니스, 단체 등이 비용을 지불한 광고를 회원님에게 표시합니다.",
       "article": null,
       "verified": true
      },
      {
-      "text": "저희는 수집하는 정보를 이용하여 사람들을 피해로부터 보호하고 안전한 제품을 제공합니다.",
+      "text": "저희는 보유한 정보를 이용하여 저희 제품[29]을 제공하고 개선합니다.",
       "article": null,
       "verified": true
      }
@@ -374,13 +358,13 @@
       "required": true
      },
      {
-      "purpose": "맞춤형 광고 및 기타 홍보·상업 콘텐츠 표시",
+      "purpose": "광고 및 기타 홍보 또는 상업 콘텐츠 표시",
       "purpose_type": "ads",
-      "required": false
+      "required": true
      },
      {
       "purpose": "안전, 보안, 무결성 향상",
-      "purpose_type": "service",
+      "purpose_type": "other",
       "required": true
      },
      {
@@ -389,7 +373,7 @@
       "required": true
      },
      {
-      "purpose": "회원과의 커뮤니케이션(제품 안내, 방침 안내, 고객 지원)",
+      "purpose": "회원님과의 커뮤니케이션",
       "purpose_type": "service",
       "required": true
      },
@@ -397,6 +381,11 @@
       "purpose": "마케팅 커뮤니케이션 전송",
       "purpose_type": "marketing",
       "required": false
+     },
+     {
+      "purpose": "법적 요청에 대한 대응 및 관련 법률 준수",
+      "purpose_type": "legal",
+      "required": true
      },
      {
       "purpose": "사회적 공익을 위한 연구 및 혁신",
@@ -426,23 +415,23 @@
     ],
     "items": [
      {
-      "data": "프로필 정보, 게시하고 삭제하지 않은 사진, 보안 정보",
+      "data": "프로필 정보, 삭제하지 않은 사진, 보안 정보 등 계정 정보",
       "period_text": "계정이 존재하는 기간 동안",
       "period_months": null,
       "after_withdrawal": false,
       "legal_basis": null
      },
      {
-      "data": "검색 관련 정보(사용한 기기, 위치 관련 정보)",
-      "period_text": "검색 후 6개월",
-      "period_months": 6,
-      "after_withdrawal": false,
-      "legal_basis": null
+      "data": "법적 요청·정부 조사·소송 관련 정보",
+      "period_text": "필요한 기간 동안",
+      "period_months": null,
+      "after_withdrawal": true,
+      "legal_basis": "관련 법률"
      },
      {
-      "data": "삭제를 요청한 계정 또는 콘텐츠의 정보",
-      "period_text": "최대 90일(백업과 재난 복구 시스템에서는 최대 90일 추가)",
-      "period_months": 3,
+      "data": "약관을 위반한 계정의 정보",
+      "period_text": null,
+      "period_months": null,
       "after_withdrawal": true,
       "legal_basis": null
      }
@@ -457,7 +446,7 @@
       "verified": true
      },
      {
-      "text": "회원님에게 퍼블리셔의 앱 및 웹사이트에서 광고를 표시하기 위해 저희는 Audience Network를 사용하는 퍼블리셔 및 이러한 사용을 지원하는 벤더에게 정보를 공유합니다.",
+      "text": "저희는 광고주에게 해당 광고주의 광고 및 상업적 콘텐츠를 보고 참여하는 사람의 수와 유형에 관한 보고서를 제공합니다.",
       "article": null,
       "verified": true
      },
@@ -477,7 +466,7 @@
       "verified": true
      },
      {
-      "text": "통합 파트너 통합 파트너[24]도 저희 제품, 구체적으로 회원님이 통합 파트너와 연결하는 데 도움이 되는 기술을 사용합니다. 예를 들어 회원님은 Facebook 로그인을 사용하여 파트너의 앱이나 웹사이트에 로그인할 수 있습니다.",
+      "text": "저희는 파트너[21], 측정 벤더, 마케팅 벤더, 기타 제3자[22]로부터 저희 제품[3] 안팎에서 발생하는 회원님의 다양한 정보 및 활동에 관한 정보를 수집하고 제공받습니다.",
       "article": null,
       "verified": true
      }
@@ -485,7 +474,7 @@
     "recipients": [
      {
       "name": "마케팅 벤더",
-      "purpose": "맞춤형 광고 및 마케팅",
+      "purpose": "관심사 기반 광고 게재 및 마케팅·광고 지원",
       "purpose_type": "ads",
       "data_items": [
        "기기 식별자 또는 다른 식별자"
@@ -493,40 +482,48 @@
       "data_types": [
        "device"
       ],
-      "required": null,
-      "period_text": null
+      "required": true
      },
      {
       "name": "광고주 및 광고주의 벤더",
-      "purpose": "광고 성과 보고 및 광고 참여 정보 제공",
+      "purpose": "광고 성과 보고(참여한 사람의 수·유형, 인구 통계학적 특성, 관심사 정보 등)",
       "purpose_type": "ads",
       "data_items": [
-       "광고 참여 여부와 시점",
-       "광고 노출 위치",
-       "일반 인구 통계학적 특성과 관심사"
+       "광고 참여 정보",
+       "일반적인 인구 통계학적 특성과 관심사 정보"
       ],
       "data_types": [
        "behavior"
       ],
-      "required": null,
-      "period_text": null
+      "required": true
      },
      {
       "name": "Audience Network 퍼블리셔 및 퍼블리셔의 벤더",
-      "purpose": "퍼블리셔 앱·웹사이트에서의 광고 표시",
+      "purpose": "퍼블리셔의 앱·웹사이트에 광고 표시",
       "purpose_type": "ads",
       "data_items": [
-       "광고 참여 사람 수",
+       "광고를 보고 참여한 사람 수",
        "광고 게재 요청 관련 정보"
       ],
       "data_types": [
        "behavior"
       ],
-      "required": null,
-      "period_text": null
+      "required": true
      },
      {
-      "name": "판매자, 크리에이터, 결제 서비스 제공업체, 커머스 서비스 플랫폼",
+      "name": "측정 벤더",
+      "purpose": "광고 성과 측정 및 분석 보고서 작성",
+      "purpose_type": "analytics",
+      "data_items": [
+       "광고를 봤는지 또는 참여했는지에 관한 정보"
+      ],
+      "data_types": [
+       "behavior"
+      ],
+      "required": true
+     },
+     {
+      "name": "판매자, 크리에이터, 기부 캠페인, 자선 단체, 결제 서비스 제공업체(예: PayPal), 커머스 서비스 플랫폼",
       "purpose": "거래 완료 및 거래 보안 확보",
       "purpose_type": "service",
       "data_items": [
@@ -534,59 +531,43 @@
        "결제",
        "연락처",
        "배송 정보",
+       "결제 카드 정보",
        "기기 또는 연결 관련 정보"
       ],
       "data_types": [
        "payment",
        "contact",
-       "behavior",
        "device"
       ],
-      "required": false,
-      "period_text": null
+      "required": false
      },
      {
       "name": "통합 파트너",
-      "purpose": "통합 파트너 제품·서비스 이용 제공",
+      "purpose": "통합 파트너의 제품·서비스 이용(로그인, 게임 등)",
       "purpose_type": "service",
       "data_items": [
-       "회원이 게시하거나 공유한 콘텐츠",
-       "기기 관련 정보",
-       "언어 설정"
+       "회원님 및 회원님의 활동에 관한 정보"
       ],
       "data_types": [
-       "media",
-       "device"
+       "behavior"
       ],
-      "required": false,
-      "period_text": null
+      "required": false
      },
      {
       "name": "외부 연구자",
-      "purpose": "학문과 혁신을 발전시키는 연구, 안전·보안·무결성 향상",
+      "purpose": "학문·혁신 발전 연구 및 안전·보안·무결성 향상",
       "purpose_type": "other",
       "data_items": [],
       "data_types": [],
-      "required": null,
-      "period_text": null
+      "required": null
      },
      {
-      "name": "Meta Companies",
-      "purpose": "안전·보안, 광고 등 개인 맞춤화, 기능 개발, 이용 방식 이해",
-      "purpose_type": "other",
-      "data_items": [
-       "이름",
-       "이메일 주소",
-       "친구",
-       "기타 계정 정보"
-      ],
-      "data_types": [
-       "identity",
-       "contact",
-       "account"
-      ],
-      "required": null,
-      "period_text": null
+      "name": "기타 제3자(법적 요청을 한 사법당국·정부 당국 등)",
+      "purpose": "법적 요청 대응, 관련 법률 준수, 피해 예방",
+      "purpose_type": "legal",
+      "data_items": [],
+      "data_types": [],
+      "required": true
      }
     ],
     "provides": true,
@@ -604,40 +585,14 @@
       "text": "저희는 다음과 같은 서비스를 받기 위해 회원님에 관한 정보를 공유합니다.",
       "article": null,
       "verified": true
+     },
+     {
+      "text": "저희의 검토자는 Meta, Meta Companies 또는 신뢰하는 서비스 제공업체[41]에서 일하는 사람입니다.",
+      "article": null,
+      "verified": true
      }
     ],
-    "contractors": [
-     {
-      "name": "서비스 제공업체",
-      "task": "결제 지원",
-      "task_type": "payment"
-     },
-     {
-      "name": "서비스 제공업체",
-      "task": "고객 서비스 제공",
-      "task_type": "customer_service"
-     },
-     {
-      "name": "서비스 제공업체",
-      "task": "기술 인프라 서비스 제공",
-      "task_type": "infrastructure"
-     },
-     {
-      "name": "서비스 제공업체",
-      "task": "저희 제품의 사용 방법 분석",
-      "task_type": "analytics"
-     },
-     {
-      "name": "서비스 제공업체",
-      "task": "저희 제품 마케팅 및 홍보",
-      "task_type": "marketing"
-     },
-     {
-      "name": "서비스 제공업체",
-      "task": "의심스러운 활동 조사, 저희 직원 및 자산에 대한 위협 감지 및 중지",
-      "task_type": "other"
-     }
-    ]
+    "contractors": []
    },
    "overseas_transfer": {
     "found": true,
@@ -660,10 +615,10 @@
     ],
     "transfers": [
      {
-      "recipient": "Meta의 사무실 및 인프라·데이터 센터",
+      "recipient": "Meta Platforms, Inc. 및 Meta Companies의 사무실·데이터 센터",
       "country": "미국, 아일랜드, 덴마크, 스웨덴 등",
       "data_items": [
-       "수집하는 개인정보 전반"
+       "수집하는 정보 전반"
       ],
       "data_types": [
        "identity",
@@ -675,7 +630,7 @@
        "media",
        "sensitive"
       ],
-      "purpose": "서비스 운영 및 제공, 제품 수정·분석·개선",
+      "purpose": "서비스 운영·제공 및 제품 수정·분석·개선",
       "purpose_type": "service",
       "required": true
      }
@@ -690,19 +645,19 @@
       "verified": true
      },
      {
-      "text": "만약 미영이 저희가 다른 웹사이트 및 앱에서의 활동을 기반으로 광고를 보여주지 않기를 원한다면 광고 기본 설정에서 해당 설정을 해제할 수 있습니다.",
+      "text": "회원님의 설정에 따라 회원님이 좋아할 만한 제품에 관한 마케팅 커뮤니케이션을 전송합니다.",
       "article": null,
       "verified": true
      },
      {
-      "text": "회원님의 설정에 따라 회원님이 좋아할 만한 제품에 관한 마케팅 커뮤니케이션을 전송합니다.",
+      "text": "만약 미영이 저희가 다른 웹사이트 및 앱에서의 활동을 기반으로 광고를 보여주지 않기를 원한다면 광고 기본 설정에서 해당 설정을 해제할 수 있습니다.",
       "article": null,
       "verified": true
      }
     ],
     "personalized_ads": {
      "provided": true,
-     "required": false
+     "required": true
     },
     "marketing_messages": {
      "provided": true,
@@ -719,12 +674,12 @@
       "verified": true
      },
      {
-      "text": "회원님이 위치 서비스 기기 설정을 켜기로 선택하는 경우 저희는 회원님이 저희에게 수신을 허용하는 위치 관련 정보를 이용합니다.",
+      "text": "또한 저희는 위치 서비스 기능이 해제된 경우에도 일부 위치 관련 정보를 수신하고 이용합니다.",
       "article": null,
       "verified": true
      },
      {
-      "text": "또한 저희는 위치 서비스 기능이 해제된 경우에도 일부 위치 관련 정보를 수신하고 이용합니다.",
+      "text": "회원님이 위치 서비스 기기 설정을 켜기로 선택하는 경우 저희는 회원님이 저희에게 수신을 허용하는 위치 관련 정보를 이용합니다.",
       "article": null,
       "verified": true
      }
@@ -749,12 +704,12 @@
       "verified": true
      },
      {
-      "text": "회원님은 온라인이나 다음 전화번호, 우편 주소 또는 이메일 주소로 국내 대리인에게 문의하실 수 있습니다.",
+      "text": "회원님이 사용하는 제품의 설정을 방문해서 회원님의 정보를 관리할 수도 있습니다.",
       "article": null,
       "verified": true
      },
      {
-      "text": "회원님은 또한 원할 경우 회원님의 계정 또는 특정한 계정 정보를 삭제할 수 있습니다.",
+      "text": "Facebook 또는 Instagram에서 계정을 삭제하면 저희는 회원님이 게시한 사진 및 상태 업데이트와 같은 회원님의 정보를 삭제합니다.",
       "article": null,
       "verified": true
      }
@@ -762,15 +717,11 @@
     "methods": [
      {
       "channel": "in_app",
-      "detail": "Facebook·Instagram 설정(광고 기본 설정, 정보 이동·다운로드·삭제, 정보 또는 계정 삭제)"
+      "detail": "Facebook·Instagram 설정(광고 기본 설정, 정보 또는 계정 삭제 등) 및 기기 기반 설정"
      },
      {
       "channel": "customer_center",
-      "detail": "Facebook 고객 센터, Instagram 고객 센터"
-     },
-     {
-      "channel": "email",
-      "detail": "국내 대리인 메타커뮤니케이션에이전트 유한회사 korealocalagent@support.facebook.com"
+      "detail": "Facebook·Instagram 고객 센터"
      }
     ]
    }

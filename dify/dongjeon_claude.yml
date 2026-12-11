@@ -1741,6 +1741,21 @@ workflow:
 
                  **특정 상황에만 받는 것**(예: 경품 당첨자에게만 받는 주민등록번호, 특정 기능을 쓸 때만 받는 정보).
 
+               - **광고 목적(purpose_type ads)의 required와 ads_marketing.personalized_ads.required는
+            같은 기준**으로 정하고, 아래 순서로 본다.
+
+                 ① "(선택)" 동의이거나, **앱·계정 안에서 맞춤형 광고를 끄는 설정·메뉴**(예: "설정 > 맞춤형 광고 해제",
+            목차나 권리 안내의 "맞춤형 광고 끄기")가
+
+                 원문 어디에든 있으면 false. ② 없으면 true. 목적 목록에 "광고 게재", "마케팅 및 광고에 활용"이 선택
+            표시 없이 섞여 있는 것도 true다.
+
+                 ③ 일부만 끌 수 있거나(예: 외부 사이트 활동을 쓰는 광고만) 특정 나라·지역 이용자만 끌 수 있으면 나머지는 계속되므로
+            true.
+
+                 광고 이메일·알림의 수신 거부는 marketing_messages의 이야기다. 그것 때문에 맞춤형 광고를 false로
+            하지 않는다.
+
                - null: 필수인지 선택인지 원문에 적혀 있지 않은 것. 추측해서 true로 하지 않는다.
 
                  예: "위치 데이터는 정확한 위치 또는 IP 주소로 추론한 대략적인 위치일 수 있습니다"처럼 **위치 데이터의 종류만
@@ -1764,6 +1779,9 @@ workflow:
                - overseas_transfer.transfers: 받는 곳의 **이름(회사명)이나 나라**가 원문에 적혀 있을 때만
             원소를 만든다.
 
+                 "원칙적으로 이전하지 않습니다. 다만 … 이전할 수 있습니다"처럼 예외로 옮기면 **옮길 수 있다는 문장을 근거 맨
+            앞**에 둔다.
+
                  "국외 제휴 업체", "국외 업체"처럼 누구인지 없이 해외로 옮길 수 있다고만 적혀 있으면 transfers는 []로
             두고 found: true와 근거만 넣는다.
 
@@ -1776,6 +1794,17 @@ workflow:
                - children_under_14: 만 14세 미만 가입을 받지 않으면 accepts_children: false, guardian_consent:
             null.
 
+                 **"만 13세 미만은 이용할 수 없음"처럼 기준이 13세이면** 만 13세는 가입할 수 있으므로 accepts_children:
+            true.
+
+                 "14세 미만(또는 18세 미만)은 부모·보호자의 동의나 허가를 받아야 이용할 수 있다"고 적혀 있으면 guardian_consent:
+            true.
+
+                 "아동의 정보는 **원칙적으로 수집하지 않으며**, 필요한 경우 법정대리인의 동의를 받는다"처럼 가입을 받는지 분명하지
+            않으면
+
+                 accepts_children: null, guardian_consent: true.
+
                  아동 계정을 만들 때 **부모(보호자)의 이메일 등을 받아 부모에게 알리고 부모가 확인·관리**하게 하면 guardian_consent:
             true.
 
@@ -1784,6 +1813,17 @@ workflow:
 
                  정보를 보유할 수 있다는 문장이 있으면 그 정보도 항목으로 넣는다 (after_withdrawal: true, legal_basis:
             null, 기간이 없으면 period_text: null).
+
+                 **이런 문장을 evidence에 넣었으면 items에도 반드시 그 항목이 있어야 한다.**
+
+               - outsourcing.contractors: **회사 이름**이 적힌 곳만 넣는다. "호스팅 서비스 제공업체", "보안
+            컨설턴트"처럼 업체의 종류만 적혀 있으면
+
+                 넣지 않고 contractors는 []로 둔다 (found: true와 근거는 넣는다). 반대로 "(주)가나, (주)다라
+            등"처럼 **일부 이름만 적혀 있고**
+
+                 전체 목록이 다른 페이지에 있어도 적힌 회사는 모두 넣는다 (무슨 일을 맡기는지 없으면 task: "업무 위탁", task_type:
+            other).
 
                - third_party.recipients: 정보를 **넘긴다(제공한다)**는 문장이 있을 때만 받는 곳으로 넣는다.
             "당사 및 파트너의 맞춤형 광고에 활용"처럼
@@ -3223,6 +3263,21 @@ workflow:
 
                  **특정 상황에만 받는 것**(예: 경품 당첨자에게만 받는 주민등록번호, 특정 기능을 쓸 때만 받는 정보).
 
+               - **광고 목적(purpose_type ads)의 required와 ads_marketing.personalized_ads.required는
+            같은 기준**으로 정하고, 아래 순서로 본다.
+
+                 ① "(선택)" 동의이거나, **앱·계정 안에서 맞춤형 광고를 끄는 설정·메뉴**(예: "설정 > 맞춤형 광고 해제",
+            목차나 권리 안내의 "맞춤형 광고 끄기")가
+
+                 원문 어디에든 있으면 false. ② 없으면 true. 목적 목록에 "광고 게재", "마케팅 및 광고에 활용"이 선택
+            표시 없이 섞여 있는 것도 true다.
+
+                 ③ 일부만 끌 수 있거나(예: 외부 사이트 활동을 쓰는 광고만) 특정 나라·지역 이용자만 끌 수 있으면 나머지는 계속되므로
+            true.
+
+                 광고 이메일·알림의 수신 거부는 marketing_messages의 이야기다. 그것 때문에 맞춤형 광고를 false로
+            하지 않는다.
+
                - null: 필수인지 선택인지 원문에 적혀 있지 않은 것. 추측해서 true로 하지 않는다.
 
                  예: "위치 데이터는 정확한 위치 또는 IP 주소로 추론한 대략적인 위치일 수 있습니다"처럼 **위치 데이터의 종류만
@@ -3246,6 +3301,9 @@ workflow:
                - overseas_transfer.transfers: 받는 곳의 **이름(회사명)이나 나라**가 원문에 적혀 있을 때만
             원소를 만든다.
 
+                 "원칙적으로 이전하지 않습니다. 다만 … 이전할 수 있습니다"처럼 예외로 옮기면 **옮길 수 있다는 문장을 근거 맨
+            앞**에 둔다.
+
                  "국외 제휴 업체", "국외 업체"처럼 누구인지 없이 해외로 옮길 수 있다고만 적혀 있으면 transfers는 []로
             두고 found: true와 근거만 넣는다.
 
@@ -3258,6 +3316,17 @@ workflow:
                - children_under_14: 만 14세 미만 가입을 받지 않으면 accepts_children: false, guardian_consent:
             null.
 
+                 **"만 13세 미만은 이용할 수 없음"처럼 기준이 13세이면** 만 13세는 가입할 수 있으므로 accepts_children:
+            true.
+
+                 "14세 미만(또는 18세 미만)은 부모·보호자의 동의나 허가를 받아야 이용할 수 있다"고 적혀 있으면 guardian_consent:
+            true.
+
+                 "아동의 정보는 **원칙적으로 수집하지 않으며**, 필요한 경우 법정대리인의 동의를 받는다"처럼 가입을 받는지 분명하지
+            않으면
+
+                 accepts_children: null, guardian_consent: true.
+
                  아동 계정을 만들 때 **부모(보호자)의 이메일 등을 받아 부모에게 알리고 부모가 확인·관리**하게 하면 guardian_consent:
             true.
 
@@ -3266,6 +3335,17 @@ workflow:
 
                  정보를 보유할 수 있다는 문장이 있으면 그 정보도 항목으로 넣는다 (after_withdrawal: true, legal_basis:
             null, 기간이 없으면 period_text: null).
+
+                 **이런 문장을 evidence에 넣었으면 items에도 반드시 그 항목이 있어야 한다.**
+
+               - outsourcing.contractors: **회사 이름**이 적힌 곳만 넣는다. "호스팅 서비스 제공업체", "보안
+            컨설턴트"처럼 업체의 종류만 적혀 있으면
+
+                 넣지 않고 contractors는 []로 둔다 (found: true와 근거는 넣는다). 반대로 "(주)가나, (주)다라
+            등"처럼 **일부 이름만 적혀 있고**
+
+                 전체 목록이 다른 페이지에 있어도 적힌 회사는 모두 넣는다 (무슨 일을 맡기는지 없으면 task: "업무 위탁", task_type:
+            other).
 
                - third_party.recipients: 정보를 **넘긴다(제공한다)**는 문장이 있을 때만 받는 곳으로 넣는다.
             "당사 및 파트너의 맞춤형 광고에 활용"처럼
@@ -4624,17 +4704,19 @@ workflow:
           \ 자 등)으로 원문 문장을 찾아 근거로 쓴다\n#   3-2. 항목(탈퇴 후 보관 기록, 제공받는 자, 수탁자, 해외로 받는 곳)마다\
           \ 근거가 하나는 있게, 이름이 든 원문 줄을 더한다\n#   3-3. 원문에 \"IP·SIM으로 대략적 위치\", \"위치 서비스를\
           \ 꺼도 수집\", \"자동 수집 목록에 위치정보\"가 있으면\n#        위치정보를 필수로 고친다 (동의 없이 자동 수집\
-          \ = 필수, docs/golden-guide.md 필수 판단 기준. LLM이 계속 놓쳐서 코드로)\n#   4. 조항 번호(article)의\
-          \ 각 부분이 원문에 없으면 null\n#   5. 앱에 보일 근거는 앞뒤 표 구분자(|)를 떼고 칸 사이를 \" | \"로 맞춘다\
-          \ (비교에는 영향 없음)\n# 같은 코드를 data/scripts/verify_evidence.py가 불러 쓴다 (로컬 검사용).\n\
-          import json\nimport re\nimport unicodedata\nfrom difflib import SequenceMatcher\n\
-          \n# 유사도 임계값. 0.9: 긴 문장에서 한두 글자 틀린 것(\"해상도\"→\"해수도\")은 통과, 단어가 바뀐 것은 탈락.\n\
-          # 근거와 바꾼 기록은 verify_report에 남으니 실제 결과를 보며 조정한다 (docs/dify-nodes.md T07)\n\
-          SIMILARITY = 0.9\nMAX_WINDOW = 4  # 연속 문장 몇 개까지 이어서 비교할지\nABRIDGED_MIN =\
-          \ 20  # 중간 생략 인용으로 인정할 최소 글자 수 (정규화 후)\nAUTO_EVIDENCE_MAX = 600  # 근거를 자동으로\
-          \ 찾을 때 이보다 긴 문장(표 한 덩어리 등)은 쓰지 않음\nAUTO_EVIDENCE_MIN = 20  # 이보다 짧은 줄(소제목\
-          \ 등)도 쓰지 않음\nNEGATIONS = [\"않\", \"없\", \"아니\", \"금지\", \"불가\", \"못하\",\
-          \ \"not\", \"never\", \"neither\", \"nor\"]\nQUOTES = str.maketrans({\"\
+          \ = 필수, docs/golden-guide.md 필수 판단 기준. LLM이 계속 놓쳐서 코드로)\n#   3-4. 보유 기간:\
+          \ 근거에 \"약관 위반으로 정지·삭제된 계정의 정보를 보관\"이 있는데 항목으로 안 만들었으면 항목을 더한다\n#   3-5.\
+          \ 맞춤형 광고가 필수(끌 수 없음)로 나왔으면, 필수 여부를 비워 둔 광고 목적도 필수로 맞춘다 (같은 사실이라 두 칸이 달라선\
+          \ 안 됨)\n#   4. 조항 번호(article)의 각 부분이 원문에 없으면 null\n#   5. 앱에 보일 근거는 앞뒤 표\
+          \ 구분자(|)를 떼고 칸 사이를 \" | \"로 맞춘다 (비교에는 영향 없음)\n# 같은 코드를 data/scripts/verify_evidence.py가\
+          \ 불러 쓴다 (로컬 검사용).\nimport json\nimport re\nimport unicodedata\nfrom difflib\
+          \ import SequenceMatcher\n\n# 유사도 임계값. 0.9: 긴 문장에서 한두 글자 틀린 것(\"해상도\"→\"\
+          해수도\")은 통과, 단어가 바뀐 것은 탈락.\n# 근거와 바꾼 기록은 verify_report에 남으니 실제 결과를 보며 조정한다\
+          \ (docs/dify-nodes.md T07)\nSIMILARITY = 0.9\nMAX_WINDOW = 4  # 연속 문장 몇\
+          \ 개까지 이어서 비교할지\nABRIDGED_MIN = 20  # 중간 생략 인용으로 인정할 최소 글자 수 (정규화 후)\nAUTO_EVIDENCE_MAX\
+          \ = 600  # 근거를 자동으로 찾을 때 이보다 긴 문장(표 한 덩어리 등)은 쓰지 않음\nAUTO_EVIDENCE_MIN =\
+          \ 20  # 이보다 짧은 줄(소제목 등)도 쓰지 않음\nNEGATIONS = [\"않\", \"없\", \"아니\", \"금지\"\
+          , \"불가\", \"못하\", \"not\", \"never\", \"neither\", \"nor\"]\nQUOTES = str.maketrans({\"\
           “\": '\"', \"”\": '\"', \"„\": '\"', \"‟\": '\"', \"″\": '\"', \"‘\": \"\
           '\", \"’\": \"'\", \"‚\": \"'\", \"′\": \"'\",\n                       \
           \ \"「\": '\"', \"」\": '\"', \"『\": '\"', \"』\": '\"'})\nSTRIP = re.compile(r\"\
@@ -4650,39 +4732,42 @@ workflow:
           s*정보\",  # 자동 수집 목록에 위치정보\n]\n# 걸려도 자동 수집이 아닌 문장: 다른 회사에서 받는 정보, 맞춤형 광고\
           \ 설정(선택), 보관 기간 설명, IP 설명 문장\nAUTO_LOCATION_EXCLUDE = r\"파트너로부터|제휴사로부터|\\\
           [맞춤형|광고\\s*설정|보관합니다|보관하며|식별하기 위해\"\nAUTO_LOCATION_ITEM = \"대략적인 위치 (IP 주소\
-          \ 등으로 추정)\"\nMAX_EVIDENCE = 3\n\nFIELDS = [\"collected_items\", \"purposes\"\
-          , \"retention\", \"third_party\", \"outsourcing\",\n          \"overseas_transfer\"\
-          , \"ads_marketing\", \"location\", \"children_under_14\", \"withdrawal\"\
-          ]\n\n\ndef norm(s):\n    \"\"\"비교용: NFKC(전각→반각, 합자 ﬁ→fi), 따옴표 통일, 소문자, 공백·글머리·표\
-          \ 구분자 제거\"\"\"\n    s = unicodedata.normalize(\"NFKC\", s or \"\").translate(QUOTES).lower()\n\
-          \    return STRIP.sub(\"\", s)\n\n\ndef _units(source):\n    \"\"\"원문을 비교\
-          \ 단위(문장)로 나눈다. 줄 단위로 먼저, 긴 줄은 문장 끝(. ! ? 다.)에서 다시 나눈다\"\"\"\n    out = []\n\
-          \    for line in (source or \"\").split(\"\\n\"):\n        line = line.strip()\n\
-          \        if not line:\n            continue\n        for sent in re.split(r\"\
-          (?<=[.!?。])\\s+\", line):\n            if sent.strip():\n              \
-          \  out.append(sent.strip())\n    return out\n\n\ndef _display(s):\n    \"\
-          \"\"앱에 보여 줄 근거: 앞뒤의 표 구분자(|)·공백을 떼고, 칸 사이 구분자는 \" | \" 하나로 맞춘다\"\"\"\n \
-          \   s = re.sub(r\"\\s*\\|\\s*\", \" | \", s or \"\")\n    return re.sub(r\"\
-          [ \\t]{2,}\", \" \", s).strip(\" |\\t\\n\")\n\n\ndef _negations(s):\n  \
-          \  return [s.count(n) for n in NEGATIONS]\n\n\ndef _fuzzy(ev_norm, units,\
-          \ units_norm):\n    \"\"\"연속 문장 1~MAX_WINDOW개와 비교해 가장 비슷한 (비율, 원문 문장)을 돌려준다\"\
-          \"\"\n    L = len(ev_norm)\n    best = (0.0, None)\n    for i in range(len(units)):\n\
-          \        acc = \"\"\n        for k in range(i, min(i + MAX_WINDOW, len(units))):\n\
-          \            acc += units_norm[k]\n            if len(acc) > L * 1.3:\n\
-          \                break\n            if len(acc) < L * 0.7:\n           \
-          \     continue\n            sm = SequenceMatcher(None, ev_norm, acc, autojunk=False)\n\
-          \            if sm.real_quick_ratio() < SIMILARITY or sm.quick_ratio() <\
-          \ SIMILARITY:\n                continue\n            r = sm.ratio()\n  \
-          \          if r > best[0] and _negations(ev_norm) == _negations(acc):\n\
-          \                best = (r, \" \".join(units[i:k + 1]))\n    return best\n\
-          \n\ndef _default_field(name):\n    f = {\"found\": False, \"evidence\":\
-          \ []}\n    lists = {\"collected_items\": \"items\", \"purposes\": \"items\"\
-          , \"retention\": \"items\", \"third_party\": \"recipients\",\n         \
-          \    \"outsourcing\": \"contractors\", \"overseas_transfer\": \"transfers\"\
-          , \"withdrawal\": \"methods\"}\n    if name in lists:\n        f[lists[name]]\
-          \ = []\n    if name == \"third_party\":\n        f.update({\"provides\"\
-          : None, \"has_legal_exception\": False})\n    if name == \"location\":\n\
-          \        f.update({\"collected\": None, \"purpose\": None, \"required\"\
+          \ 등으로 추정)\"\nMAX_EVIDENCE = 3\n\n# 3-4 계정이 끝난 뒤에도 회사 사정으로 보관한다는 문장 (한 문장\
+          \ 안에 이유 + 계정이 끝남 + 보관)\nKEEP_REASON = r\"위반|남용|오용|부정\\s*이용\"\nKEEP_ENDED\
+          \ = r\"정지|차단|비활성화|제거|삭제된|삭제\\s*후|탈퇴|해지\"\nKEEP_VERB = r\"(보관|보유|보존)(할\\\
+          s*수|합니다|하고|될\\s*수|됩니다|해요)\"\nKEEP_ITEM = \"약관을 위반한 계정의 정보\"\n\nFIELDS =\
+          \ [\"collected_items\", \"purposes\", \"retention\", \"third_party\", \"\
+          outsourcing\",\n          \"overseas_transfer\", \"ads_marketing\", \"location\"\
+          , \"children_under_14\", \"withdrawal\"]\n\n\ndef norm(s):\n    \"\"\"비교용:\
+          \ NFKC(전각→반각, 합자 ﬁ→fi), 따옴표 통일, 소문자, 공백·글머리·표 구분자 제거\"\"\"\n    s = unicodedata.normalize(\"\
+          NFKC\", s or \"\").translate(QUOTES).lower()\n    return STRIP.sub(\"\"\
+          , s)\n\n\ndef _units(source):\n    \"\"\"원문을 비교 단위(문장)로 나눈다. 줄 단위로 먼저, 긴\
+          \ 줄은 문장 끝(. ! ? 다.)에서 다시 나눈다\"\"\"\n    out = []\n    for line in (source\
+          \ or \"\").split(\"\\n\"):\n        line = line.strip()\n        if not\
+          \ line:\n            continue\n        for sent in re.split(r\"(?<=[.!?。])\\\
+          s+\", line):\n            if sent.strip():\n                out.append(sent.strip())\n\
+          \    return out\n\n\ndef _display(s):\n    \"\"\"앱에 보여 줄 근거: 앞뒤의 표 구분자(|)·공백을\
+          \ 떼고, 칸 사이 구분자는 \" | \" 하나로 맞춘다\"\"\"\n    s = re.sub(r\"\\s*\\|\\s*\",\
+          \ \" | \", s or \"\")\n    return re.sub(r\"[ \\t]{2,}\", \" \", s).strip(\"\
+          \ |\\t\\n\")\n\n\ndef _negations(s):\n    return [s.count(n) for n in NEGATIONS]\n\
+          \n\ndef _fuzzy(ev_norm, units, units_norm):\n    \"\"\"연속 문장 1~MAX_WINDOW개와\
+          \ 비교해 가장 비슷한 (비율, 원문 문장)을 돌려준다\"\"\"\n    L = len(ev_norm)\n    best = (0.0,\
+          \ None)\n    for i in range(len(units)):\n        acc = \"\"\n        for\
+          \ k in range(i, min(i + MAX_WINDOW, len(units))):\n            acc += units_norm[k]\n\
+          \            if len(acc) > L * 1.3:\n                break\n           \
+          \ if len(acc) < L * 0.7:\n                continue\n            sm = SequenceMatcher(None,\
+          \ ev_norm, acc, autojunk=False)\n            if sm.real_quick_ratio() <\
+          \ SIMILARITY or sm.quick_ratio() < SIMILARITY:\n                continue\n\
+          \            r = sm.ratio()\n            if r > best[0] and _negations(ev_norm)\
+          \ == _negations(acc):\n                best = (r, \" \".join(units[i:k +\
+          \ 1]))\n    return best\n\n\ndef _default_field(name):\n    f = {\"found\"\
+          : False, \"evidence\": []}\n    lists = {\"collected_items\": \"items\"\
+          , \"purposes\": \"items\", \"retention\": \"items\", \"third_party\": \"\
+          recipients\",\n             \"outsourcing\": \"contractors\", \"overseas_transfer\"\
+          : \"transfers\", \"withdrawal\": \"methods\"}\n    if name in lists:\n \
+          \       f[lists[name]] = []\n    if name == \"third_party\":\n        f.update({\"\
+          provides\": None, \"has_legal_exception\": False})\n    if name == \"location\"\
+          :\n        f.update({\"collected\": None, \"purpose\": None, \"required\"\
           : None})\n    if name == \"children_under_14\":\n        f.update({\"accepts_children\"\
           : None, \"guardian_consent\": None, \"method\": None})\n    if name == \"\
           ads_marketing\":\n        f.update({\"personalized_ads\": {\"provided\"\
@@ -4789,35 +4874,54 @@ workflow:
           , \"required\": True}]\n            changed = True\n            if len(ci.get(\"\
           evidence\") or []) < MAX_EVIDENCE:\n                ci[\"evidence\"] = (ci.get(\"\
           evidence\") or []) + [{\"text\": _display(sent), \"article\": None, \"verified\"\
-          : True}]\n    return _display(sent)[:80] if changed else None\n\n\ndef verify(extracted,\
-          \ source_text):\n    \"\"\"검증한 extracted와 보고서(dict)를 돌려준다\"\"\"\n    source_norm\
-          \ = norm(source_text)\n    units = _units(source_text)\n    units_norm =\
-          \ [norm(u) for u in units]\n    report = {\"exact\": 0, \"fuzzy\": 0, \"\
-          abridged\": 0, \"dropped\": 0, \"article_removed\": 0, \"auto_evidence\"\
-          : [], \"item_evidence\": [],\n              \"downgraded\": [], \"replaced\"\
-          : [], \"dropped_texts\": [], \"auto_location\": None}\n    fields = extracted.get(\"\
-          fields\") or {}\n    for name in FIELDS:\n        f = fields.get(name)\n\
-          \        if not isinstance(f, dict):\n            continue\n        kept\
-          \ = []\n        for ev in f.get(\"evidence\") or []:\n            text =\
-          \ ev.get(\"text\") or \"\"\n            ev_norm = norm(text)\n         \
-          \   item = None\n            if ev_norm and ev_norm in source_norm:\n  \
-          \              item = {\"text\": _display(text), \"article\": ev.get(\"\
-          article\")}\n                report[\"exact\"] += 1\n            elif ev_norm:\n\
-          \                ratio, orig = _fuzzy(ev_norm, units, units_norm)\n    \
-          \            if orig is not None and ratio >= SIMILARITY:\n            \
-          \        item = {\"text\": _display(orig), \"article\": ev.get(\"article\"\
-          )}\n                    report[\"fuzzy\"] += 1\n                    report[\"\
+          : True}]\n    return _display(sent)[:80] if changed else None\n\n\ndef _auto_violation_keep(fields):\n\
+          \    \"\"\"3-4. LLM이 근거로는 골라 놓고 항목(items)에는 안 넣는 일이 잦다 (틱톡·챗GPT·핀터레스트 2026-12-11).\
+          \ 더했으면 그 문장을 돌려준다\"\"\"\n    f = fields.get(\"retention\")\n    if not isinstance(f,\
+          \ dict) or not f.get(\"found\"):\n        return None\n    items = [i for\
+          \ i in f.get(\"items\") or [] if isinstance(i, dict)]\n    if any(i.get(\"\
+          after_withdrawal\") and not i.get(\"legal_basis\") for i in items):\n  \
+          \      return None  # 법 근거 없이 보관하는 항목이 이미 있음\n    for e in f.get(\"evidence\"\
+          ) or []:\n        t = e.get(\"text\") or \"\"\n        if all(re.search(p,\
+          \ t) for p in (KEEP_REASON, KEEP_ENDED, KEEP_VERB)):\n            f[\"items\"\
+          ] = items + [{\"data\": KEEP_ITEM, \"period_text\": None, \"period_months\"\
+          : None,\n                                   \"after_withdrawal\": True,\
+          \ \"legal_basis\": None}]\n            return t[:80]\n    return None\n\n\
+          \ndef _align_ads(fields):\n    \"\"\"3-5. 맞춤형 광고 required true ↔ 광고 목적 required.\
+          \ 원문에 (선택)이라고 적혀 false인 목적은 건드리지 않는다\"\"\"\n    pa = (fields.get(\"ads_marketing\"\
+          ) or {}).get(\"personalized_ads\") or {}\n    if pa.get(\"provided\") is\
+          \ not True or pa.get(\"required\") is not True:\n        return 0\n    n\
+          \ = 0\n    for i in (fields.get(\"purposes\") or {}).get(\"items\") or []:\n\
+          \        if isinstance(i, dict) and i.get(\"purpose_type\") == \"ads\" and\
+          \ i.get(\"required\") is None:\n            i[\"required\"] = True\n   \
+          \         n += 1\n    return n\n\n\ndef verify(extracted, source_text):\n\
+          \    \"\"\"검증한 extracted와 보고서(dict)를 돌려준다\"\"\"\n    source_norm = norm(source_text)\n\
+          \    units = _units(source_text)\n    units_norm = [norm(u) for u in units]\n\
+          \    report = {\"exact\": 0, \"fuzzy\": 0, \"abridged\": 0, \"dropped\"\
+          : 0, \"article_removed\": 0, \"auto_evidence\": [], \"item_evidence\": [],\n\
+          \              \"downgraded\": [], \"replaced\": [], \"dropped_texts\":\
+          \ [], \"auto_location\": None, \"auto_keep\": None, \"ads_aligned\": 0}\n\
+          \    fields = extracted.get(\"fields\") or {}\n    for name in FIELDS:\n\
+          \        f = fields.get(name)\n        if not isinstance(f, dict):\n   \
+          \         continue\n        kept = []\n        for ev in f.get(\"evidence\"\
+          ) or []:\n            text = ev.get(\"text\") or \"\"\n            ev_norm\
+          \ = norm(text)\n            item = None\n            if ev_norm and ev_norm\
+          \ in source_norm:\n                item = {\"text\": _display(text), \"\
+          article\": ev.get(\"article\")}\n                report[\"exact\"] += 1\n\
+          \            elif ev_norm:\n                ratio, orig = _fuzzy(ev_norm,\
+          \ units, units_norm)\n                if orig is not None and ratio >= SIMILARITY:\n\
+          \                    item = {\"text\": _display(orig), \"article\": ev.get(\"\
+          article\")}\n                    report[\"fuzzy\"] += 1\n              \
+          \      report[\"replaced\"].append({\"field\": name, \"llm\": text[:80],\
+          \ \"source\": _display(orig)[:80], \"ratio\": round(ratio, 3)})\n      \
+          \          else:\n                    orig = _abridged(ev_norm, units, units_norm)\n\
+          \                    if orig is not None:\n                        item\
+          \ = {\"text\": _display(orig), \"article\": ev.get(\"article\")}\n     \
+          \                   report[\"abridged\"] += 1\n                        report[\"\
           replaced\"].append({\"field\": name, \"llm\": text[:80], \"source\": _display(orig)[:80],\
-          \ \"ratio\": round(ratio, 3)})\n                else:\n                \
-          \    orig = _abridged(ev_norm, units, units_norm)\n                    if\
-          \ orig is not None:\n                        item = {\"text\": _display(orig),\
-          \ \"article\": ev.get(\"article\")}\n                        report[\"abridged\"\
-          ] += 1\n                        report[\"replaced\"].append({\"field\":\
-          \ name, \"llm\": text[:80], \"source\": _display(orig)[:80], \"ratio\":\
-          \ \"생략\"})\n            if item is None:\n                report[\"dropped\"\
-          ] += 1\n                report[\"dropped_texts\"].append({\"field\": name,\
-          \ \"text\": text[:80]})\n                continue\n            if item[\"\
-          article\"] is not None and not _article_ok(item[\"article\"], source_norm):\n\
+          \ \"ratio\": \"생략\"})\n            if item is None:\n                report[\"\
+          dropped\"] += 1\n                report[\"dropped_texts\"].append({\"field\"\
+          : name, \"text\": text[:80]})\n                continue\n            if\
+          \ item[\"article\"] is not None and not _article_ok(item[\"article\"], source_norm):\n\
           \                item[\"article\"] = None\n                report[\"article_removed\"\
           ] += 1\n            item[\"verified\"] = True\n            if all(norm(k[\"\
           text\"]) != norm(item[\"text\"]) for k in kept):\n                kept.append(item)\n\
@@ -4832,11 +4936,13 @@ workflow:
           \            fields[name] = _default_field(name)\n            report[\"\
           downgraded\"].append(name)\n        else:\n            f[\"evidence\"] =\
           \ kept\n    if isinstance(extracted.get(\"fields\"), dict):\n        report[\"\
-          auto_location\"] = _auto_location(extracted[\"fields\"], units)\n    return\
-          \ extracted, report\n\n\ndef main(extracted: str, source_text: str) -> dict:\n\
-          \    d = json.loads(extracted)\n    d, report = verify(d, source_text)\n\
-          \    return {\"extracted\": json.dumps(d, ensure_ascii=False), \"verify_report\"\
-          : json.dumps(report, ensure_ascii=False)}\n"
+          auto_location\"] = _auto_location(extracted[\"fields\"], units)\n      \
+          \  report[\"auto_keep\"] = _auto_violation_keep(extracted[\"fields\"])\n\
+          \        report[\"ads_aligned\"] = _align_ads(extracted[\"fields\"])\n \
+          \   return extracted, report\n\n\ndef main(extracted: str, source_text:\
+          \ str) -> dict:\n    d = json.loads(extracted)\n    d, report = verify(d,\
+          \ source_text)\n    return {\"extracted\": json.dumps(d, ensure_ascii=False),\
+          \ \"verify_report\": json.dumps(report, ensure_ascii=False)}\n"
         code_language: python3
         outputs:
           extracted:
@@ -4952,18 +5058,28 @@ workflow:
           s*registration\", re.I)\nIDENTITY_AGENCY = re.compile(r\"본인\\s*확인\\s*기관|제\\\
           s*23\\s*조의\\s*[23]\")\n\n# R-OT-03: 국외 이전 근거는 있는데 이전 대상이 비었을 때, 근거에 부정어가\
           \ 있으면 \"옮기지 않음\"으로 본다\nNEGATIONS = [\"않\", \"없\", \"아니\", \"never\", \"\
-          not \"]\n\n\ndef _list(v):\n    \"\"\"목록 값만 받고, 목록 안의 dict만 남긴다 (Dify에서\
+          not \"]\n# 부정어가 다른 문장에 있어도 \"위탁하고 있습니다 / 이전할 수 있습니다\"가 적혀 있으면 하는 것으로 본다\n\
+          # (2026-12-11: 당근·네이버 \"위탁하고 있습니다\" + \"이용하지 않는 경우…\", 카카오 T \"원칙적으로 이전하지\
+          \ 않습니다. 다만 … 이전할 수 있으며\")\nAFFIRMS = re.compile(r\"(위탁|이전|전송)(을|를)?\\s*(하고|되고|하여|되어|할\\\
+          s*수|될\\s*수|하며|하기도|합니다|됩니다|해요|돼요|해야)(?!\\s*있지\\s*않)(?!\\s*없)\")\n\n# 업체 이름이\
+          \ 아니라 종류만 적은 것 (\"호스팅 서비스 제공업체\", \"보안 컨설턴트\"). 이름이 하나도 없으면 업체 목록이 없는 것과\
+          \ 같다\nGENERIC_VENDOR = re.compile(r\"(업체|공급자|제공자|컨설턴트|파트너|대행사|사업자|협력사|providers?|vendors?|partners?)$\"\
+          , re.I)\nVENDOR_NAME = re.compile(r\"㈜|\\(주\\)|주식\\s*회사|유한|[A-Z][A-Za-z]*[a-z]|\\\
+          s등(\\s|$)\")\n\n\ndef _list(v):\n    \"\"\"목록 값만 받고, 목록 안의 dict만 남긴다 (Dify에서\
           \ 값이 비정상이어도 멈추지 않게)\"\"\"\n    return [x for x in v if isinstance(x, dict)]\
           \ if isinstance(v, list) else []\n\n\ndef _dict(v):\n    return v if isinstance(v,\
-          \ dict) else {}\n\n\ndef _no_negation(f):\n    \"\"\"근거 문장이 있고, 어느 근거에도\
-          \ 부정어(않·없·아니·never·not)가 없는지 (\"~할 수 있습니다\"류)\"\"\"\n    texts = [str(e.get(\"\
-          text\") or \"\").lower() for e in _list(f.get(\"evidence\"))]\n    return\
-          \ bool(texts) and not any(n in t for t in texts for n in NEGATIONS)\n\n\n\
-          def _is_rrn(item):\n    return bool(RRN.search(str(item.get(\"name\") or\
-          \ \"\")))\n\n\ndef _identity_agency(f):\n    \"\"\"수집 항목의 근거·이름에 본인확인기관(또는\
-          \ 정보통신망법 제23조의2·3)이 나오는지\"\"\"\n    texts = [str(e.get(\"text\") or \"\"\
-          ) for e in _list(f.get(\"evidence\"))] + [str(i.get(\"name\") or \"\") for\
-          \ i in _list(f.get(\"items\"))]\n    return any(IDENTITY_AGENCY.search(t)\
+          \ dict) else {}\n\n\ndef _no_negation(f):\n    \"\"\"한다(할 수 있다)고 적혀 있는지:\
+          \ 근거 어디에도 부정어가 없거나, \"위탁하고 있습니다\"처럼 한다는 말이 따로 있음\"\"\"\n    texts = [str(e.get(\"\
+          text\") or \"\").lower() for e in _list(f.get(\"evidence\"))]\n    if any(AFFIRMS.search(t)\
+          \ for t in texts):\n        return True\n    return bool(texts) and not\
+          \ any(n in t for t in texts for n in NEGATIONS)\n\n\ndef _named_vendor(c):\n\
+          \    \"\"\"수탁자에 회사 이름이 적혀 있는지 (업체 종류만 있으면 False)\"\"\"\n    name = str(c.get(\"\
+          name\") or \"\").strip()\n    return bool(VENDOR_NAME.search(name)) or not\
+          \ GENERIC_VENDOR.search(name)\n\n\ndef _is_rrn(item):\n    return bool(RRN.search(str(item.get(\"\
+          name\") or \"\")))\n\n\ndef _identity_agency(f):\n    \"\"\"수집 항목의 근거·이름에\
+          \ 본인확인기관(또는 정보통신망법 제23조의2·3)이 나오는지\"\"\"\n    texts = [str(e.get(\"text\"\
+          ) or \"\") for e in _list(f.get(\"evidence\"))] + [str(i.get(\"name\") or\
+          \ \"\") for i in _list(f.get(\"items\"))]\n    return any(IDENTITY_AGENCY.search(t)\
           \ for t in texts)\n\n\ndef _legal_max(data_name):\n    for pattern, months\
           \ in LEGAL_MAX_MONTHS:\n        if re.search(pattern, data_name or \"\"\
           ):\n            return months\n    return None\n\n\ndef _kept_over_limit(i):\n\
@@ -4996,35 +5112,37 @@ workflow:
           \     if recips or f.get(\"provides\") is True:\n            return \"R-TP-02\"\
           , _consent_note(recips)\n        return \"R-TP-90\", \"N-EXCEPTION\" if\
           \ f.get(\"has_legal_exception\") else None\n\n    if key == \"outsourcing\"\
-          :\n        if _list(f.get(\"contractors\")):\n            return \"R-OS-01\"\
-          , None\n        # 근거는 있는데 업체 목록이 비었음 (카카오: \"일부를 외부에 위탁할 수 있습니다\", 목록은 다른\
-          \ 페이지) → R-OT-03과 같은 방식\n        if _no_negation(f):\n            return\
-          \ \"R-OS-02\", None\n        return \"R-OS-90\", None\n\n    if key == \"\
-          overseas_transfer\":\n        tr = _list(f.get(\"transfers\"))\n       \
-          \ hot = [t for t in tr if {\"contact\", \"location\"} & set(x for x in (t.get(\"\
-          data_types\") or []) if isinstance(x, str))]\n        if hot:\n        \
-          \    return \"R-OT-01\", _consent_note(hot)\n        if tr:\n          \
-          \  return \"R-OT-02\", _consent_note(tr)\n        # 근거는 있는데 이전 대상이 비었음:\
-          \ \"옮기지 않습니다\"면 보통, \"옮길 수 있습니다\"(조건부·링크로만 안내)면 주의\n        if _no_negation(f):\n\
-          \            return \"R-OT-03\", None\n        return \"R-OT-90\", None\n\
-          \n    if key == \"ads_marketing\":\n        parts = [_dict(f.get(\"personalized_ads\"\
-          )), _dict(f.get(\"marketing_messages\"))]\n        provided = [p for p in\
-          \ parts if p.get(\"provided\") is True]\n        if any(p.get(\"required\"\
-          ) is True for p in provided):\n            return \"R-AD-01\", \"N-REQUIRED\"\
-          \n        if provided:\n            return \"R-AD-02\", \"N-OPTIONAL\" if\
-          \ all(p.get(\"required\") is False for p in provided) else None\n      \
-          \  return \"R-AD-90\", None\n\n    if key == \"location\":\n        if f.get(\"\
-          collected\") is True:\n            if f.get(\"required\") is True:\n   \
-          \             return \"R-LO-01\", \"N-REQUIRED\"\n            if not f.get(\"\
-          purpose\"):\n                return \"R-LO-02\", None\n            return\
-          \ \"R-LO-90\", \"N-OPTIONAL\" if f.get(\"required\") is False else None\n\
-          \        return \"R-LO-90\", None\n\n    if key == \"children_under_14\"\
-          :\n        if f.get(\"accepts_children\") is True and f.get(\"guardian_consent\"\
-          ) is not True:\n            return \"R-CH-01\", None\n        return \"\
-          R-CH-90\", None\n\n    if key == \"withdrawal\":\n        ch = {m.get(\"\
-          channel\") for m in _list(f.get(\"methods\"))}\n        if ch and not ({\"\
-          in_app\", \"web\"} & ch):\n            return \"R-WD-01\", None\n      \
-          \  return \"R-WD-90\", None\n\n    raise KeyError(key)\n\n\ndef _consent_note(items):\n\
+          :\n        contractors = _list(f.get(\"contractors\"))\n        if any(_named_vendor(c)\
+          \ for c in contractors):\n            return \"R-OS-01\", None\n       \
+          \ if contractors:  # 업체 종류만 있고 이름이 없음\n            return \"R-OS-02\", None\n\
+          \        # 근거는 있는데 업체 목록이 비었음 (카카오: \"일부를 외부에 위탁할 수 있습니다\", 목록은 다른 페이지)\
+          \ → R-OT-03과 같은 방식\n        if _no_negation(f):\n            return \"R-OS-02\"\
+          , None\n        return \"R-OS-90\", None\n\n    if key == \"overseas_transfer\"\
+          :\n        tr = _list(f.get(\"transfers\"))\n        hot = [t for t in tr\
+          \ if {\"contact\", \"location\"} & set(x for x in (t.get(\"data_types\"\
+          ) or []) if isinstance(x, str))]\n        if hot:\n            return \"\
+          R-OT-01\", _consent_note(hot)\n        if tr:\n            return \"R-OT-02\"\
+          , _consent_note(tr)\n        # 근거는 있는데 이전 대상이 비었음: \"옮기지 않습니다\"면 보통, \"\
+          옮길 수 있습니다\"(조건부·링크로만 안내)면 주의\n        if _no_negation(f):\n            return\
+          \ \"R-OT-03\", None\n        return \"R-OT-90\", None\n\n    if key == \"\
+          ads_marketing\":\n        parts = [_dict(f.get(\"personalized_ads\")), _dict(f.get(\"\
+          marketing_messages\"))]\n        provided = [p for p in parts if p.get(\"\
+          provided\") is True]\n        if any(p.get(\"required\") is True for p in\
+          \ provided):\n            return \"R-AD-01\", \"N-REQUIRED\"\n        if\
+          \ provided:\n            return \"R-AD-02\", \"N-OPTIONAL\" if all(p.get(\"\
+          required\") is False for p in provided) else None\n        return \"R-AD-90\"\
+          , None\n\n    if key == \"location\":\n        if f.get(\"collected\") is\
+          \ True:\n            if f.get(\"required\") is True:\n                return\
+          \ \"R-LO-01\", \"N-REQUIRED\"\n            if not f.get(\"purpose\"):\n\
+          \                return \"R-LO-02\", None\n            return \"R-LO-90\"\
+          , \"N-OPTIONAL\" if f.get(\"required\") is False else None\n        return\
+          \ \"R-LO-90\", None\n\n    if key == \"children_under_14\":\n        if\
+          \ f.get(\"accepts_children\") is True and f.get(\"guardian_consent\") is\
+          \ not True:\n            return \"R-CH-01\", None\n        return \"R-CH-90\"\
+          , None\n\n    if key == \"withdrawal\":\n        ch = {m.get(\"channel\"\
+          ) for m in _list(f.get(\"methods\"))}\n        if ch and not ({\"in_app\"\
+          , \"web\"} & ch):\n            return \"R-WD-01\", None\n        return\
+          \ \"R-WD-90\", None\n\n    raise KeyError(key)\n\n\ndef _consent_note(items):\n\
           \    reqs = [i.get(\"required\") for i in items]\n    if reqs and all(r\
           \ is False for r in reqs):\n        return \"N-OPTIONAL\"\n    if any(r\
           \ is True for r in reqs):\n        return \"N-REQUIRED\"\n    return None\n\
@@ -5772,7 +5890,7 @@ workflow:
       width: 242
       zIndex: 0
     viewport:
-      x: -654.9539108830343
-      y: -448.2127558687707
+      x: -660.9539108830345
+      y: -384.2127558687707
       zoom: 0.5625721096410973
   rag_pipeline_variables: []

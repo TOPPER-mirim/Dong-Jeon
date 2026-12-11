@@ -8,47 +8,24 @@
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "탈퇴해도 위치 기록 6개월 보관해요",
-  "긴급 때 관계기관에 정보를 줘요",
-  "가입 전 동의 항목을 꼭 확인해요"
+  "제휴사 등 다른 회사에 정보를 줘요",
+  "개인정보 업무를 외부 업체에 맡겨요",
+  "가입 전 선택 동의 항목을 확인해요"
  ],
  "level_counts": {
   "danger": 0,
-  "caution": 5,
-  "normal": 3,
+  "caution": 4,
+  "normal": 4,
   "unknown": 0
  },
  "shown_count": 8,
  "cards": [
   {
-   "field": "retention",
-   "field_label": "보유 기간",
-   "level": "caution",
-   "rule_id": "R-RE-01",
-   "title": "탈퇴해도 위치 기록을 6개월 보관해요",
-   "reason": "탈퇴한 뒤에도 정보를 일정 기간 보관한다고 적혀 있으면 '주의'로 분류돼요.",
-   "note": "이 항목은 끌 수 없어요. 법에서 정한 보관이라 선택 항목이 아니에요.",
-   "evidence": [
-    {
-     "text": "토스는 「위치정보의 관리적·기술적 보호조치 기준」 제6조에 따라 개인위치정보 이용·제공사실 확인자료를 6개월 이상 보관해요.",
-     "article": null
-    },
-    {
-     "text": "토스는 고객님의 동의를 받은 ‘보유 기간’ 또는 관련 법령에 따라 개인정보를 보유하고 있어요.",
-     "article": null
-    },
-    {
-     "text": "이는 송금을 하기 위해 필수적인 정보이며, 관련 법령에 따라 보존해야 하는 정보예요.",
-     "article": null
-    }
-   ]
-  },
-  {
    "field": "third_party",
    "field_label": "제3자 제공",
    "level": "caution",
    "rule_id": "R-TP-02",
-   "title": "긴급 때 관계기관에 정보를 줘요",
+   "title": "제휴사 등 다른 회사에 정보를 줘요",
    "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
@@ -71,7 +48,7 @@
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-02",
-   "title": "정보 처리 일을 외부 업체에 맡겨요",
+   "title": "개인정보 업무를 외부 업체에 맡겨요",
    "reason": "외부 업체에 맡길 수 있다고만 적혀 있고 어느 업체인지 적혀 있지 않으면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
@@ -82,6 +59,10 @@
     {
      "text": "토스는 위탁 및 재위탁 계약 체결 시 「개인정보 보호법」 제26조에 따라 위탁업무 수행목적 외 개인정보 처리금지, 기술적·관리적 보호조치, 재위탁 제한, 수탁자에 대한 관리·감독, 손해배상 등 책임에 관한 사항을 계약서 등 문서에 명시하고, 수탁자가 개인정보를 안전하게 처리하는지 정기적으로 감독하고 있어요.",
      "article": null
+    },
+    {
+     "text": "수탁자가 당사의 개인정보 처리 업무를 재위탁하는 경우 토스의 동의를 받고 있으며, 본 개인정보 처리방침를 통하여 재수탁자와 재수탁하는 업무의 내용을 공개하고 있어요.",
+     "article": null
     }
    ]
   },
@@ -90,7 +71,7 @@
    "field_label": "국외 이전",
    "level": "caution",
    "rule_id": "R-OT-03",
-   "title": "정보를 해외로 옮겨요",
+   "title": "일부 정보를 해외로 옮겨요",
    "reason": "해외로 옮길 수 있다고만 적혀 있고 어느 나라·회사로 옮기는지 적혀 있지 않으면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
@@ -109,20 +90,20 @@
    "field_label": "맞춤형 광고 수신",
    "level": "caution",
    "rule_id": "R-AD-02",
-   "title": "광고 문자는 동의한 사람에게만 보내요",
+   "title": "광고 수신은 선택 동의로 받아요",
    "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
-   "note": null,
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
     {
      "text": "이때 연락처를 통해 전송되며, 광고성 정보에 대한 것은 선택적으로 동의한 고객님께만 전송되고 있어요.",
      "article": null
     },
     {
-     "text": "14세 미만을 주 고객님으로 하는 아동 서비스는 맞춤형 광고 목적의 행태정보를 수집하지 않고, 14세 미만에게는 맞춤형 광고를 제공하지 않아요.",
+     "text": "광고/마케팅 수신 동의의 경우에는 전체 메뉴 > ⚙️ 설정 > 알림 > 혜택・마케팅 알림에서 문자와 푸쉬알림을 각각 On/Off 할 수 있으며, 모두 Off 한 경우에는 수신 동의를 철회한 것으로 간주해요.",
      "article": null
     },
     {
-     "text": "광고/마케팅 수신 동의의 경우에는 전체 메뉴 > ⚙️ 설정 > 알림 > 혜택・마케팅 알림에서 문자와 푸쉬알림을 각각 On/Off 할 수 있으며, 모두 Off 한 경우에는 수신 동의를 철회한 것으로 간주해요.",
+     "text": "14세 미만을 주 고객님으로 하는 아동 서비스는 맞춤형 광고 목적의 행태정보를 수집하지 않고, 14세 미만에게는 맞춤형 광고를 제공하지 않아요.",
      "article": null
     }
    ]
@@ -132,7 +113,7 @@
    "field_label": "수집 목적",
    "level": "normal",
    "rule_id": "R-PU-90",
-   "title": "쓰는 목적을 항목마다 알려줘요",
+   "title": "정보 쓰는 목적을 항목마다 알려요",
    "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
@@ -145,7 +126,30 @@
      "article": null
     },
     {
-     "text": "토스는 「개인정보 보호법」 제28조의2(가명정보의 처리 등)에 따라 특정 개인을 알아볼 수 없도록 가명처리를 하여 통계작성, 과학적 연구, 공익적 기록보존 등의 목적으로 가명정보를 이용하고 제공하기도 해요.",
+     "text": "금융사기, 이상거래 탐지 및 관리",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "retention",
+   "field_label": "보유 기간",
+   "level": "normal",
+   "rule_id": "R-RE-90",
+   "title": "목적이 끝나면 정보를 지워요",
+   "reason": "탈퇴하면 정보를 바로 파기한다고 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "토스는 고객님의 동의를 받은 ‘보유 기간’ 또는 관련 법령에 따라 개인정보를 보유하고 있어요.",
+     "article": null
+    },
+    {
+     "text": "위의 경우가 발생했음에도, 관련 법령에 따라 계속 보존해야 하는 경우에는 별도의 데이터베이스(DB)로 옮기거나 보관장소를 달리하여 보존하고 있어요.",
+     "article": null
+    },
+    {
+     "text": "토스는 「위치정보의 관리적·기술적 보호조치 기준」 제6조에 따라 개인위치정보 이용·제공사실 확인자료를 6개월 이상 보관해요.",
      "article": null
     }
    ]
@@ -155,7 +159,7 @@
    "field_label": "위치 정보",
    "level": "normal",
    "rule_id": "R-LO-90",
-   "title": "위치는 동의한 서비스에서만 써요",
+   "title": "위치 정보는 동의한 서비스에만 써요",
    "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
@@ -195,10 +199,10 @@
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "이런 곳에서 동의를 끌 수 있어요: 토스 앱 > ☰ 전체 메뉴 > ⚙️ 설정 > 약관 및 개인정보 처리 동의 > [동의 철회하기], 전체 메뉴 > ⚙️ 설정 > 알림 > 혜택・마케팅 알림에서 문자와 푸쉬알림 Off",
+ "withdraw_guide": "이런 곳에서 동의를 끌 수 있어요: 토스 앱 > ☰ 전체 메뉴 > ⚙️ 설정 > 약관 및 개인정보 처리 동의 > [동의 철회하기], 회원 탈퇴 시 필수 동의를 포함한 모든 동의가 자동으로 철회됨",
  "metrics": {
-  "collected_item_count": 14,
-  "third_party_count": 1
+  "collected_item_count": 16,
+  "third_party_count": 2
  },
  "extracted": {
   "schema_version": "1.0",
@@ -229,72 +233,82 @@
      {
       "name": "이름",
       "data_type": "identity",
-      "required": null
+      "required": true
      },
      {
       "name": "생년월일",
       "data_type": "identity",
-      "required": null
+      "required": true
      },
      {
       "name": "성별",
       "data_type": "identity",
-      "required": null
+      "required": true
      },
      {
       "name": "휴대전화번호",
       "data_type": "contact",
-      "required": null
+      "required": true
      },
      {
       "name": "금융기관명/계좌번호",
       "data_type": "payment",
-      "required": null
+      "required": true
      },
      {
       "name": "예금주명",
-      "data_type": "payment",
-      "required": null
+      "data_type": "identity",
+      "required": true
      },
      {
       "name": "이메일주소",
       "data_type": "contact",
-      "required": null
+      "required": true
      },
      {
       "name": "CI(연계정보)",
       "data_type": "identity",
-      "required": null
+      "required": true
      },
      {
       "name": "DI(중복가입확인정보)",
       "data_type": "identity",
-      "required": null
+      "required": true
      },
      {
       "name": "내/외국인 여부",
       "data_type": "identity",
-      "required": null
+      "required": true
      },
      {
       "name": "국적",
       "data_type": "identity",
-      "required": null
+      "required": true
      },
      {
       "name": "고객식별값",
       "data_type": "identity",
-      "required": null
+      "required": true
      },
      {
-      "name": "행태정보(자동 생성·수집)",
+      "name": "자동 생성 정보 및 행태정보",
       "data_type": "behavior",
       "required": true
      },
      {
-      "name": "악성앱 정보(설치시간, 패키지명, 권한 등), 원격 제어앱 실행 여부",
+      "name": "악성앱 정보(설치시간, 패키지명, 권한 등), 원격 제어앱 실행 여부(안드로이드)",
       "data_type": "device",
-      "required": null
+      "required": true
+     },
+     {
+      "name": "프로필 이미지",
+      "data_type": "media",
+      "required": false
+     },
+     {
+      "name": "개인위치정보",
+      "data_type": "location",
+      "required": false
      }
     ]
    },
@@ -312,7 +326,7 @@
       "verified": true
      },
      {
-      "text": "토스는 「개인정보 보호법」 제28조의2(가명정보의 처리 등)에 따라 특정 개인을 알아볼 수 없도록 가명처리를 하여 통계작성, 과학적 연구, 공익적 기록보존 등의 목적으로 가명정보를 이용하고 제공하기도 해요.",
+      "text": "금융사기, 이상거래 탐지 및 관리",
       "article": null,
       "verified": true
      }
@@ -321,47 +335,52 @@
      {
       "purpose": "본인확인",
       "purpose_type": "service",
-      "required": null
+      "required": true
      },
      {
       "purpose": "서비스 제공을 위한 계약의 체결∙유지∙이행∙관리 및 개선",
       "purpose_type": "service",
-      "required": null
+      "required": true
      },
      {
       "purpose": "고객 상담, 사고 조사, 민원처리, 분쟁해결",
       "purpose_type": "service",
-      "required": null
+      "required": true
      },
      {
       "purpose": "법령상 의무이행",
       "purpose_type": "legal",
-      "required": null
+      "required": true
      },
      {
       "purpose": "서비스 제공 대상자 선정(고객이 이용하는 서비스에 한함)",
       "purpose_type": "service",
-      "required": null
+      "required": true
      },
      {
       "purpose": "서비스 이용 시 또는 본인인증 시 입력 오류 방지를 위한 보유 정보 자동 입력",
       "purpose_type": "service",
-      "required": null
+      "required": true
      },
      {
       "purpose": "금융사기, 이상거래 탐지 및 관리",
       "purpose_type": "service",
-      "required": null
+      "required": true
      },
      {
       "purpose": "악성앱 탐지 및 안내(안드로이드)",
       "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "가명정보 이용·제공(통계작성, 과학적 연구, 공익적 기록보존)",
+      "purpose_type": "analytics",
       "required": null
      },
      {
-      "purpose": "가명정보를 통계작성, 과학적 연구, 공익적 기록보존 등에 이용",
-      "purpose_type": "analytics",
-      "required": null
+      "purpose": "광고성 정보 전송",
+      "purpose_type": "marketing",
+      "required": false
      }
     ]
    },
@@ -374,7 +393,7 @@
       "verified": true
      },
      {
-      "text": "이는 송금을 하기 위해 필수적인 정보이며, 관련 법령에 따라 보존해야 하는 정보예요.",
+      "text": "위의 경우가 발생했음에도, 관련 법령에 따라 계속 보존해야 하는 경우에는 별도의 데이터베이스(DB)로 옮기거나 보관장소를 달리하여 보존하고 있어요.",
       "article": null,
       "verified": true
      },
@@ -389,8 +408,22 @@
       "data": "개인위치정보 이용·제공사실 확인자료",
       "period_text": "6개월 이상",
       "period_months": 6,
-      "after_withdrawal": true,
-      "legal_basis": "위치정보의 관리적·기술적 보호조치 기준 제6조"
+      "after_withdrawal": false,
+      "legal_basis": "위치정보법 제16조 제2항"
+     },
+     {
+      "data": "위치정보",
+      "period_text": "개별 서비스를 사용하는 동안",
+      "period_months": null,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "연계정보(CI)",
+      "period_text": "각 처리 목적 달성 시까지",
+      "period_months": null,
+      "after_withdrawal": false,
+      "legal_basis": null
      }
     ]
    },
@@ -415,13 +448,20 @@
     ],
     "recipients": [
      {
-      "name": "관계기관(긴급상황 시)",
+      "name": "제휴사",
+      "purpose": "제휴사의 업무 목적",
+      "purpose_type": "other",
+      "data_items": [],
+      "data_types": [],
+      "required": null
+     },
+     {
+      "name": "관계기관",
       "purpose": "긴급상황 대응",
       "purpose_type": "legal",
       "data_items": [],
       "data_types": [],
-      "required": true,
-      "period_text": null
+      "required": true
      }
     ],
     "provides": true,
@@ -437,6 +477,11 @@
      },
      {
       "text": "토스는 위탁 및 재위탁 계약 체결 시 「개인정보 보호법」 제26조에 따라 위탁업무 수행목적 외 개인정보 처리금지, 기술적·관리적 보호조치, 재위탁 제한, 수탁자에 대한 관리·감독, 손해배상 등 책임에 관한 사항을 계약서 등 문서에 명시하고, 수탁자가 개인정보를 안전하게 처리하는지 정기적으로 감독하고 있어요.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "수탁자가 당사의 개인정보 처리 업무를 재위탁하는 경우 토스의 동의를 받고 있으며, 본 개인정보 처리방침를 통하여 재수탁자와 재수탁하는 업무의 내용을 공개하고 있어요.",
       "article": null,
       "verified": true
      }
@@ -468,18 +513,18 @@
       "verified": true
      },
      {
-      "text": "14세 미만을 주 고객님으로 하는 아동 서비스는 맞춤형 광고 목적의 행태정보를 수집하지 않고, 14세 미만에게는 맞춤형 광고를 제공하지 않아요.",
+      "text": "광고/마케팅 수신 동의의 경우에는 전체 메뉴 > ⚙️ 설정 > 알림 > 혜택・마케팅 알림에서 문자와 푸쉬알림을 각각 On/Off 할 수 있으며, 모두 Off 한 경우에는 수신 동의를 철회한 것으로 간주해요.",
       "article": null,
       "verified": true
      },
      {
-      "text": "광고/마케팅 수신 동의의 경우에는 전체 메뉴 > ⚙️ 설정 > 알림 > 혜택・마케팅 알림에서 문자와 푸쉬알림을 각각 On/Off 할 수 있으며, 모두 Off 한 경우에는 수신 동의를 철회한 것으로 간주해요.",
+      "text": "14세 미만을 주 고객님으로 하는 아동 서비스는 맞춤형 광고 목적의 행태정보를 수집하지 않고, 14세 미만에게는 맞춤형 광고를 제공하지 않아요.",
       "article": null,
       "verified": true
      }
     ],
     "personalized_ads": {
-     "provided": true,
+     "provided": null,
      "required": null
     },
     "marketing_messages": {
@@ -506,7 +551,7 @@
      }
     ],
     "collected": true,
-    "purpose": "위치정보를 사용하는 위치기반 서비스 제공",
+    "purpose": "위치정보를 사용하는 서비스(위치기반 서비스) 제공",
     "required": false
    },
    "children_under_14": {
@@ -530,7 +575,7 @@
     ],
     "accepts_children": true,
     "guardian_consent": true,
-    "method": "법정 대리인이 토스 앱에서 동의 여부를 표시하고, 동의 여부 확인 후 법정 대리인에게 문자 메시지로 동의 여부를 알림 (법정 대리인은 토스 앱 가입 필요)"
+    "method": "법정 대리인이 토스 앱에서 동의 여부를 표시하고, 토스가 확인 후 법정 대리인에게 문자 메시지로 알림"
    },
    "withdrawal": {
     "found": true,
@@ -541,7 +586,7 @@
       "verified": true
      },
      {
-      "text": "회원 탈퇴를 하면 필수 동의를 포함하여 모든 동의가 자동으로 철회되고 있어요.",
+      "text": "광고/마케팅 수신 동의의 경우에는 전체 메뉴 > ⚙️ 설정 > 알림 > 혜택・마케팅 알림에서 문자와 푸쉬알림을 각각 On/Off 할 수 있으며, 모두 Off 한 경우에는 수신 동의를 철회한 것으로 간주해요.",
       "article": null,
       "verified": true
      },
@@ -558,23 +603,27 @@
      },
      {
       "channel": "in_app",
-      "detail": "전체 메뉴 > ⚙️ 설정 > 알림 > 혜택・마케팅 알림에서 문자와 푸쉬알림 Off"
+      "detail": "전체 메뉴 > ⚙️ 설정 > 알림 > 혜택・마케팅 알림 (문자·푸쉬알림 On/Off)"
      },
      {
       "channel": "in_app",
       "detail": "토스 앱 > ☰ 전체 메뉴 > ⚙️ 설정 > 불러온 자산(금융 마이데이터) 관리 > [연결 끊기]"
      },
      {
+      "channel": "in_app",
+      "detail": "회원 탈퇴 시 필수 동의를 포함한 모든 동의가 자동으로 철회됨"
+     },
+     {
       "channel": "customer_center",
-      "detail": "토스 앱 > ☰ 전체 메뉴 > 고객센터, 전화 1599-4905"
+      "detail": "토스 앱 > ☰ 전체 메뉴 > 고객센터 (채팅 상담), 전화 1599-4905"
      },
      {
       "channel": "email",
-      "detail": "privacy@toss.im, support@toss.im"
+      "detail": "이메일 (privacy@toss.im, support@toss.im)"
      },
      {
       "channel": "other",
-      "detail": "회원 탈퇴 시 모든 동의 자동 철회, 서면(우편)·FAX·대면 상담"
+      "detail": "서면(우편), FAX, 대면 상담"
      }
     ]
    }

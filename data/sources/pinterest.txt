@@ -315,54 +315,54 @@ Pinterest, Inc.의 데이터 프라이버시 프레임워크 준수에 대한 �
 Pinterest, Inc.는 대리인이 Pinterest를 대신하여 DPF 원칙을 따르지 않는 방식으로 개인 정보를 처리할 경우 책임을 집니다. 단, 손해를 발생시킨 사건에 대해 해당 주체가 책임이 없는 경우는 예외입니다.
 대한민국에서의 데이터 이전을 위한 추가 조치
 |
-Recipient (Contact Information)
+개인정보를 제공받는 자(연락처)
 |
-Country to Which Personal Information is Transferred
+개인정보가 이전되는 국가
 |
-Date and Method of Transfer
+이전 시기 및 방법
 |
-Items of Personal Information Transferred
+이전되는 개인정보 항목
 |
-Recipient’s Purpose of Using Personal Information
+개인정보를 제공받는 자의 수집 및 이용 목적
 |
-Recipient’s Period of Retention and Use
+개인정보를 제공받는 자의 개인정보 보유 및 이용 기간
 |
-The Grounds for Transfer
+이전 근거
 |
 Pinterest Inc.
 651 Brannan Street, San Francisco, CA 94107, USA.
-You can also contact our Data Protection Officer
+(정보보호책임자에게 연락할 수 있습니다)
 |
-USA
+미국
 |
-Transferred through telecommunication network from time to time as needed
+필요에 따라 수시로 통신망을 통해 전송
 |
-All of the information above.
+상기 열거된 정보 일체
 |
-▪ Show relevant, interesting and personal content to our users
-▪ Improve our Services, keep our users and the public safe and to protect legal interests
-▪ Personalize ads seen on and off our Services
+▪ 이용자에게 관련성 있고 흥미로운 개인 맞춤형 콘텐츠 제공
+▪ Pinterest 서비스의 개선, 이용자 및 공공의 안전 유지 및 법익 보호
+▪ Pinterest 서비스에 개인 맞춤형 광고 게재
 |
-Unless otherwise required by applicable laws and regulations, your personal data will be retained by Pinterest Inc. until the purpose is achieved.
+관계 법령상 달리 요구되지 않는 한, 회원님의 개인정보는 목적 달성 시까지 보유됩니다.
 |
-Data subjects’ consent
+정보주체의 동의
 |
 Meta Platforms, Inc.
-You can also contact Meta here.
+(여기를 통해서도 Meta에게 연락할 수 있습니다)
 |
-USA
+미국
 |
-Transferred through telecommunication network from time to time as needed
+필요에 따라 수시로 통신망을 통해 전송
 |
-Pin media
-Pin description
-Pin link
+핀 미디어
+핀 설명
+핀 링크
 |
-When you publish your content on Pinterest to Instagram, you direct disclosure of certain information to Instagram
+Pinterest 상에 존재하는 회원님의 콘텐츠를 Instagram에 게시할 때, 회원님은 Instagram에 대하여 특정 정보의 공개를 지시하게 됩니다.
 |
-Unless otherwise required by applicable laws and regulations, your personal data will be retained by Pinterest Inc. until the purpose is achieved.
+관계 법령상 달리 요구되지 않는 한, 회원님의 개인정보는 목적 달성 시까지 보유됩니다.
 |
-Data subjects’ consent
+정보주체의 동의
 Pinterest Europe Limited는 아일랜드에 위치해 있으며, 회원님의 개인정보는 아일랜드에서 수집 및 처리됩니다.
 개인정보의 국외 이전을 거부하기 위해서는 Pinterest의 고객 센터로 연락하여 주시기 바랍니다. 다만, 국외 이전에 동의하지 않을 경우 Pinterest 서비스 이용이 제한될 수 있습니다.
 정보 보관 기간
@@ -470,4 +470,4 @@ Pinterest에서 더 보기
 저작권
 &
 상표
-개인정보처리방침Non-user notice쿠키 정책개인 설정 광고
+개인정보처리방침비사용자 통지쿠키 정책개인 설정 광고
