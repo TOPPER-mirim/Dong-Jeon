@@ -17,8 +17,7 @@ METRICS = [
 ]
 
 # 배지 경계값 (값 ÷ 평균)
-MULTIPLE_MIN = 1.95      # 이 이상이고
-MULTIPLE_TOLERANCE = 0.05  # 정수와 이만큼 이내면 "평균의 N배" (18÷9=2.0 → 2배, 3÷1.2=2.5 → 많아요)
+# "평균의 N배"는 쓰지 않는다 (T43): AI가 센 개수가 배수까지 말할 만큼 정확하지 않다 (docs/compare-rules.md 4절)
 MORE_MIN = 1.2           # 이 이상이면 "평균보다 많아요"
 LESS_MAX = 0.8           # 이 이하면 "평균보다 적어요", 그 사이는 "평균과 비슷해요"
 
@@ -30,23 +29,19 @@ def fmt(x):
 
 
 def badge(value, avg):
-    """(kind, 문구, 배수 또는 None). kind: multiple / more / similar / less"""
+    """(kind, 문구). kind: more / similar / less"""
     if avg <= 0:
-        return ("similar", "평균과 비슷해요", None) if value <= 0 else ("more", "평균보다 많아요", None)
+        return ("similar", "평균과 비슷해요") if value <= 0 else ("more", "평균보다 많아요")
     r = value / avg
-    n = round(r)
-    if r >= MULTIPLE_MIN and round(abs(r - n), 6) <= MULTIPLE_TOLERANCE:
-        return "multiple", f"평균의 {n}배", n
     if r >= MORE_MIN:
-        return "more", "평균보다 많아요", None
+        return "more", "평균보다 많아요"
     if r <= LESS_MAX:
-        return "less", "평균보다 적어요", None
-    return "similar", "평균과 비슷해요", None
+        return "less", "평균보다 적어요"
+    return "similar", "평균과 비슷해요"
 
 
-# 한 줄 요약에 쓸 지표 고르기: "N배"로 말할 수 있는 지표 → 많아요·적어요 → 비슷해요 순, 같은 순위면 평균에서 먼 것
-# (디자인: 수집 항목 2배와 제3자 2.5배(많아요) 중 "수집하는 항목이 2배 많아요"를 고름)
-KIND_RANK = {"multiple": 3, "more": 2, "less": 2, "similar": 1}
+# 한 줄 요약에 쓸 지표 고르기: 많아요·적어요 → 비슷해요 순, 같은 순위면 평균에서 먼 것
+KIND_RANK = {"more": 2, "less": 2, "similar": 1}
 
 
 def _gap(value, avg):
@@ -79,21 +74,19 @@ def compare(result, category_avg):
             out["cards"].append(card)
             continue
         v = result["metrics"][m["key"]]
-        kind, text, n = badge(v, a)
+        kind, text = badge(v, a)
         top = max(v, a) or 1
         card.update(value=v, value_text=f"{v}{m['unit']}", badge=text, badge_kind=kind,
                     bar_value=round(v / top, 3), bar_avg=round(a / top, 3))
         out["cards"].append(card)
-        score = (KIND_RANK[kind], n or 0, _gap(v, a))
+        score = (KIND_RANK[kind], _gap(v, a))
         if best is None or score > best[0]:  # 완전히 같으면 앞 지표(수집 항목)
-            best = (score, m, kind, n)
+            best = (score, m, kind)
     if best is None:
         return out
     out["comparable"] = True
-    _, m, kind, n = best
-    if kind == "multiple":
-        out["headline"] = f"이 앱은 {name} 앱 평균보다 {m['subject']} {n}배 많아요."
-    elif kind == "more":
+    _, m, kind = best
+    if kind == "more":
         out["headline"] = f"이 앱은 {name} 앱 평균보다 {m['subject']} 많아요."
     elif kind == "less":
         out["headline"] = f"이 앱은 {name} 앱 평균보다 {m['subject']} 적어요."

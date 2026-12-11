@@ -5,19 +5,18 @@ import '../api/analysis_result.dart';
 import '../theme/app_colors.dart';
 import 'app_icons.dart';
 
-/// 카테고리 그림. 디자인에는 쇼핑(쇼핑백)만 있어서 나머지는 기본 아이콘이에요
-/// (`docs/design-map.md` "디자이너에게 확인할 것").
-Widget _glyph(AppCategory category, double size) => switch (category) {
-  AppCategory.shopping => SvgPicture.asset(
-    AppIconAssets.categoryShopping,
-    width: size,
-    height: size,
-  ),
-  AppCategory.sns => Icon(Icons.forum_rounded, size: size),
-  AppCategory.game => Icon(Icons.sports_esports_rounded, size: size),
-  AppCategory.study => Icon(Icons.school_rounded, size: size),
-  AppCategory.etc => Icon(Icons.apps_rounded, size: size),
-};
+/// 카테고리 그림 (Figma `269:6101`)
+Widget _glyph(AppCategory category, double size) => SvgPicture.asset(
+  switch (category) {
+    AppCategory.shopping => AppIconAssets.categoryShopping,
+    AppCategory.sns => AppIconAssets.categorySns,
+    AppCategory.game => AppIconAssets.categoryGame,
+    AppCategory.study => AppIconAssets.categoryStudy,
+    AppCategory.etc => AppIconAssets.categoryEtc,
+  },
+  width: size,
+  height: size,
+);
 
 /// 동종 앱 비교 탭의 동그란 카테고리 아이콘 (60×60, 그림 33)
 class CategoryBadge extends StatelessWidget {
@@ -36,10 +35,7 @@ class CategoryBadge extends StatelessWidget {
           color: AppColors.numberBadge,
           shape: BoxShape.circle,
         ),
-        child: IconTheme(
-          data: const IconThemeData(color: AppColors.main),
-          child: _glyph(category, 33),
-        ),
+        child: _glyph(category, category == AppCategory.shopping ? 33 : 32),
       ),
     );
   }
@@ -57,12 +53,7 @@ class CategoryAppIcon extends StatelessWidget {
     return ExcludeSemantics(
       child: ColoredBox(
         color: AppColors.numberBadge,
-        child: Center(
-          child: IconTheme(
-            data: const IconThemeData(color: AppColors.main),
-            child: _glyph(category, 26),
-          ),
-        ),
+        child: Center(child: _glyph(category, 26)),
       ),
     );
   }

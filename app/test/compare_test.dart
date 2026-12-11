@@ -39,6 +39,7 @@ Map<AppCategory, CategoryAverage> _shopping({int appCount = 6}) => {
     appCount: appCount,
     collectedItemCount: 9,
     thirdPartyCount: 1.2,
+    updatedAt: DateTime(2026, 11, 5),
   ),
 };
 
@@ -77,12 +78,13 @@ void main() {
     test('디자인 예시: 배지, 값, 막대, 한 줄 요약', () {
       final comparison = compareWithAverage(_result(), _shopping());
       final [items, parties] = comparison.cards;
-      expect(items.badge!.text, '평균의 2배');
+      // 18 ÷ 9 = 2지만 배수로 말하지 않아요 (docs/compare-rules.md 4절)
+      expect(items.badge!.text, '평균보다 많아요');
       expect((items.valueText, items.averageText), ('18개', '9개'));
       expect((items.valueRatio, items.averageRatio), (1, 0.5));
       expect(parties.badge!.text, '평균보다 많아요');
       expect((parties.valueText, parties.averageText), ('3곳', '1.2곳'));
-      expect(comparison.headline, '이 앱은 쇼핑 앱 평균보다 수집하는 항목이 2배 많아요.');
+      expect(comparison.headline, '이 앱은 쇼핑 앱 평균보다 정보를 주는 회사가 많아요.');
     });
 
     test('둘 다 "많아요"면 평균에서 더 먼 지표를 골라요', () {
@@ -94,10 +96,8 @@ void main() {
 
     test('배지 경계값', () {
       for (final (value, average, text) in <(int, double, String)>[
-        (18, 9, '평균의 2배'),
-        (30, 10, '평균의 3배'),
-        (39, 20, '평균의 2배'),
-        (103, 50, '평균보다 많아요'),
+        (18, 9, '평균보다 많아요'),
+        (30, 10, '평균보다 많아요'),
         (25, 10, '평균보다 많아요'),
         (12, 10, '평균보다 많아요'),
         (119, 100, '평균과 비슷해요'),
@@ -154,7 +154,7 @@ void main() {
       expect(parties.valueText, metricNotFoundText);
       expect(parties.badge, isNull);
       expect(parties.valueRatio, isNull);
-      expect(comparison.headline, '이 앱은 쇼핑 앱 평균보다 수집하는 항목이 2배 많아요.');
+      expect(comparison.headline, '이 앱은 쇼핑 앱 평균보다 수집하는 항목이 많아요.');
     });
 
     test('두 지표 모두 못 찾으면 비교하지 않아요', () {
@@ -167,6 +167,19 @@ void main() {
       );
       expect(comparison.comparable, isFalse);
       expect(comparison.cards, hasLength(2));
+    });
+
+    test('직접 고른 종류가 있으면 그 평균과 견줘요', () {
+      final etc = _result((json) => json['category'] = 'etc');
+      expect(compareWithAverage(etc, _shopping()).comparable, isFalse);
+      expect(
+        compareWithAverage(
+          etc,
+          _shopping(),
+          category: AppCategory.shopping,
+        ).headline,
+        '이 앱은 쇼핑 앱 평균보다 정보를 주는 회사가 많아요.',
+      );
     });
 
     test('비슷하거나 적을 때의 요약', () {
@@ -196,17 +209,15 @@ void main() {
   });
 
   group('비교 탭', () {
-    testWidgets('디자인 예시를 보여줘요', (tester) async {
-      await _pump(tester, _result());
+    testWidgets('앱 수·기준 달, 한 줄 요약, 지표 카드를 보여줘요', (tester) async {
+      await _pump(tester, _result(), load: () async => _shopping());
       for (final text in [
-        CompareTab.title(AppCategory.shopping),
-        CompareTab.subtitle,
-        '이 앱은 쇼핑 앱 평균보다 수집하는 항목이 2배 많아요.',
+        '쇼핑 앱 6개와 비교했어요',
+        '미리 분석한 앱의 평균 · 2026.11 기준',
+        '이 앱은 쇼핑 앱 평균보다 정보를 주는 회사가 많아요.',
         CompareTab.exploreLabel(AppCategory.shopping),
         '수집 항목 수',
         '제 3자 제공 업체 수',
-        '평균의 2배',
-        '평균보다 많아요',
         '18개',
         '9개',
         '3곳',
@@ -215,6 +226,8 @@ void main() {
       ]) {
         expect(find.text(text), findsOneWidget, reason: text);
       }
+      expect(find.text('평균보다 많아요'), findsNWidgets(2));
+      expect(find.textContaining('배 많아요'), findsNothing);
     });
 
     testWidgets('비교해 보기를 누르면 카테고리를 넘겨 둘러보기를 열어 달라고 해요', (tester) async {
@@ -227,10 +240,39 @@ void main() {
       expect(exploreRequests.value?.category, AppCategory.shopping);
     });
 
-    testWidgets('카테고리를 모르면 "비교할 앱이 없어요"를 보여줘요', (tester) async {
-      await _pump(tester, _result((json) => json['category'] = 'etc'));
-      expect(find.text(CompareTab.noneTitle), findsOneWidget);
+    testWidgets('기타 앱은 비교할 앱이 없다고 알리고, 종류를 고르면 비교해요', (tester) async {
+      await _pump(
+        tester,
+        _result((json) => json['category'] = 'etc'),
+        size: const Size(402, 1100),
+      );
+      expect(find.text("아직 비교할 '기타' 앱이 없어요"), findsOneWidget);
       expect(find.textContaining('비교해 보기'), findsNothing);
+
+      await tester.tap(find.text(CompareTab.pickOtherLabel));
+      await tester.pumpAndSettle();
+      expect(find.text(CompareTab.pickTitle), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('pick-shopping')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('쇼핑 앱'), findsWidgets);
+      expect(find.byKey(const ValueKey('metric-third_party')), findsOneWidget);
+
+      // 다른 탭에 다녀와도 고른 종류가 남아요.
+      await tester.tap(find.text(ResultScreen.tabs[0]));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(ResultScreen.tabs[2]));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('metric-third_party')), findsOneWidget);
+    });
+
+    testWidgets('"둘러보기 열기"는 종류를 정하지 않고 열어요', (tester) async {
+      addTearDown(() => exploreRequests.value = null);
+      await _pump(tester, _result((json) => json['category'] = 'etc'));
+      await tester.ensureVisible(find.text(CompareTab.openExploreLabel));
+      await tester.tap(find.text(CompareTab.openExploreLabel));
+      await tester.pumpAndSettle();
+      expect(exploreRequests.value, isNotNull);
+      expect(exploreRequests.value!.category, isNull);
     });
 
     testWidgets('평균을 못 읽으면 알려줘요', (tester) async {
@@ -248,11 +290,16 @@ void main() {
         _result((json) => _notFound(json, 'third_party')),
         size: const Size(402, 1100),
       );
+      expect(find.text(CompareTab.notCompared), findsOneWidget);
       expect(
-        find.text('${CompareTab.thisApp}  $metricNotFoundText'),
+        find.text(CompareTab.missingText(CompareMetric.thirdParty)),
         findsOneWidget,
       );
-      expect(find.text('${CompareTab.average}  1.2곳'), findsOneWidget);
+      await tester.tap(
+        find.text(CompareTab.summaryLabel(CompareMetric.thirdParty)),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(CompareTab), findsNothing);
     });
 
     for (final (size, scale) in [
@@ -268,6 +315,7 @@ void main() {
         for (final result in [
           _result(),
           _result((json) => _notFound(json, 'third_party')),
+          _result((json) => json['category'] = 'etc'),
         ]) {
           await _pump(tester, result, size: size);
           await tester.drag(find.byType(ListView), const Offset(0, -2000));

@@ -233,8 +233,8 @@ void main() {
     await _pump(tester, _ok);
     await _openSheet(tester, 'third_party');
     expect(find.text(EvidenceSheet.lawLabel), findsOneWidget);
-    expect(find.text('개인정보 보호법 제17조'), findsOneWidget);
-    expect(find.text('개인정보의 제공'), findsOneWidget);
+    expect(find.text('개인정보 보호법 제17조 (개인정보의 제공)'), findsOneWidget);
+    expect(find.text('17'), findsOneWidget);
     expect(find.text(LegalBasis.byField['third_party']!.plain), findsOneWidget);
     expect(find.text(EvidenceSheet.lawCaption), findsOneWidget);
   });
@@ -307,7 +307,7 @@ void main() {
     expect(find.byKey(const ValueKey('must-know-third_party')), findsOneWidget);
   });
 
-  testWidgets('조항 번호와 안내가 없으면 줄을 숨기고, 꺼도 되는 항목이 없으면 "확인"이에요', (tester) async {
+  testWidgets('조항 번호와 안내가 없으면 줄을 숨기고, 꺼도 되는 항목이 없으면 결과로 돌아가요', (tester) async {
     // 주의 등급 + 조항·안내·선택 항목이 모두 없는 경우
     const card = SignalCard(
       field: 'retention',
@@ -334,14 +334,27 @@ void main() {
     );
     expect(find.text('원문'), findsOneWidget);
     expect(find.textContaining(EvidenceSheet.articlePrefix), findsNothing);
-    expect(find.text(EvidenceSheet.confirmLabel), findsOneWidget);
+    expect(find.text(EvidenceSheet.backToResultLabel), findsOneWidget);
     expect(find.text(EvidenceSheet.showOptionalLabel), findsNothing);
   });
 
-  testWidgets('확인 불가 행은 눌러도 시트가 열리지 않아요', (tester) async {
+  testWidgets('확인 불가 시트: 점선 상자와 직접 확인하는 방법을 보여주고, 관련 법은 숨겨요', (tester) async {
     await _pump(tester, _unknown);
     await _openSheet(tester, 'third_party', result: _unknown);
-    expect(find.byType(EvidenceSheet), findsNothing);
+    expect(find.byType(EvidenceSheet), findsOneWidget);
+    expect(find.text(EvidenceSheet.noEvidence), findsOneWidget);
+    expect(find.text(EvidenceSheet.checkLabel), findsOneWidget);
+    expect(find.text(EvidenceSheet.searchText('third_party')), findsOneWidget);
+    expect(find.text(EvidenceSheet.lawLabel), findsNothing);
+    expect(find.text(EvidenceSheet.showOptionalLabel), findsNothing);
+    expect(find.text(EvidenceSheet.backToResultLabel), findsOneWidget);
+  });
+
+  test('확인 불가 시트: 10개 항목 모두 검색어가 있어요', () {
+    expect(
+      EvidenceSheet.searchWords.keys,
+      unorderedEquals(LegalBasis.byField.keys),
+    );
   });
 
   testWidgets('뒤로가기 버튼으로 이전 화면에 돌아가요', (tester) async {

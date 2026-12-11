@@ -143,10 +143,7 @@ class _SummaryTabState extends State<SummaryTab> {
     level: card.level,
     fieldLabel: card.fieldLabel,
     title: card.title,
-    // 확인 불가는 보여줄 원문이 없어서 시트를 열지 않아요.
-    onTap: card.level == RiskLevel.unknown
-        ? null
-        : () => _openEvidence(context, card),
+    onTap: () => _openEvidence(context, card),
   );
 
   @override
