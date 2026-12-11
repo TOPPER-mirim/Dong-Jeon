@@ -109,6 +109,13 @@ IDENTITY_AGENCY = re.compile(r"본인\s*확인\s*기관|제\s*23\s*조의\s*[23]
 
 # R-OT-03: 국외 이전 근거는 있는데 이전 대상이 비었을 때, 근거에 부정어가 있으면 "옮기지 않음"으로 본다
 NEGATIONS = ["않", "없", "아니", "never", "not "]
+# 부정어가 다른 문장에 있어도 "위탁하고 있습니다 / 이전할 수 있습니다"가 적혀 있으면 하는 것으로 본다
+# (2026-12-11: 당근·네이버 "위탁하고 있습니다" + "이용하지 않는 경우…", 카카오 T "원칙적으로 이전하지 않습니다. 다만 … 이전할 수 있으며")
+AFFIRMS = re.compile(r"(위탁|이전|전송)(을|를)?\s*(하고|되고|하여|되어|할\s*수|될\s*수|하며|하기도|합니다|됩니다|해요|돼요|해야)(?!\s*있지\s*않)(?!\s*없)")
+
+# 업체 이름이 아니라 종류만 적은 것 ("호스팅 서비스 제공업체", "보안 컨설턴트"). 이름이 하나도 없으면 업체 목록이 없는 것과 같다
+GENERIC_VENDOR = re.compile(r"(업체|공급자|제공자|컨설턴트|파트너|대행사|사업자|협력사|providers?|vendors?|partners?)$", re.I)
+VENDOR_NAME = re.compile(r"㈜|\(주\)|주식\s*회사|유한|[A-Z][A-Za-z]*[a-z]|\s등(\s|$)")
 
 
 def _list(v):
@@ -121,9 +128,17 @@ def _dict(v):
 
 
 def _no_negation(f):
-    """근거 문장이 있고, 어느 근거에도 부정어(않·없·아니·never·not)가 없는지 ("~할 수 있습니다"류)"""
+    """한다(할 수 있다)고 적혀 있는지: 근거 어디에도 부정어가 없거나, "위탁하고 있습니다"처럼 한다는 말이 따로 있음"""
     texts = [str(e.get("text") or "").lower() for e in _list(f.get("evidence"))]
+    if any(AFFIRMS.search(t) for t in texts):
+        return True
     return bool(texts) and not any(n in t for t in texts for n in NEGATIONS)
+
+
+def _named_vendor(c):
+    """수탁자에 회사 이름이 적혀 있는지 (업체 종류만 있으면 False)"""
+    name = str(c.get("name") or "").strip()
+    return bool(VENDOR_NAME.search(name)) or not GENERIC_VENDOR.search(name)
 
 
 def _is_rrn(item):
@@ -193,8 +208,11 @@ def judge_field(key, f):
         return "R-TP-90", "N-EXCEPTION" if f.get("has_legal_exception") else None
 
     if key == "outsourcing":
-        if _list(f.get("contractors")):
+        contractors = _list(f.get("contractors"))
+        if any(_named_vendor(c) for c in contractors):
             return "R-OS-01", None
+        if contractors:  # 업체 종류만 있고 이름이 없음
+            return "R-OS-02", None
         # 근거는 있는데 업체 목록이 비었음 (카카오: "일부를 외부에 위탁할 수 있습니다", 목록은 다른 페이지) → R-OT-03과 같은 방식
         if _no_negation(f):
             return "R-OS-02", None

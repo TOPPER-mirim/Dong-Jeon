@@ -8,9 +8,9 @@
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "주문 정보를 다른 회사에 줘요",
-  "탈퇴해도 분쟁 중 정보는 보관해요",
-  "가입 전 약관에서 제공처를 확인해요"
+  "구매 정보를 판매자·관세청 등에 줘요",
+  "탈퇴해도 로그인 정보를 보관해요",
+  "가입 전 약관의 제공 항목을 확인해요"
  ],
  "level_counts": {
   "danger": 0,
@@ -25,21 +25,21 @@
    "field_label": "수집 항목",
    "level": "caution",
    "rule_id": "R-CI-02",
-   "title": "국가·도시 위치를 꼭 내야 해요",
+   "title": "대략적인 위치를 꼭 내야 해요",
    "reason": "꼭 동의해야 하는 항목에 위치정보가 들어 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
      "text": "구체적으로, 여기에는 귀하의 IP 주소, 기기 유형, 기기의 고유 식별번호, 브라우저 유형, 광범위한 수준에서의 위치(예: 국가 또는 도시), 검색 패턴 및 귀하가 본 플랫폼 및 본 플랫폼에서 이용 가능한 상품 및 서비스와 상호 작용한 방식에 대한 세부 정보가 포함될 수 있습니다.",
-     "article": null
+     "article": "A ②"
     },
     {
      "text": "필수: 별명; 본 플랫폼에 로그인하기 위한 비밀번호; 휴대전화번호; 이메일 주소; 국적; 19세 이상인지 여부",
-     "article": null
+     "article": "A ①"
     },
     {
-     "text": "당사가 정보주체의 동의를 받아 수집 및 이용하는 개인정보는 다음과 같으며, 다른 법령에 따라 처리하는 개인정보는 E항을 참고하시기 바랍니다.",
-     "article": null
+     "text": "선택: 성별, 생년월일",
+     "article": "A ①"
     }
    ]
   },
@@ -48,21 +48,21 @@
    "field_label": "보유 기간",
    "level": "caution",
    "rule_id": "R-RE-02",
-   "title": "탈퇴해도 분쟁 중 정보는 보관해요",
+   "title": "탈퇴해도 로그인 정보를 보관해요",
    "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "귀하의 본 플랫폼 이용과 관련하여 분쟁해결 절차가 진행 중인 경우, 해당 절차가 종료되기 전까지 귀하의 개인정보의 보유기간은 종료되지 않습니다.",
-     "article": null
+     "article": "E"
     },
     {
      "text": "단, 당사는 아래와 같이 관련 법률(전자상거래 등에서의 소비자 보호에 관한 법률, 전자금융거래법, 통신비밀보호법을 포함하며 이에 국한되지 않음)에 따라 귀하의 개인정보를 보존할 필요 있는 경우 및 또는 관련 법령상의 다른 의무에 따라 귀하의 개인정보를 보존할 수 있습니다.",
-     "article": null
+     "article": "E"
     },
     {
      "text": "계약 또는 청약철회 등에 관련 기록: 5년간 보존 (전자상거래 등에서의 소비자보호에 관한 법률 제6조)",
-     "article": null
+     "article": "E"
     },
     {
      "text": "대금결제 및 재화 등의 공급에 관한 기록: 5년간 보존 (전자상거래 등에서의 소비자보호에 관한 법률 제6조 및 기타 적용가능한 규정)",
@@ -83,25 +83,21 @@
    "field_label": "제3자 제공",
    "level": "caution",
    "rule_id": "R-TP-02",
-   "title": "주문 정보를 판매자와 관세청에 줘요",
+   "title": "구매 정보를 판매자·관세청 등에 줘요",
    "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "당사는 원칙적으로 이용자의 사전동의가 있는 경우에 한하여, 이용자의 개인정보를 제3자에게 제공합니다.",
-     "article": null
+     "article": "B"
     },
     {
      "text": "당사는 개인정보 보호법 제17조 제1항 제1호에 따라 정보주체의 동의를 얻어 다음 한국 내 제3자에게 필요 최소한의 개인정보를 공개/공유할 수 있습니다.",
-     "article": null
+     "article": "B"
     },
     {
-     "text": "당사는 귀하의 동의가 있는 경우에 한해 다음의 국외 제3자에게 귀하의 개인정보를 제공하고 있습니다.",
-     "article": null
-    },
-    {
-     "text": "AliExpress.com(이하 “AliExpress” 또는 “본 플랫폼”)은 기업 판매자(“판매자”)와 소비자 구매자(또는 “구매자”) 간의 판매 및 구매를 연결하고 촉진하는 기업과 소비자 간(또는 “B2C”) 거래 플랫폼입니다.",
-     "article": null
+     "text": "① 관련 법령의 규정 또는 관련 법령에 명시된 절차와 방법에 따른 수사 기관 또는 감독 기관의 요청이 있는 경우",
+     "article": "B ①"
     },
     {
      "text": "관세청 구매자 이름, 수령인 이름, 수령인 전화번호, 수령인 주소의 우편번호, 개인통관고유부호, 판매자 ID, 판매자 이름 이용 목적 달성 시까지",
@@ -118,21 +114,21 @@
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-01",
-   "title": "정보를 외부 업체 여러 곳에 맡겨요",
+   "title": "외부 업체 여러 곳에 정보를 맡겨요",
    "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "당사는 한국 내 이용자들에게 보다 원활하고 빠른 서비스를 제공할 목적으로, 아래 국내 및 국외 제3자(총칭하여 “수탁자”)와 개인정보의 처리위탁 계약을 체결하였습니다.",
-     "article": null
-    },
-    {
-     "text": "귀하의 개인정보는 아래 표에 구체적으로 기재된 바와 같이 귀하의 본 플랫폼 이용에 관한 계약의 체결 및 이행을 위하여 수탁자에게 이전되거나 처리될 수 있습니다.",
-     "article": null
+     "article": "C"
     },
     {
      "text": "국내 수탁자 목록은 아래와 같습니다:",
-     "article": null
+     "article": "C"
+    },
+    {
+     "text": "국외 수탁자 목록은 아래와 같습니다:",
+     "article": "C"
     },
     {
      "text": "KBS JOB 회원 탈퇴 시까지 별명, 주문 정보, 커뮤니케이션 정보, 배송 주소",
@@ -153,21 +149,21 @@
    "field_label": "맞춤형 광고 수신",
    "level": "caution",
    "rule_id": "R-AD-02",
-   "title": "내 관심사를 추적해 맞춤 광고를 보내요",
+   "title": "맞춤 광고에 내 방문 기록을 써요",
    "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
-   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
+   "note": null,
    "evidence": [
     {
-     "text": "귀하에게 관심이 있을 것으로 판단되는 맞춤형 마케팅 및 광고 전송 및 배달을 위한 연구 및 분석",
-     "article": null
-    },
-    {
      "text": "또한 당사는, 본 플랫폼에서의 이용자 경험 향상을 목적으로 방문 패턴 조사 및 관심 기반 광고를 제공하는 등 본 플랫폼 이용자의 관심사를 추적하고 타겟팅하기 위하여, 당사 파트너가 이용자의 본 플랫폼 방문을 추적하는 것을 허용합니다.",
-     "article": null
+     "article": "G"
     },
     {
      "text": "당사는 귀하를 지원하고 프로모션의 경과 및 참여, 당사의 이메일 마케팅의 성과 추적을 지원하기 위해 쿠키를 사용합니다.",
-     "article": null
+     "article": "G"
+    },
+    {
+     "text": "또한, 당사 플랫폼의 쿠키 관리 도구【쿠키 기본 설정】을 사용하여 쿠키를 관리할 수도 있습니다.",
+     "article": "G"
     }
    ]
   },
@@ -176,17 +172,21 @@
    "field_label": "위치 정보",
    "level": "caution",
    "rule_id": "R-LO-01",
-   "title": "배송 위치 정보를 꼭 내야 해요",
+   "title": "위치 정보를 받아서 배송에 써요",
    "reason": "위치정보를 꼭 동의해야 한다면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
-     "text": "구체적으로, 여기에는 귀하의 IP 주소, 기기 유형, 기기의 고유 식별번호, 브라우저 유형, 광범위한 수준에서의 위치(예: 국가 또는 도시), 검색 패턴 및 귀하가 본 플랫폼 및 본 플랫폼에서 이용 가능한 상품 및 서비스와 상호 작용한 방식에 대한 세부 정보가 포함될 수 있습니다.",
-     "article": null
+     "text": "귀하가 본 플랫폼을 방문하는 경우, 당사는 귀하의 플랫폼 상에서의 구매 및 검색 활동에 대한 세부 정보를 자동으로 수집합니다.",
+     "article": "A ②"
     },
     {
-     "text": "귀하가 본 플랫폼을 방문하는 경우, 당사는 귀하의 플랫폼 상에서의 구매 및 검색 활동에 대한 세부 정보를 자동으로 수집합니다.",
-     "article": null
+     "text": "구체적으로, 여기에는 귀하의 IP 주소, 기기 유형, 기기의 고유 식별번호, 브라우저 유형, 광범위한 수준에서의 위치(예: 국가 또는 도시), 검색 패턴 및 귀하가 본 플랫폼 및 본 플랫폼에서 이용 가능한 상품 및 서비스와 상호 작용한 방식에 대한 세부 정보가 포함될 수 있습니다.",
+     "article": "A ②"
+    },
+    {
+     "text": "휴일/주간 및 야간 배송을 위하여: 배송 위치, 상세 접근 정보(공동 현관문 접근 번호), 제품 배송 완료 사진",
+     "article": "A ①"
     }
    ]
   },
@@ -195,21 +195,21 @@
    "field_label": "수집 목적",
    "level": "normal",
    "rule_id": "R-PU-90",
-   "title": "수집 목적을 항목마다 적어 알려줘요",
+   "title": "정보 쓰는 목적을 항목마다 알려요",
    "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "귀하의 개인정보를 수집하는 목적은 이용자의 신원을 확인하고 서비스 이용 목적을 파악하여 귀하에게 본 플랫폼에서 최적화되고 맞춤화된 서비스를 제공하기 위함입니다.",
-     "article": null
-    },
-    {
-     "text": "당사는 본 플랫폼에서 당사가 제공하는 서비스의 이용과정에서 결제, 제품 배송, 환불을 위해 필요한 정보를 개인정보 보호법 제15조 제1항 제1호, 제4호 등에 따라 추가적으로 수집할 수 있습니다.",
-     "article": null
+     "article": "A (b)"
     },
     {
      "text": "귀하에게 관심이 있을 것으로 판단되는 맞춤형 마케팅 및 광고 전송 및 배달을 위한 연구 및 분석",
-     "article": null
+     "article": "A ①"
+    },
+    {
+     "text": "귀하로부터 사전에 명시적 동의를 받은 경우에만, 귀하의 혼인 여부; 국적; 성별; 생년월일 및/또는 출생 연도; 연간 소득; 월간 지출 및 선호도",
+     "article": "A ①"
     }
    ]
   },
@@ -218,21 +218,21 @@
    "field_label": "국외 이전",
    "level": "normal",
    "rule_id": "R-OT-01",
-   "title": "일부 정보를 해외로 옮겨요",
+   "title": "중국 판매자에게 해외로 정보를 옮겨요",
    "reason": "연락처나 위치정보도 해외로 옮기지만, 어느 나라·회사로 무엇을 옮기는지 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
-     "text": "당사는 개인정보 보호법 제28조의8 제1항 제3호에 따라 다음과 같이 개인정보의 처리위탁·보관에 관한 사항을 공개함으로써 귀하의 개인정보를 국외에 처리위탁하고 있습니다.",
-     "article": null
+     "text": "당사는 귀하의 사전 동의에 근거하거나, 개인정보 보호법 제28조의8 제1항 제3호에 따라 귀하의 본 플랫폼 이용에 관한 계약의 체결 및 이행을 위하여 처리위탁 및 보관이 필요한 경우 아래와 같이 귀하의 개인정보를 국외로 이전할 수 있습니다.",
+     "article": "B"
     },
     {
      "text": "당사는 귀하의 동의가 있는 경우에 한해 다음의 국외 제3자에게 귀하의 개인정보를 제공하고 있습니다.",
-     "article": null
+     "article": "B"
     },
     {
      "text": "본 플랫폼을 통한 서비스 제공과 관련하여, 당사는 귀하의 동의를 받거나 귀하와의 계약을 체결하거나 계약에 관련되거나 계약으로부터 발생하는 당사의 의무를 이행하기 위해 필요할 때 싱가포르에서 귀하의 개인정보를 직접 수집하고 보관하며, 대한민국 백업 저장소를 두고 있습니다.",
-     "article": null
+     "article": "D"
     },
     {
      "text": "AliExpress.com(이하 “AliExpress” 또는 “본 플랫폼”)은 기업 판매자(“판매자”)와 소비자 구매자(또는 “구매자”) 간의 판매 및 구매를 연결하고 촉진하는 기업과 소비자 간(또는 “B2C”) 거래 플랫폼입니다.",
@@ -243,7 +243,7 @@
      "article": null
     },
     {
-     "text": "Alibaba Cloud (Singapore) Private Limited",
+     "text": "AppsFlyer Ltd. (privacy@appsflyer.com) EU, 이스라엘, 중국, 미국, 영국, 일본, 인도",
      "article": null
     }
    ]
@@ -253,26 +253,26 @@
    "field_label": "만 14세 미만 아동",
    "level": "normal",
    "rule_id": "R-CH-90",
-   "title": "만 19세 이상만 가입할 수 있어요",
+   "title": "만 19세 미만은 가입할 수 없어요",
    "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "본 플랫폼은 성인을 위해 설계되었으며, 본 플랫폼을 사용하기 위해서는 만 19세 이상이어야 합니다.",
-     "article": null
+     "article": "I"
     },
     {
-     "text": "당사는 미성년자에게 당사의 제품 또는 서비스를 판매할 의사가 없습니다.",
-     "article": null
+     "text": "미성년자가 부모 또는 보호자의 동의없이 당사에 개인정보를 제공한 경우 부모 또는 보호자는 DataProtection.AE@aliexpress.com또는 koreaprivacyrep@aliexpress.com에 연락하여 그 정보를 삭제하여야 합니다.",
+     "article": "I"
     }
    ]
   }
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "앱의 쿠키 관리 도구 [쿠키 기본 설정]에서 끌 수 있어요. 개인정보 센터(https://privacy.aliexpress.com/home#/)에서도 요청할 수 있어요.",
+ "withdraw_guide": "쿠키 관리 도구【쿠키 기본 설정】에서 끌 수 있어요. 개인정보 센터(https://privacy.aliexpress.com/home#/)에서도 요청할 수 있어요.",
  "metrics": {
-  "collected_item_count": 19,
+  "collected_item_count": 23,
   "third_party_count": 4
  },
  "extracted": {
@@ -286,17 +286,17 @@
     "evidence": [
      {
       "text": "필수: 별명; 본 플랫폼에 로그인하기 위한 비밀번호; 휴대전화번호; 이메일 주소; 국적; 19세 이상인지 여부",
-      "article": null,
+      "article": "A ①",
+      "verified": true
+     },
+     {
+      "text": "선택: 성별, 생년월일",
+      "article": "A ①",
       "verified": true
      },
      {
       "text": "구체적으로, 여기에는 귀하의 IP 주소, 기기 유형, 기기의 고유 식별번호, 브라우저 유형, 광범위한 수준에서의 위치(예: 국가 또는 도시), 검색 패턴 및 귀하가 본 플랫폼 및 본 플랫폼에서 이용 가능한 상품 및 서비스와 상호 작용한 방식에 대한 세부 정보가 포함될 수 있습니다.",
-      "article": null,
-      "verified": true
-     },
-     {
-      "text": "당사가 정보주체의 동의를 받아 수집 및 이용하는 개인정보는 다음과 같으며, 다른 법령에 따라 처리하는 개인정보는 E항을 참고하시기 바랍니다.",
-      "article": null,
+      "article": "A ②",
       "verified": true
      }
     ],
@@ -342,12 +342,17 @@
       "required": false
      },
      {
-      "name": "SNS 간편 로그인 정보(SNS 계정 ID, 프로필 사진)",
+      "name": "간편 로그인 SNS 계정 ID",
       "data_type": "identity",
       "required": false
      },
      {
-      "name": "주문자·수령인 정보(이름, 주소, 전화번호)",
+      "name": "SNS 프로필 사진",
+      "data_type": "media",
+      "required": false
+     },
+     {
+      "name": "수령인 이름, 주소, 우편번호, 전화번호",
       "data_type": "contact",
       "required": false
      },
@@ -357,12 +362,17 @@
       "required": false
      },
      {
-      "name": "결제·은행 계좌 정보",
+      "name": "여권 ID",
+      "data_type": "sensitive",
+      "required": false
+     },
+     {
+      "name": "결제 정보(은행 계좌, 카드 번호 등)",
       "data_type": "payment",
       "required": false
      },
      {
-      "name": "배송 위치·상세 접근 정보",
+      "name": "배송 위치, 공동 현관문 접근 번호",
       "data_type": "location",
       "required": false
      },
@@ -372,8 +382,8 @@
       "required": false
      },
      {
-      "name": "혼인 여부, 연간 소득",
-      "data_type": "other",
+      "name": "고객 서비스 채팅 기록 등 커뮤니케이션 기록",
+      "data_type": "behavior",
       "required": false
      },
      {
@@ -382,19 +392,29 @@
       "required": true
      },
      {
-      "name": "기기의 고유 식별번호(UTDID, IDFA 등)",
+      "name": "기기 유형, 기기 고유 식별번호(UTDID, IDFA)",
       "data_type": "device",
       "required": true
      },
      {
-      "name": "광범위한 수준에서의 위치(국가 또는 도시)",
+      "name": "구매 및 검색 활동, 검색 패턴",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "대략적인 위치(국가 또는 도시)",
       "data_type": "location",
       "required": true
      },
      {
-      "name": "검색 패턴 및 이용 정보",
+      "name": "혼인 여부",
+      "data_type": "identity",
+      "required": false
+     },
+     {
+      "name": "연간 소득, 월간 지출 및 선호도",
       "data_type": "behavior",
-      "required": true
+      "required": false
      }
     ]
    },
@@ -403,17 +423,17 @@
     "evidence": [
      {
       "text": "귀하의 개인정보를 수집하는 목적은 이용자의 신원을 확인하고 서비스 이용 목적을 파악하여 귀하에게 본 플랫폼에서 최적화되고 맞춤화된 서비스를 제공하기 위함입니다.",
-      "article": null,
-      "verified": true
-     },
-     {
-      "text": "당사는 본 플랫폼에서 당사가 제공하는 서비스의 이용과정에서 결제, 제품 배송, 환불을 위해 필요한 정보를 개인정보 보호법 제15조 제1항 제1호, 제4호 등에 따라 추가적으로 수집할 수 있습니다.",
-      "article": null,
+      "article": "A (b)",
       "verified": true
      },
      {
       "text": "귀하에게 관심이 있을 것으로 판단되는 맞춤형 마케팅 및 광고 전송 및 배달을 위한 연구 및 분석",
-      "article": null,
+      "article": "A ①",
+      "verified": true
+     },
+     {
+      "text": "귀하로부터 사전에 명시적 동의를 받은 경우에만, 귀하의 혼인 여부; 국적; 성별; 생년월일 및/또는 출생 연도; 연간 소득; 월간 지출 및 선호도",
+      "article": "A ①",
       "verified": true
      }
     ],
@@ -424,24 +444,24 @@
       "required": true
      },
      {
-      "purpose": "주문, 결제, 배송 서비스 제공",
+      "purpose": "주문, 결제, 배송 서비스 제공 및 리스크 통제·관리",
       "purpose_type": "service",
       "required": true
      },
      {
       "purpose": "수입통관 및 신고 지원",
       "purpose_type": "legal",
-      "required": null
+      "required": true
      },
      {
-      "purpose": "고객 서비스 지원 제공",
+      "purpose": "고객 서비스 지원, 구매 확인, 불만 관련 서비스 지원",
       "purpose_type": "service",
-      "required": null
+      "required": true
      },
      {
-      "purpose": "서비스 이용 실적 통계, 분석 및 설문을 통한 맞춤형 서비스 제공, 신규 서비스 개발 및 품질 개선",
+      "purpose": "일반 플랫폼 서비스 제공, 이용 실적 통계·분석·설문을 통한 맞춤형 서비스 제공, 신규 서비스 개발 및 품질 개선",
       "purpose_type": "analytics",
-      "required": null
+      "required": true
      },
      {
       "purpose": "맞춤형 마케팅 및 광고 전송 및 배달을 위한 연구 및 분석",
@@ -449,7 +469,7 @@
       "required": false
      },
      {
-      "purpose": "이벤트 또는 프로모션 지원·참여",
+      "purpose": "이벤트 또는 기타 프로모션 지원·참여",
       "purpose_type": "marketing",
       "required": false
      }
@@ -460,17 +480,17 @@
     "evidence": [
      {
       "text": "단, 당사는 아래와 같이 관련 법률(전자상거래 등에서의 소비자 보호에 관한 법률, 전자금융거래법, 통신비밀보호법을 포함하며 이에 국한되지 않음)에 따라 귀하의 개인정보를 보존할 필요 있는 경우 및 또는 관련 법령상의 다른 의무에 따라 귀하의 개인정보를 보존할 수 있습니다.",
-      "article": null,
+      "article": "E",
       "verified": true
      },
      {
       "text": "계약 또는 청약철회 등에 관련 기록: 5년간 보존 (전자상거래 등에서의 소비자보호에 관한 법률 제6조)",
-      "article": null,
+      "article": "E",
       "verified": true
      },
      {
       "text": "귀하의 본 플랫폼 이용과 관련하여 분쟁해결 절차가 진행 중인 경우, 해당 절차가 종료되기 전까지 귀하의 개인정보의 보유기간은 종료되지 않습니다.",
-      "article": null,
+      "article": "E",
       "verified": true
      },
      {
@@ -491,49 +511,49 @@
     ],
     "items": [
      {
-      "data": "계약 또는 청약철회 등에 관련 기록",
-      "period_text": "5년간",
-      "period_months": 60,
-      "after_withdrawal": true,
-      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률 제6조"
-     },
-     {
-      "data": "대금결제 및 재화 등의 공급에 관한 기록",
-      "period_text": "5년간",
-      "period_months": 60,
-      "after_withdrawal": true,
-      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률 제6조"
-     },
-     {
-      "data": "소비자의 불만 또는 분쟁처리에 관한 기록",
-      "period_text": "3년간",
-      "period_months": 36,
-      "after_withdrawal": true,
-      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률 제6조"
-     },
-     {
-      "data": "표시/광고에 관한 기록",
-      "period_text": "6개월간",
-      "period_months": 6,
-      "after_withdrawal": true,
-      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률 제6조"
-     },
-     {
-      "data": "로그인 정보",
-      "period_text": "3개월 또는 12개월간",
-      "period_months": null,
-      "after_withdrawal": true,
-      "legal_basis": "통신비밀보호법 제15조의2"
-     },
-     {
-      "data": "회원 계정 정보",
+      "data": "회원 계정 정보(별명, 비밀번호, 휴대전화번호 등)",
       "period_text": "회원 탈퇴 시",
       "period_months": null,
       "after_withdrawal": false,
       "legal_basis": null
      },
      {
-      "data": "분쟁해결 절차가 진행 중인 개인정보",
+      "data": "계약 또는 청약철회 등에 관련 기록",
+      "period_text": "5년간 보존",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률 제6조"
+     },
+     {
+      "data": "대금결제 및 재화 등의 공급에 관한 기록",
+      "period_text": "5년간 보존",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률 제6조"
+     },
+     {
+      "data": "소비자의 불만 또는 분쟁처리에 관한 기록",
+      "period_text": "3년간 보존",
+      "period_months": 36,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률 제6조"
+     },
+     {
+      "data": "표시/광고에 관한 기록",
+      "period_text": "6개월간 보존",
+      "period_months": 6,
+      "after_withdrawal": true,
+      "legal_basis": "전자상거래 등에서의 소비자보호에 관한 법률 제6조"
+     },
+     {
+      "data": "로그인 정보",
+      "period_text": "3개월 또는 12개월간 보유",
+      "period_months": null,
+      "after_withdrawal": true,
+      "legal_basis": "통신비밀보호법 제15조의2"
+     },
+     {
+      "data": "분쟁해결 절차가 진행 중인 이용자의 개인정보",
       "period_text": "해당 절차가 종료되기 전까지",
       "period_months": null,
       "after_withdrawal": true,
@@ -546,22 +566,17 @@
     "evidence": [
      {
       "text": "당사는 원칙적으로 이용자의 사전동의가 있는 경우에 한하여, 이용자의 개인정보를 제3자에게 제공합니다.",
-      "article": null,
+      "article": "B",
       "verified": true
      },
      {
       "text": "당사는 개인정보 보호법 제17조 제1항 제1호에 따라 정보주체의 동의를 얻어 다음 한국 내 제3자에게 필요 최소한의 개인정보를 공개/공유할 수 있습니다.",
-      "article": null,
+      "article": "B",
       "verified": true
      },
      {
-      "text": "당사는 귀하의 동의가 있는 경우에 한해 다음의 국외 제3자에게 귀하의 개인정보를 제공하고 있습니다.",
-      "article": null,
-      "verified": true
-     },
-     {
-      "text": "AliExpress.com(이하 “AliExpress” 또는 “본 플랫폼”)은 기업 판매자(“판매자”)와 소비자 구매자(또는 “구매자”) 간의 판매 및 구매를 연결하고 촉진하는 기업과 소비자 간(또는 “B2C”) 거래 플랫폼입니다.",
-      "article": null,
+      "text": "① 관련 법령의 규정 또는 관련 법령에 명시된 절차와 방법에 따른 수사 기관 또는 감독 기관의 요청이 있는 경우",
+      "article": "B ①",
       "verified": true
      },
      {
@@ -577,17 +592,19 @@
     ],
     "recipients": [
      {
-      "name": "판매자",
-      "purpose": "주문, 결제, 배송 서비스 제공, 고객 상담 및 불만처리 등 계약 이행",
+      "name": "판매자(한국 내)",
+      "purpose": "제품 및 서비스 정보, 제품 및 상품의 배송, 고객 상담 및 불만처리, 전자상거래 계약 이행 등",
       "purpose_type": "service",
       "data_items": [
        "구매자 정보(계정 ID, 이름, 연락처 정보, 이메일 주소)",
+       "여권 ID(필요시)",
        "주문 ID",
        "제품 구매/취소/반품/교환/환불 정보",
        "결제 번호",
-       "수령인 정보(이름, 주소, 우편번호, 전화번호, 이메일)",
-       "개인통관고유부호",
+       "결제 시 사용된 휴대폰 번호",
+       "수령인 정보(이름, 주소, 우편번호, 전화번호, 이메일, 개인통관고유부호(필요시))",
        "배송 위치",
+       "상세 접근 정보(공동 현관문 접근 번호)",
        "제품 배송 완료 사진"
       ],
       "data_types": [
@@ -596,35 +613,11 @@
        "payment",
        "sensitive",
        "location",
-       "media"
+       "media",
+       "behavior"
       ],
       "required": null,
       "period_text": "구매 완료 시부터 90일 까지"
-     },
-     {
-      "name": "판매자(국외, 중국)",
-      "purpose": "주문, 결제, 배송 서비스 제공, 고객 상담 및 불만처리 등 계약 이행",
-      "purpose_type": "service",
-      "data_items": [
-       "구매자 정보(계정 ID, 이름, 연락처 정보, 이메일 주소)",
-       "주문 ID",
-       "제품 구매/취소/반품/교환/환불 정보",
-       "결제 번호",
-       "수령인 정보(이름, 주소, 우편번호, 전화번호, 이메일)",
-       "개인통관고유부호",
-       "배송 위치",
-       "제품 배송 완료 사진"
-      ],
-      "data_types": [
-       "identity",
-       "contact",
-       "payment",
-       "sensitive",
-       "location",
-       "media"
-      ],
-      "required": null,
-      "period_text": "구매 완료 일로부터 90일 까지"
      },
      {
       "name": "관세청",
@@ -652,13 +645,41 @@
       "purpose": "기관 자료 제공",
       "purpose_type": "legal",
       "data_items": [
-       "판매자의 사업 정보(사업자등록번호, 전자상거래 관련 등록번호, 사업자등록증, 사업 허가증, 세금 또는 유사한 정보)"
+       "판매자의 사업 정보(사업자등록번호, 전자상거래 관련 등록번호, 사업자등록증, 사업 허가증(해당하는 경우), 세금 또는 유사한 정보)"
       ],
       "data_types": [
-       "other"
+       "identity"
       ],
       "required": null,
       "period_text": "이용 목적 달성 시까지"
+     },
+     {
+      "name": "판매자(중국)",
+      "purpose": "제품 및 서비스 정보, 제품 및 상품의 배송, 고객 상담 및 불만처리, 전자상거래 계약 이행 등",
+      "purpose_type": "service",
+      "data_items": [
+       "구매자 정보(계정 ID, 이름, 연락처 정보, 이메일 주소)",
+       "여권 ID(필요시)",
+       "주문 ID",
+       "제품 구매/취소/반품/교환/환불 정보",
+       "결제 번호",
+       "결제 시 사용된 휴대폰 번호",
+       "수령인 정보(이름, 주소, 우편번호, 전화번호, 이메일, 연락처 정보, 개인통관고유부호(필요시))",
+       "배송 위치",
+       "상세 접근 정보(공동 출입문 접근 번호)",
+       "제품 배송 완료 사진"
+      ],
+      "data_types": [
+       "identity",
+       "contact",
+       "payment",
+       "sensitive",
+       "location",
+       "media",
+       "behavior"
+      ],
+      "required": null,
+      "period_text": "구매 완료 일로부터 90일 까지"
      }
     ],
     "provides": true,
@@ -669,17 +690,17 @@
     "evidence": [
      {
       "text": "당사는 한국 내 이용자들에게 보다 원활하고 빠른 서비스를 제공할 목적으로, 아래 국내 및 국외 제3자(총칭하여 “수탁자”)와 개인정보의 처리위탁 계약을 체결하였습니다.",
-      "article": null,
-      "verified": true
-     },
-     {
-      "text": "귀하의 개인정보는 아래 표에 구체적으로 기재된 바와 같이 귀하의 본 플랫폼 이용에 관한 계약의 체결 및 이행을 위하여 수탁자에게 이전되거나 처리될 수 있습니다.",
-      "article": null,
+      "article": "C",
       "verified": true
      },
      {
       "text": "국내 수탁자 목록은 아래와 같습니다:",
-      "article": null,
+      "article": "C",
+      "verified": true
+     },
+     {
+      "text": "국외 수탁자 목록은 아래와 같습니다:",
+      "article": "C",
       "verified": true
      },
      {
@@ -711,7 +732,7 @@
      },
      {
       "name": "AliExpress Korea Limited",
-      "task": "한국 내 판매자에게 보다 현지화된 서비스를 제공하고 지역 판매자들과 한국 고객 간의 거래를 원활하게 하기 위함",
+      "task": "한국 내 판매자에게 보다 현지화된 서비스를 제공하고 지역 판매자들과 한국 고객 간의 거래를 원활하게 하기 위한 업무",
       "task_type": "other"
      },
      {
@@ -727,6 +748,21 @@
      {
       "name": "머스타드보트코리아 주식 회사",
       "task": "물류 관련 서비스 및 배송 관련 서비스 제공",
+      "task_type": "delivery"
+     },
+     {
+      "name": "CJ Logistics Co., Ltd.",
+      "task": "물류 및 배송 재위탁",
+      "task_type": "delivery"
+     },
+     {
+      "name": "Lotte Global logistics.",
+      "task": "물류 및 배송 재위탁",
+      "task_type": "delivery"
+     },
+     {
+      "name": "Epost Korea",
+      "task": "물류 및 배송 재위탁",
       "task_type": "delivery"
      },
      {
@@ -755,6 +791,11 @@
       "task_type": "other"
      },
      {
+      "name": "(주)아이앤비전크래프트",
+      "task": "제세공과금 신고 재위탁",
+      "task_type": "other"
+     },
+     {
       "name": "주식회사 카카오",
       "task": "주문·배송 관련 알림톡 메시지 발송",
       "task_type": "messaging"
@@ -771,7 +812,12 @@
      },
      {
       "name": "주식회사 킨다그로스",
-      "task": "이벤트 경품 당첨자 연락, 당첨자 신원 확인, 경품 수령 지원을 포함한 경품 지급 지원, 제세공과금 신고",
+      "task": "이벤트 경품 당첨자 연락, 당첨자 신원 확인, 경품 수령 지원 및 제세공과금 신고",
+      "task_type": "other"
+     },
+     {
+      "name": "한양세무법인",
+      "task": "제세공과금 신고 재위탁",
       "task_type": "other"
      },
      {
@@ -810,6 +856,11 @@
       "task_type": "payment"
      },
      {
+      "name": "토스페이먼츠 주식회사",
+      "task": "강화된 고객확인 의무 수행(자금 세탁 방지 및 실사) 재위탁",
+      "task_type": "payment"
+     },
+     {
       "name": "Neusoft Cloud Technology Co.,Ltd",
       "task": "고객 서비스 제공",
       "task_type": "customer_service"
@@ -830,18 +881,18 @@
     "found": true,
     "evidence": [
      {
-      "text": "당사는 개인정보 보호법 제28조의8 제1항 제3호에 따라 다음과 같이 개인정보의 처리위탁·보관에 관한 사항을 공개함으로써 귀하의 개인정보를 국외에 처리위탁하고 있습니다.",
-      "article": null,
+      "text": "당사는 귀하의 사전 동의에 근거하거나, 개인정보 보호법 제28조의8 제1항 제3호에 따라 귀하의 본 플랫폼 이용에 관한 계약의 체결 및 이행을 위하여 처리위탁 및 보관이 필요한 경우 아래와 같이 귀하의 개인정보를 국외로 이전할 수 있습니다.",
+      "article": "B",
       "verified": true
      },
      {
       "text": "당사는 귀하의 동의가 있는 경우에 한해 다음의 국외 제3자에게 귀하의 개인정보를 제공하고 있습니다.",
-      "article": null,
+      "article": "B",
       "verified": true
      },
      {
       "text": "본 플랫폼을 통한 서비스 제공과 관련하여, 당사는 귀하의 동의를 받거나 귀하와의 계약을 체결하거나 계약에 관련되거나 계약으로부터 발생하는 당사의 의무를 이행하기 위해 필요할 때 싱가포르에서 귀하의 개인정보를 직접 수집하고 보관하며, 대한민국 백업 저장소를 두고 있습니다.",
-      "article": null,
+      "article": "D",
       "verified": true
      },
      {
@@ -855,7 +906,7 @@
       "verified": true
      },
      {
-      "text": "Alibaba Cloud (Singapore) Private Limited",
+      "text": "AppsFlyer Ltd. (privacy@appsflyer.com) EU, 이스라엘, 중국, 미국, 영국, 일본, 인도",
       "article": null,
       "verified": true
      }
@@ -866,12 +917,12 @@
       "country": "중국",
       "data_items": [
        "구매자 정보(계정 ID, 이름, 연락처 정보, 이메일 주소)",
+       "여권 ID(필요시)",
        "주문 ID",
-       "제품 구매/취소/반품/교환/환불 정보",
        "결제 번호",
-       "수령인 정보(이름, 주소, 우편번호, 전화번호, 이메일)",
-       "개인통관고유부호",
+       "수령인 정보(이름, 주소, 우편번호, 전화번호, 이메일, 연락처 정보, 개인통관고유부호(필요시))",
        "배송 위치",
+       "상세 접근 정보(공동 출입문 접근 번호)",
        "제품 배송 완료 사진"
       ],
       "data_types": [
@@ -880,9 +931,31 @@
        "payment",
        "sensitive",
        "location",
-       "media"
+       "media",
+       "behavior"
       ],
-      "purpose": "제품 및 서비스 정보, 배송, 고객 상담 및 불만처리 등 계약 이행 목적 업무처리",
+      "purpose": "제품 및 서비스 정보, 제품 및 상품의 배송, 고객 상담 및 불만처리, 전자상거래 계약 이행 등",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "recipient": "ALIEXPRESS KOREA HOLDING (SINGAPORE) PTE. LTD",
+      "country": "싱가포르",
+      "data_items": [
+       "수집한 개인정보 일체"
+      ],
+      "data_types": [
+       "identity",
+       "contact",
+       "location",
+       "payment",
+       "account",
+       "device",
+       "behavior",
+       "media",
+       "sensitive"
+      ],
+      "purpose": "서비스 제공 및 계약 이행(싱가포르에서 직접 수집·보관)",
       "purpose_type": "service",
       "required": null
      },
@@ -904,27 +977,6 @@
        "sensitive"
       ],
       "purpose": "기술 서비스 제공",
-      "purpose_type": "service",
-      "required": null
-     },
-     {
-      "recipient": "Alibaba Cloud (Singapore) Private Limited",
-      "country": "싱가포르",
-      "data_items": [
-       "정보 일체"
-      ],
-      "data_types": [
-       "identity",
-       "contact",
-       "location",
-       "payment",
-       "account",
-       "device",
-       "behavior",
-       "media",
-       "sensitive"
-      ],
-      "purpose": "데이터 호스팅 서비스",
       "purpose_type": "service",
       "required": null
      },
@@ -955,6 +1007,27 @@
        "behavior"
       ],
       "purpose": "번역 서비스",
+      "purpose_type": "service",
+      "required": null
+     },
+     {
+      "recipient": "Alibaba Cloud (Singapore) Private Limited",
+      "country": "싱가포르",
+      "data_items": [
+       "정보 일체"
+      ],
+      "data_types": [
+       "identity",
+       "contact",
+       "location",
+       "payment",
+       "account",
+       "device",
+       "behavior",
+       "media",
+       "sensitive"
+      ],
+      "purpose": "데이터 호스팅 서비스",
       "purpose_type": "service",
       "required": null
      },
@@ -1018,7 +1091,7 @@
        "contact"
       ],
       "purpose": "스팸 사기 진단",
-      "purpose_type": "service",
+      "purpose_type": "other",
       "required": null
      },
      {
@@ -1091,20 +1164,20 @@
        "contact"
       ],
       "purpose": "SNS 아웃리치 기술 서비스",
-      "purpose_type": "service",
+      "purpose_type": "other",
       "required": null
      },
      {
       "recipient": "Google",
       "country": "미국",
       "data_items": [
-       "쿠키에 의하여 생성된 본 플랫폼 사용 관련 데이터"
+       "플랫폼 사용 관련 데이터(Google Analytics 쿠키로 생성)"
       ],
       "data_types": [
        "device",
        "behavior"
       ],
-      "purpose": "Google Analytics 분석",
+      "purpose": "플랫폼 이용 분석",
       "purpose_type": "analytics",
       "required": null
      }
@@ -1114,18 +1187,18 @@
     "found": true,
     "evidence": [
      {
-      "text": "귀하에게 관심이 있을 것으로 판단되는 맞춤형 마케팅 및 광고 전송 및 배달을 위한 연구 및 분석",
-      "article": null,
-      "verified": true
-     },
-     {
       "text": "또한 당사는, 본 플랫폼에서의 이용자 경험 향상을 목적으로 방문 패턴 조사 및 관심 기반 광고를 제공하는 등 본 플랫폼 이용자의 관심사를 추적하고 타겟팅하기 위하여, 당사 파트너가 이용자의 본 플랫폼 방문을 추적하는 것을 허용합니다.",
-      "article": null,
+      "article": "G",
       "verified": true
      },
      {
       "text": "당사는 귀하를 지원하고 프로모션의 경과 및 참여, 당사의 이메일 마케팅의 성과 추적을 지원하기 위해 쿠키를 사용합니다.",
-      "article": null,
+      "article": "G",
+      "verified": true
+     },
+     {
+      "text": "또한, 당사 플랫폼의 쿠키 관리 도구【쿠키 기본 설정】을 사용하여 쿠키를 관리할 수도 있습니다.",
+      "article": "G",
       "verified": true
      }
     ],
@@ -1135,7 +1208,7 @@
     },
     "marketing_messages": {
      "provided": true,
-     "required": false,
+     "required": null,
      "channels": [
       "email"
      ]
@@ -1145,18 +1218,23 @@
     "found": true,
     "evidence": [
      {
-      "text": "구체적으로, 여기에는 귀하의 IP 주소, 기기 유형, 기기의 고유 식별번호, 브라우저 유형, 광범위한 수준에서의 위치(예: 국가 또는 도시), 검색 패턴 및 귀하가 본 플랫폼 및 본 플랫폼에서 이용 가능한 상품 및 서비스와 상호 작용한 방식에 대한 세부 정보가 포함될 수 있습니다.",
-      "article": null,
+      "text": "귀하가 본 플랫폼을 방문하는 경우, 당사는 귀하의 플랫폼 상에서의 구매 및 검색 활동에 대한 세부 정보를 자동으로 수집합니다.",
+      "article": "A ②",
       "verified": true
      },
      {
-      "text": "귀하가 본 플랫폼을 방문하는 경우, 당사는 귀하의 플랫폼 상에서의 구매 및 검색 활동에 대한 세부 정보를 자동으로 수집합니다.",
-      "article": null,
+      "text": "구체적으로, 여기에는 귀하의 IP 주소, 기기 유형, 기기의 고유 식별번호, 브라우저 유형, 광범위한 수준에서의 위치(예: 국가 또는 도시), 검색 패턴 및 귀하가 본 플랫폼 및 본 플랫폼에서 이용 가능한 상품 및 서비스와 상호 작용한 방식에 대한 세부 정보가 포함될 수 있습니다.",
+      "article": "A ②",
+      "verified": true
+     },
+     {
+      "text": "휴일/주간 및 야간 배송을 위하여: 배송 위치, 상세 접근 정보(공동 현관문 접근 번호), 제품 배송 완료 사진",
+      "article": "A ①",
       "verified": true
      }
     ],
     "collected": true,
-    "purpose": "구매 및 검색 활동 파악, 배송 서비스 제공",
+    "purpose": "배송 서비스 제공 및 플랫폼 이용 분석",
     "required": true
    },
    "children_under_14": {
@@ -1164,12 +1242,12 @@
     "evidence": [
      {
       "text": "본 플랫폼은 성인을 위해 설계되었으며, 본 플랫폼을 사용하기 위해서는 만 19세 이상이어야 합니다.",
-      "article": null,
+      "article": "I",
       "verified": true
      },
      {
-      "text": "당사는 미성년자에게 당사의 제품 또는 서비스를 판매할 의사가 없습니다.",
-      "article": null,
+      "text": "미성년자가 부모 또는 보호자의 동의없이 당사에 개인정보를 제공한 경우 부모 또는 보호자는 DataProtection.AE@aliexpress.com또는 koreaprivacyrep@aliexpress.com에 연락하여 그 정보를 삭제하여야 합니다.",
+      "article": "I",
       "verified": true
      }
     ],
@@ -1181,18 +1259,18 @@
     "found": true,
     "evidence": [
      {
-      "text": "귀하는 아래 M.항 (당사에 연락하는 방법)에 기재된 연락처를 이용하여 당사에게 연락하여 개인정보의 국외 이전을 거부하거나 동의를 철회할 수 있습니다.",
-      "article": null,
+      "text": "개인정보 보호 책임자에게 DataProtection.AE@aliexpress.com또는 koreaprivacyrep@aliexpress.com으로 이메일을 보내 연락하시면, 당사는 10일 이내에 응답할 것입니다.",
+      "article": "H",
       "verified": true
      },
      {
       "text": "귀하는 당사의 개인정보 센터(https://privacy.aliexpress.com/home#/) 를 통해서도 권리를 행사할 수 있습니다.",
-      "article": null,
+      "article": "H",
       "verified": true
      },
      {
-      "text": "개인정보 보호 책임자에게 DataProtection.AE@aliexpress.com또는 koreaprivacyrep@aliexpress.com으로 이메일을 보내 연락하시면, 당사는 10일 이내에 응답할 것입니다.",
-      "article": null,
+      "text": "또한, 당사 플랫폼의 쿠키 관리 도구【쿠키 기본 설정】을 사용하여 쿠키를 관리할 수도 있습니다.",
+      "article": "G",
       "verified": true
      }
     ],
@@ -1203,11 +1281,11 @@
      },
      {
       "channel": "web",
-      "detail": "개인정보 센터 https://privacy.aliexpress.com/home#/"
+      "detail": "개인정보 센터 (https://privacy.aliexpress.com/home#/)"
      },
      {
       "channel": "in_app",
-      "detail": "쿠키 관리 도구 [쿠키 기본 설정]"
+      "detail": "쿠키 관리 도구【쿠키 기본 설정】"
      }
     ]
    }

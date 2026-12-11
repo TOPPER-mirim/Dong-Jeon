@@ -477,6 +477,56 @@
       "expect_level": "caution"
     },
     {
+      "name": "업체 종류만 있고 회사 이름이 없음 (챗GPT)",
+      "field": "outsourcing",
+      "input": {
+        "found": true,
+        "evidence": [
+          {
+            "text": "당사는 호스팅 서비스 제공업체, 고객 서비스 공급업체와 협력합니다.",
+            "article": null,
+            "verified": true
+          }
+        ],
+        "contractors": [
+          {
+            "name": "호스팅 서비스 제공업체",
+            "task": "호스팅",
+            "task_type": "infrastructure"
+          },
+          {
+            "name": "보안 컨설턴트",
+            "task": "보안",
+            "task_type": "other"
+          }
+        ]
+      },
+      "expect_rule": "R-OS-02",
+      "expect_level": "caution"
+    },
+    {
+      "name": "위탁하고 있다고 적음 + 다른 문장에 부정어 (네이버)",
+      "field": "outsourcing",
+      "input": {
+        "found": true,
+        "evidence": [
+          {
+            "text": "업무 중 일부를 외부에 위탁하고 있습니다.",
+            "article": null,
+            "verified": true
+          },
+          {
+            "text": "관련된 서비스를 이용하지 않는 경우, 개인정보가 수탁업체에 제공되지 않습니다.",
+            "article": null,
+            "verified": true
+          }
+        ],
+        "contractors": []
+      },
+      "expect_rule": "R-OS-02",
+      "expect_level": "caution"
+    },
+    {
       "name": "위탁하지 않는다고 적음",
       "field": "outsourcing",
       "input": {
@@ -561,6 +611,28 @@
           {
             "text": "해외 서비스를 이용하는 경우 이용자에게 수탁자 및 이전국가 등에 대해 고지하거나 별도로 동의를 받아 국외로 개인정보를 위탁하고 있습니다.",
             "article": "제6조 ①",
+            "verified": true
+          }
+        ],
+        "transfers": []
+      },
+      "expect_rule": "R-OT-03",
+      "expect_level": "caution"
+    },
+    {
+      "name": "원칙적으로 옮기지 않지만 예외로 옮길 수 있음 (카카오 T)",
+      "field": "overseas_transfer",
+      "input": {
+        "found": true,
+        "evidence": [
+          {
+            "text": "회사는 원칙적으로 이용자의 사전 동의 없이 개인정보를 국외의 사업자에게 이전하지 않습니다.",
+            "article": null,
+            "verified": true
+          },
+          {
+            "text": "다만, 다음의 경우에는 관련 법령에 따라 개인정보를 국외로 이전할 수 있습니다.",
+            "article": null,
             "verified": true
           }
         ],

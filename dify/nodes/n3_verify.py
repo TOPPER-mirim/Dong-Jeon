@@ -15,6 +15,8 @@
 #   3-2. 항목(탈퇴 후 보관 기록, 제공받는 자, 수탁자, 해외로 받는 곳)마다 근거가 하나는 있게, 이름이 든 원문 줄을 더한다
 #   3-3. 원문에 "IP·SIM으로 대략적 위치", "위치 서비스를 꺼도 수집", "자동 수집 목록에 위치정보"가 있으면
 #        위치정보를 필수로 고친다 (동의 없이 자동 수집 = 필수, docs/golden-guide.md 필수 판단 기준. LLM이 계속 놓쳐서 코드로)
+#   3-4. 보유 기간: 근거에 "약관 위반으로 정지·삭제된 계정의 정보를 보관"이 있는데 항목으로 안 만들었으면 항목을 더한다
+#   3-5. 맞춤형 광고가 필수(끌 수 없음)로 나왔으면, 필수 여부를 비워 둔 광고 목적도 필수로 맞춘다 (같은 사실이라 두 칸이 달라선 안 됨)
 #   4. 조항 번호(article)의 각 부분이 원문에 없으면 null
 #   5. 앱에 보일 근거는 앞뒤 표 구분자(|)를 떼고 칸 사이를 " | "로 맞춘다 (비교에는 영향 없음)
 # 같은 코드를 data/scripts/verify_evidence.py가 불러 쓴다 (로컬 검사용).
@@ -48,6 +50,12 @@ AUTO_LOCATION = [
 AUTO_LOCATION_EXCLUDE = r"파트너로부터|제휴사로부터|\[맞춤형|광고\s*설정|보관합니다|보관하며|식별하기 위해"
 AUTO_LOCATION_ITEM = "대략적인 위치 (IP 주소 등으로 추정)"
 MAX_EVIDENCE = 3
+
+# 3-4 계정이 끝난 뒤에도 회사 사정으로 보관한다는 문장 (한 문장 안에 이유 + 계정이 끝남 + 보관)
+KEEP_REASON = r"위반|남용|오용|부정\s*이용"
+KEEP_ENDED = r"정지|차단|비활성화|제거|삭제된|삭제\s*후|탈퇴|해지"
+KEEP_VERB = r"(보관|보유|보존)(할\s*수|합니다|하고|될\s*수|됩니다|해요)"
+KEEP_ITEM = "약관을 위반한 계정의 정보"
 
 FIELDS = ["collected_items", "purposes", "retention", "third_party", "outsourcing",
           "overseas_transfer", "ads_marketing", "location", "children_under_14", "withdrawal"]
@@ -277,13 +285,43 @@ def _auto_location(fields, units):
     return _display(sent)[:80] if changed else None
 
 
+def _auto_violation_keep(fields):
+    """3-4. LLM이 근거로는 골라 놓고 항목(items)에는 안 넣는 일이 잦다 (틱톡·챗GPT·핀터레스트 2026-12-11). 더했으면 그 문장을 돌려준다"""
+    f = fields.get("retention")
+    if not isinstance(f, dict) or not f.get("found"):
+        return None
+    items = [i for i in f.get("items") or [] if isinstance(i, dict)]
+    if any(i.get("after_withdrawal") and not i.get("legal_basis") for i in items):
+        return None  # 법 근거 없이 보관하는 항목이 이미 있음
+    for e in f.get("evidence") or []:
+        t = e.get("text") or ""
+        if all(re.search(p, t) for p in (KEEP_REASON, KEEP_ENDED, KEEP_VERB)):
+            f["items"] = items + [{"data": KEEP_ITEM, "period_text": None, "period_months": None,
+                                   "after_withdrawal": True, "legal_basis": None}]
+            return t[:80]
+    return None
+
+
+def _align_ads(fields):
+    """3-5. 맞춤형 광고 required true ↔ 광고 목적 required. 원문에 (선택)이라고 적혀 false인 목적은 건드리지 않는다"""
+    pa = (fields.get("ads_marketing") or {}).get("personalized_ads") or {}
+    if pa.get("provided") is not True or pa.get("required") is not True:
+        return 0
+    n = 0
+    for i in (fields.get("purposes") or {}).get("items") or []:
+        if isinstance(i, dict) and i.get("purpose_type") == "ads" and i.get("required") is None:
+            i["required"] = True
+            n += 1
+    return n
+
+
 def verify(extracted, source_text):
     """검증한 extracted와 보고서(dict)를 돌려준다"""
     source_norm = norm(source_text)
     units = _units(source_text)
     units_norm = [norm(u) for u in units]
     report = {"exact": 0, "fuzzy": 0, "abridged": 0, "dropped": 0, "article_removed": 0, "auto_evidence": [], "item_evidence": [],
-              "downgraded": [], "replaced": [], "dropped_texts": [], "auto_location": None}
+              "downgraded": [], "replaced": [], "dropped_texts": [], "auto_location": None, "auto_keep": None, "ads_aligned": 0}
     fields = extracted.get("fields") or {}
     for name in FIELDS:
         f = fields.get(name)
@@ -336,6 +374,8 @@ def verify(extracted, source_text):
             f["evidence"] = kept
     if isinstance(extracted.get("fields"), dict):
         report["auto_location"] = _auto_location(extracted["fields"], units)
+        report["auto_keep"] = _auto_violation_keep(extracted["fields"])
+        report["ads_aligned"] = _align_ads(extracted["fields"])
     return extracted, report
 
 

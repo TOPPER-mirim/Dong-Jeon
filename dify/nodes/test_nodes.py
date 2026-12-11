@@ -717,6 +717,27 @@ for d in fuzz:
     fz_ok.append(json.loads(asm_n.main(jo["judged"], json.dumps(dv, ensure_ascii=False), "")["result"]))
 case(f"결과 조립: 무작위 추출 출력 {len(fz_ok)}개 (판정 통과분) → 모두 result.schema.json 통과", fz_ok and all(res_ok(x) for x in fz_ok))
 
+# --- T16 9회차 보정 ---
+KEEP_T = "특정 계정이 사용 정책 위반으로 인해 차단된 경우, 당사는 서비스를 보호하기 위해 해당 데이터를 보관할 수 있습니다."
+keep_in = lambda items, t=KEEP_T: {"retention": {"found": True, "items": items, "evidence": [{"text": t, "article": None}]}}  # noqa: E731
+x, rep = ver(keep_in([]), KEEP_T)
+case("근거 검증: 위반 계정 정보를 보관한다는 근거만 있고 항목이 없으면 항목을 더함 (챗GPT)",
+     [i["after_withdrawal"] for i in x["fields"]["retention"]["items"]] == [True] and rep["auto_keep"]
+     and judge_n.judge_field("retention", x["fields"]["retention"])[0] == "R-RE-02")
+own = {"data": "부정 이용 기록", "period_text": "1년", "period_months": 12, "after_withdrawal": True, "legal_basis": None}
+x, rep = ver(keep_in([own]), KEEP_T)
+NAVER_T = "네이버는 부정 이용 행위를 탐지하기 위한 목적으로 개인정보를 일정기간 동안 보관하고 있습니다."
+y, rep2 = ver(keep_in([], NAVER_T), NAVER_T)
+case("근거 검증: 법 근거 없는 보관 항목이 이미 있거나, 계정이 끝난 뒤라는 말이 없으면 더하지 않음",
+     len(x["fields"]["retention"]["items"]) == 1 and rep["auto_keep"] is None and y["fields"]["retention"]["items"] == [])
+AD_T = "회사는 맞춤 서비스 제공 및 광고 게재 목적으로 개인정보를 이용합니다."
+ads_in = lambda r: {"purposes": {"found": True, "evidence": [{"text": AD_T, "article": None}], "items": [  # noqa: E731
+    {"purpose": "광고 게재", "purpose_type": "ads", "required": None}, {"purpose": "선택 광고", "purpose_type": "ads", "required": False}]},
+    "ads_marketing": {"found": True, "evidence": [{"text": AD_T, "article": None}],
+                      "personalized_ads": {"provided": True, "required": r}, "marketing_messages": {"provided": None, "required": None, "channels": []}}}
+reqs = lambda r: [i["required"] for i in ver(ads_in(r), AD_T)[0]["fields"]["purposes"]["items"]]  # noqa: E731
+case("근거 검증: 맞춤형 광고가 필수면 비워 둔 광고 목적도 필수로, (선택) 목적은 그대로", reqs(True) == [True, False] and reqs(False) == [None, False])
+
 # --- 영상·빈 입력 ---
 case("영상: 준비 중 코드", run(video_n.main())["error_code"] == "VIDEO_NOT_READY")
 case("빈 입력: EMPTY_INPUT", run(empty_n.main())["error_code"] == "EMPTY_INPUT")
