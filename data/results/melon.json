@@ -5,8 +5,8 @@
  "app_name": "멜론",
  "category": "etc",
  "source_type": "text",
- "overall": "caution",
- "overall_rule_id": "R-OV-02",
+ "overall": "danger",
+ "overall_rule_id": "R-OV-01",
  "summary": [
   "구매·활동 기록을 다른 회사에 줘요",
   "맞춤형 광고에 활동 기록이 쓰여요",

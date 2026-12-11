@@ -4294,7 +4294,7 @@ workflow:
           max_retries: 3
           retry_enabled: true
           retry_interval: 2000
-        selected: true
+        selected: false
         structured_output_enabled: false
         title: '[2] 항목 추출 - 재시도'
         type: llm
@@ -4308,7 +4308,7 @@ workflow:
       positionAbsolute:
         x: 101.5723974369574
         y: 1322.7447362694484
-      selected: true
+      selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -5105,7 +5105,7 @@ workflow:
           ) is True for p in (\"personalized_ads\", \"marketing_messages\"))\n   \
           \ if key == \"location\":\n        return f.get(\"collected\") is True\n\
           \    return True\n\n\ndef overall_of(counts):\n    if counts[\"danger\"\
-          ] >= 3:\n        return \"danger\", \"R-OV-01\"\n    if counts[\"danger\"\
+          ] >= 2:\n        return \"danger\", \"R-OV-01\"\n    if counts[\"danger\"\
           ] >= 1 or counts[\"caution\"] >= 1:\n        return \"caution\", \"R-OV-02\"\
           \n    if counts[\"unknown\"] >= 3:\n        return \"caution\", \"R-OV-04\"\
           \n    return \"normal\", \"R-OV-03\"\n\n\ndef _count(r):\n    c = r.get(\"\
@@ -5162,7 +5162,7 @@ workflow:
           judged:
             children: null
             type: string
-        selected: false
+        selected: true
         title: '[3] 신호등 판정'
         type: code
         variables:
@@ -5179,7 +5179,7 @@ workflow:
       positionAbsolute:
         x: 1508.2427153313809
         y: 1118.3557411140564
-      selected: false
+      selected: true
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -5772,7 +5772,7 @@ workflow:
       width: 242
       zIndex: 0
     viewport:
-      x: 312.04608911696573
-      y: -444.21275586877107
+      x: -654.9539108830343
+      y: -448.2127558687707
       zoom: 0.5625721096410973
   rag_pipeline_variables: []

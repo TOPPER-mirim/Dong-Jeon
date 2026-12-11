@@ -5,8 +5,8 @@
  "app_name": "에이블리",
  "category": "shopping",
  "source_type": "text",
- "overall": "caution",
- "overall_rule_id": "R-OV-02",
+ "overall": "danger",
+ "overall_rule_id": "R-OV-01",
  "summary": [
   "광고 업체 5곳에 광고식별자를 줘요",
   "맞춤형 광고 받기는 필수 동의예요",

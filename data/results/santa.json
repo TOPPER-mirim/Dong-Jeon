@@ -1,64 +1,57 @@
 {
  "schema_version": "1.0",
  "status": "ok",
- "analyzed_at": "2026-11-30",
+ "analyzed_at": "2026-12-11",
  "app_name": "산타 토익",
  "category": "study",
  "source_type": "text",
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "내 정보를 일본과 미국 서버로 옮겨요",
-  "내 정보가 일본과 미국 서버로 옮겨져요",
-  "학습 데이터를 소속 기관에 제공해요"
+  "탈퇴해도 가입 정보를 1년 보관해요",
+  "학습 기록을 학교·기업 등에 줘요",
+  "가입 전에 약관의 제공처를 확인해요"
  ],
  "level_counts": {
-  "danger": 1,
+  "danger": 0,
   "caution": 4,
-  "normal": 2,
+  "normal": 3,
   "unknown": 0
  },
  "shown_count": 7,
  "cards": [
   {
-   "field": "overseas_transfer",
-   "field_label": "국외 이전",
-   "level": "danger",
-   "rule_id": "R-OT-01",
-   "title": "내 정보가 일본과 미국 서버로 옮겨져요",
-   "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
-   "note": null,
-   "evidence": [
-    {
-     "text": "회사는 서비스 이용계약의 이행 및 원활한 개인정보 처리를 위하여 다음과 같이 국외에 개인정보처리업무를 위탁하고 있습니다.",
-     "article": "5. 개인정보의 위탁처리"
-    },
-    {
-     "text": "Amazon Web Services, Inc.",
-     "article": null
-    },
-    {
-     "text": "Google, Inc. (googlekrsupport@google.com)",
-     "article": null
-    }
-   ]
-  },
-  {
    "field": "retention",
    "field_label": "보유 기간",
    "level": "caution",
    "rule_id": "R-RE-02",
-   "title": "탈퇴해도 부정 방지 정보를 1년 보관해요",
+   "title": "탈퇴해도 가입 정보를 1년 보관해요",
    "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
-     "text": "회사는 회원의 재가입 방지, 부정 이용을 차단하기 위하여 회원 탈퇴시로부터 1년간 회원의 개인정보를 보유할 수 있습니다.",
-     "article": "7. 개인정보의 처리 및 보유기간"
+     "text": "제2항 본문에도 불구하고, 회사는 회원의 재가입 방지, 부정 이용을 차단하기 위하여 회원 탈퇴시로부터 1년간 회원의 개인정보를 보유할 수 있습니다.",
+     "article": null
     },
     {
      "text": "회사는 이용자가 이용약관 및 개인정보처리방침에 동의하고 회원가입을 한 경우, 회원이 서비스 이용계약을 해지하거나 회원 탈퇴시까지 회원의 개인정보를 보유합니다.",
-     "article": "7. 개인정보의 처리 및 보유기간"
+     "article": null
+    },
+    {
+     "text": "회사는 다음과 같이 관련 법령에 따라 개인정보를 보유할 수 있습니다.",
+     "article": null
+    },
+    {
+     "text": "대금결제 및 재화 등의 공급에 관한 기록 | 5년",
+     "article": null
+    },
+    {
+     "text": "계약 또는 청약철회 등에 관한 기록 | 5년",
+     "article": null
+    },
+    {
+     "text": "소비자의 불만 또는 분쟁처리에 관한 기록 | 3년",
+     "article": null
     }
    ]
   },
@@ -67,12 +60,20 @@
    "field_label": "제3자 제공",
    "level": "caution",
    "rule_id": "R-TP-02",
-   "title": "학습 데이터를 소속 교육 기관에 제공해요",
+   "title": "학습 기록이 학교·기업 등에 제공돼요",
    "reason": "광고 목적이 아니어도 다른 회사에 정보를 제공하면 '주의'로 분류돼요.",
-   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
+   "note": null,
    "evidence": [
     {
-     "text": "수강생이 소속된 기관으로서, ㈜소크라에이아이와 별도 온라인 교육 콘텐츠 제공 계약을 체결한 학교, 교육기관, 기업 등(계약 체결 기관 바로가기 링크)",
+     "text": "회사는 원활한 서비스 제공을 위해 다음의 경우 개인정보 보호법 제17조 제1항 제1호에 따라 이용자의 동의를 얻어 필요한 최소한의 범위로만 제공합니다.",
+     "article": null
+    },
+    {
+     "text": "회사는 원칙적으로 이용자의 동의 없이 개인정보를 제3자에게 제공하지 않습니다.",
+     "article": null
+    },
+    {
+     "text": "다만, 다음 각 호의 경우에는 예외로 합니다.",
      "article": null
     },
     {
@@ -86,13 +87,17 @@
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-01",
-   "title": "문자 발송과 결제 업무를 외부 업체에 맡겨요",
+   "title": "결제·문자 업무를 외부 업체에 맡겨요",
    "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "회사는 서비스 이용계약의 이행 및 원활한 개인정보 처리를 위하여 다음과 같이 개인정보처리업무를 위탁하고 있습니다.",
-     "article": "5. 개인정보의 위탁처리"
+     "article": "제5조"
+    },
+    {
+     "text": "회사는 서비스 이용계약의 이행 및 원활한 개인정보 처리를 위하여 다음과 같이 국외에 개인정보처리업무를 위탁하고 있습니다.",
+     "article": "제5조"
     },
     {
      "text": "주식회사 비에이치아레스컴 | SMS/MMS(문자메시지)",
@@ -100,6 +105,10 @@
     },
     {
      "text": "주식회사 아임포트 | 결제 및 환불 처리(휴대폰, 계좌이체, 신용카드)",
+     "article": null
+    },
+    {
+     "text": "엔에이치엔한국사이버결제 주식회사 | 결제 및 환불 처리(휴대폰, 계좌이체, 신용카드)",
      "article": null
     }
    ]
@@ -109,13 +118,13 @@
    "field_label": "맞춤형 광고 수신",
    "level": "caution",
    "rule_id": "R-AD-02",
-   "title": "마케팅과 이벤트 홍보 정보를 보내요",
+   "title": "마케팅 문자·알림을 보낼 수 있어요",
    "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "마케팅 및 광고 홍보 : 마케팅 및 이벤트 홍보 등 광고성 정보 제공",
-     "article": "3. 개인정보의 수집 및 이용목적"
+     "article": null
     }
    ]
   },
@@ -124,21 +133,56 @@
    "field_label": "수집 목적",
    "level": "normal",
    "rule_id": "R-PU-90",
-   "title": "수집 목적을 항목마다 분명히 알려줘요",
+   "title": "수집 목적을 항목마다 분명히 알려요",
    "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
-     "text": "회원 관리 : 회원 식별 및 확인, 불량 회원의 부정 이용 방지, 회원에 대한 통지 및 공지사항 전달, 만 14세 미만 아동의 개인정보 처리 시 법정대리인의 동의 여부 확인",
-     "article": "3. 개인정보의 수집 및 이용목적"
-    },
-    {
-     "text": "서비스 제공 : 서비스 제공 및 서비스 품질 개선, 개인 맞춤 서비스 제공, 서비스 이용요금 청구 및 결제",
-     "article": "3. 개인정보의 수집 및 이용목적"
+     "text": "회사는 다음 각 호의 목적을 위하여 이용자의 개인정보를 처리하고 있으며, 그 외 다른 목적으로 이용하지 않습니다.",
+     "article": null
     },
     {
      "text": "마케팅 및 광고 홍보 : 마케팅 및 이벤트 홍보 등 광고성 정보 제공",
-     "article": "3. 개인정보의 수집 및 이용목적"
+     "article": null
+    },
+    {
+     "text": "서비스 방문 및 이용 기록 분석",
+     "article": null
+    }
+   ]
+  },
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "normal",
+   "rule_id": "R-OT-01",
+   "title": "이메일·전화번호가 해외로 옮겨져요",
+   "reason": "연락처나 위치정보도 해외로 옮기지만, 어느 나라·회사로 무엇을 옮기는지 적혀 있으면 '보통'으로 분류돼요.",
+   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
+   "evidence": [
+    {
+     "text": "회사는 서비스 이용계약의 이행 및 원활한 개인정보 처리를 위하여 다음과 같이 국외에 개인정보처리업무를 위탁하고 있습니다.",
+     "article": "제5조"
+    },
+    {
+     "text": "이용자는 회사의 개인정보보호책임자 및 담당부서를 통해 개인정보의 국외 이전을 거부할 수 있습니다.",
+     "article": "제5조"
+    },
+    {
+     "text": "단, 회사는 개인정보의 처리를 위하여 대한민국 이외의 국가로 이용자의 개인정보를 이전할 수 있으며, 구체적인 내용은 개인정보 처리방침 제5조를 참고하시기 바랍니다.",
+     "article": "제15조"
+    },
+    {
+     "text": "Amazon Web Services, Inc.",
+     "article": null
+    },
+    {
+     "text": "Google, Inc. (googlekrsupport@google.com)",
+     "article": null
+    },
+    {
+     "text": "Google Cloud Platform (googlekrsupport@google.com)",
+     "article": null
     }
    ]
   },
@@ -147,22 +191,26 @@
    "field_label": "만 14세 미만 아동",
    "level": "normal",
    "rule_id": "R-CH-90",
-   "title": "14세 미만은 보호자 동의를 받고 가입해요",
+   "title": "14세 미만은 보호자 동의를 받아요",
    "reason": "만 14세 미만은 가입할 수 없거나 보호자 동의를 받는다고 적혀 있으면 '보통'으로 분류돼요.",
    "note": null,
    "evidence": [
     {
      "text": "만 14세 미만의 이용자의 개인정보를 처리하기 위하여 동의가 필요한 경우 해당 아동의 법정대리인으로부터 동의를 받습니다.",
-     "article": "4. 개인정보의 수집방법 및 항목"
+     "article": null
+    },
+    {
+     "text": "이를 위하여 만 14세 미만 이용자에게 법정대리인의 이름, 휴대전화번호, 이메일 주소와 같은 최소한의 정보를 요구할 수 있습니다.",
+     "article": null
     }
    ]
   }
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "앱 내 회원탈퇴를 클릭하세요. 개인정보관리책임자에게 서면, 전화, 이메일로 요청해도 돼요.",
+ "withdraw_guide": "앱의 ‘개인정보변경’ 또는 ‘회원정보수정’에서 회원탈퇴를 할 수 있어요. 전자우편(support@riiid.co)이나 전화로도 요청할 수 있어요.",
  "metrics": {
-  "collected_item_count": 9,
+  "collected_item_count": 18,
   "third_party_count": 1
  },
  "extracted": {
@@ -175,18 +223,18 @@
     "found": true,
     "evidence": [
      {
-      "text": "이메일 주소, 닉네임, 비밀번호, 휴대전화번호",
-      "article": "4. 개인정보의 수집방법 및 항목",
-      "verified": true
-     },
-     {
-      "text": "카카오톡 계정 이메일주소, 닉네임, 휴대전화번호, 생년월일, 성별",
-      "article": "4. 개인정보의 수집방법 및 항목",
+      "text": "회사는 회원 가입 및 회사에서 제공하는 서비스 이용을 위해 필요한 최소한의 개인정보 등을 수집하고 처리합니다.",
+      "article": null,
       "verified": true
      },
      {
       "text": "IP Address, 쿠키(Cookie), 서비스 접속 일시, 서비스 이용기록,고유기기 식별값, MAC 주소, 스마트폰 단말기 정보 (모델명, 이동통신사 정보, OS정보, 화면 사이즈, 언어 및 국가정보, 광고 ID, 디바이스 식별정보), 서비스 불량 이용 기록",
-      "article": "4. 개인정보의 수집방법 및 항목",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "생년월일, 휴대전화번호, 통신사, 연계정보(CI)",
+      "article": null,
       "verified": true
      }
     ],
@@ -212,14 +260,29 @@
       "required": true
      },
      {
-      "name": "생년월일",
+      "name": "소셜 인증 식별자",
       "data_type": "identity",
       "required": true
      },
      {
-      "name": "성별",
+      "name": "생년월일(카카오톡 연동 가입 시)",
       "data_type": "identity",
-      "required": true
+      "required": false
+     },
+     {
+      "name": "성별(카카오톡 연동 가입 시)",
+      "data_type": "identity",
+      "required": false
+     },
+     {
+      "name": "법정대리인의 이름, 휴대전화번호, 이메일 주소(만 14세 미만 가입 시)",
+      "data_type": "contact",
+      "required": false
+     },
+     {
+      "name": "연계정보(CI)",
+      "data_type": "identity",
+      "required": null
      },
      {
       "name": "IP Address",
@@ -227,13 +290,43 @@
       "required": true
      },
      {
-      "name": "쿠키",
+      "name": "쿠키(Cookie)",
       "data_type": "device",
       "required": true
      },
      {
-      "name": "기기 식별값",
+      "name": "서비스 접속 일시",
       "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "서비스 이용기록",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "고유기기 식별값",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "MAC 주소",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "스마트폰 단말기 정보(모델명, 이동통신사 정보, OS정보, 화면 사이즈, 언어 및 국가정보, 디바이스 식별정보)",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "광고 ID",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "서비스 불량 이용 기록",
+      "data_type": "behavior",
       "required": true
      }
     ]
@@ -242,36 +335,51 @@
     "found": true,
     "evidence": [
      {
-      "text": "회원 관리 : 회원 식별 및 확인, 불량 회원의 부정 이용 방지, 회원에 대한 통지 및 공지사항 전달, 만 14세 미만 아동의 개인정보 처리 시 법정대리인의 동의 여부 확인",
-      "article": "3. 개인정보의 수집 및 이용목적",
-      "verified": true
-     },
-     {
-      "text": "서비스 제공 : 서비스 제공 및 서비스 품질 개선, 개인 맞춤 서비스 제공, 서비스 이용요금 청구 및 결제",
-      "article": "3. 개인정보의 수집 및 이용목적",
+      "text": "회사는 다음 각 호의 목적을 위하여 이용자의 개인정보를 처리하고 있으며, 그 외 다른 목적으로 이용하지 않습니다.",
+      "article": null,
       "verified": true
      },
      {
       "text": "마케팅 및 광고 홍보 : 마케팅 및 이벤트 홍보 등 광고성 정보 제공",
-      "article": "3. 개인정보의 수집 및 이용목적",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "서비스 방문 및 이용 기록 분석",
+      "article": null,
       "verified": true
      }
     ],
     "items": [
      {
-      "purpose": "회원 식별 및 관리",
+      "purpose": "회원 관리(회원 식별 및 확인, 불량 회원의 부정 이용 방지, 통지 및 공지사항 전달, 법정대리인 동의 여부 확인)",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "서비스 제공 및 품질 개선",
+      "purpose": "회원 상담 처리(상담·불만 접수, 처리 결과 통보)",
       "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "마케팅 및 이벤트 홍보",
+      "purpose": "서비스 제공(서비스 제공 및 품질 개선, 개인 맞춤 서비스 제공, 이용요금 청구 및 결제)",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "마케팅 및 광고 홍보(마케팅 및 이벤트 홍보 등 광고성 정보 제공)",
       "purpose_type": "marketing",
-      "required": false
+      "required": null
+     },
+     {
+      "purpose": "상업적 통계 작성 및 정보 분석(이용자별 서비스 접속 및 이용 내역 분석)",
+      "purpose_type": "analytics",
+      "required": true
+     },
+     {
+      "purpose": "신규 서비스/기술 개발",
+      "purpose_type": "other",
+      "required": null
      }
     ]
    },
@@ -279,30 +387,113 @@
     "found": true,
     "evidence": [
      {
-      "text": "회사는 이용자가 이용약관 및 개인정보처리방침에 동의하고 회원가입을 한 경우, 회원이 서비스 이용계약을 해지하거나 회원 탈퇴시까지 회원의 개인정보를 보유합니다.",
-      "article": "7. 개인정보의 처리 및 보유기간",
+      "text": "제2항 본문에도 불구하고, 회사는 회원의 재가입 방지, 부정 이용을 차단하기 위하여 회원 탈퇴시로부터 1년간 회원의 개인정보를 보유할 수 있습니다.",
+      "article": null,
       "verified": true
      },
      {
-      "text": "회사는 회원의 재가입 방지, 부정 이용을 차단하기 위하여 회원 탈퇴시로부터 1년간 회원의 개인정보를 보유할 수 있습니다.",
-      "article": "7. 개인정보의 처리 및 보유기간",
+      "text": "회사는 이용자가 이용약관 및 개인정보처리방침에 동의하고 회원가입을 한 경우, 회원이 서비스 이용계약을 해지하거나 회원 탈퇴시까지 회원의 개인정보를 보유합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "회사는 다음과 같이 관련 법령에 따라 개인정보를 보유할 수 있습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "대금결제 및 재화 등의 공급에 관한 기록 | 5년",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "계약 또는 청약철회 등에 관한 기록 | 5년",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "소비자의 불만 또는 분쟁처리에 관한 기록 | 3년",
+      "article": null,
       "verified": true
      }
     ],
     "items": [
      {
-      "data": "회원 정보",
-      "period_text": "회원 탈퇴 시까지",
+      "data": "회원의 개인정보",
+      "period_text": "회원이 서비스 이용계약을 해지하거나 회원 탈퇴시까지",
       "period_months": null,
       "after_withdrawal": false,
       "legal_basis": null
      },
      {
-      "data": "부정 이용 방지 목적 정보",
-      "period_text": "탈퇴 후 1년",
+      "data": "회원의 개인정보(재가입 방지, 부정 이용 차단)",
+      "period_text": "회원 탈퇴시로부터 1년간",
       "period_months": 12,
       "after_withdrawal": true,
       "legal_basis": null
+     },
+     {
+      "data": "관계 법령 위반에 따른 수사·조사 관련 개인정보",
+      "period_text": "수사·조사 종료시까지",
+      "period_months": null,
+      "after_withdrawal": true,
+      "legal_basis": "관계 법령"
+     },
+     {
+      "data": "채권·채무관계 관련 개인정보",
+      "period_text": "채권·채무관계 정산시까지",
+      "period_months": null,
+      "after_withdrawal": true,
+      "legal_basis": null
+     },
+     {
+      "data": "대금결제 및 재화 등의 공급에 관한 기록",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "『전자상거래 등에서의 소비자보호에 관한 법률』"
+     },
+     {
+      "data": "계약 또는 청약철회 등에 관한 기록",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "『전자상거래 등에서의 소비자보호에 관한 법률』"
+     },
+     {
+      "data": "소비자의 불만 또는 분쟁처리에 관한 기록",
+      "period_text": "3년",
+      "period_months": 36,
+      "after_withdrawal": true,
+      "legal_basis": "『전자상거래 등에서의 소비자보호에 관한 법률』"
+     },
+     {
+      "data": "표시 광고에 관한 기록",
+      "period_text": "6개월",
+      "period_months": 6,
+      "after_withdrawal": true,
+      "legal_basis": "『전자상거래 등에서의 소비자보호에 관한 법률』"
+     },
+     {
+      "data": "전자금융 거래에 관한 기록",
+      "period_text": "5년",
+      "period_months": 60,
+      "after_withdrawal": true,
+      "legal_basis": "『전자금융거래법』"
+     },
+     {
+      "data": "웹사이트 방문 기록",
+      "period_text": "3개월",
+      "period_months": 3,
+      "after_withdrawal": true,
+      "legal_basis": "『통신비밀보호법』"
+     },
+     {
+      "data": "가입자전기통신일시, 개시/종료기간, 상대방 가입자번호, 사용도수",
+      "period_text": "1년",
+      "period_months": 12,
+      "after_withdrawal": true,
+      "legal_basis": "『통신비밀보호법』"
      }
     ]
    },
@@ -310,7 +501,17 @@
     "found": true,
     "evidence": [
      {
-      "text": "수강생이 소속된 기관으로서, ㈜소크라에이아이와 별도 온라인 교육 콘텐츠 제공 계약을 체결한 학교, 교육기관, 기업 등(계약 체결 기관 바로가기 링크)",
+      "text": "회사는 원활한 서비스 제공을 위해 다음의 경우 개인정보 보호법 제17조 제1항 제1호에 따라 이용자의 동의를 얻어 필요한 최소한의 범위로만 제공합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "회사는 원칙적으로 이용자의 동의 없이 개인정보를 제3자에게 제공하지 않습니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "다만, 다음 각 호의 경우에는 예외로 합니다.",
       "article": null,
       "verified": true
      },
@@ -322,16 +523,22 @@
     ],
     "recipients": [
      {
-      "name": "온라인 교육 콘텐츠 제공 계약을 체결한 학교, 교육기관, 기업 등",
+      "name": "수강생이 소속된 기관으로서, ㈜소크라에이아이와 별도 온라인 교육 콘텐츠 제공 계약을 체결한 학교, 교육기관, 기업 등",
       "purpose": "구성원 수강생의 학업 성취도 관리 및 평가",
       "purpose_type": "service",
       "data_items": [
-       "학습 데이터"
+       "학습 날짜",
+       "총 학습시간",
+       "수강 기간 내 최초/마지막 예측 점수",
+       "출석일",
+       "문제풀이 수",
+       "정답률"
       ],
       "data_types": [
        "behavior"
       ],
-      "required": true
+      "required": null,
+      "period_text": "온라인 교육 콘텐츠 제공 계약에 따른 거래기간 동안"
      }
     ],
     "provides": true,
@@ -342,7 +549,12 @@
     "evidence": [
      {
       "text": "회사는 서비스 이용계약의 이행 및 원활한 개인정보 처리를 위하여 다음과 같이 개인정보처리업무를 위탁하고 있습니다.",
-      "article": "5. 개인정보의 위탁처리",
+      "article": "제5조",
+      "verified": true
+     },
+     {
+      "text": "회사는 서비스 이용계약의 이행 및 원활한 개인정보 처리를 위하여 다음과 같이 국외에 개인정보처리업무를 위탁하고 있습니다.",
+      "article": "제5조",
       "verified": true
      },
      {
@@ -352,6 +564,11 @@
      },
      {
       "text": "주식회사 아임포트 | 결제 및 환불 처리(휴대폰, 계좌이체, 신용카드)",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "엔에이치엔한국사이버결제 주식회사 | 결제 및 환불 처리(휴대폰, 계좌이체, 신용카드)",
       "article": null,
       "verified": true
      }
@@ -364,8 +581,88 @@
      },
      {
       "name": "주식회사 아임포트",
-      "task": "결제 및 환불 처리",
+      "task": "결제 및 환불 처리(휴대폰, 계좌이체, 신용카드)",
       "task_type": "payment"
+     },
+     {
+      "name": "엔에이치엔한국사이버결제 주식회사",
+      "task": "결제 및 환불 처리(휴대폰, 계좌이체, 신용카드)",
+      "task_type": "payment"
+     },
+     {
+      "name": "주식회사 카카오페이",
+      "task": "결제 및 환불 처리(휴대폰, 계좌이체, 신용카드)",
+      "task_type": "payment"
+     },
+     {
+      "name": "네이버파이낸셜 주식회사",
+      "task": "결제 및 환불 처리(휴대폰, 계좌이체, 신용카드)",
+      "task_type": "payment"
+     },
+     {
+      "name": "주식회사 다날",
+      "task": "회원 식별 및 확인",
+      "task_type": "other"
+     },
+     {
+      "name": "주식회사 지에스 네오텍",
+      "task": "회원의 상담∙불만 접수",
+      "task_type": "customer_service"
+     },
+     {
+      "name": "CJ올리브네트웍스(주)",
+      "task": "Braze를 통한 모바일 사용자 대상 자동수집정보,고객통계 맞춤추천, CRM 발송,모바일 알림서비스 제공",
+      "task_type": "marketing"
+     },
+     {
+      "name": "Cloa Technologies, Inc",
+      "task": "서비스 품질 개선을 위한 로그 데이터 분석",
+      "task_type": "analytics"
+     },
+     {
+      "name": "블룸에이아이(주)",
+      "task": "카카오톡 비즈 메시지 발송 대행",
+      "task_type": "messaging"
+     },
+     {
+      "name": "엔에이치엔클라우드(주)",
+      "task": "카카오톡 비즈 메시지 발송 대행",
+      "task_type": "messaging"
+     },
+     {
+      "name": "Amazon Web Services, Inc.",
+      "task": "서비스 제공을 위한 인프라 관리",
+      "task_type": "infrastructure"
+     },
+     {
+      "name": "Google, Inc.",
+      "task": "서비스 품질 개선을 위한 데이터 분석",
+      "task_type": "analytics"
+     },
+     {
+      "name": "Google Cloud Platform",
+      "task": "서비스 품질 개선을 위한 데이터 분석",
+      "task_type": "analytics"
+     },
+     {
+      "name": "Confluent, Inc.",
+      "task": "서비스 품질 개선을 위한 로그 데이터 분석",
+      "task_type": "analytics"
+     },
+     {
+      "name": "Datadog, Inc.",
+      "task": "서비스 모니터링 및 로그 수집, 조회",
+      "task_type": "analytics"
+     },
+     {
+      "name": "Zendesk, Inc.",
+      "task": "고객상담시스템의 운영 및 관리",
+      "task_type": "customer_service"
+     },
+     {
+      "name": "Braze",
+      "task": "고객 통계 맞춤 추천, 모바일 알림 서비스",
+      "task_type": "marketing"
      }
     ]
    },
@@ -374,7 +671,17 @@
     "evidence": [
      {
       "text": "회사는 서비스 이용계약의 이행 및 원활한 개인정보 처리를 위하여 다음과 같이 국외에 개인정보처리업무를 위탁하고 있습니다.",
-      "article": "5. 개인정보의 위탁처리",
+      "article": "제5조",
+      "verified": true
+     },
+     {
+      "text": "이용자는 회사의 개인정보보호책임자 및 담당부서를 통해 개인정보의 국외 이전을 거부할 수 있습니다.",
+      "article": "제5조",
+      "verified": true
+     },
+     {
+      "text": "단, 회사는 개인정보의 처리를 위하여 대한민국 이외의 국가로 이용자의 개인정보를 이전할 수 있으며, 구체적인 내용은 개인정보 처리방침 제5조를 참고하시기 바랍니다.",
+      "article": "제15조",
       "verified": true
      },
      {
@@ -384,6 +691,11 @@
      },
      {
       "text": "Google, Inc. (googlekrsupport@google.com)",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "Google Cloud Platform (googlekrsupport@google.com)",
       "article": null,
       "verified": true
      }
@@ -403,7 +715,7 @@
       ],
       "purpose": "서비스 제공을 위한 인프라 관리",
       "purpose_type": "service",
-      "required": null
+      "required": false
      },
      {
       "recipient": "Google, Inc.",
@@ -419,7 +731,87 @@
       ],
       "purpose": "서비스 품질 개선을 위한 데이터 분석",
       "purpose_type": "analytics",
-      "required": null
+      "required": false
+     },
+     {
+      "recipient": "Google Cloud Platform",
+      "country": "미국",
+      "data_items": [
+       "이메일 주소",
+       "닉네임",
+       "전화번호"
+      ],
+      "data_types": [
+       "contact",
+       "identity"
+      ],
+      "purpose": "서비스 품질 개선을 위한 데이터 분석",
+      "purpose_type": "analytics",
+      "required": false
+     },
+     {
+      "recipient": "Confluent, Inc.",
+      "country": "일본",
+      "data_items": [
+       "이메일 주소",
+       "닉네임",
+       "전화번호"
+      ],
+      "data_types": [
+       "contact",
+       "identity"
+      ],
+      "purpose": "서비스 품질 개선을 위한 로그 데이터 분석",
+      "purpose_type": "analytics",
+      "required": false
+     },
+     {
+      "recipient": "Datadog, Inc.",
+      "country": "미국",
+      "data_items": [
+       "이메일 주소",
+       "닉네임",
+       "전화번호"
+      ],
+      "data_types": [
+       "contact",
+       "identity"
+      ],
+      "purpose": "서비스 모니터링 및 로그 수집, 조회",
+      "purpose_type": "analytics",
+      "required": false
+     },
+     {
+      "recipient": "Zendesk, Inc.",
+      "country": "일본",
+      "data_items": [
+       "이메일 주소",
+       "닉네임",
+       "전화번호"
+      ],
+      "data_types": [
+       "contact",
+       "identity"
+      ],
+      "purpose": "고객상담시스템의 운영 및 관리",
+      "purpose_type": "service",
+      "required": false
+     },
+     {
+      "recipient": "Braze",
+      "country": "미국",
+      "data_items": [
+       "이메일 주소",
+       "닉네임",
+       "전화번호"
+      ],
+      "data_types": [
+       "contact",
+       "identity"
+      ],
+      "purpose": "고객 통계 맞춤 추천, 모바일 알림 서비스",
+      "purpose_type": "marketing",
+      "required": false
      }
     ]
    },
@@ -428,21 +820,18 @@
     "evidence": [
      {
       "text": "마케팅 및 광고 홍보 : 마케팅 및 이벤트 홍보 등 광고성 정보 제공",
-      "article": "3. 개인정보의 수집 및 이용목적",
+      "article": null,
       "verified": true
      }
     ],
     "personalized_ads": {
-     "provided": true,
+     "provided": null,
      "required": null
     },
     "marketing_messages": {
      "provided": true,
-     "required": false,
-     "channels": [
-      "sms",
-      "push"
-     ]
+     "required": null,
+     "channels": []
     }
    },
    "location": {
@@ -457,31 +846,50 @@
     "evidence": [
      {
       "text": "만 14세 미만의 이용자의 개인정보를 처리하기 위하여 동의가 필요한 경우 해당 아동의 법정대리인으로부터 동의를 받습니다.",
-      "article": "4. 개인정보의 수집방법 및 항목",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "이를 위하여 만 14세 미만 이용자에게 법정대리인의 이름, 휴대전화번호, 이메일 주소와 같은 최소한의 정보를 요구할 수 있습니다.",
+      "article": null,
       "verified": true
      }
     ],
     "accepts_children": true,
     "guardian_consent": true,
-    "method": "법정대리인의 이름, 휴대전화번호, 이메일 주소 수집"
+    "method": "만 14세 미만 이용자에게 법정대리인의 이름, 휴대전화번호, 이메일 주소와 같은 최소한의 정보를 요구하고 법정대리인으로부터 동의를 받음"
    },
    "withdrawal": {
     "found": true,
     "evidence": [
      {
-      "text": "가입해지(동의철회)를 위해서는 “회원탈퇴”를 클릭하여 본인 확인 절차를 거치신 후 직접 열람, 정정 또는 탈퇴가 가능합니다.",
-      "article": "8. 정보주체의 권리, 의무 및 행사방법",
+      "text": "이용자의 제1항에 따른 권리 행사는 회사에 대해 서면, 전화, 전자우편, 모사전송(FAX) 등을 통하여 할 수 있으며, 회사는 이에 대해 지체없이 조치합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "이를 위해서는 ‘개인정보변경’(또는 ‘회원정보수정’ 등)을 가입해지(동의철회)를 위해서는 “회원탈퇴”를 클릭하여 본인 확인 절차를 거치신 후 직접 열람, 정정 또는 탈퇴가 가능합니다.",
+      "article": null,
+      "verified": true
+     },
+     {
+      "text": "혹은 개인정보관리책임자에게 서면, 전화 또는 이메일로 연락하시면 지체없이 조치하겠습니다.",
+      "article": null,
       "verified": true
      }
     ],
     "methods": [
      {
       "channel": "in_app",
-      "detail": "회원탈퇴 클릭"
+      "detail": "‘개인정보변경’(또는 ‘회원정보수정’ 등), “회원탈퇴” 클릭 후 본인 확인 (만 14세 미만 이용자 및 법정대리인 대상 안내)"
      },
      {
-      "channel": "customer_center",
-      "detail": "개인정보관리책임자에게 서면, 전화 또는 이메일로 연락"
+      "channel": "email",
+      "detail": "전자우편 (개인정보 보호책임자 support@riiid.co)"
+     },
+     {
+      "channel": "other",
+      "detail": "서면, 전화, 모사전송(FAX)"
      }
     ]
    }
@@ -489,21 +897,13 @@
   "consent_items": [
    {
     "id": "c1",
-    "label": "개인정보 수집⋅이용 동의(필수)",
+    "label": "개인정보 수집⋅이용 동의",
     "required": true,
     "checked_by_default": null,
     "related_fields": [
      "collected_items",
      "purposes",
-     "retention"
-    ]
-   },
-   {
-    "id": "c2",
-    "label": "개인정보 제 3자 제공 내역",
-    "required": true,
-    "checked_by_default": null,
-    "related_fields": [
+     "retention",
      "third_party"
     ]
    }

@@ -1,31 +1,31 @@
 {
  "schema_version": "1.0",
  "status": "ok",
- "analyzed_at": "2026-11-30",
+ "analyzed_at": "2026-12-11",
  "app_name": "X(트위터)",
  "category": "sns",
  "source_type": "text",
  "overall": "caution",
  "overall_rule_id": "R-OV-02",
  "summary": [
-  "광고주에게 내 활동 기록을 제공해요",
-  "개인정보가 해외로 옮겨져요",
-  "가입 전 설정을 확인해 보세요"
+  "광고 참여 기록을 광고주에게 줘요",
+  "정지 계정 연락처는 무기한 보관해요",
+  "가입 전 광고 동의 설정을 확인해요"
  ],
  "level_counts": {
-  "danger": 2,
-  "caution": 3,
+  "danger": 1,
+  "caution": 5,
   "normal": 3,
   "unknown": 0
  },
- "shown_count": 8,
+ "shown_count": 9,
  "cards": [
   {
    "field": "third_party",
    "field_label": "제3자 제공",
    "level": "danger",
    "rule_id": "R-TP-01",
-   "title": "광고주에게 내 활동 기록을 제공해요",
+   "title": "광고 참여 기록이 광고주에게 제공돼요",
    "reason": "광고·마케팅 목적으로 정보를 다른 회사에 제공하면 '위험'으로 분류돼요.",
    "note": null,
    "evidence": [
@@ -34,50 +34,62 @@
      "article": "3.2"
     },
     {
-     "text": "귀하의 설정에 따라 또는 귀하가 데이터를 공유하기로 결정한 경우, 당사는 귀하의 정보를 제3자와 공유하거나 공개할 수 있습니다.",
+     "text": "기타 제3자, 계정 연결 및 통합 당사는 당사의 광고 파트너가 아닌 제3자(예: 다른 X 사용자, 개발자, 당사의 플랫폼상 콘텐츠의 안전성 또는 품질을 평가하는 데 도움을 주는 파트너, 당사의 제휴사, 귀하가 귀하의 X 계정에 연결한 다른 서비스)로부터 귀하에 관한 정보를 받을 수 있습니다.",
+     "article": null
+    },
+    {
+     "text": "귀하가 옵트아웃하지 않더라도 어떤 경우에는 정보 수신자가 X의 개인정보 보호정책에 명시된 목적 외에도 자체적인 독립적인 목적을 위해 해당 정보를 사용할 수 있습니다.",
      "article": "3.2"
-    }
-   ]
-  },
-  {
-   "field": "overseas_transfer",
-   "field_label": "국외 이전",
-   "level": "danger",
-   "rule_id": "R-OT-01",
-   "title": "개인정보가 해외로 옮겨져요",
-   "reason": "연락처나 위치정보를 해외로 옮기면 '위험'으로 분류돼요.",
-   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
-   "evidence": [
-    {
-     "text": "X는 사용자들이 안전하고 신뢰할 수 있는 서비스를 이용할 수 있도록 국경을 넘어 전 세계 여러 국가로 정보를 전송해야만 합니다.",
-     "article": "6.2"
     },
     {
-     "text": "X는 유럽연합(EU)-미국 데이터 개인정보 보호 프레임워크(DPF), 스위스-미국 DPF 및 영국으로 확대한 EU-미국 DPF에 참여하고 있습니다.",
-     "article": "6.2"
+     "text": "당사는 아래 목적을 달성하는 데 합리적으로 필요하다고 판단하는 경우, 귀하의 정보를 보존, 이용, 공유 또는 공개할 수 있습니다.",
+     "article": "3.3"
     }
    ]
   },
   {
-   "field": "purposes",
-   "field_label": "수집 목적",
+   "field": "collected_items",
+   "field_label": "수집 항목",
    "level": "caution",
-   "rule_id": "R-PU-01",
-   "title": "맞춤형 광고를 위해 정보를 써요",
-   "reason": "꼭 동의해야 하는 목적에 광고가 섞여 있으면 '주의'로 분류돼요.",
+   "rule_id": "R-CI-02",
+   "title": "꼭 내야 하는 정보에 위치가 있어요",
+   "reason": "꼭 동의해야 하는 항목에 위치정보가 들어 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
-     "text": "당사는 귀하의 설정에 따라 귀하에게 당사의 광고 및 후원 콘텐츠 서비스를 제공하기 위해 귀하의 정보를 이용하며, 이는 X에서 귀하에게 보다 관련성이 높은 광고를 게재하는 데 도움을 줍니다.",
-     "article": "2.1"
+     "text": "계정을 만드는 경우 당사가 귀하에게 서비스를 제공할 수 있도록 몇 가지 정보를 제공해야 합니다.",
+     "article": "1.1"
     },
     {
-     "text": "당사는 X 제품 및 서비스를 제공하고 운영하기 위해 당사가 수집한 정보를 이용합니다.",
-     "article": "2.1"
+     "text": "이러한 정보는 표시 이름(예: “크리에이터”), 사용자 아이디(예: @XCreators), 비밀번호, 이메일 주소, 전화번호, 생년월일, 표시 언어 및 제3자 단일 로그인 정보(귀하가 이러한 로그인 방식을 선택하는 경우)를 포함합니다.",
+     "article": "1.1"
     },
     {
-     "text": "당사는 당사의 이용자, 당사의 제품과 서비스 및 귀하의 계정의 안전 및 보안을 위해 당사가 수집한 정보를 이용합니다.",
-     "article": "2.2"
+     "text": "당사는 귀하가 X에 액세스하는 데 사용하는 디바이스에서 다음과 같은 정보를 수집합니다.",
+     "article": "1.2"
+    }
+   ]
+  },
+  {
+   "field": "retention",
+   "field_label": "보유 기간",
+   "level": "caution",
+   "rule_id": "R-RE-02",
+   "title": "정지 계정 연락처는 무기한 보관해요",
+   "reason": "법으로 정한 기간보다 오래 보관하거나, 근거 없이 탈퇴 뒤에도 보관하면 '주의'로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "당사의 운영원칙을 위반하여 귀하의 계정이 정지된 경우, 당사는 상습적 운영원칙 위반자가 신규 계정을 생성하는 것을 방지하기 위하여 귀하가 해당 정지된 계정을 생성할 때 사용한 식별 정보(즉, 이메일 주소 또는 전화번호)를 무기한 보관할 수 있습니다.",
+     "article": "4"
+    },
+    {
+     "text": "거래 기록은 해당 법률에 따라 더 오랫동안 보관됩니다.",
+     "article": "4"
+    },
+    {
+     "text": "법적 요구 사항을 준수하고 안전 및 보안상의 이유로 정책에 명시된 기간보다 특정 정보를 더 오래 보관해야 할 수도 있습니다.",
+     "article": "4"
     }
    ]
   },
@@ -86,7 +98,7 @@
    "field_label": "처리 위탁",
    "level": "caution",
    "rule_id": "R-OS-01",
-   "title": "결제나 채용 업무를 외부 업체에 맡겨요",
+   "title": "결제 등 일을 외부 업체에 맡겨요",
    "reason": "회사 일을 외부 업체에 맡기면서 정보를 함께 넘기면 '주의'로 분류돼요.",
    "note": null,
    "evidence": [
@@ -96,7 +108,11 @@
     },
     {
      "text": "이러한 서비스 제공자에는 결제를 중개하는 결제 서비스 제공자, 당사의 다양한 블로그 및 위키를 호스팅하는 서비스 제공자, 당사가 당사의 서비스 이용 현황을 파악할 수 있도록 하는 서비스 제공자, 잠재적 고용주에게 지원자 및 채용 정보 데이터를 송수신하기 위한 지원자 추적 시스템 제공자, 연령 확인 솔루션을 지원하는 서비스 제공자 및 사기 탐지 서비스 제공자가 포함됩니다.",
-     "article": null
+     "article": "3.2"
+    },
+    {
+     "text": "또한, 당사는 당사의 서비스들을 제공하는 데 도움이 되도록 데이터 센터 및 클라우드 서비스 제공자를 이용할 뿐만 아니라 전 세계 곳곳에 소재하는 당사의 제휴사, 제3자 파트너 및 서비스 제공자와 협업합니다.",
+     "article": "6.2"
     }
    ]
   },
@@ -105,7 +121,7 @@
    "field_label": "맞춤형 광고 수신",
    "level": "caution",
    "rule_id": "R-AD-02",
-   "title": "맞춤형 광고와 마케팅 메시지를 보내요",
+   "title": "광고 메시지 수신은 선택이에요",
    "reason": "광고 수신이 선택 동의에 들어 있으면 '주의'로 분류돼요.",
    "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
    "evidence": [
@@ -120,40 +136,67 @@
    ]
   },
   {
-   "field": "retention",
-   "field_label": "보유 기간",
-   "level": "normal",
-   "rule_id": "R-RE-90",
-   "title": "계정을 탈퇴하면 정보를 지워요",
-   "reason": "탈퇴하면 정보를 바로 파기한다고 적혀 있으면 '보통'으로 분류돼요.",
-   "note": null,
-   "evidence": [
-    {
-     "text": "당사는 귀하의 표시 이름, 사용자 아이디, 비밀번호, 이메일 주소와 같은 프로필 정보를 귀하의 계정이 유지되는 동안 보관합니다.",
-     "article": "4"
-    },
-    {
-     "text": "이메일 등을 통해 당사와 소통하는 경우 당사는 최대 18개월 동안 해당 소통에 대한 정보와 내용을 보관합니다.",
-     "article": "4"
-    },
-    {
-     "text": "쿠키와 쿠키를 통해 수집된 정보는 최대 13개월 동안 보관됩니다.",
-     "article": "4"
-    }
-   ]
-  },
-  {
    "field": "location",
    "field_label": "위치 정보",
-   "level": "normal",
-   "rule_id": "R-LO-90",
-   "title": "서비스 제공을 위해 위치 정보를 써요",
-   "reason": "위치정보를 쓰지 않거나, 선택 동의이고 쓰는 곳이 분명하면 '보통'으로 분류돼요.",
-   "note": "이 항목은 선택 동의예요. 체크하지 않아도 가입할 수 있어요.",
+   "level": "caution",
+   "rule_id": "R-LO-01",
+   "title": "대략적 위치를 꼭 받아 광고에 써요",
+   "reason": "위치정보를 꼭 동의해야 한다면 '주의'로 분류돼요.",
+   "note": "이 항목은 필수 동의라 끌 수 없어요. 가입 전에 한 번 더 생각해 보세요.",
    "evidence": [
     {
      "text": "귀하가 X를 사용할 때, 당사는 관련성 있는 광고의 게재를 포함하여 귀하가 기대하는 서비스를 제공하기 위해 귀하의 대략적인 위치에 대한 일부 정보를 수집합니다.",
      "article": "1.2"
+    },
+    {
+     "text": "또한, 귀하는 계정 설정에서 이를 활성화함으로써 귀하의 현재 정확한 위치 또는 귀하가 이전에 X를 사용한 장소를 공유하도록 선택할 수 있습니다.",
+     "article": "1.2"
+    }
+   ]
+  },
+  {
+   "field": "purposes",
+   "field_label": "수집 목적",
+   "level": "normal",
+   "rule_id": "R-PU-90",
+   "title": "수집 목적을 항목마다 알려줘요",
+   "reason": "정보를 쓰는 목적이 항목마다 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "당사는 X 제품 및 서비스를 제공하고 운영하기 위해 당사가 수집한 정보를 이용합니다.",
+     "article": "2.1"
+    },
+    {
+     "text": "당사는 귀하의 설정에 따라 귀하에게 당사의 광고 및 후원 콘텐츠 서비스를 제공하기 위해 귀하의 정보를 이용하며, 이는 X에서 귀하에게 보다 관련성이 높은 광고를 게재하는 데 도움을 줍니다.",
+     "article": "2.1"
+    },
+    {
+     "text": "당사는 수집한 정보 및 공개적으로 이용 가능한 정보를 본 정책에 명시된 목적을 위해 당사의 기계학습 또는 인공지능 모델을 학습시키는 데 사용할 수 있습니다.",
+     "article": "2.1"
+    }
+   ]
+  },
+  {
+   "field": "overseas_transfer",
+   "field_label": "국외 이전",
+   "level": "normal",
+   "rule_id": "R-OT-90",
+   "title": "정보가 해외로 옮겨질 수 있어요",
+   "reason": "정보를 해외로 옮기지 않는다고 적혀 있으면 '보통'으로 분류돼요.",
+   "note": null,
+   "evidence": [
+    {
+     "text": "귀하가 X를 이용하여 전 세계 국가의 사람들과 글로벌 대화에 원활하게 참여하는 것과 같이, X는 사용자들이 안전하고 신뢰할 수 있는 서비스를 이용할 수 있도록 국경을 넘어 전 세계 여러 국가로 정보를 전송해야만 합니다.",
+     "article": "6.2"
+    },
+    {
+     "text": "또한, 당사는 당사의 서비스들을 제공하는 데 도움이 되도록 데이터 센터 및 클라우드 서비스 제공자를 이용할 뿐만 아니라 전 세계 곳곳에 소재하는 당사의 제휴사, 제3자 파트너 및 서비스 제공자와 협업합니다.",
+     "article": "6.2"
+    },
+    {
+     "text": "국가 간에 데이터를 이동하기 전에 당사는 데이터에 발생할 수 있는 위험을 살펴보고, 해당되는 경우 표준 계약 조항(SCC)을 활용하여 귀하의 데이터 권리가 보호되도록 보장합니다.",
+     "article": "6.2"
     }
    ]
   },
@@ -169,16 +212,24 @@
     {
      "text": "당사의 서비스는 아동을 대상으로 하지 않으므로 귀하가 13세 미만인 경우 당사의 서비스를 이용할 수 없습니다.",
      "article": "7"
+    },
+    {
+     "text": "또한, 귀하는 귀하의 국가에서 개인정보 처리에 대하여 동의할 수 있는 연령이어야 합니다(일부 국가에서는 귀하의 부모 또는 법정대리인이 귀하를 대신하여 동의할 수 있도록 허용할 수도 있습니다).",
+     "article": "7"
+    },
+    {
+     "text": "13세 미만의 어린이가 개인정보를 제공했다는 사실을 알게 된 경우, 당사는 해당 정보를 삭제하고 해당 어린이의 계정을 해지하기 위한 조치를 취합니다.",
+     "article": "7"
     }
    ]
   }
  ],
  "optional_items": [],
  "optional_count": 0,
- "withdraw_guide": "앱의 계정 설정 내 비활성화 메뉴에서 언제든 취소해요.",
+ "withdraw_guide": "앱의 개인정보 및 보안 설정 > 비즈니스 파트너와 데이터 공유에서 동의를 끌 수 있어요.",
  "metrics": {
-  "collected_item_count": 10,
-  "third_party_count": 1
+  "collected_item_count": 24,
+  "third_party_count": 6
  },
  "extracted": {
   "schema_version": "1.0",
@@ -190,17 +241,17 @@
     "found": true,
     "evidence": [
      {
-      "text": "개인 계정. 계정을 만드는 경우 당사가 귀하에게 서비스를 제공할 수 있도록 몇 가지 정보를 제공해야 합니다. 이러한 정보는 표시 이름(예: “크리에이터”), 사용자 아이디(예: @XCreators), 비밀번호, 이메일 주소, 전화번호, 생년월일, 표시 언어 및 제3자 단일 로그인 정보(귀하가 이러한 로그인 방식을 선택하는 경우)를 포함합니다.",
+      "text": "계정을 만드는 경우 당사가 귀하에게 서비스를 제공할 수 있도록 몇 가지 정보를 제공해야 합니다.",
       "article": "1.1",
       "verified": true
      },
      {
-      "text": "결제 정보 당사의 유료 제품 및 서비스의 일부로서 제공되는 광고 또는 기타 서비스를 구매하고자 할 경우, 귀하의 신용카드 또는 직불카드 번호, 카드 유효기간, CVV 코드 및 청구서 수령 주소를 비롯한 결제 정보를 당사에 제공해야 합니다.",
+      "text": "이러한 정보는 표시 이름(예: “크리에이터”), 사용자 아이디(예: @XCreators), 비밀번호, 이메일 주소, 전화번호, 생년월일, 표시 언어 및 제3자 단일 로그인 정보(귀하가 이러한 로그인 방식을 선택하는 경우)를 포함합니다.",
       "article": "1.1",
       "verified": true
      },
      {
-      "text": "IP 주소, 브라우저 유형 및 관련 정보 등 인터넷 연결에 관한 정보. 기기 및 광고 ID, 운영체제, 통신사, 언어, 메모리, 설치 앱, 배터리 잔량 등 기기 및 그 설정에 관한 정보.",
+      "text": "당사는 귀하가 X에 액세스하는 데 사용하는 디바이스에서 다음과 같은 정보를 수집합니다.",
       "article": "1.2",
       "verified": true
      }
@@ -237,23 +288,93 @@
       "required": true
      },
      {
-      "name": "결제 정보(카드번호 등)",
-      "data_type": "payment",
+      "name": "표시 언어",
+      "data_type": "other",
       "required": true
      },
      {
-      "name": "위치 정보",
+      "name": "제3자 단일 로그인 정보",
+      "data_type": "account",
+      "required": false
+     },
+     {
+      "name": "프로필·게시물에 공유하는 위치",
       "data_type": "location",
       "required": false
      },
      {
-      "name": "주소록",
+      "name": "업로드한 주소록",
       "data_type": "contact",
       "required": false
      },
      {
-      "name": "IP 주소 및 기기 정보",
+      "name": "결제 정보(신용카드·직불카드 번호, 유효기간, CVV 코드, 청구서 수령 주소)",
+      "data_type": "payment",
+      "required": false
+     },
+     {
+      "name": "생체 정보",
+      "data_type": "sensitive",
+      "required": false
+     },
+     {
+      "name": "입사지원서/추천서 정보(신상 정보, 채용 이력, 학력, 근무 선호 사항, 기술 및 역량 등)",
+      "data_type": "other",
+      "required": null
+     },
+     {
+      "name": "게시물 및 기타 콘텐츠",
+      "data_type": "media",
+      "required": true
+     },
+     {
+      "name": "다른 사용자와의 상호작용 기록(리포스트, 좋아요, 팔로우, 쪽지 메타데이터 등)",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "접속한 링크 정보",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "IP 주소, 브라우저 유형 등 인터넷 연결 정보",
       "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "기기 및 광고 ID, 운영체제, 통신사, 언어, 설치 앱 등 기기 정보",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "기기 주소록",
+      "data_type": "contact",
+      "required": false
+     },
+     {
+      "name": "대략적인 위치 정보",
+      "data_type": "location",
+      "required": true
+     },
+     {
+      "name": "정확한 위치 정보",
+      "data_type": "location",
+      "required": false
+     },
+     {
+      "name": "로그 정보(방문한 페이지, 검색어, 쿠키 식별자 등)",
+      "data_type": "device",
+      "required": true
+     },
+     {
+      "name": "광고 조회·반응 정보",
+      "data_type": "behavior",
+      "required": true
+     },
+     {
+      "name": "광고·비즈니스 파트너가 공유하는 정보(쿠키 ID, 모바일 기기 ID, 해시된 이메일, 관심사 데이터 등)",
+      "data_type": "behavior",
       "required": true
      }
     ]
@@ -272,8 +393,8 @@
       "verified": true
      },
      {
-      "text": "당사는 당사의 이용자, 당사의 제품과 서비스 및 귀하의 계정의 안전 및 보안을 위해 당사가 수집한 정보를 이용합니다.",
-      "article": "2.2",
+      "text": "당사는 수집한 정보 및 공개적으로 이용 가능한 정보를 본 정책에 명시된 목적을 위해 당사의 기계학습 또는 인공지능 모델을 학습시키는 데 사용할 수 있습니다.",
+      "article": "2.1",
       "verified": true
      }
     ],
@@ -284,14 +405,44 @@
       "required": true
      },
      {
-      "purpose": "맞춤형 광고 게재",
-      "purpose_type": "ads",
+      "purpose": "서비스 개선 및 맞춤화(콘텐츠·추천)",
+      "purpose_type": "service",
       "required": true
      },
      {
-      "purpose": "안전 및 보안 강화",
+      "purpose": "맞춤형 광고 게재 및 광고 효과 측정",
+      "purpose_type": "ads",
+      "required": false
+     },
+     {
+      "purpose": "기계학습·인공지능 모델 학습",
+      "purpose_type": "other",
+      "required": null
+     },
+     {
+      "purpose": "안전 및 보안 강화(신원 확인, 계정 인증, 연령 추정, 사기·불법행위 방지)",
       "purpose_type": "service",
       "required": true
+     },
+     {
+      "purpose": "제품·서비스 효과 측정 및 분석",
+      "purpose_type": "analytics",
+      "required": true
+     },
+     {
+      "purpose": "제품 업데이트 및 정책 변경 등 안내",
+      "purpose_type": "service",
+      "required": true
+     },
+     {
+      "purpose": "마케팅 메시지 전송",
+      "purpose_type": "marketing",
+      "required": false
+     },
+     {
+      "purpose": "연구, 설문조사, 제품 테스트 및 문제 해결",
+      "purpose_type": "analytics",
+      "required": null
      }
     ]
    },
@@ -299,41 +450,83 @@
     "found": true,
     "evidence": [
      {
-      "text": "당사는 귀하의 표시 이름, 사용자 아이디, 비밀번호, 이메일 주소와 같은 프로필 정보를 귀하의 계정이 유지되는 동안 보관합니다.",
+      "text": "당사의 운영원칙을 위반하여 귀하의 계정이 정지된 경우, 당사는 상습적 운영원칙 위반자가 신규 계정을 생성하는 것을 방지하기 위하여 귀하가 해당 정지된 계정을 생성할 때 사용한 식별 정보(즉, 이메일 주소 또는 전화번호)를 무기한 보관할 수 있습니다.",
       "article": "4",
       "verified": true
      },
      {
-      "text": "이메일 등을 통해 당사와 소통하는 경우 당사는 최대 18개월 동안 해당 소통에 대한 정보와 내용을 보관합니다.",
+      "text": "거래 기록은 해당 법률에 따라 더 오랫동안 보관됩니다.",
       "article": "4",
       "verified": true
      },
      {
-      "text": "쿠키와 쿠키를 통해 수집된 정보는 최대 13개월 동안 보관됩니다.",
+      "text": "법적 요구 사항을 준수하고 안전 및 보안상의 이유로 정책에 명시된 기간보다 특정 정보를 더 오래 보관해야 할 수도 있습니다.",
       "article": "4",
       "verified": true
      }
     ],
     "items": [
      {
-      "data": "프로필 정보",
-      "period_text": "계정 유지 기간",
+      "data": "프로필 정보(표시 이름, 사용자 아이디, 비밀번호, 이메일 주소)",
+      "period_text": "계정이 유지되는 동안",
       "period_months": null,
       "after_withdrawal": false,
       "legal_basis": null
      },
      {
-      "data": "소통 정보",
+      "data": "사용 정보(게시 콘텐츠, 반응, 다른 사용자와의 상호작용)",
+      "period_text": "계정이 유지되는 동안 또는 해당 콘텐츠가 삭제될 때까지",
+      "period_months": null,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "결제 정보(카드 번호, 청구지 주소)",
+      "period_text": "유료 상품 및 서비스를 이용하는 기간 동안",
+      "period_months": null,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "거래 기록",
+      "period_text": "해당 법률에 따라 더 오랫동안",
+      "period_months": null,
+      "after_withdrawal": true,
+      "legal_basis": "해당 법률"
+     },
+     {
+      "data": "이메일 등 문의·소통 정보와 내용",
       "period_text": "최대 18개월",
       "period_months": 18,
       "after_withdrawal": false,
       "legal_basis": null
      },
      {
-      "data": "쿠키 정보",
+      "data": "쿠키로 수집된 정보(디바이스·위치·추론된 신원·로그 정보)",
       "period_text": "최대 13개월",
       "period_months": 13,
       "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "광고 조회·상호작용 정보 및 제3자 사이트에서의 당사 콘텐츠 상호작용 정보",
+      "period_text": "최대 12개월",
+      "period_months": 12,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "광고 및 비즈니스 파트너가 공유한 정보",
+      "period_text": "최대 12개월",
+      "period_months": 12,
+      "after_withdrawal": false,
+      "legal_basis": null
+     },
+     {
+      "data": "정지된 계정 생성 시 사용한 식별 정보(이메일 주소 또는 전화번호)",
+      "period_text": "무기한",
+      "period_months": null,
+      "after_withdrawal": true,
       "legal_basis": null
      }
     ]
@@ -342,30 +535,85 @@
     "found": true,
     "evidence": [
      {
+      "text": "귀하가 옵트아웃하지 않더라도 어떤 경우에는 정보 수신자가 X의 개인정보 보호정책에 명시된 목적 외에도 자체적인 독립적인 목적을 위해 해당 정보를 사용할 수 있습니다.",
+      "article": "3.2",
+      "verified": true
+     },
+     {
       "text": "광고주들은 X상 또는 X 외 공간에서 그들의 광고에 대하여 귀하의 참여로부터 정보를 수집할 수 있습니다.",
       "article": "3.2",
       "verified": true
      },
      {
-      "text": "귀하의 설정에 따라 또는 귀하가 데이터를 공유하기로 결정한 경우, 당사는 귀하의 정보를 제3자와 공유하거나 공개할 수 있습니다.",
-      "article": "3.2",
+      "text": "당사는 아래 목적을 달성하는 데 합리적으로 필요하다고 판단하는 경우, 귀하의 정보를 보존, 이용, 공유 또는 공개할 수 있습니다.",
+      "article": "3.3",
+      "verified": true
+     },
+     {
+      "text": "기타 제3자, 계정 연결 및 통합 당사는 당사의 광고 파트너가 아닌 제3자(예: 다른 X 사용자, 개발자, 당사의 플랫폼상 콘텐츠의 안전성 또는 품질을 평가하는 데 도움을 주는 파트너, 당사의 제휴사, 귀하가 귀하의 X 계정에 연결한 다른 서비스)로부터 귀하에 관한 정보를 받을 수 있습니다.",
+      "article": null,
       "verified": true
      }
     ],
     "recipients": [
      {
       "name": "광고주",
-      "purpose": "광고 참여 및 효과 측정",
+      "purpose": "광고에 대한 이용자 참여 정보 수집",
       "purpose_type": "ads",
       "data_items": [
+       "광고 참여 정보",
+       "X에서 생성된 식별자",
        "쿠키 식별자",
-       "IP 주소",
-       "광고 참여 정보"
+       "IP 주소"
       ],
       "data_types": [
-       "device",
-       "behavior"
+       "behavior",
+       "device"
       ],
+      "required": null
+     },
+     {
+      "name": "제3자 파트너(비즈니스 파트너)",
+      "purpose": "제품·서비스 제공 및 운영 지원, 수신자의 자체 독립 목적(인공지능 모델 훈련 포함)",
+      "purpose_type": "other",
+      "data_items": [],
+      "data_types": [],
+      "required": false
+     },
+     {
+      "name": "다른 웹사이트, 앱 및 제3자(API·임베드 이용)",
+      "purpose": "X에 공개된 정보 이용(뉴스 보도, 발언 분석 등)",
+      "purpose_type": "other",
+      "data_items": [
+       "X에 공개된 정보"
+      ],
+      "data_types": [
+       "other"
+      ],
+      "required": null
+     },
+     {
+      "name": "제3자 웹 클라이언트·애플리케이션 등",
+      "purpose": "이용자가 승인·지시한 계정 접근 및 정보 공유",
+      "purpose_type": "service",
+      "data_items": [],
+      "data_types": [],
+      "required": false
+     },
+     {
+      "name": "당사의 제휴사",
+      "purpose": "제품 및 서비스 제공",
+      "purpose_type": "service",
+      "data_items": [],
+      "data_types": [],
+      "required": null
+     },
+     {
+      "name": "합병·인수 등에 따른 새로운 사업체",
+      "purpose": "경영권 변동에 따른 정보 공유·판매·이전",
+      "purpose_type": "other",
+      "data_items": [],
+      "data_types": [],
       "required": null
      }
     ],
@@ -382,7 +630,12 @@
      },
      {
       "text": "이러한 서비스 제공자에는 결제를 중개하는 결제 서비스 제공자, 당사의 다양한 블로그 및 위키를 호스팅하는 서비스 제공자, 당사가 당사의 서비스 이용 현황을 파악할 수 있도록 하는 서비스 제공자, 잠재적 고용주에게 지원자 및 채용 정보 데이터를 송수신하기 위한 지원자 추적 시스템 제공자, 연령 확인 솔루션을 지원하는 서비스 제공자 및 사기 탐지 서비스 제공자가 포함됩니다.",
-      "article": null,
+      "article": "3.2",
+      "verified": true
+     },
+     {
+      "text": "또한, 당사는 당사의 서비스들을 제공하는 데 도움이 되도록 데이터 센터 및 클라우드 서비스 제공자를 이용할 뿐만 아니라 전 세계 곳곳에 소재하는 당사의 제휴사, 제3자 파트너 및 서비스 제공자와 협업합니다.",
+      "article": "6.2",
       "verified": true
      }
     ],
@@ -393,14 +646,34 @@
       "task_type": "payment"
      },
      {
+      "name": "블로그 및 위키 호스팅 서비스 제공자",
+      "task": "블로그 및 위키 호스팅",
+      "task_type": "infrastructure"
+     },
+     {
+      "name": "서비스 이용 현황 파악 서비스 제공자",
+      "task": "서비스 이용 현황 파악",
+      "task_type": "analytics"
+     },
+     {
       "name": "지원자 추적 시스템 제공자",
-      "task": "채용 정보 데이터 송수신",
+      "task": "지원자 및 채용 정보 데이터 송수신",
       "task_type": "other"
      },
      {
-      "name": "연령 확인 솔루션 제공자",
-      "task": "연령 확인",
+      "name": "연령 확인 솔루션 지원 서비스 제공자",
+      "task": "연령 확인 솔루션 지원",
       "task_type": "other"
+     },
+     {
+      "name": "사기 탐지 서비스 제공자",
+      "task": "사기 탐지",
+      "task_type": "other"
+     },
+     {
+      "name": "데이터 센터 및 클라우드 서비스 제공자",
+      "task": "서비스 제공 지원(데이터 센터·클라우드)",
+      "task_type": "infrastructure"
      }
     ]
    },
@@ -408,35 +681,22 @@
     "found": true,
     "evidence": [
      {
-      "text": "X는 사용자들이 안전하고 신뢰할 수 있는 서비스를 이용할 수 있도록 국경을 넘어 전 세계 여러 국가로 정보를 전송해야만 합니다.",
+      "text": "귀하가 X를 이용하여 전 세계 국가의 사람들과 글로벌 대화에 원활하게 참여하는 것과 같이, X는 사용자들이 안전하고 신뢰할 수 있는 서비스를 이용할 수 있도록 국경을 넘어 전 세계 여러 국가로 정보를 전송해야만 합니다.",
       "article": "6.2",
       "verified": true
      },
      {
-      "text": "X는 유럽연합(EU)-미국 데이터 개인정보 보호 프레임워크(DPF), 스위스-미국 DPF 및 영국으로 확대한 EU-미국 DPF에 참여하고 있습니다.",
+      "text": "또한, 당사는 당사의 서비스들을 제공하는 데 도움이 되도록 데이터 센터 및 클라우드 서비스 제공자를 이용할 뿐만 아니라 전 세계 곳곳에 소재하는 당사의 제휴사, 제3자 파트너 및 서비스 제공자와 협업합니다.",
+      "article": "6.2",
+      "verified": true
+     },
+     {
+      "text": "국가 간에 데이터를 이동하기 전에 당사는 데이터에 발생할 수 있는 위험을 살펴보고, 해당되는 경우 표준 계약 조항(SCC)을 활용하여 귀하의 데이터 권리가 보호되도록 보장합니다.",
       "article": "6.2",
       "verified": true
      }
     ],
-    "transfers": [
-     {
-      "recipient": "X Corp. 및 글로벌 제휴사/파트너",
-      "country": "미국 등 전 세계",
-      "data_items": [
-       "개인정보 전반"
-      ],
-      "data_types": [
-       "identity",
-       "contact",
-       "device",
-       "behavior",
-       "payment"
-      ],
-      "purpose": "서비스 제공 및 운영",
-      "purpose_type": "service",
-      "required": true
-     }
-    ]
+    "transfers": []
    },
    "ads_marketing": {
     "found": true,
@@ -459,9 +719,7 @@
     "marketing_messages": {
      "provided": true,
      "required": false,
-     "channels": [
-      "email"
-     ]
+     "channels": []
     }
    },
    "location": {
@@ -471,11 +729,16 @@
       "text": "귀하가 X를 사용할 때, 당사는 관련성 있는 광고의 게재를 포함하여 귀하가 기대하는 서비스를 제공하기 위해 귀하의 대략적인 위치에 대한 일부 정보를 수집합니다.",
       "article": "1.2",
       "verified": true
+     },
+     {
+      "text": "또한, 귀하는 계정 설정에서 이를 활성화함으로써 귀하의 현재 정확한 위치 또는 귀하가 이전에 X를 사용한 장소를 공유하도록 선택할 수 있습니다.",
+      "article": "1.2",
+      "verified": true
      }
     ],
     "collected": true,
-    "purpose": "관련성 있는 광고 게재 및 서비스 제공",
-    "required": false
+    "purpose": "관련성 있는 광고 게재를 포함해 이용자가 기대하는 서비스 제공",
+    "required": true
    },
    "children_under_14": {
     "found": true,
@@ -484,9 +747,19 @@
       "text": "당사의 서비스는 아동을 대상으로 하지 않으므로 귀하가 13세 미만인 경우 당사의 서비스를 이용할 수 없습니다.",
       "article": "7",
       "verified": true
+     },
+     {
+      "text": "또한, 귀하는 귀하의 국가에서 개인정보 처리에 대하여 동의할 수 있는 연령이어야 합니다(일부 국가에서는 귀하의 부모 또는 법정대리인이 귀하를 대신하여 동의할 수 있도록 허용할 수도 있습니다).",
+      "article": "7",
+      "verified": true
+     },
+     {
+      "text": "13세 미만의 어린이가 개인정보를 제공했다는 사실을 알게 된 경우, 당사는 해당 정보를 삭제하고 해당 어린이의 계정을 해지하기 위한 조치를 취합니다.",
+      "article": "7",
+      "verified": true
      }
     ],
-    "accepts_children": false,
+    "accepts_children": null,
     "guardian_consent": null,
     "method": null
    },
@@ -494,15 +767,33 @@
     "found": true,
     "evidence": [
      {
-      "text": "귀하의 계정을 비활성화하려면 여기에 제시된 지침을 따르세요.",
-      "article": "5.2",
+      "text": "귀하는 여기에서 귀하의 개인정보 보호 설정 및 기타 계정 기능을 관리할 수 있습니다.",
+      "article": "5.3",
+      "verified": true
+     },
+     {
+      "text": "개인정보 및 보안 설정에서 '비즈니스 파트너와 데이터 공유' 메뉴를 통해 X가 이러한 파트너에게 귀하의 개인정보를 공유할지 여부를 관리할 수 있습니다.",
+      "article": "3.1",
+      "verified": true
+     },
+     {
+      "text": "귀하는 당사의 개인정보 처리방침 문의 페이지를 이용하여 당사에 연락하거나 아래의 적절한 주소로 당사에 서신을 송부할 수 있습니다.",
+      "article": "10",
       "verified": true
      }
     ],
     "methods": [
      {
       "channel": "in_app",
-      "detail": "계정 설정 내 비활성화 메뉴"
+      "detail": "개인정보 보호 설정 및 계정 기능 관리 (개인정보 및 보안 설정 > 비즈니스 파트너와 데이터 공유)"
+     },
+     {
+      "channel": "web",
+      "detail": "개인정보 처리방침 문의 페이지"
+     },
+     {
+      "channel": "other",
+      "detail": "X Corp. 주소(Attn: Privacy Policy Inquiry)로 서신 송부"
      }
     ]
    }
