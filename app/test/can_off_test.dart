@@ -150,6 +150,18 @@ void main() {
     expect(tester.widget<TextButton>(offAll).onPressed, isNull);
   });
 
+  testWidgets('끄기 추천 배지는 글자만큼만 넓고, 카운터는 한 줄이에요', (tester) async {
+    await _pump(tester, _ok, size: const Size(402, 1600));
+    final badge = find.text(CanOffTab.recommendBadge).first;
+    final pill = find.ancestor(of: badge, matching: find.byType(Container));
+    expect(
+      tester.getSize(pill.first).width,
+      lessThan(tester.getSize(badge).width + 40),
+    );
+    final counter = find.text(CanOffTab.counter(0, 4));
+    expect(tester.getSize(counter).height, lessThan(17 * 1.2 * 1.5));
+  });
+
   testWidgets('토글하면 카운터가 바뀌고, 모두 끄기로 한 번에 꺼요', (tester) async {
     await _pump(tester, _ok);
     final ids = [for (final item in _ok.optionalItems) item.id];
