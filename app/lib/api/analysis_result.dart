@@ -117,7 +117,37 @@ class AnalysisResult {
   /// 직접 만든 결과는 비어 있어요.
   final Map<String, dynamic> json;
 
-  String get displayName => appName ?? '이름 모를 앱';
+  String get displayName => appName ?? unnamedApp;
+
+  /// 이름을 모르는 앱 (Figma `269:7418`)
+  static const unnamedApp = '이름 없는 앱';
+
+  /// 사용자가 넣은 이름·종류로 바꾼 결과 (T45). 원본 JSON도 같이 바꿔요.
+  AnalysisResult renamed(String name, AppCategory category) => AnalysisResult(
+    analyzedAt: analyzedAt,
+    appName: name,
+    category: category,
+    sourceType: sourceType,
+    overall: overall,
+    overallRuleId: overallRuleId,
+    summary: summary,
+    levelCounts: levelCounts,
+    shownCount: shownCount,
+    cards: cards,
+    optionalItems: optionalItems,
+    optionalCount: optionalCount,
+    withdrawGuide: withdrawGuide,
+    metrics: metrics,
+    extracted: extracted,
+    disclaimer: disclaimer,
+    json: json.isEmpty
+        ? json
+        : Map.unmodifiable({
+            ...json,
+            'app_name': name,
+            'category': category.name,
+          }),
+  );
 }
 
 /// 항목별 신호등 행 + 근거 시트

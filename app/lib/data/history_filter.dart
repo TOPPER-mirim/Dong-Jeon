@@ -115,5 +115,9 @@ String historyCaption(HistoryRecord r, DateTime now) {
   final when = HistoryGroup.of(r.savedAt, now) == HistoryGroup.today
       ? koreanTime(r.savedAt)
       : dotDate(r.savedAt);
-  return '${r.category.label} · $when';
+  // 이름도 종류도 모르는 기록 (Figma `269:7418`)
+  final category = r.appName == null && r.category == AppCategory.etc
+      ? '카테고리 없음'
+      : r.category.label;
+  return '$category · $when';
 }

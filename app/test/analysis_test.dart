@@ -4,9 +4,11 @@ import 'dart:io';
 import 'package:dongjeon/api/analysis_service.dart';
 import 'package:dongjeon/api/dify_stream.dart';
 import 'package:dongjeon/screens/analysis/analysis_screen.dart';
+import 'package:dongjeon/screens/analysis/app_name_form.dart';
 import 'package:dongjeon/screens/analysis/failure_guide.dart';
 import 'package:dongjeon/screens/analysis/loading_step.dart';
 import 'package:dongjeon/screens/analysis/result_screen.dart';
+import 'package:dongjeon/screens/analysis/summary_tab.dart';
 import 'package:dongjeon/screens/home/inspect_card.dart';
 import 'package:dongjeon/screens/home/inspect_request.dart';
 import 'package:dongjeon/theme/app_colors.dart';
@@ -40,6 +42,9 @@ AnalysisFailed _failed([
   AnalysisFailureKind kind = AnalysisFailureKind.network,
 ]) => AnalysisFailed(AnalysisError(kind: kind, message: '연결이 끊겼어요.'));
 
+/// 결과 화면에서 이름을 넣은 기록 (T45)
+final renamed = <(String, String, AppCategory)>[];
+
 Future<(ManualService, List<AnalysisResult>)> open(
   WidgetTester tester, {
   Size size = const Size(402, 874),
@@ -63,7 +68,10 @@ Future<(ManualService, List<AnalysisResult>)> open(
                 saveRecord: (result) async {
                   if (saveFails) throw StateError('저장 공간 없음');
                   saved.add(result);
+                  return 'record-${saved.length}';
                 },
+                renameRecord: (id, name, category) async =>
+                    renamed.add((id, name, category)),
               ),
             ),
           ),
@@ -136,6 +144,59 @@ void main() {
     expect(boxColor().a, lessThan(AppColors.surface.a));
     await tester.pump(LoadingStep.fadeDuration);
     expect(boxColor(), AppColors.surface);
+  });
+
+  testWidgets('이름을 못 찾은 결과는 이름을 넣으면 그 기록을 고쳐요 (T45)', (tester) async {
+    renamed.clear();
+    final (service, _) = await open(tester);
+    final unnamed = AnalysisResult.fromJson({
+      ...(_ok as AnalysisCompleted).result.json,
+      'app_name': null,
+      'category': 'etc',
+    });
+    service.send(AnalysisCompleted(unnamed));
+    await tester.pump(AnalysisScreen.doneHold);
+    await tester.pumpAndSettle();
+    expect(find.text(AppNameForm.title), findsOneWidget);
+    expect(find.textContaining(SummaryTab.unnamedCaption), findsOneWidget);
+
+    await tester.enterText(find.byKey(const ValueKey('app-name')), ' 토끼톡 ');
+    await tester.tap(find.text('SNS'));
+    await tester.pump();
+    await tester.ensureVisible(find.text(AppNameForm.saveLabel));
+    await tester.tap(find.text(AppNameForm.saveLabel));
+    await tester.pumpAndSettle();
+    expect(renamed, [('record-1', '토끼톡', AppCategory.sns)]);
+    expect(find.text(AppNameForm.title), findsNothing);
+    expect(find.textContaining('SNS · '), findsOneWidget);
+  });
+
+  testWidgets('"나중에"를 누르면 이름 입력을 숨겨요', (tester) async {
+    renamed.clear();
+    final (service, _) = await open(tester);
+    service.send(
+      AnalysisCompleted(
+        AnalysisResult.fromJson({
+          ...(_ok as AnalysisCompleted).result.json,
+          'app_name': null,
+        }),
+      ),
+    );
+    await tester.pump(AnalysisScreen.doneHold);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text(AppNameForm.laterLabel));
+    await tester.tap(find.text(AppNameForm.laterLabel));
+    await tester.pumpAndSettle();
+    expect(find.text(AppNameForm.title), findsNothing);
+    expect(renamed, isEmpty);
+  });
+
+  testWidgets('이름이 있는 결과에는 이름 입력이 나오지 않아요', (tester) async {
+    final (service, _) = await open(tester);
+    service.send(_ok);
+    await tester.pump(AnalysisScreen.doneHold);
+    await tester.pumpAndSettle();
+    expect(find.text(AppNameForm.title), findsNothing);
   });
 
   testWidgets('기록 저장에 실패해도 결과는 보여줘요', (tester) async {

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dongjeon/api/analysis_service.dart';
 import 'package:dongjeon/api/dify_stream.dart';
 import 'package:dongjeon/screens/analysis/evidence_sheet.dart';
+import 'package:dongjeon/screens/analysis/app_name_form.dart';
 import 'package:dongjeon/screens/analysis/result_screen.dart';
 import 'package:dongjeon/screens/analysis/summary_tab.dart';
 import 'package:dongjeon/theme/app_theme.dart';
@@ -25,6 +26,8 @@ Future<void> _pump(
   WidgetTester tester,
   AnalysisResult result, {
   Size size = const Size(402, 874),
+  String? notice,
+  Future<void> Function(String, AppCategory)? onRename,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -32,7 +35,7 @@ Future<void> _pump(
   await tester.pumpWidget(
     MaterialApp(
       theme: buildAppTheme(),
-      home: ResultScreen(result: result),
+      home: ResultScreen(result: result, notice: notice, onRename: onRename),
     ),
   );
   await tester.pumpAndSettle();
@@ -410,5 +413,35 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     }
+  }
+
+  testWidgets('녹화를 10장만 검사했으면 위에 안내를 띄워요', (tester) async {
+    await _pump(tester, _ok, notice: ResultScreen.framesNotice(10));
+    expect(find.text(ResultScreen.framesNotice(10)), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  for (final (size, scale) in [
+    (const Size(320, 568), 1.0),
+    (const Size(360, 640), 1.5),
+  ]) {
+    testWidgets('이름 입력: ${size.width.toInt()} 폭, 글자 $scale배에서도 깨지지 않아요', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final unnamed = AnalysisResult.fromJson({..._ok.json, 'app_name': null});
+      await _pump(
+        tester,
+        unnamed,
+        size: size,
+        notice: ResultScreen.framesNotice(10),
+        onRename: (_, _) async {},
+      );
+      expect(find.text(AppNameForm.title), findsOneWidget);
+      await tester.drag(find.byType(ListView), const Offset(0, -600));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    });
   }
 }

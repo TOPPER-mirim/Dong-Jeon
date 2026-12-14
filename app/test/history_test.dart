@@ -305,6 +305,44 @@ void main() {
       expect(find.text('연락처·위치 정보가 광고 업체 3곳에 제공돼요'), findsNWidgets(2));
     });
 
+    testWidgets('이름 없는 기록은 "이름 넣기"로 결과를 열고, 이름을 넣으면 기록이 바뀌어요 (T45)', (
+      tester,
+    ) async {
+      final storage = MemoryHistoryStorage();
+      final unnamed = AnalysisResult.fromJson({
+        ..._load('result_ok').json,
+        'app_name': null,
+        'category': 'etc',
+      });
+      final store = await _storeWith([(unnamed, _now)], storage);
+      await _pump(tester, store);
+      expect(find.text(AnalysisResult.unnamedApp), findsOneWidget);
+      expect(find.textContaining('카테고리 없음'), findsOneWidget);
+
+      await tester.tap(find.text('이름 넣기'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('app-name')), '토끼톡');
+      await tester.tap(find.text('게임'));
+      await tester.pump();
+      await tester.ensureVisible(find.text('저장'));
+      await tester.tap(find.text('저장'));
+      await tester.pumpAndSettle();
+
+      final record = store.records.single;
+      expect(record.appName, '토끼톡');
+      expect(record.category, AppCategory.game);
+      expect(record.toResult()?.appName, '토끼톡');
+      // 앱을 다시 켜도 남아 있어요.
+      final reopened = AnalysisHistoryStore(storage: storage);
+      await reopened.load();
+      expect(reopened.records.single.displayName, '토끼톡');
+
+      await tester.tap(find.byTooltip('뒤로가기'));
+      await tester.pumpAndSettle();
+      expect(find.text('토끼톡'), findsOneWidget);
+      expect(find.text('이름 넣기'), findsNothing);
+    });
+
     testWidgets('왼쪽으로 밀면 지우고, 되돌리기로 살려요', (tester) async {
       final store = await _storeWith([(_load('result_ok'), _now)]);
       await _pump(tester, store);

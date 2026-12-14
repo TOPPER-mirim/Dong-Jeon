@@ -61,6 +61,10 @@ abstract final class AppColors {
   static const boxBorder = Color(0xFFECEEF0);
   static const boxDashed = Color(0xFFD5D9DE);
 
+  /// 앱 이름 입력칸 테두리, "나중에" 버튼 바탕 (Figma `269:7978`)
+  static const inputBorder = Color(0xFFE5E8EB);
+  static const restBackground = Color(0xFFF2F4F6);
+
   // 배경·선
   static const background = Color(0xFFFCFCFC);
   static const surface = Color(0xFFFFFFFF);

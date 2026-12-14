@@ -11,6 +11,7 @@ import '../floating/record_preview_screen.dart';
 import '../widgets/app_bottom_sheet.dart';
 import '../widgets/app_gnb.dart';
 import 'analysis/analysis_screen.dart';
+import 'analysis/result_screen.dart';
 import 'explore_screen.dart';
 import 'history_screen.dart';
 import 'home/floating_card.dart';
@@ -148,8 +149,16 @@ class _MainShellState extends State<MainShell> with RouteAware {
     final analyze = await navigator.push<bool>(
       MaterialPageRoute(builder: (_) => RecordPreviewScreen(frames: frames)),
     );
-    final images = (await frames)?.images ?? const [];
-    _afterPreview(navigator, analyze, images, 'record');
+    final picked = await frames;
+    _afterPreview(
+      navigator,
+      analyze,
+      picked?.images ?? const [],
+      'record',
+      notice: picked != null && picked.truncated
+          ? ResultScreen.framesNotice(picked.images.length)
+          : null,
+    );
   }
 
   /// 확인 화면에서 고른 대로: 검사하기(true) → 분석, 다시 찍기(false) → 가입하던 앱으로, 뒤로(null) → 앱에 머묾
@@ -157,8 +166,9 @@ class _MainShellState extends State<MainShell> with RouteAware {
     NavigatorState navigator,
     bool? analyze,
     List<Uint8List> images,
-    String name,
-  ) {
+    String name, {
+    String? notice,
+  }) {
     if (!mounted || analyze == null) return;
     if (!analyze) {
       _floating.moveToBack();
@@ -179,6 +189,7 @@ class _MainShellState extends State<MainShell> with RouteAware {
               ),
           ]),
           service: widget.createService(),
+          notice: notice,
         ),
       ),
     );

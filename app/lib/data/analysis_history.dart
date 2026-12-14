@@ -6,12 +6,22 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../api/analysis_result.dart';
 import '../theme/risk_level.dart';
 
-/// 분석이 끝난 결과를 기록에 남기는 함수
-typedef SaveAnalysisRecord = Future<void> Function(AnalysisResult result);
+/// 분석이 끝난 결과를 기록에 남기는 함수. 남긴 기록의 id를 돌려줘요 (못 남기면 null).
+typedef SaveAnalysisRecord = Future<String?> Function(AnalysisResult result);
 
 /// 분석 화면이 결과를 받으면 한 번 불러요.
-Future<void> saveAnalysisRecord(AnalysisResult result) =>
+Future<String?> saveAnalysisRecord(AnalysisResult result) =>
     AnalysisHistoryStore.instance.add(result);
+
+/// 이름 없는 기록에 사용자가 이름·종류를 넣는 함수 (T45)
+typedef RenameAnalysisRecord =
+    Future<void> Function(String id, String name, AppCategory category);
+
+Future<void> renameAnalysisRecord(
+  String id,
+  String name,
+  AppCategory category,
+) => AnalysisHistoryStore.instance.rename(id, name, category);
 
 /// 기록 한 건 (T24)
 ///
@@ -61,7 +71,7 @@ class HistoryRecord {
   /// 결과 화면을 다시 여는 데 쓰는 결과 JSON (근거 문장을 뺀 것)
   final Map<String, dynamic> resultJson;
 
-  String get displayName => appName ?? '이름 모를 앱';
+  String get displayName => appName ?? AnalysisResult.unnamedApp;
 
   /// 저장된 결과로 결과 화면을 열어요. 형식이 맞지 않으면 null.
   AnalysisResult? toResult() {
@@ -195,10 +205,36 @@ class AnalysisHistoryStore extends ChangeNotifier {
     }
   }
 
-  Future<void> add(AnalysisResult result) async {
+  Future<String> add(AnalysisResult result) async {
     await load();
     final record = HistoryRecord.fromResult(result, now());
     _records = List.unmodifiable([record, ..._records].take(maxRecords));
+    notifyListeners();
+    await _save();
+    return record.id;
+  }
+
+  /// 기록의 앱 이름·종류를 바꿔요. 결과 JSON 안의 값도 같이 바꿔서 다시 열어도 같아요.
+  Future<void> rename(String id, String name, AppCategory category) async {
+    await load();
+    _records = List.unmodifiable([
+      for (final r in _records)
+        if (r.id != id)
+          r
+        else
+          HistoryRecord(
+            id: r.id,
+            savedAt: r.savedAt,
+            appName: name,
+            category: category,
+            overall: r.overall,
+            resultJson: {
+              ...r.resultJson,
+              'app_name': name,
+              'category': category.name,
+            },
+          ),
+    ]);
     notifyListeners();
     await _save();
   }
