@@ -16,6 +16,8 @@ class AppListRow extends StatelessWidget {
     required this.caption,
     this.icon,
     this.showArrow = false,
+    this.unnamed = false,
+    this.trailing,
     this.onTap,
   });
 
@@ -30,6 +32,12 @@ class AppListRow extends StatelessWidget {
 
   /// 기록 목록처럼 오른쪽에 `>`를 보여줄지
   final bool showArrow;
+
+  /// 이름을 모르는 앱이면 이름을 회색으로 보여줘요 (Figma `269:7483`).
+  final bool unnamed;
+
+  /// 오른쪽 끝에 놓는 것 (기록의 "이름 넣기")
+  final Widget? trailing;
 
   final VoidCallback? onTap;
 
@@ -70,6 +78,10 @@ class AppListRow extends StatelessWidget {
                 ],
               ),
             ),
+            if (trailing case final widget?) ...[
+              const SizedBox(width: AppSpacing.m),
+              widget,
+            ],
             if (showArrow) ...[
               const SizedBox(width: AppSpacing.xl),
               const ArrowRightIcon(),
@@ -91,7 +103,11 @@ class AppListRow extends StatelessWidget {
                 appName,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppText.of(16, weight: AppText.semiBold),
+                style: AppText.of(
+                  16,
+                  weight: AppText.semiBold,
+                  color: unnamed ? AppColors.textMuted : AppColors.textPrimary,
+                ),
               ),
             ),
             const SizedBox(width: AppSpacing.xs),

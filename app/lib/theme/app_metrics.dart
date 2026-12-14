@@ -22,6 +22,9 @@ abstract final class AppRadius {
   /// 버튼, 앱 아이콘, 원문 상자
   static const double m = 12;
 
+  /// 앱 이름 입력칸
+  static const double ml = 10;
+
   /// 홈의 아코디언
   static const double l = 16;
 

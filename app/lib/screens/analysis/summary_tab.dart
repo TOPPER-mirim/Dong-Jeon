@@ -99,7 +99,11 @@ class SummaryTab extends StatefulWidget {
     super.key,
     required this.result,
     required this.onShowOptionalItems,
+    this.nameForm,
   });
+
+  /// 이름을 찾지 못한 앱의 종합 카드 아래 줄 (Figma `269:8002`)
+  static const unnamedCaption = '이름을 찾지 못한 앱';
 
   static const highlightTitle = '3줄 요약';
   static const mustKnowTitle = '꼭 알아야 할 것';
@@ -116,6 +120,9 @@ class SummaryTab extends StatefulWidget {
   /// 근거 시트의 "꺼도 되는 항목 확인하기"(그 카드의 항목과 함께),
   /// "이건 꺼도 돼요 보기"(null)를 눌렀을 때
   final ValueChanged<String?> onShowOptionalItems;
+
+  /// 종합 카드 안에 넣는 앱 이름 입력 (T45). null이면 넣지 않아요.
+  final Widget? nameForm;
 
   @override
   State<SummaryTab> createState() => _SummaryTabState();
@@ -167,6 +174,7 @@ class _SummaryTabState extends State<SummaryTab> {
           mustKnow: mustKnow,
           onOpen: (card) => _openEvidence(context, card),
           onShowOptionalItems: () => widget.onShowOptionalItems(null),
+          nameForm: widget.nameForm,
         ),
         // 디자인: 종합 카드 → 42 → 항목별 신호등
         const SizedBox(height: 42),
@@ -267,9 +275,11 @@ class _OverallCard extends StatelessWidget {
     required this.mustKnow,
     required this.onOpen,
     required this.onShowOptionalItems,
+    this.nameForm,
   });
 
   final AnalysisResult result;
+  final Widget? nameForm;
   final List<SignalCard> mustKnow;
   final ValueChanged<SignalCard> onOpen;
   final VoidCallback onShowOptionalItems;
@@ -318,10 +328,11 @@ class _OverallCard extends StatelessWidget {
                     ),
                     const SizedBox(height: AppSpacing.m),
                     Text(
-                      '${result.category.label} · '
+                      '${result.appName == null ? SummaryTab.unnamedCaption : result.category.label} · '
                       '${formatAnalyzedDate(result.analyzedAt)}',
                       style: AppText.of(
-                        16,
+                        // 이름이 없으면 글이 길어서 시안대로 작게 (Figma `269:8002`)
+                        result.appName == null ? 14 : 16,
                         weight: AppText.medium,
                         color: AppColors.textBody,
                       ),
@@ -331,6 +342,14 @@ class _OverallCard extends StatelessWidget {
               ),
             ],
           ),
+          if (nameForm case final form?) ...[
+            const SizedBox(height: AppSpacing.xxl),
+            const Divider(height: 1, color: AppColors.dividerStrong),
+            const SizedBox(height: 18),
+            form,
+            const SizedBox(height: AppSpacing.xxl),
+            const Divider(height: 1, color: AppColors.dividerStrong),
+          ],
           const SizedBox(height: AppSpacing.xl),
           // 디자인: 3줄 요약은 카드 안쪽에서 12 더 들어가요 (32 - 20).
           Padding(

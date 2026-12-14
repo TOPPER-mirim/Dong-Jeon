@@ -30,11 +30,17 @@ class AnalysisScreen extends StatefulWidget {
     required this.input,
     required this.service,
     this.saveRecord = saveAnalysisRecord,
+    this.renameRecord = renameAnalysisRecord,
+    this.notice,
   });
 
   final AnalysisInput input;
   final AnalysisService service;
   final SaveAnalysisRecord saveRecord;
+  final RenameAnalysisRecord renameRecord;
+
+  /// 결과 화면 위에 띄울 안내 ([ResultScreen.notice])
+  final String? notice;
 
   /// 이 시간이 지나도 끝나지 않으면 오래 걸린다고 알려요.
   static const slowAfter = Duration(seconds: 20);
@@ -64,6 +70,9 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
   bool _completed = false;
   bool _slow = false;
 
+  /// 결과를 남긴 기록의 id. 결과 화면에서 이름을 넣으면 이 기록을 고쳐요.
+  Future<String?> _saved = Future.value();
+
   @override
   void initState() {
     super.initState();
@@ -91,7 +100,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
       case AnalysisCompleted(:final result):
         _slowTimer?.cancel();
         setState(() => _completed = true);
-        unawaited(_save(result));
+        _saved = _save(result);
         _doneTimer = Timer(AnalysisScreen.doneHold, () => _showResult(result));
       case AnalysisFailed(:final error):
         _slowTimer?.cancel();
@@ -99,10 +108,10 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
     }
   }
 
-  /// 기록을 남기지 못해도 결과는 보여줘요.
-  Future<void> _save(AnalysisResult result) async {
+  /// 기록을 남기지 못해도 결과는 보여줘요. 남긴 기록의 id를 돌려줘요.
+  Future<String?> _save(AnalysisResult result) async {
     try {
-      await widget.saveRecord(result);
+      return await widget.saveRecord(result);
     } catch (e, stack) {
       FlutterError.reportError(
         FlutterErrorDetails(
@@ -111,6 +120,7 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
           stack: stack,
         ),
       );
+      return null;
     }
   }
 
@@ -119,8 +129,18 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
     final route = ModalRoute.of(context);
     // 나가는 중이면 결과 화면을 띄우지 않아요.
     if (route == null || !route.isActive) return;
+    final saved = _saved;
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute<void>(builder: (_) => ResultScreen(result: result)),
+      MaterialPageRoute<void>(
+        builder: (_) => ResultScreen(
+          result: result,
+          notice: widget.notice,
+          onRename: (name, category) async {
+            final id = await saved;
+            if (id != null) await widget.renameRecord(id, name, category);
+          },
+        ),
+      ),
     );
   }
 

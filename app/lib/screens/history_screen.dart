@@ -73,7 +73,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
       return;
     }
     Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => ResultScreen(result: result)),
+      MaterialPageRoute<void>(
+        builder: (_) => ResultScreen(
+          result: result,
+          onRename: (name, category) =>
+              widget.store.rename(record.id, name, category),
+        ),
+      ),
     );
   }
 
@@ -203,11 +209,51 @@ class _HistoryScreenState extends State<HistoryScreen> {
               level: r.overall,
               caption: historyCaption(r, now),
               icon: CategoryAppIcon(r.category),
-              showArrow: true,
+              showArrow: r.appName != null,
+              unnamed: r.appName == null,
+              trailing: r.appName == null
+                  ? _NameButton(onTap: () => _open(r))
+                  : null,
               onTap: () => _open(r),
             ),
           ),
       ],
+    );
+  }
+}
+
+/// 이름 없는 기록의 "이름 넣기" (Figma `269:7486`). 결과를 열면 이름을 넣을 수 있어요.
+class _NameButton extends StatelessWidget {
+  const _NameButton({required this.onTap});
+
+  static const label = '이름 넣기';
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.sectionTint,
+      shape: const StadiumBorder(),
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.l,
+            vertical: AppSpacing.m,
+          ),
+          child: Text(
+            label,
+            style: AppText.of(
+              13,
+              weight: AppText.bold,
+              color: AppColors.main,
+              height: 1.2,
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

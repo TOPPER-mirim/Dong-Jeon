@@ -121,7 +121,7 @@ Dify 노드 **제목 앞에 `[1]`~`[4]`를 붙이는 것이 약속**이다. 앱�
 | `schema_version` | `"1.0"` | | 형식 버전. 앱은 모르는 버전이면 "앱을 업데이트해 주세요" |
 | `status` | `"ok"` | | |
 | `analyzed_at` | `"YYYY-MM-DD"` | 요약 헤더, 근거 시트 "분석일" | 한국 날짜. 화면엔 `2026.11.27`로 표시 |
-| `app_name` | string \| null | 기록, 둘러보기 | null이면 앱이 "이름 모를 앱"으로 표시 |
+| `app_name` | string \| null | 기록, 둘러보기 | null이면 앱이 "이름 없는 앱"으로 표시하고, 결과 화면에서 사용자가 이름·종류를 넣으면 기기 기록만 고친다 (T45) |
 | `category` | `sns` `shopping` `game` `study` `etc` | 요약 헤더 "쇼핑 · 날짜", 비교 탭 | 표시명: SNS/쇼핑/게임/학습/기타. `etc`면 비교 탭에 "비교할 앱이 없어요" |
 | `source_type` | `image` `video` `url` `text` | | |
 | `overall` | `danger` `caution` `normal` | 요약 헤더 캐릭터·"종합 위험도" | 확인 불가는 종합 등급이 될 수 없음 |

@@ -5,12 +5,14 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../api/analysis_service.dart';
 import '../../data/catalog.dart';
+import 'analysis_assets.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_metrics.dart';
 import '../../theme/app_text.dart';
 import '../../widgets/app_icons.dart';
 import '../../widgets/app_segmented_tabs.dart';
 import '../main_shell.dart';
+import 'app_name_form.dart';
 import 'can_off_tab.dart';
 import 'compare_tab.dart';
 import 'summary_tab.dart';
@@ -21,7 +23,14 @@ class ResultScreen extends StatefulWidget {
     super.key,
     required this.result,
     this.loadAverages = loadCategoryAverages,
+    this.onRename,
+    this.notice,
   });
+
+  /// 녹화에서 장면을 [maxFrames]장만 골라 검사했을 때 위에 띄우는 안내 (Figma `269:7978`)
+  static String framesNotice(int maxFrames) =>
+      '녹화가 길어서 장면 $maxFrames장만 골라 검사했어요. '
+      '빠진 부분이 있으면 그 화면을 캡처해 다시 검사해 주세요.';
 
   static const title = '분석 결과';
   static const tabs = ['요약', '이건 꺼도 돼요', '동종 앱 비교'];
@@ -34,12 +43,25 @@ class ResultScreen extends StatefulWidget {
   /// 비교 탭의 카테고리 평균을 읽는 함수
   final Future<Map<AppCategory, CategoryAverage>> Function() loadAverages;
 
+  /// 앱 이름을 모르는 결과에 이름을 넣으면 불러요 (기록 고치기, T45).
+  /// null이면 이름 입력을 보여주지 않아요.
+  final Future<void> Function(String name, AppCategory category)? onRename;
+
+  /// 탭 위에 띄우는 안내
+  final String? notice;
+
   @override
   State<ResultScreen> createState() => _ResultScreenState();
 }
 
 class _ResultScreenState extends State<ResultScreen> {
   int _tab = 0;
+
+  /// 이름을 넣으면 바뀌어요.
+  late AnalysisResult _result = widget.result;
+
+  /// "나중에"를 누르면 이 화면에서만 숨겨요.
+  late bool _askName = widget.onRename != null && widget.result.appName == null;
 
   /// "이건 꺼도 돼요"에서 고른 항목. 화면을 닫으면 사라지고, 저장도 전송도 하지 않아요.
   Set<String> _agreedIds = const {};
@@ -68,12 +90,34 @@ class _ResultScreenState extends State<ResultScreen> {
   void _explore(AppCategory? category) =>
       openExplore(context, category: category);
 
+  void _rename(String name, AppCategory category) {
+    setState(() {
+      _result = _result.renamed(name, category);
+      _askName = false;
+      _compareCategory = null;
+    });
+    widget.onRename?.call(name, category);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text("'$name'(으)로 기록에 저장했어요.")));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Column(
         children: [
           const _ResultHeader(),
+          if (widget.notice case final notice?)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.screen,
+                AppSpacing.screen,
+                AppSpacing.screen,
+                0,
+              ),
+              child: _Notice(notice),
+            ),
           const SizedBox(height: AppSpacing.xl),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.screen),
@@ -86,20 +130,27 @@ class _ResultScreenState extends State<ResultScreen> {
           Expanded(
             child: switch (_tab) {
               0 => SummaryTab(
-                result: widget.result,
+                result: _result,
                 onShowOptionalItems: _showOptional,
+                nameForm: _askName
+                    ? AppNameForm(
+                        initialCategory: _result.category,
+                        onSave: _rename,
+                        onLater: () => setState(() => _askName = false),
+                      )
+                    : null,
               ),
               ResultScreen.canOffTab => CanOffTab(
-                result: widget.result,
+                result: _result,
                 agreedIds: _agreedIds,
                 onChanged: (ids) => setState(() => _agreedIds = ids),
                 onShowSummary: () => _select(0),
                 focusField: _focusField,
               ),
               _ => CompareTab(
-                result: widget.result,
+                result: _result,
                 averages: _averages,
-                category: _compareCategory ?? widget.result.category,
+                category: _compareCategory ?? _result.category,
                 onPickCategory: (category) =>
                     setState(() => _compareCategory = category),
                 onExplore: _explore,
@@ -107,7 +158,7 @@ class _ResultScreenState extends State<ResultScreen> {
               ),
             },
           ),
-          _Disclaimer(widget.result.disclaimer),
+          _Disclaimer(_result.disclaimer),
         ],
       ),
     );
@@ -183,6 +234,35 @@ class _ResultHeader extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// 탭 위의 파란 안내 상자 (Figma `269:7984`)
+class _Notice extends StatelessWidget {
+  const _Notice(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, AppSpacing.l, 12),
+      decoration: BoxDecoration(
+        color: AppColors.sectionTint,
+        borderRadius: BorderRadius.circular(AppRadius.m),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 1),
+            child: SvgPicture.asset(AnalysisAssets.info),
+          ),
+          const SizedBox(width: AppSpacing.m),
+          Expanded(child: Text(text, style: AppText.of(14))),
+        ],
       ),
     );
   }

@@ -129,7 +129,10 @@ void main() {
                 looked.add(input);
                 return findAnalyzedApp(_catalog, input);
               },
-              saveRecord: (r) async => saved.add(r),
+              saveRecord: (r) async {
+                saved.add(r);
+                return null;
+              },
             ),
           ),
         ),

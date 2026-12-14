@@ -147,13 +147,13 @@ void main() {
       expect(result.cards.any((c) => c.level == RiskLevel.unknown), isTrue);
     });
 
-    test('이름이 없으면 "이름 모를 앱", 모르는 카테고리는 기타예요', () {
+    test('이름이 없으면 "이름 없는 앱", 모르는 카테고리는 기타예요', () {
       final result = AnalysisResult.fromJson(
         readMock('result_ok.json')
           ..['app_name'] = null
           ..['category'] = 'music',
       );
-      expect(result.displayName, '이름 모를 앱');
+      expect(result.displayName, '이름 없는 앱');
       expect(result.category, AppCategory.etc);
     });
 
