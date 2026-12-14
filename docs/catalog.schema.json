@@ -7,7 +7,7 @@
   "additionalProperties": false,
   "required": ["schema_version", "updated_at", "category_avg", "apps"],
   "$defs": {
-    "category": { "enum": ["sns", "shopping", "game", "study"] },
+    "category": { "enum": ["sns", "shopping", "game", "study", "etc"] },
     "avg": {
       "type": "object", "additionalProperties": false,
       "required": ["app_count", "collected_item_count", "third_party_count"],
