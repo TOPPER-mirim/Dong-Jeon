@@ -4,7 +4,7 @@ import 'dart:io';
 
 import 'package:dongjeon/api/analysis_service.dart';
 import 'package:dongjeon/api/dify_stream.dart';
-import 'package:dongjeon/floating/capture_preview_screen.dart';
+import 'package:dongjeon/floating/capture_check_screen.dart';
 import 'package:dongjeon/floating/floating_button.dart';
 import 'package:dongjeon/screens/analysis/analysis_screen.dart';
 import 'package:dongjeon/screens/analysis/result_screen.dart';
@@ -237,9 +237,9 @@ void captureFlowTests() {
     testWidgets('확인 → 검사하기 → 결과, 결과를 닫으면 가입하던 앱으로', (tester) async {
       await pumpShell(tester);
       expect(native.calls, contains('readCapture'));
-      expect(find.byType(CapturePreviewScreen), findsOneWidget);
+      expect(find.byType(CaptureCheckScreen), findsOneWidget);
 
-      await tester.tap(find.text(CapturePreviewScreen.analyzeLabel));
+      await tester.tap(find.text(CaptureCheckScreen.analyzeLabel));
       // 로딩 스피너가 계속 돌아서 pumpAndSettle 대신 시간을 넘겨요.
       for (var i = 0; i < 4; i++) {
         await tester.pump(const Duration(milliseconds: 300));
@@ -269,7 +269,7 @@ void captureFlowTests() {
     testWidgets('글자를 못 읽어 링크로 넣기를 누르면 앱에 머물며 링크 탭을 열어요', (tester) async {
       addTearDown(() => inspectRequests.value = null);
       await pumpShell(tester);
-      await tester.tap(find.text(CapturePreviewScreen.analyzeLabel));
+      await tester.tap(find.text(CaptureCheckScreen.analyzeLabel));
       for (var i = 0; i < 4; i++) {
         await tester.pump(const Duration(milliseconds: 300));
       }
@@ -289,19 +289,62 @@ void captureFlowTests() {
       expect(native.movedToBack, 0);
     });
 
-    testWidgets('다시 찍기를 누르면 분석하지 않고 가입하던 앱으로', (tester) async {
+    testWidgets('다시 캡처를 누르면 분석하지 않고 가입하던 앱으로', (tester) async {
       await pumpShell(tester);
-      await tester.tap(find.text(CapturePreviewScreen.retakeLabel));
+      await tester.tap(find.text(CaptureCheckScreen.retakeLabel));
       await tester.pumpAndSettle();
       expect(service.runs, isEmpty);
       expect(native.movedToBack, 1);
     });
 
+    testWidgets('한 장 더 찍으면 앞의 캡처와 함께 확인하고 같이 검사해요 (T46)', (tester) async {
+      await pumpShell(tester);
+      await tester.tap(find.text(CaptureCheckScreen.addLabel));
+      await tester.pumpAndSettle();
+      expect(native.movedToBack, 1);
+      expect(find.byType(CaptureCheckScreen), findsNothing);
+
+      await native.send('onAction', {
+        'action': FloatingButton.actionCapture,
+        'path': '/cache/floating_capture/capture_2.png',
+      });
+      await tester.pumpAndSettle();
+      expect(find.text('2/2'), findsOneWidget);
+      await tester.tap(find.text('2장 ${CaptureCheckScreen.analyzeLabel}'));
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      final input = service.runs.single.$1 as ImagesInput;
+      expect(input.images.map((f) => f.filename), [
+        'capture_01.png',
+        'capture_02.png',
+      ]);
+    });
+
+    testWidgets('확인 화면을 닫으면 모아 둔 캡처도 버리고 앱에 머물러요', (tester) async {
+      await pumpShell(tester);
+      await tester.tap(find.text(CaptureCheckScreen.addLabel));
+      await tester.pumpAndSettle();
+      await native.send('onAction', {
+        'action': FloatingButton.actionCapture,
+        'path': '/cache/floating_capture/capture_2.png',
+      });
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('닫기'));
+      await tester.pumpAndSettle();
+      await native.send('onAction', {
+        'action': FloatingButton.actionCapture,
+        'path': '/cache/floating_capture/capture_3.png',
+      });
+      await tester.pumpAndSettle();
+      expect(find.text('1/1'), findsOneWidget);
+    });
+
     testWidgets('확인 화면에서 뒤로 가면 앱에 머물러요', (tester) async {
       await pumpShell(tester);
-      await tester.tap(find.byTooltip('뒤로가기'));
+      await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.byType(CapturePreviewScreen), findsNothing);
+      expect(find.byType(CaptureCheckScreen), findsNothing);
       expect(service.runs, isEmpty);
       expect(native.movedToBack, 0);
     });
@@ -323,7 +366,7 @@ void captureFlowTests() {
         'path': '/x.png',
       });
       await tester.pumpAndSettle();
-      expect(find.byType(CapturePreviewScreen), findsNothing);
+      expect(find.byType(CaptureCheckScreen), findsNothing);
       expect(find.textContaining('캡처를 불러오지 못했어요'), findsOneWidget);
     });
   });
