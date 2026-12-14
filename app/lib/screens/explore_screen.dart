@@ -11,9 +11,11 @@ import '../widgets/category_icon.dart';
 import '../widgets/app_search_field.dart';
 import 'analysis/result_screen.dart';
 import 'empty_message.dart';
+import 'home/inspect_card.dart' show InspectTab;
+import 'home/inspect_request.dart';
 import 'main_shell.dart';
 
-/// 다른 앱 둘러보기 (Figma `43:486`, T25)
+/// 다른 앱 둘러보기 (Figma `43:486`, T25. 최종 디자인 `272:9983`·`272:10734`, T49)
 ///
 /// 미리 분석한 앱(`assets/catalog.json`)을 검색·카테고리로 찾고, 누르면 저장된 결과로 결과 화면을 바로 열어요.
 /// 이때는 기록에 남기지 않아요 (내가 분석한 것이 아니므로).
@@ -31,6 +33,13 @@ class ExploreScreen extends StatefulWidget {
 
   static const searchHint = '앱 이름으로 찾기';
   static const loadError = '앱 목록을 불러오지 못했어요';
+
+  /// 검색 결과가 없을 때 (최종 디자인 `272:10734`, T49)
+  static String noResultTitle(String query) => "'$query' 분석 결과가 없어요";
+  static const noCategoryTitle = '이 카테고리에는 아직 앱이 없어요';
+  static const noResultBody =
+      '동전이 미리 분석한 앱 30여 개 중에서 찾았어요.\n직접 검사하면 바로 결과를 볼 수 있어요.';
+  static const inspectLabel = '이 앱 직접 분석하기';
 
   @override
   State<ExploreScreen> createState() => _ExploreScreenState();
@@ -115,9 +124,11 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 hasScrollBody: false,
                 child: EmptyMessage(
                   title: query.isEmpty
-                      ? '이 카테고리에는 아직 앱이 없어요'
-                      : '‘$query’에 맞는 앱이 없어요',
-                  body: '다른 이름이나 카테고리로 찾아보세요.',
+                      ? ExploreScreen.noCategoryTitle
+                      : ExploreScreen.noResultTitle(query),
+                  body: ExploreScreen.noResultBody,
+                  actionLabel: ExploreScreen.inspectLabel,
+                  onAction: () => openInspect(context, InspectTab.file),
                 ),
               )
             else
