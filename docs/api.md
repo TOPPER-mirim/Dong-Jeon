@@ -250,6 +250,8 @@ Dify 노드 **제목 앞에 `[1]`~`[4]`를 붙이는 것이 약속**이다. 앱�
 | `apps[].icon` | 목록 아이콘 | `null`이면 카테고리 아이콘 |
 | `apps[].result` | 누르면 결과 화면 | 3절 결과 그대로 → **분석 없이 결과 화면을 바로 연다**. `app_name`·`category`는 이 행 값과 같다 |
 
+- `apps[].category`에는 `etc`(기타)도 들어간다 (둘러보기 "기타" 칩, 링크 재사용 시트). `category_avg`는 4개 카테고리만 있어서 기타 앱의 비교 탭은 "비교할 앱이 없어요" (T50).
+
 **배포 방식: 앱 assets에 넣어 빌드 (2026-11-29 결정)**
 - `python data/scripts/export_catalog.py --copy-to app/assets/catalog.json`으로 만든 파일을 앱이 `assets/catalog.json`으로 읽는다 (`pubspec.yaml`의 assets에 등록, T25).
 - 이유: 가장 단순하고 오프라인에서도 된다. 30여 개 결과라 수백 KB. 사전 분석은 대회 기간에 몇 번만 갱신하므로 다시 빌드해도 된다.

@@ -57,7 +57,8 @@ def build(apps, results, updated_at=None):
     rows, entries = [], []
     for a in apps:
         r = results.get(a["app_id"])
-        if a.get("status") != "완료" or not r or r.get("status") != "ok" or a["category"] not in CATEGORIES:
+        # "기타"(etc) 앱도 넣는다 (둘러보기 "기타" 칩·링크 재사용, T50). 평균은 CATEGORIES 4개만 낸다
+        if a.get("status") != "완료" or not r or r.get("status") != "ok" or a["category"] not in CATEGORIES + ["etc"]:
             continue
         r = dict(r, app_name=a["app_name"], category=a["category"])
         rows.append({"app_id": a["app_id"], "app_name": a["app_name"], "category": a["category"], "overall": r["overall"],

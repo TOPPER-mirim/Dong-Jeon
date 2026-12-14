@@ -33,6 +33,22 @@ class _CountingService implements AnalysisService {
 }
 
 void main() {
+  test('"기타" 앱(ChatGPT 등)도 catalog에 있어서 링크로 찾을 수 있어요 (T50)', () {
+    expect(
+      _catalog.apps
+          .where((a) => a.category == AppCategory.etc)
+          .map((a) => a.appId),
+      containsAll(['chatgpt', 'toss', 'kakaot', 'melon', 'naverwebtoon']),
+    );
+    expect(
+      findAnalyzedApp(
+        _catalog,
+        const UrlInput('https://openai.com/ko-KR/policies/kr-privacy-policy/'),
+      )?.appId,
+      'chatgpt',
+    );
+  });
+
   group('같은 처리방침 주소 비교 (policyUrlKey)', () {
     test('http/https, www., 대소문자, 끝의 /, #, 언어·추적 값은 무시해요', () {
       final key = policyUrlKey('https://www.kakao.com/policy/privacy');
