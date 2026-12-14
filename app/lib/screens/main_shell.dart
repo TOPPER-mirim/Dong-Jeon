@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../api/analysis_service.dart';
-import '../floating/capture_preview_screen.dart';
+import '../floating/capture_check_screen.dart';
 import '../floating/floating_button.dart';
 import '../floating/record_frames.dart';
 import '../floating/record_preview_screen.dart';
@@ -71,6 +71,10 @@ class _MainShellState extends State<MainShell> with RouteAware {
   /// 플로팅 캡처를 분석하는 중. 결과를 닫고 돌아오면 가입하던 앱으로 보내요.
   bool _returnToCaller = false;
 
+  /// "+ 한 장 더"로 모아 둔 캡처 (가린 뒤). 다음 캡처와 함께 확인 화면에 보여줘요.
+  /// 메모리에만 있고, 검사하거나 확인 화면을 닫으면 비워요.
+  List<Uint8List> _pendingCaptures = const [];
+
   @override
   void initState() {
     super.initState();
@@ -114,7 +118,7 @@ class _MainShellState extends State<MainShell> with RouteAware {
     }
   }
 
-  /// 캡처 → 확인 → 분석(로딩) → 결과 → 기록 저장 (T30). 결과를 닫으면 가입하던 앱으로 돌아가요.
+  /// 캡처 → 확인(가리기, T46) → 분석(로딩) → 결과 → 기록 저장 (T30). 결과를 닫으면 가입하던 앱으로 돌아가요.
   Future<void> _analyzeCapture(String path) async {
     final navigator = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
@@ -130,10 +134,22 @@ class _MainShellState extends State<MainShell> with RouteAware {
       );
       return;
     }
-    final analyze = await navigator.push<bool>(
-      MaterialPageRoute(builder: (_) => CapturePreviewScreen(images: [bytes])),
+    final images = [..._pendingCaptures, bytes];
+    _pendingCaptures = const [];
+    final decision = await navigator.push<CaptureDecision>(
+      MaterialPageRoute(builder: (_) => CaptureCheckScreen(images: images)),
     );
-    _afterPreview(navigator, analyze, [bytes], 'capture');
+    if (!mounted) return;
+    switch (decision) {
+      case null:
+        // 닫으면 모아 둔 캡처도 버리고 앱에 머물러요.
+        break;
+      case AnalyzeCaptures(:final images):
+        _afterPreview(navigator, true, images, 'capture');
+      case AddCapture(:final images) || RetakeCapture(:final images):
+        _pendingCaptures = images;
+        _floating.moveToBack();
+    }
   }
 
   /// 녹화 → 장면 고르기 → 확인 → 분석 → 결과 (T30). 캡처와 같은 흐름이고, 장면 여러 장을 images로 보내요.
