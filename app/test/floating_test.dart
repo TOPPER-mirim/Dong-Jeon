@@ -9,6 +9,7 @@ import 'package:dongjeon/floating/floating_button.dart';
 import 'package:dongjeon/screens/analysis/analysis_screen.dart';
 import 'package:dongjeon/screens/analysis/result_screen.dart';
 import 'package:dongjeon/screens/home/floating_card.dart';
+import 'package:dongjeon/screens/home/inspect_request.dart';
 import 'package:dongjeon/screens/main_shell.dart';
 import 'package:dongjeon/widgets/app_toggle.dart';
 import 'package:flutter/material.dart';
@@ -263,6 +264,29 @@ void captureFlowTests() {
       await tester.pumpAndSettle();
       expect(find.byType(ResultScreen), findsNothing);
       expect(native.movedToBack, 1);
+    });
+
+    testWidgets('글자를 못 읽어 링크로 넣기를 누르면 앱에 머물며 링크 탭을 열어요', (tester) async {
+      addTearDown(() => inspectRequests.value = null);
+      await pumpShell(tester);
+      await tester.tap(find.text(CapturePreviewScreen.analyzeLabel));
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      service.runs.single.$2.add(
+        AnalysisFailed(
+          AnalysisError(
+            kind: AnalysisFailureKind.result,
+            code: AnalysisErrorCode.unreadable,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('링크로 넣기'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AnalysisScreen), findsNothing);
+      expect(find.byKey(const ValueKey('inspect-link')), findsOneWidget);
+      expect(native.movedToBack, 0);
     });
 
     testWidgets('다시 찍기를 누르면 분석하지 않고 가입하던 앱으로', (tester) async {

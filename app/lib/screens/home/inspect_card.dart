@@ -10,6 +10,7 @@ import '../../widgets/app_primary_button.dart';
 import '../../widgets/dashed_border.dart';
 import 'home_assets.dart';
 import 'input_validation.dart';
+import 'inspect_request.dart';
 import 'media_picker.dart';
 
 enum InspectTab {
@@ -67,7 +68,31 @@ class _InspectCardState extends State<InspectCard> {
   bool _picking = false;
 
   @override
+  void initState() {
+    super.initState();
+    inspectRequests.addListener(_onInspectRequest);
+  }
+
+  /// 분석 실패 화면에서 "다른 파일 올리기"·"링크로 넣기"를 눌렀을 때
+  void _onInspectRequest() {
+    final request = inspectRequests.value;
+    if (request == null) return;
+    setState(() {
+      _tab = request.tab;
+      // 읽지 못한 파일이 그대로 남아 있지 않게 비워요.
+      if (request.tab == InspectTab.file) {
+        _files = const [];
+        _fileError = null;
+      }
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) Scrollable.ensureVisible(context, alignment: 0.5);
+    });
+  }
+
+  @override
   void dispose() {
+    inspectRequests.removeListener(_onInspectRequest);
     _link.dispose();
     _text.dispose();
     super.dispose();

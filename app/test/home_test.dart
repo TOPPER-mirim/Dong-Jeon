@@ -8,6 +8,7 @@ import 'package:dongjeon/screens/analysis/result_screen.dart';
 import 'package:dongjeon/screens/home/home_texts.dart';
 import 'package:dongjeon/screens/home/input_validation.dart';
 import 'package:dongjeon/screens/home/inspect_card.dart';
+import 'package:dongjeon/screens/home/inspect_request.dart';
 import 'package:dongjeon/screens/home_screen.dart';
 import 'package:dongjeon/theme/app_theme.dart';
 import 'package:flutter/foundation.dart';
@@ -227,9 +228,13 @@ void main() {
     expect(find.text(message.replaceAll('. ', '.\n')), findsOne);
     expect(find.byType(ResultScreen), findsNothing);
 
-    await tester.tap(find.text('돌아가기'));
+    // 링크 탭이 열리고, 입력한 글은 텍스트 탭에 남아 있어요.
+    addTearDown(() => inspectRequests.value = null);
+    await tester.tap(find.text('링크로 넣기'));
     await tester.pumpAndSettle();
-    // 입력한 글은 남아 있어서 다시 시도할 수 있어요.
+    expect(find.byKey(const ValueKey('inspect-link')), findsOneWidget);
+    await tapVisible(tester, find.byKey(const ValueKey('inspect-tab-text')));
+    await tester.pumpAndSettle();
     expect(find.text('글'), findsOneWidget);
   });
 

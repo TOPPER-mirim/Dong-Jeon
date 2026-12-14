@@ -4,8 +4,11 @@ import 'dart:io';
 import 'package:dongjeon/api/analysis_service.dart';
 import 'package:dongjeon/api/dify_stream.dart';
 import 'package:dongjeon/screens/analysis/analysis_screen.dart';
+import 'package:dongjeon/screens/analysis/failure_guide.dart';
 import 'package:dongjeon/screens/analysis/loading_step.dart';
 import 'package:dongjeon/screens/analysis/result_screen.dart';
+import 'package:dongjeon/screens/home/inspect_card.dart';
+import 'package:dongjeon/screens/home/inspect_request.dart';
 import 'package:dongjeon/theme/app_colors.dart';
 import 'package:dongjeon/theme/app_theme.dart';
 import 'package:flutter/material.dart';
@@ -91,6 +94,11 @@ void main() {
       service.send(AnalysisProgress(stage));
       await tester.pump();
       expect(checks(tester), [for (var i = 1; i <= 4; i++) i < stage.number]);
+      expect(find.text('4단계 중 ${stage.number}단계'), findsOneWidget);
+      final current = tester
+          .widgetList<LoadingStep>(find.byType(LoadingStep))
+          .where((step) => step.current);
+      expect(current.single.message, stage.message);
     }
 
     service.send(_ok);
@@ -106,13 +114,13 @@ void main() {
     expect(saved, hasLength(1));
   });
 
-  testWidgets('체크가 켜질 때 상자 색이 서서히 바뀌어요', (tester) async {
+  testWidgets('단계가 시작될 때 상자 색이 서서히 바뀌어요', (tester) async {
     final (service, _) = await open(tester);
     Color boxColor() {
       final box = tester.widget<DecoratedBox>(
         find
             .descendant(
-              of: find.byKey(const ValueKey('loading-step-1')),
+              of: find.byKey(const ValueKey('loading-step-2')),
               matching: find.byType(DecoratedBox),
             )
             .first,
@@ -143,14 +151,75 @@ void main() {
   testWidgets('20초가 지나면 오래 걸린다고 알려요', (tester) async {
     final (service, _) = await open(tester);
     await tester.pump(const Duration(seconds: 19));
-    expect(find.text(AnalysisScreen.slowNotice), findsNothing);
+    expect(find.text(AnalysisScreen.slowTitle), findsNothing);
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text(AnalysisScreen.slowNotice), findsOneWidget);
+    expect(find.text(AnalysisScreen.slowTitle), findsOneWidget);
     expect(tester.takeException(), isNull);
 
     service.send(_failed());
     await tester.pumpAndSettle();
-    expect(find.text(AnalysisScreen.slowNotice), findsNothing);
+    expect(find.text(AnalysisScreen.slowTitle), findsNothing);
+  });
+
+  testWidgets('오래 걸릴 때만 취소할 수 있고, 누르면 분석을 끊고 돌아가요', (tester) async {
+    // 테스트 글꼴은 실제보다 넓어서 안내가 한 줄씩 들어가게 줄여요.
+    tester.platformDispatcher.textScaleFactorTestValue = 0.8;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final (service, saved) = await open(tester);
+    final stepTop = tester.getTopLeft(find.byType(LoadingStep).first);
+    expect(find.text(AnalysisScreen.cancelLabel).hitTestable(), findsNothing);
+
+    await tester.pump(AnalysisScreen.slowAfter);
+    expect(
+      tester.getTopLeft(find.byType(LoadingStep).first),
+      stepTop,
+      reason: '안내가 나타나도 단계가 밀리지 않아요',
+    );
+    await tester.tap(find.text(AnalysisScreen.cancelLabel));
+    await tester.pumpAndSettle();
+    expect(find.byType(AnalysisScreen), findsNothing);
+    expect(service.cancelled, 1);
+    expect(saved, isEmpty);
+  });
+
+  testWidgets('글자를 못 읽으면 해결 방법과 다른 입력으로 가는 버튼을 보여줘요', (tester) async {
+    addTearDown(() => inspectRequests.value = null);
+    final (service, _) = await open(tester);
+    service.send(
+      AnalysisFailed(
+        AnalysisError(
+          kind: AnalysisFailureKind.result,
+          code: AnalysisErrorCode.unreadable,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(FailureGuide.unreadableTitle), findsOneWidget);
+    expect(find.text('이렇게 해 보세요'), findsOneWidget);
+    expect(find.textContaining('확대해서'), findsNothing);
+    expect(find.text('다시 시도'), findsNothing);
+
+    await tester.tap(find.text('링크로 넣기'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AnalysisScreen), findsNothing);
+    expect(inspectRequests.value?.tab, InspectTab.link);
+  });
+
+  test('실패 이유마다 할 수 있는 일이 있고, 동전 버튼 안내는 쓸 수 있을 때만', () {
+    for (final code in AnalysisErrorCode.values) {
+      final error = AnalysisError(kind: AnalysisFailureKind.result, code: code);
+      final web = FailureGuide.of(error, canRecord: false);
+      expect(web.actions, isNotEmpty);
+      expect(web.tips.join(), isNot(contains('동전 버튼')), reason: code.code);
+    }
+    final unreadable = AnalysisError(
+      kind: AnalysisFailureKind.result,
+      code: AnalysisErrorCode.unreadable,
+    );
+    expect(
+      FailureGuide.of(unreadable, canRecord: true).tips.join(),
+      contains('동전 버튼'),
+    );
   });
 
   testWidgets('실패하면 다시 시도할 수 있고, 처음 단계부터 다시 시작해요', (tester) async {
@@ -160,7 +229,7 @@ void main() {
     service.send(_failed());
     await tester.pumpAndSettle();
     expect(find.text('연결이 끊겼어요.'), findsOneWidget);
-    expect(find.text(AnalysisScreen.errorTitle), findsOneWidget);
+    expect(find.text(FailureGuide.defaultTitle), findsOneWidget);
     expect(find.byType(LoadingStep), findsNothing);
     expect(saved, isEmpty);
 
@@ -169,7 +238,7 @@ void main() {
     expect(service.runs, hasLength(2));
     expect(service.cancelled, 1);
     expect(checks(tester), [false, false, false, false]);
-    expect(find.text(AnalysisScreen.slowNotice), findsNothing);
+    expect(find.text(AnalysisScreen.slowTitle), findsNothing);
   });
 
   for (final kind in [
