@@ -99,9 +99,12 @@ Future<void> expectLoadingThenResult(WidgetTester tester) async {
   expect(find.textContaining('법률 자문'), findsOneWidget);
 }
 
-bool startEnabled(WidgetTester tester) =>
+bool startEnabled(
+  WidgetTester tester, [
+  String label = InspectCard.startLabel,
+]) =>
     tester
-        .widget<FilledButton>(find.widgetWithText(FilledButton, '분석 시작'))
+        .widget<FilledButton>(find.widgetWithText(FilledButton, label))
         .onPressed !=
     null;
 
@@ -113,15 +116,16 @@ void main() {
         picked: [_file('a.png'), _file('b.png')],
       );
       expect(find.text(InspectCard.captureNotice), findsOneWidget);
-      expect(find.text('분석 시작'), findsNothing);
+      expect(startEnabled(tester), isFalse);
 
       await tapVisible(tester, find.text('업로드 파일 선택'));
       await tester.pumpAndSettle();
-      expect(find.text('캡처 2장을 골랐어요'), findsOneWidget);
+      expect(find.text('a.png'), findsOneWidget);
+      expect(find.text('b.png'), findsOneWidget);
       // 고르기만 해서는 분석을 시작하지 않아요.
       expect(service.inputs, isEmpty);
 
-      await tapVisible(tester, find.text('분석 시작'));
+      await tapVisible(tester, find.text(InspectCard.fileStartLabel(2)));
       await expectLoadingThenResult(tester);
       final input = service.inputs.single as ImagesInput;
       expect(input.images.map((f) => f.filename), ['a.png', 'b.png']);
@@ -131,8 +135,8 @@ void main() {
       final service = await pumpHome(tester, picked: [_file('rec.mp4')]);
       await tapVisible(tester, find.text('업로드 파일 선택'));
       await tester.pumpAndSettle();
-      expect(find.text('영상 1개를 골랐어요'), findsOneWidget);
-      await tapVisible(tester, find.text('분석 시작'));
+      expect(find.textContaining('영상 · '), findsOneWidget);
+      await tapVisible(tester, find.text(InspectCard.fileStartLabel(1)));
       await expectLoadingThenResult(tester);
       expect(service.inputs.single, isA<VideoInput>());
     });
@@ -160,7 +164,7 @@ void main() {
       await tapVisible(tester, find.text('업로드 파일 선택'));
       await tester.pumpAndSettle();
       expect(find.text(videoNotOnWeb), findsOneWidget);
-      expect(find.text('영상 1개를 골랐어요'), findsNothing);
+      expect(startEnabled(tester), isFalse);
       expect(started, isEmpty);
     });
 
@@ -173,7 +177,7 @@ void main() {
       final field = find.byKey(const ValueKey('inspect-link'));
       await tester.enterText(field, '그냥 글자');
       await tester.pump();
-      await tapVisible(tester, find.text('분석 시작'));
+      await tapVisible(tester, find.text(InspectCard.startLabel));
       await tester.pumpAndSettle();
       expect(find.textContaining('링크 모양이 아니에요'), findsOneWidget);
       expect(service.inputs, isEmpty);
@@ -181,7 +185,7 @@ void main() {
       await tester.enterText(field, ' example.com/privacy ');
       await tester.pump();
       expect(find.textContaining('링크 모양이 아니에요'), findsNothing);
-      await tapVisible(tester, find.text('분석 시작'));
+      await tapVisible(tester, find.text(InspectCard.startLabel));
       await expectLoadingThenResult(tester);
       expect(
         (service.inputs.single as UrlInput).url,
@@ -201,7 +205,7 @@ void main() {
         '제1조\n개인정보를 수집해요.',
       );
       await tester.pump();
-      await tapVisible(tester, find.text('분석 시작'));
+      await tapVisible(tester, find.text(InspectCard.startLabel));
       await expectLoadingThenResult(tester);
       expect(
         (service.inputs.single as PastedTextInput).text,
@@ -216,7 +220,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('inspect-text')), '글');
     await tester.pump();
-    await tapVisible(tester, find.text('분석 시작'));
+    await tapVisible(tester, find.text(InspectCard.startLabel));
     for (var i = 0; i < 4; i++) {
       await tester.pump(const Duration(milliseconds: 200));
     }
@@ -239,12 +243,19 @@ void main() {
   });
 
   group('파일 첨부 안내', () {
-    testWidgets('영상과 사진을 같이 고르면 받지 않아요', (tester) async {
-      await pumpHome(tester, picked: [_file('a.png'), _file('rec.mp4')]);
+    testWidgets('영상과 사진을 같이 고르면 영상만 빨갛게 남기고 사진만 검사해요', (tester) async {
+      final service = await pumpHome(
+        tester,
+        picked: [_file('a.png'), _file('rec.mp4'), _file('b.heic')],
+      );
       await tapVisible(tester, find.text('업로드 파일 선택'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('영상은 1개만'), findsOneWidget);
-      expect(find.text('분석 시작'), findsNothing);
+      expect(find.text(videoWithOthers), findsOneWidget);
+      expect(find.text(unsupportedFile), findsOneWidget);
+      await tapVisible(tester, find.text(InspectCard.fileStartLabel(1)));
+      await expectLoadingThenResult(tester);
+      final input = service.inputs.single as ImagesInput;
+      expect(input.images.map((f) => f.filename), ['a.png']);
     });
 
     testWidgets('고르지 않고 닫으면 그대로예요', (tester) async {
@@ -252,37 +263,69 @@ void main() {
       await tapVisible(tester, find.text('업로드 파일 선택'));
       await tester.pumpAndSettle();
       expect(find.text('업로드 파일 선택'), findsOneWidget);
-      expect(find.text('분석 시작'), findsNothing);
+      expect(startEnabled(tester), isFalse);
     });
 
-    testWidgets('캡처를 빼면 번호와 장수가 바뀌어요', (tester) async {
+    testWidgets('더 추가하면 뒤에 붙고, X로 빼면 개수가 바뀌어요', (tester) async {
       await pumpHome(tester, picked: [_file('a.png'), _file('b.png')]);
       await tapVisible(tester, find.text('업로드 파일 선택'));
       await tester.pumpAndSettle();
-      await tapVisible(tester, find.byTooltip('1번 캡처 빼기'));
+      await tapVisible(tester, find.text(InspectCard.addMoreLabel));
       await tester.pumpAndSettle();
-      expect(find.text('캡처 1장을 골랐어요'), findsOneWidget);
-      await tapVisible(tester, find.byTooltip('1번 캡처 빼기'));
+      expect(find.text(InspectCard.fileStartLabel(4)), findsOneWidget);
+      await tapVisible(tester, find.byTooltip('a.png 빼기').first);
       await tester.pumpAndSettle();
+      expect(find.text(InspectCard.fileStartLabel(3)), findsOneWidget);
+      for (var i = 0; i < 3; i++) {
+        await tapVisible(tester, find.byIcon(Icons.close).first);
+        await tester.pumpAndSettle();
+      }
       expect(find.text('업로드 파일 선택'), findsOneWidget);
     });
 
     test('파일 검사', () {
-      expect(checkFiles([_file('a.png'), _file('b.JPG')]), isNull);
-      expect(checkFiles([_file('rec.mov')]), isNull);
-      expect(checkFiles([_file('rec.mov')], allowVideo: false), videoNotOnWeb);
-      expect(checkFiles([_file('a.png')], allowVideo: false), isNull);
-      expect(checkFiles([_file('a.heic')]), contains('PNG'));
-      expect(checkFiles([_file('a.mp4'), _file('b.mp4')]), contains('영상은'));
+      List<String?> check(List<String> names, {bool allowVideo = true}) =>
+          fileProblems([
+            for (final n in names) _file(n),
+          ], allowVideo: allowVideo);
+      expect(check(['a.png', 'b.JPG']), [null, null]);
+      expect(check(['rec.mov']), [null]);
+      expect(check(['rec.mov'], allowVideo: false), [videoNotOnWeb]);
+      expect(check(['a.heic', 'b.png']), [unsupportedFile, null]);
+      expect(check(['a.mp4', 'b.mp4']), [null, videoWithOthers]);
+      expect(check(['a.mp4', 'b.png']), [videoWithOthers, null]);
+      final eleven = check([for (var i = 0; i < 11; i++) '$i.png']);
+      expect(eleven.last, tooManyImages);
+      expect(eleven.where((p) => p == null), hasLength(10));
       expect(
-        checkFiles([for (var i = 0; i < 11; i++) _file('$i.png')]),
-        contains('10장'),
+        fileProblems([UploadFile(bytes: Uint8List(0), filename: 'a.png')]),
+        [emptyFile],
       );
-      expect(
-        checkFiles([UploadFile(bytes: Uint8List(0), filename: 'a.png')]),
-        contains('내용이 없는'),
-      );
+      expect(fileSizeLabel(340 * 1024), '340KB');
+      expect(fileSizeLabel(1258291), '1.2MB');
     });
+  });
+
+  testWidgets('링크: 붙여넣기를 누르면 복사한 주소가 들어가요', (tester) async {
+    await pumpHome(tester);
+    await tapVisible(tester, find.byKey(const ValueKey('inspect-tab-link')));
+    await tester.pumpAndSettle();
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async => call.method == 'Clipboard.getData'
+          ? {'text': ' https://a.com/privacy '}
+          : null,
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await tapVisible(tester, find.text(InspectCard.pasteLabel));
+    await tester.pumpAndSettle();
+    expect(find.text('https://a.com/privacy'), findsOneWidget);
+    expect(startEnabled(tester), isTrue);
   });
 
   test('링크 형식 검사', () {

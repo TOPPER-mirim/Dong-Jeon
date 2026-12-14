@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../api/analysis_input.dart';
@@ -50,7 +51,15 @@ class InspectCard extends StatefulWidget {
   static const uploadHintWeb = '이미지 업로드가 가능합니다.';
 
   /// 캡처·붙여넣기 전에 보여주는 안내
-  static const captureNotice = '캡처하기 전에 이름·전화번호 같은 개인정보는 가려 주세요.';
+  static const captureNotice = '캡처에 이름·전화번호가 보이면 가린 뒤 올려 주세요.';
+
+  static const startLabel = '검사 시작';
+  static String fileStartLabel(int n) => '파일 $n개 $startLabel';
+  static const addMoreLabel = '+ 파일 더 추가하기';
+  static const linkLabel = '개인정보 처리방침 링크';
+  static const pasteLabel = '붙여넣기';
+  static const linkHint = "앱 설정 › 약관 및 정책에서 '개인정보 처리방침' 링크를\n복사할 수 있어요.";
+  static const legalNote = '동전의 분석은 법률 자문이 아니에요.';
   static const pasteNotice = '붙여 넣기 전에 이름·전화번호 같은 개인정보는 지워 주세요.';
 
   @override
@@ -103,6 +112,7 @@ class _InspectCardState extends State<InspectCard> {
     setState(() => _tab = tab);
   }
 
+  /// 갤러리에서 골라 지금 목록 뒤에 붙여요.
   Future<void> _pick() async {
     if (_picking) return;
     setState(() => _picking = true);
@@ -117,13 +127,9 @@ class _InspectCardState extends State<InspectCard> {
     if (!mounted) return;
     setState(() {
       _picking = false;
-      // 고르지 않고 닫으면 이전 상태를 그대로 둬요.
-      if (picked != null && picked.isEmpty) return;
-      if (picked != null) {
-        error = checkFiles(picked, allowVideo: widget.allowVideo);
-        if (error == null) _files = picked;
-      }
       _fileError = error;
+      // 고르지 않고 닫으면 이전 상태를 그대로 둬요.
+      if (picked != null && picked.isNotEmpty) _files = [..._files, ...picked];
     });
   }
 
@@ -131,6 +137,16 @@ class _InspectCardState extends State<InspectCard> {
     setState(() {
       _files = [..._files]..removeAt(index);
       _fileError = null;
+    });
+  }
+
+  Future<void> _paste() async {
+    final data = await Clipboard.getData(Clipboard.kTextPlain);
+    final text = data?.text?.trim();
+    if (!mounted || text == null || text.isEmpty) return;
+    setState(() {
+      _link.text = text;
+      _linkError = null;
     });
   }
 
@@ -147,81 +163,122 @@ class _InspectCardState extends State<InspectCard> {
     widget.onStart(input);
   }
 
+  /// 아래 "검사 시작" 버튼. 누를 수 없으면 null.
+  (String, VoidCallback?) _startButton() {
+    switch (_tab) {
+      case InspectTab.file:
+        final valid = validFiles(_files, allowVideo: widget.allowVideo);
+        return (
+          valid.isEmpty
+              ? InspectCard.startLabel
+              : InspectCard.fileStartLabel(valid.length),
+          valid.isEmpty || _picking ? null : () => _start(toFileInput(valid)),
+        );
+      case InspectTab.link:
+        return (
+          InspectCard.startLabel,
+          _link.text.trim().isEmpty ? null : _startLink,
+        );
+      case InspectTab.text:
+        return (
+          InspectCard.startLabel,
+          _text.text.trim().isEmpty
+              ? null
+              : () => _start(PastedTextInput(_text.text)),
+        );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(17, 20, 17, 17),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(AppRadius.xl),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            '무엇을 분석할까요?',
-            style: AppText.of(18, color: AppColors.inputTitle, height: 1.2),
+    final (startLabel, onStart) = _startButton();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          padding: const EdgeInsets.fromLTRB(17, 20, 17, 17),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(AppRadius.xl),
           ),
-          const SizedBox(height: AppSpacing.xl),
-          _InputTabs(selected: _tab, onSelect: _select),
-          const SizedBox(height: AppSpacing.xl),
-          ...switch (_tab) {
-            InspectTab.file => _fileTab(),
-            InspectTab.link => _linkTab(),
-            InspectTab.text => _textTab(),
-          },
-        ],
-      ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                '무엇을 분석할까요?',
+                style: AppText.of(18, color: AppColors.inputTitle, height: 1.2),
+              ),
+              const SizedBox(height: AppSpacing.xl),
+              _InputTabs(selected: _tab, onSelect: _select),
+              const SizedBox(height: AppSpacing.xl),
+              ...switch (_tab) {
+                InspectTab.file => _fileTab(),
+                InspectTab.link => _linkTab(),
+                InspectTab.text => _textTab(),
+              },
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpacing.screen),
+        AppPrimaryButton(label: startLabel, onPressed: onStart),
+        const SizedBox(height: AppSpacing.l),
+        Text(
+          InspectCard.legalNote,
+          textAlign: TextAlign.center,
+          style: AppText.of(13, color: AppColors.textMuted),
+        ),
+      ],
     );
   }
 
   List<Widget> _fileTab() {
+    if (_files.isEmpty) {
+      return [
+        CustomPaint(
+          foregroundPainter: const DashedBorderPainter(
+            color: AppColors.dashedBorder,
+            radius: AppRadius.xl,
+          ),
+          child: SizedBox(
+            height: InspectCard.areaHeight,
+            child: _EmptyUpload(
+              onPick: _picking ? null : _pick,
+              allowVideo: widget.allowVideo,
+            ),
+          ),
+        ),
+        if (_fileError != null) _ErrorText(_fileError!),
+        const _Notice(InspectCard.captureNotice),
+      ];
+    }
+    final problems = fileProblems(_files, allowVideo: widget.allowVideo);
     return [
-      CustomPaint(
-        foregroundPainter: const DashedBorderPainter(
-          color: AppColors.dashedBorder,
-          radius: AppRadius.xl,
+      for (final (i, file) in _files.indexed)
+        _FileRow(
+          key: ValueKey('file-$i'),
+          file: file,
+          problem: problems[i],
+          last: i == _files.length - 1,
+          onRemove: () => _removeFile(i),
         ),
-        child: SizedBox(
-          height: InspectCard.areaHeight,
-          child: _files.isEmpty
-              ? _EmptyUpload(
-                  onPick: _picking ? null : _pick,
-                  allowVideo: widget.allowVideo,
-                )
-              : _SelectedFiles(
-                  files: _files,
-                  onRemove: _removeFile,
-                  onPickAgain: _picking ? null : _pick,
-                ),
-        ),
-      ),
+      const SizedBox(height: AppSpacing.xl),
+      _AddMoreButton(onPressed: _picking ? null : _pick),
       if (_fileError != null) _ErrorText(_fileError!),
       const _Notice(InspectCard.captureNotice),
-      if (_files.isNotEmpty) ...[
-        const SizedBox(height: AppSpacing.l),
-        AppPrimaryButton(
-          label: '분석 시작',
-          onPressed: _picking ? null : () => _start(toFileInput(_files)),
-        ),
-      ],
     ];
   }
 
   List<Widget> _linkTab() {
     return [
-      SizedBox(
-        height: InspectCard.areaHeight,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              '개인정보 처리방침 링크를 넣어 주세요.',
-              style: AppText.of(14, color: AppColors.textBody),
-            ),
-            const SizedBox(height: AppSpacing.m),
-            TextField(
+      Text(
+        InspectCard.linkLabel,
+        style: AppText.of(16, weight: AppText.semiBold, height: 1.2),
+      ),
+      const SizedBox(height: AppSpacing.m),
+      Row(
+        children: [
+          Expanded(
+            child: TextField(
               key: const ValueKey('inspect-link'),
               controller: _link,
               keyboardType: TextInputType.url,
@@ -235,18 +292,38 @@ class _InspectCardState extends State<InspectCard> {
                 if (value.trim().isNotEmpty) _startLink();
               },
             ),
-            // 안내가 나타나도 위아래가 밀리지 않게 자리를 남겨 둬요.
-            SizedBox(
-              height: 44,
-              child: _linkError == null ? null : _ErrorText(_linkError!),
+          ),
+          const SizedBox(width: AppSpacing.m),
+          SizedBox(
+            height: 50,
+            child: TextButton(
+              onPressed: _paste,
+              style: TextButton.styleFrom(
+                backgroundColor: AppColors.sectionTint,
+                foregroundColor: AppColors.main,
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.l),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppRadius.m),
+                ),
+              ),
+              child: Text(
+                InspectCard.pasteLabel,
+                style: AppText.of(
+                  15,
+                  weight: AppText.semiBold,
+                  color: AppColors.main,
+                  height: 1.2,
+                ),
+              ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
-      const SizedBox(height: AppSpacing.l),
-      AppPrimaryButton(
-        label: '분석 시작',
-        onPressed: _link.text.trim().isEmpty ? null : _startLink,
+      if (_linkError != null) _ErrorText(_linkError!),
+      const SizedBox(height: AppSpacing.m),
+      Text(
+        InspectCard.linkHint,
+        style: AppText.of(13, color: AppColors.textBody, height: 1.4),
       ),
     ];
   }
@@ -268,13 +345,6 @@ class _InspectCardState extends State<InspectCard> {
         ),
       ),
       const _Notice(InspectCard.pasteNotice),
-      const SizedBox(height: AppSpacing.l),
-      AppPrimaryButton(
-        label: '분석 시작',
-        onPressed: _text.text.trim().isEmpty
-            ? null
-            : () => _start(PastedTextInput(_text.text)),
-      ),
     ];
   }
 
@@ -405,72 +475,88 @@ class _EmptyUpload extends StatelessWidget {
   }
 }
 
-/// 고른 파일. 캡처는 고른 순서에 번호를 붙여 보여줘요.
-class _SelectedFiles extends StatelessWidget {
-  const _SelectedFiles({
-    required this.files,
+/// 고른 파일 한 줄 (Figma `272:13418`). 문제가 있으면 빨간 안내를 보여주고 검사에서 빼요.
+class _FileRow extends StatelessWidget {
+  const _FileRow({
+    super.key,
+    required this.file,
+    required this.problem,
+    required this.last,
     required this.onRemove,
-    required this.onPickAgain,
   });
 
-  final List<UploadFile> files;
-  final ValueChanged<int> onRemove;
-  final VoidCallback? onPickAgain;
+  final UploadFile file;
+  final String? problem;
+  final bool last;
+  final VoidCallback onRemove;
 
   @override
   Widget build(BuildContext context) {
-    final video = isVideoFile(files.first);
-    return Padding(
-      padding: const EdgeInsets.all(AppSpacing.l),
-      child: Column(
+    final video = isVideoFile(file);
+    final problem = this.problem;
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.l),
+      decoration: BoxDecoration(
+        border: last
+            ? null
+            : const Border(bottom: BorderSide(color: AppColors.divider)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            video ? '영상 1개를 골랐어요' : '캡처 ${files.length}장을 골랐어요',
-            style: AppText.of(15, weight: AppText.semiBold, height: 1.2),
-          ),
-          if (!video && files.length > 1)
-            Text(
-              '번호 순서대로 읽어요. 화면 위쪽이 1번이어야 해요.',
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppText.of(12, color: AppColors.textBody),
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: problem == null ? AppColors.chip : AppColors.badgeMore,
+              borderRadius: BorderRadius.circular(AppRadius.ml),
             ),
-          const SizedBox(height: AppSpacing.m),
+            child: Icon(
+              problem != null
+                  ? Icons.error
+                  : video
+                  ? Icons.play_arrow_rounded
+                  : Icons.image_outlined,
+              size: problem == null ? 22 : 24,
+              color: problem == null
+                  ? AppColors.iconPlaceholder
+                  : AppColors.red,
+            ),
+          ),
+          const SizedBox(width: AppSpacing.l),
           Expanded(
-            child: video
-                ? Center(
-                    child: Text(
-                      files.first.filename,
-                      maxLines: 2,
-                      textAlign: TextAlign.center,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppText.of(14, color: AppColors.textBody),
-                    ),
-                  )
-                : ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: files.length,
-                    separatorBuilder: (_, _) =>
-                        const SizedBox(width: AppSpacing.m),
-                    itemBuilder: (_, index) => _Thumbnail(
-                      file: files[index],
-                      number: index + 1,
-                      onRemove: () => onRemove(index),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  file.filename,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.of(16, weight: AppText.bold, height: 1.3),
+                ),
+                const SizedBox(height: AppSpacing.xxs),
+                Semantics(
+                  liveRegion: problem != null,
+                  child: Text(
+                    problem ??
+                        '${video ? '영상' : '이미지'} · ${fileSizeLabel(file.bytes.length)}',
+                    style: AppText.of(
+                      13,
+                      color: problem == null
+                          ? AppColors.textMuted
+                          : AppColors.red,
+                      height: 1.35,
                     ),
                   ),
-          ),
-          TextButton(
-            onPressed: onPickAgain,
-            child: Text(
-              '다시 고르기',
-              style: AppText.of(
-                14,
-                weight: AppText.medium,
-                color: AppColors.main,
-                height: 1.2,
-              ),
+                ),
+              ],
             ),
+          ),
+          IconButton(
+            tooltip: '${file.filename} 빼기',
+            onPressed: onRemove,
+            visualDensity: VisualDensity.compact,
+            icon: const Icon(Icons.close, color: AppColors.textMuted),
           ),
         ],
       ),
@@ -478,77 +564,30 @@ class _SelectedFiles extends StatelessWidget {
   }
 }
 
-class _Thumbnail extends StatelessWidget {
-  const _Thumbnail({
-    required this.file,
-    required this.number,
-    required this.onRemove,
-  });
+/// "+ 파일 더 추가하기" (점선 테두리)
+class _AddMoreButton extends StatelessWidget {
+  const _AddMoreButton({required this.onPressed});
 
-  final UploadFile file;
-  final int number;
-  final VoidCallback onRemove;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 72,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppRadius.s),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            ColoredBox(
-              color: AppColors.chip,
-              child: Image.memory(
-                file.bytes,
-                fit: BoxFit.cover,
-                cacheWidth: 216,
-                errorBuilder: (_, _, _) => const Icon(
-                  Icons.image_outlined,
-                  color: AppColors.iconPlaceholder,
-                ),
-              ),
-            ),
-            Positioned(
-              left: AppSpacing.xs,
-              top: AppSpacing.xs,
-              child: Container(
-                width: 20,
-                height: 20,
-                alignment: Alignment.center,
-                decoration: const BoxDecoration(
-                  color: AppColors.main,
-                  shape: BoxShape.circle,
-                ),
-                child: Text(
-                  '$number',
-                  textScaler: TextScaler.noScaling,
-                  style: AppText.of(
-                    12,
-                    weight: AppText.bold,
-                    color: AppColors.surface,
-                    height: 1.2,
-                  ),
-                ),
-              ),
-            ),
-            Positioned(
-              right: 0,
-              bottom: 0,
-              child: IconButton(
-                tooltip: '$number번 캡처 빼기',
-                onPressed: onRemove,
-                visualDensity: VisualDensity.compact,
-                style: IconButton.styleFrom(
-                  backgroundColor: AppColors.barrier,
-                  foregroundColor: AppColors.surface,
-                ),
-                iconSize: 16,
-                icon: const Icon(Icons.close),
-              ),
-            ),
-          ],
+    return CustomPaint(
+      foregroundPainter: const DashedBorderPainter(
+        color: AppColors.dashedBorder,
+        radius: AppRadius.m,
+      ),
+      child: TextButton(
+        onPressed: onPressed,
+        style: TextButton.styleFrom(
+          minimumSize: const Size.fromHeight(48),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.m),
+          ),
+        ),
+        child: Text(
+          InspectCard.addMoreLabel,
+          style: AppText.of(15, weight: AppText.semiBold, height: 1.2),
         ),
       ),
     );

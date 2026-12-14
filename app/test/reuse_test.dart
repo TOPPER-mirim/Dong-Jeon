@@ -9,6 +9,7 @@ import 'package:dongjeon/screens/analysis/result_screen.dart';
 import 'package:dongjeon/screens/home/reuse_sheet.dart';
 import 'package:dongjeon/screens/home_screen.dart';
 import 'package:dongjeon/theme/app_theme.dart';
+import 'package:dongjeon/screens/home/inspect_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -145,7 +146,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.enterText(find.byKey(const ValueKey('inspect-link')), url);
       await tester.pump();
-      final start = find.text('분석 시작');
+      final start = find.text(InspectCard.startLabel);
       await tester.ensureVisible(start);
       await tester.pumpAndSettle();
       await tester.tap(start);
