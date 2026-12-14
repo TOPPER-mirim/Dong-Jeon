@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dongjeon/api/analysis_service.dart';
-import 'package:dongjeon/floating/capture_preview_screen.dart';
+import 'package:dongjeon/floating/capture_check_screen.dart';
 import 'package:dongjeon/floating/floating_button.dart';
 import 'package:dongjeon/floating/frame_select.dart';
 import 'package:dongjeon/floating/record_frames.dart';
@@ -213,12 +213,11 @@ void main() {
 
       loading.complete(frames(_selection()));
       await tester.pumpAndSettle();
-      expect(find.byType(CapturePreviewScreen), findsOneWidget);
-      expect(find.text(RecordPreviewScreen.title), findsOneWidget);
-      expect(find.text(RecordPreviewScreen.countLabel(3)), findsOneWidget);
+      expect(find.text(CaptureCheckScreen.title), findsOneWidget);
+      expect(find.text(RecordPreviewScreen.countLabel(3, 3)), findsOneWidget);
       expect(find.text(RecordPreviewScreen.truncatedNotice), findsNothing);
 
-      await tester.tap(find.text(CapturePreviewScreen.analyzeLabel));
+      await tester.tap(find.text(RecordPreviewScreen.analyzeLabel(3)));
       for (var i = 0; i < 4; i++) {
         await tester.pump(const Duration(milliseconds: 300));
       }
@@ -242,6 +241,59 @@ void main() {
       expect(find.text(RecordPreviewScreen.gapNotice), findsOneWidget);
     });
 
+    testWidgets('장면을 눌러 빼면 그 장면은 보내지 않고, 다시 누르면 넣어요 (T47)', (tester) async {
+      await pumpShell(tester);
+      loading.complete(frames(_selection()));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('scene-1')));
+      await tester.pump();
+      expect(find.text(RecordPreviewScreen.countLabel(2, 3)), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('scene-0')));
+      await tester.tap(find.byKey(const ValueKey('scene-2')));
+      await tester.pump();
+      final start = find.widgetWithText(
+        CheckBottomButton,
+        RecordPreviewScreen.analyzeLabel(0),
+      );
+      expect(tester.widget<CheckBottomButton>(start).onPressed, isNull);
+
+      await tester.tap(find.byKey(const ValueKey('scene-2')));
+      await tester.pump();
+      await tester.tap(find.text(RecordPreviewScreen.analyzeLabel(1)));
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      final input = service.runs.single as ImagesInput;
+      expect(input.images, hasLength(1));
+      expect(input.images.single.filename, 'record.png');
+    });
+
+    testWidgets('320 폭, 글자 1.5배에서도 깨지지 않아요', (tester) async {
+      await pumpShell(tester);
+      tester.view.physicalSize = const Size(320, 568);
+      tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      loading.complete(frames(_selection(kept: 10, before: 14, gaps: 1)));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(
+        tester.getRect(find.byTooltip('닫기')).right,
+        lessThanOrEqualTo(
+          tester.getRect(find.text(CaptureCheckScreen.title)).left,
+        ),
+      );
+    });
+
+    testWidgets('닫기를 누르면 분석하지 않고 앱에 머물러요', (tester) async {
+      await pumpShell(tester);
+      loading.complete(frames(_selection()));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('닫기'));
+      await tester.pumpAndSettle();
+      expect(service.runs, isEmpty);
+      expect(native.movedToBack, 0);
+    });
+
     testWidgets('다시 녹화하기를 누르면 분석하지 않고 가입하던 앱으로', (tester) async {
       await pumpShell(tester);
       loading.complete(frames(_selection()));
@@ -257,7 +309,7 @@ void main() {
       loading.complete(null);
       await tester.pumpAndSettle();
       expect(find.text(RecordPreviewScreen.failTitle), findsOneWidget);
-      expect(find.text(CapturePreviewScreen.analyzeLabel), findsNothing);
+      expect(find.text(RecordPreviewScreen.analyzeLabel(1)), findsNothing);
       await tester.tap(find.text(RecordPreviewScreen.retakeLabel));
       await tester.pumpAndSettle();
       expect(service.runs, isEmpty);

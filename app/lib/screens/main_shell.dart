@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../api/analysis_service.dart';
 import '../floating/capture_check_screen.dart';
 import '../floating/floating_button.dart';
+import '../floating/frame_select.dart';
 import '../floating/record_frames.dart';
 import '../floating/record_preview_screen.dart';
 import '../widgets/app_bottom_sheet.dart';
@@ -162,19 +163,27 @@ class _MainShellState extends State<MainShell> with RouteAware {
     final frames =
         (widget.loadRecording ??
         (p) => loadRecordingFrames(p, floating: _floating))(path);
-    final analyze = await navigator.push<bool>(
+    final decision = await navigator.push<CaptureDecision>(
       MaterialPageRoute(builder: (_) => RecordPreviewScreen(frames: frames)),
     );
-    final picked = await frames;
-    _afterPreview(
-      navigator,
-      analyze,
-      picked?.images ?? const [],
-      'record',
-      notice: picked != null && picked.truncated
-          ? ResultScreen.framesNotice(picked.images.length)
-          : null,
-    );
+    if (!mounted) return;
+    switch (decision) {
+      case null:
+        break;
+      case RetakeCapture() || AddCapture():
+        _floating.moveToBack();
+      case AnalyzeCaptures(:final images):
+        final picked = await frames;
+        _afterPreview(
+          navigator,
+          true,
+          images,
+          'record',
+          notice: picked != null && picked.truncated
+              ? ResultScreen.framesNotice(FrameSelect.maxFrames)
+              : null,
+        );
+    }
   }
 
   /// 확인 화면에서 고른 대로: 검사하기(true) → 분석, 다시 찍기(false) → 가입하던 앱으로, 뒤로(null) → 앱에 머묾

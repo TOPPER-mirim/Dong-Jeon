@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_metrics.dart';
 import '../theme/app_text.dart';
+import '../screens/analysis/analysis_assets.dart';
 import '../widgets/app_icons.dart';
 import 'capture_mask.dart';
 
@@ -116,7 +117,7 @@ class _CaptureCheckScreenState extends State<CaptureCheckScreen> {
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _Header(page: _page + 1, count: _count),
+            CheckHeader(page: _page + 1, count: _count),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
@@ -200,7 +201,7 @@ class _CaptureCheckScreenState extends State<CaptureCheckScreen> {
                       children: [
                         Expanded(
                           flex: 146,
-                          child: _BottomButton(
+                          child: CheckBottomButton(
                             CaptureCheckScreen.retakeLabel,
                             primary: false,
                             onPressed: _busy
@@ -211,7 +212,7 @@ class _CaptureCheckScreenState extends State<CaptureCheckScreen> {
                         const SizedBox(width: AppSpacing.ml),
                         Expanded(
                           flex: 205,
-                          child: _BottomButton(
+                          child: CheckBottomButton(
                             _count > 1
                                 ? '$_count장 ${CaptureCheckScreen.analyzeLabel}'
                                 : CaptureCheckScreen.analyzeLabel,
@@ -234,12 +235,13 @@ class _CaptureCheckScreenState extends State<CaptureCheckScreen> {
   }
 }
 
-/// 상단 바: 닫기 + 제목 + 몇 번째 장 (Figma `272:9613`)
-class _Header extends StatelessWidget {
-  const _Header({required this.page, required this.count});
+/// 상단 바: 닫기 + 제목 + 몇 번째 장 (Figma `272:9613`). 녹화 확인(T47)도 같이 써요.
+class CheckHeader extends StatelessWidget {
+  const CheckHeader({super.key, this.page, this.count});
 
-  final int page;
-  final int count;
+  /// 둘 다 있으면 오른쪽에 "page/count"
+  final int? page;
+  final int? count;
 
   static const double _designHeight = 117;
   static const double _hitSize = 48;
@@ -268,14 +270,21 @@ class _Header extends StatelessWidget {
         child: Stack(
           alignment: Alignment.center,
           children: [
-            Semantics(
-              header: true,
-              child: Text(
-                CaptureCheckScreen.title,
-                style: AppText.of(
-                  20,
-                  weight: AppText.semiBold,
-                  color: AppColors.main,
+            // 글자를 크게 해도 닫기·장 수와 겹치지 않게 줄여요.
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 64),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    CaptureCheckScreen.title,
+                    style: AppText.of(
+                      20,
+                      weight: AppText.semiBold,
+                      color: AppColors.main,
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -299,14 +308,15 @@ class _Header extends StatelessWidget {
                 ),
               ),
             ),
-            Positioned(
-              right: AppSpacing.screen,
-              child: Text(
-                '$page/$count',
-                semanticsLabel: '$count장 중 $page번째',
-                style: AppText.of(14, color: AppColors.textMuted),
+            if (page != null && count != null)
+              Positioned(
+                right: AppSpacing.screen,
+                child: Text(
+                  '$page/$count',
+                  semanticsLabel: '$count장 중 $page번째',
+                  style: AppText.of(14, color: AppColors.textMuted),
+                ),
               ),
-            ),
           ],
         ),
       ),
@@ -497,9 +507,11 @@ class _ToolButton extends StatelessWidget {
   }
 }
 
-class _BottomButton extends StatelessWidget {
-  const _BottomButton(
+/// 아래 버튼 두 개 (다시 캡처·녹화 / 검사 시작)
+class CheckBottomButton extends StatelessWidget {
+  const CheckBottomButton(
     this.label, {
+    super.key,
     required this.primary,
     required this.onPressed,
   });
@@ -531,6 +543,37 @@ class _BottomButton extends StatelessWidget {
             fontWeight: AppText.bold,
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// 파란 안내 상자 (Figma `269:6618`)
+class InfoBox extends StatelessWidget {
+  const InfoBox(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+      decoration: BoxDecoration(
+        color: AppColors.sectionTint,
+        borderRadius: BorderRadius.circular(AppRadius.m),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: SvgPicture.asset(AnalysisAssets.info),
+          ),
+          const SizedBox(width: AppSpacing.m),
+          Expanded(
+            child: Text(text, style: AppText.of(15, weight: AppText.semiBold)),
+          ),
+        ],
       ),
     );
   }
