@@ -65,6 +65,10 @@ abstract final class AppColors {
   static const inputBorder = Color(0xFFE5E8EB);
   static const restBackground = Color(0xFFF2F4F6);
 
+  /// 녹화 확인의 녹화 길이 배지, 뺀 장면 덮개 (Figma `269:6571`, `269:6587`)
+  static const overlayDark = Color(0xCC3A3A3A);
+  static const sceneRemoved = Color(0x66000000);
+
   // 배경·선
   static const background = Color(0xFFFCFCFC);
   static const surface = Color(0xFFFFFFFF);
