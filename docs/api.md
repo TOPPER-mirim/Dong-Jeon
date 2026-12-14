@@ -200,7 +200,7 @@ Dify 노드 **제목 앞에 `[1]`~`[4]`를 붙이는 것이 약속**이다. 앱�
 ```json
 { "schema_version": "1.0", "status": "error", "error": { "code": "NOT_A_POLICY", "message": "…" } }
 ```
-`message`는 그대로 화면에 보여줄 수 있는 문장이다.
+`message`는 그대로 화면에 보여줄 수 있는 문장이다. 앱은 `code`에 맞춰 해결 방법과 버튼을 덧붙인다 (`app/lib/screens/analysis/failure_guide.dart`, T44). `UNREADABLE`만은 최종 디자인 안내("확대하지 말고 원래 크기로")와 어긋나서 `message` 대신 앱에 있는 문구를 쓴다.
 
 | code | 언제 | message 예 |
 |---|---|---|

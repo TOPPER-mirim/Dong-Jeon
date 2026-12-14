@@ -43,6 +43,11 @@ abstract final class AppColors {
   /// 단계 상자의 안쪽 그림자: rgba(0, 119, 255, 0.24)
   static const loadingStepShadow = Color(0x3D0077FF);
 
+  /// 진행 중인 단계의 바깥 그림자, "4단계 중 N단계" 글자, 오래 걸릴 때 안내 카드 (Figma `270:3155`, `270:3256`)
+  static const loadingCurrentShadow = Color(0x590077FF);
+  static const loadingCount = Color(0xE0FFFFFF);
+  static const loadingNotice = Color(0xF0FFFFFF);
+
   // 동종 앱 비교의 "평균" 막대 (Figma `56:1398`)
   static const barTrack = Color(0xFFE4E4E4);
   static const barAverage = Color(0xFFBFBFBF);

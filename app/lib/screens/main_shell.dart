@@ -14,6 +14,7 @@ import 'analysis/analysis_screen.dart';
 import 'explore_screen.dart';
 import 'history_screen.dart';
 import 'home/floating_card.dart';
+import 'home/inspect_request.dart';
 import 'home_screen.dart';
 
 /// 다른 화면이 "둘러보기"를 열어 달라고 할 때 쓰는 신호 (비교 탭 T23의 "다른 쇼핑 앱과 비교해 보기").
@@ -73,6 +74,7 @@ class _MainShellState extends State<MainShell> with RouteAware {
   void initState() {
     super.initState();
     exploreRequests.addListener(_onExploreRequest);
+    inspectRequests.addListener(_onInspectRequest);
     // 플로팅 메뉴(T26)·캡처(T30)로 앱을 열었을 때
     _floatingActions = _floating.actions.listen(_onFloatingAction);
     _floating.init();
@@ -89,6 +91,7 @@ class _MainShellState extends State<MainShell> with RouteAware {
   void dispose() {
     appRouteObserver.unsubscribe(this);
     exploreRequests.removeListener(_onExploreRequest);
+    inspectRequests.removeListener(_onInspectRequest);
     _floatingActions?.cancel();
     super.dispose();
   }
@@ -192,6 +195,13 @@ class _MainShellState extends State<MainShell> with RouteAware {
 
   void _onExploreRequest() {
     if (exploreRequests.value != null) _select(AppTab.explore);
+  }
+
+  void _onInspectRequest() {
+    if (inspectRequests.value == null) return;
+    // 홈에서 다시 넣으려는 것이라 가입하던 앱으로 보내지 않아요.
+    _returnToCaller = false;
+    _select(AppTab.home);
   }
 
   void _select(AppTab tab) => setState(() => _tab = tab);

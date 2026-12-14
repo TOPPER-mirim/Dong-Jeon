@@ -6,15 +6,20 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../api/analysis_service.dart';
 import '../../data/analysis_history.dart';
+import '../../floating/floating_button.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_metrics.dart';
 import '../../theme/app_text.dart';
-import '../../widgets/app_primary_button.dart';
+import '../../theme/risk_level.dart';
+import '../../widgets/dongjeon_character.dart';
+import '../home/inspect_request.dart';
 import 'analysis_assets.dart';
+import 'failure_guide.dart';
+import 'loading_spinner.dart';
 import 'loading_step.dart';
 import 'result_screen.dart';
 
-/// 분석 로딩 (Figma `20:202`). 진행 이벤트에 맞춰 4단계의 체크가 하나씩 켜지고,
+/// 분석 로딩 (Figma `270:3155`). 진행 이벤트에 맞춰 4단계의 체크가 하나씩 켜지고,
 /// 끝나면 기록을 남기고 결과 화면으로 바꿔요.
 ///
 /// 홈 입력과 플로팅 캡처·녹화(T30)가 같이 써요. 입력을 가지고 이 화면을 열면
@@ -38,8 +43,12 @@ class AnalysisScreen extends StatefulWidget {
   static const doneHold = Duration(milliseconds: 1100);
 
   static const title = '동전이 확인하고 있어요...';
-  static const errorTitle = '분석하지 못했어요';
-  static const slowNotice = '조금 오래 걸리고 있어요.\n화면을 닫지 말고 기다려 주세요.';
+  static const slowTitle = '약관이 길어서 조금 더 걸리고 있어요';
+  static const slowBody = '화면을 닫지 말고 잠시만 기다려 주세요.';
+  static const cancelLabel = '분석 취소하고 돌아가기';
+
+  static String countLabel(AnalysisStage stage) =>
+      '${AnalysisStage.values.length}단계 중 ${stage.number}단계';
 
   @override
   State<AnalysisScreen> createState() => _AnalysisScreenState();
@@ -133,9 +142,9 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
         body: _LoadingBackground(
           child: SafeArea(
             child: _SpreadColumn(
-              children: error == null
-                  ? _loadingContent()
-                  : _errorContent(error),
+              builder: (compact) => error == null
+                  ? _loadingContent(compact)
+                  : _errorContent(error, compact),
             ),
           ),
         ),
@@ -143,30 +152,36 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
     );
   }
 
-  List<Widget> _loadingContent() {
+  List<Widget> _loadingContent(bool compact) {
+    final slow = _slow && !_completed;
     return [
-      const Spacer(flex: 171),
+      const Spacer(flex: 100),
       const _Face(),
-      const SizedBox(height: 55),
+      SizedBox(height: compact ? 28 : 55),
       const _Title(AnalysisScreen.title),
-      const SizedBox(height: 29),
-      const _Spinner(),
-      // 안내가 나타나도 아래 단계가 밀리지 않게 자리를 남겨 둬요.
-      ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 80),
-        child: Center(
-          child: _slow && !_completed
-              ? Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    AnalysisScreen.slowNotice,
-                    textAlign: TextAlign.center,
-                    style: AppText.of(14, color: AppColors.surface),
-                  ),
-                )
-              : null,
+      const SizedBox(height: AppSpacing.xl),
+      Text(
+        AnalysisScreen.countLabel(
+          _completed ? AnalysisStage.values.last : _stage,
         ),
+        textAlign: TextAlign.center,
+        style: AppText.of(15, color: AppColors.loadingCount, height: 1.2),
       ),
+      SizedBox(height: compact ? 14 : 33),
+      // 스피너가 안내 카드로 바뀌어도 아래 단계가 밀리지 않게 카드만큼 자리를 둬요.
+      ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 70),
+        child: slow
+            ? const _SlowNotice()
+            : const Align(
+                alignment: Alignment.topCenter,
+                child: Padding(
+                  padding: EdgeInsets.only(top: 3),
+                  child: LoadingSpinner(AnalysisAssets.spinner),
+                ),
+              ),
+      ),
+      SizedBox(height: compact ? AppSpacing.l : 22),
       for (final stage in AnalysisStage.values) ...[
         if (stage.number > 1) const SizedBox(height: AppSpacing.ml),
         LoadingStep(
@@ -176,70 +191,84 @@ class _AnalysisScreenState extends State<AnalysisScreen> {
           current: !_completed && stage == _stage,
         ),
       ],
-      const Spacer(flex: 37),
+      Visibility(
+        visible: slow,
+        maintainSize: true,
+        maintainAnimation: true,
+        maintainState: true,
+        child: TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          style: TextButton.styleFrom(minimumSize: const Size(0, 44)),
+          child: Text(
+            AnalysisScreen.cancelLabel,
+            textAlign: TextAlign.center,
+            style:
+                AppText.of(
+                  15,
+                  weight: AppText.semiBold,
+                  color: AppColors.surface,
+                  height: 1.2,
+                ).copyWith(
+                  decoration: TextDecoration.underline,
+                  decorationColor: AppColors.surface,
+                ),
+          ),
+        ),
+      ),
+      const Spacer(flex: 3),
     ];
   }
 
-  /// 에러 화면은 디자인에 없어서 로딩 화면의 배경과 캐릭터를 그대로 써요.
-  List<Widget> _errorContent(AnalysisError error) {
-    // 다시 해도 결과가 같은 실패에는 "다시 시도"를 보여주지 않아요.
-    final canRetry =
-        error.kind != AnalysisFailureKind.unsupportedVersion &&
-        error.kind != AnalysisFailureKind.config;
+  /// 실패 화면 (Figma `269:6688`). 이유마다 다른 안내는 [FailureGuide]가 정해요.
+  List<Widget> _errorContent(AnalysisError error, bool compact) {
+    final guide = FailureGuide.of(
+      error,
+      canRecord: FloatingButton.instance.isSupported,
+    );
     return [
-      const Spacer(flex: 171),
-      const _Face(),
-      const SizedBox(height: 55),
-      const _Title(AnalysisScreen.errorTitle),
-      const Spacer(flex: 133),
-      Container(
-        padding: const EdgeInsets.all(AppSpacing.xxl),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(AppRadius.xl),
-        ),
-        child: Column(
-          children: [
-            Semantics(
-              liveRegion: true,
-              child: Text(
-                // 단어 중간에서 줄이 바뀌지 않게 문장마다 나눠요.
-                error.message.replaceAll('. ', '.\n'),
-                textAlign: TextAlign.center,
-                style: AppText.of(
-                  18,
-                  weight: AppText.medium,
-                  color: AppColors.inputTitle,
-                ),
-              ),
-            ),
-            const SizedBox(height: AppSpacing.xxl),
-            if (canRetry) ...[
-              AppPrimaryButton(
-                label: '다시 시도',
-                onPressed: () => setState(_start),
-              ),
-              const SizedBox(height: AppSpacing.m),
-            ],
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              style: TextButton.styleFrom(
-                minimumSize: const Size.fromHeight(48),
-              ),
-              child: Text(
-                '돌아가기',
-                style: AppText.of(
-                  16,
-                  weight: AppText.semiBold,
-                  color: AppColors.textBody,
-                ),
-              ),
-            ),
-          ],
+      const Spacer(flex: 120),
+      const ExcludeSemantics(
+        child: Center(child: DongjeonCharacter(RiskLevel.unknown, size: 113)),
+      ),
+      SizedBox(height: compact ? 28 : 55),
+      _Title(guide.title),
+      const SizedBox(height: AppSpacing.xl),
+      Semantics(
+        liveRegion: true,
+        child: Text(
+          // 단어 중간에서 줄이 바뀌지 않게 문장마다 나눠요.
+          guide.body.replaceAll('. ', '.\n'),
+          textAlign: TextAlign.center,
+          style: AppText.of(16, color: AppColors.surface, height: 25 / 16),
         ),
       ),
-      const Spacer(flex: 37),
+      if (guide.tips.isNotEmpty) ...[
+        SizedBox(height: compact ? AppSpacing.xxl : 44),
+        _TipsCard(guide.tips),
+      ],
+      const Spacer(flex: 94),
+      const SizedBox(height: AppSpacing.xxl),
+      for (final (index, action) in guide.actions.indexed) ...[
+        if (index > 0) const SizedBox(height: AppSpacing.ml),
+        _FailureButton(
+          action.label,
+          filled: index == 0,
+          onPressed: () => _onFailureAction(action),
+        ),
+      ],
+      const Spacer(flex: 24),
     ];
+  }
+
+  void _onFailureAction(FailureAction action) {
+    switch (action) {
+      case FailureAction.retry:
+        setState(_start);
+      case FailureAction.back:
+        Navigator.of(context).pop();
+      case FailureAction.file || FailureAction.link || FailureAction.text:
+        openInspect(context, action.tab!);
+    }
   }
 }
 
@@ -276,9 +305,13 @@ class _LoadingBackground extends StatelessWidget {
 
 /// 화면이 크면 디자인 비율로 위아래 여백을 나누고, 작으면 스크롤해요.
 class _SpreadColumn extends StatelessWidget {
-  const _SpreadColumn({required this.children});
+  const _SpreadColumn({required this.builder});
 
-  final List<Widget> children;
+  /// 화면이 낮으면 true를 넘겨서 빈 자리를 줄이게 해요.
+  final List<Widget> Function(bool compact) builder;
+
+  /// 상태 바를 뺀 높이가 이보다 낮으면 디자인 간격으로는 한 화면에 들어가지 않아요.
+  static const double _compactBelow = 740;
 
   /// 디자인 폭 402에서 좌우 여백 20을 뺀 폭
   static const double _maxWidth = 362;
@@ -287,21 +320,22 @@ class _SpreadColumn extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) => SingleChildScrollView(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: constraints.maxHeight),
-          child: IntrinsicHeight(
-            child: Center(
-              child: Container(
-                constraints: const BoxConstraints(
-                  maxWidth: _maxWidth + AppSpacing.screen * 2,
-                ),
+        child: Center(
+          // 폭을 먼저 정해야 글이 꺾인 높이까지 맞게 재요.
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: _maxWidth + AppSpacing.screen * 2,
+              minHeight: constraints.maxHeight,
+            ),
+            child: IntrinsicHeight(
+              child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: AppSpacing.screen,
                   vertical: AppSpacing.xl,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: children,
+                  children: builder(constraints.maxHeight < _compactBelow),
                 ),
               ),
             ),
@@ -359,32 +393,147 @@ class _Title extends StatelessWidget {
   }
 }
 
-class _Spinner extends StatefulWidget {
-  const _Spinner();
-
-  @override
-  State<_Spinner> createState() => _SpinnerState();
-}
-
-class _SpinnerState extends State<_Spinner>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _turns = AnimationController(
-    vsync: this,
-    duration: const Duration(seconds: 1),
-  )..repeat();
-
-  @override
-  void dispose() {
-    _turns.dispose();
-    super.dispose();
-  }
+/// 20초가 지나면 스피너 자리에 나타나는 안내 카드 (Figma `270:3256`)
+class _SlowNotice extends StatelessWidget {
+  const _SlowNotice();
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: RotationTransition(
-        turns: _turns,
-        child: SvgPicture.asset(AnalysisAssets.spinner),
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(18, 14, AppSpacing.l, 14),
+        decoration: BoxDecoration(
+          color: AppColors.loadingNotice,
+          borderRadius: BorderRadius.circular(AppRadius.l),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 3),
+              child: SvgPicture.asset(AnalysisAssets.info),
+            ),
+            const SizedBox(width: AppSpacing.ml),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    AnalysisScreen.slowTitle,
+                    style: AppText.of(16, weight: AppText.bold, height: 1.4),
+                  ),
+                  Text(
+                    AnalysisScreen.slowBody,
+                    style: AppText.of(
+                      14,
+                      color: AppColors.textDesc,
+                      height: 1.4,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "이렇게 해 보세요" 카드
+class _TipsCard extends StatelessWidget {
+  const _TipsCard(this.tips);
+
+  final List<String> tips;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.screen,
+        vertical: 18,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppRadius.l),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '이렇게 해 보세요',
+            style: AppText.of(16, weight: AppText.bold, height: 1.2),
+          ),
+          const SizedBox(height: AppSpacing.s),
+          for (final tip in tips)
+            Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.m),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 6,
+                    height: 6,
+                    margin: const EdgeInsets.only(top: 8),
+                    decoration: const BoxDecoration(
+                      color: AppColors.main,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.ml),
+                  Expanded(
+                    child: Text(
+                      tip,
+                      style: AppText.of(
+                        15,
+                        color: AppColors.textDesc,
+                        height: 1.45,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 파란 바탕 위의 버튼. [filled]면 흰 버튼, 아니면 흰 테두리 버튼
+class _FailureButton extends StatelessWidget {
+  const _FailureButton(
+    this.label, {
+    required this.filled,
+    required this.onPressed,
+  });
+
+  final String label;
+  final bool filled;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = filled ? AppColors.main : AppColors.surface;
+    return TextButton(
+      onPressed: onPressed,
+      style: TextButton.styleFrom(
+        backgroundColor: filled ? AppColors.surface : null,
+        foregroundColor: color,
+        minimumSize: const Size.fromHeight(54),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.m),
+          side: filled
+              ? BorderSide.none
+              : const BorderSide(color: AppColors.surface, width: 1.5),
+        ),
+      ),
+      child: Text(
+        label,
+        textAlign: TextAlign.center,
+        style: AppText.of(17, weight: AppText.bold, color: color),
       ),
     );
   }
