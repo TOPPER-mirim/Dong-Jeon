@@ -7,26 +7,35 @@ import '../../theme/app_text.dart';
 import '../../theme/risk_level.dart';
 import '../../widgets/app_bottom_sheet.dart';
 import '../../widgets/app_filter_chip.dart';
-import '../../widgets/app_primary_button.dart';
+import '../../widgets/app_sheet_button.dart';
 
-/// 기록 필터 시트를 열고, "적용하기"를 누르면 고른 필터를 돌려줘요. 닫으면 null.
+/// 기록 필터 시트를 열고, "결과 N건 보기"를 누르면 고른 필터를 돌려줘요. 닫으면 null.
+/// [count]는 고른 조건에 맞는 기록 수예요.
 Future<HistoryFilter?> showHistoryFilterSheet(
   BuildContext context,
-  HistoryFilter current,
-) {
+  HistoryFilter current, {
+  required int Function(HistoryFilter) count,
+}) {
   return showAppBottomSheet<HistoryFilter>(
     context,
-    builder: (_) => HistoryFilterSheet(initial: current),
+    builder: (_) => HistoryFilterSheet(initial: current, count: count),
   );
 }
 
-/// 필터 시트 (Figma `43:1324`): 위험도 등급 / 기간 / 카테고리 + 적용하기
+/// 필터 시트 (Figma `43:1324`, 최종 디자인 `272:10061` T49):
+/// 위험도 등급 / 기간 / 카테고리 + [초기화] [결과 N건 보기]
 class HistoryFilterSheet extends StatefulWidget {
-  const HistoryFilterSheet({super.key, required this.initial});
+  const HistoryFilterSheet({
+    super.key,
+    required this.initial,
+    required this.count,
+  });
 
   final HistoryFilter initial;
+  final int Function(HistoryFilter) count;
 
-  static const apply = '적용하기';
+  static const reset = '초기화';
+  static String applyLabel(int n) => '결과 $n건 보기';
 
   @override
   State<HistoryFilterSheet> createState() => _HistoryFilterSheetState();
@@ -74,10 +83,29 @@ class _HistoryFilterSheetState extends State<HistoryFilterSheet> {
           onSelect: (v) =>
               setState(() => _filter = _filter.copyWith(category: () => v)),
         ),
-        const SizedBox(height: 87),
-        AppPrimaryButton(
-          label: HistoryFilterSheet.apply,
-          onPressed: () => Navigator.of(context).pop(_filter),
+        const SizedBox(height: 64),
+        Row(
+          children: [
+            Expanded(
+              flex: 130,
+              child: AppSheetButton(
+                key: const ValueKey('sheet-reset'),
+                label: HistoryFilterSheet.reset,
+                primary: false,
+                onPressed: () => setState(() => _filter = HistoryFilter.none),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.l),
+            Expanded(
+              flex: 219,
+              child: AppSheetButton(
+                key: const ValueKey('sheet-apply'),
+                label: HistoryFilterSheet.applyLabel(widget.count(_filter)),
+                primary: true,
+                onPressed: () => Navigator.of(context).pop(_filter),
+              ),
+            ),
+          ],
         ),
       ],
     );

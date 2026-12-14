@@ -13,12 +13,15 @@ import '../widgets/category_icon.dart';
 import 'analysis/result_screen.dart';
 import 'empty_message.dart';
 import 'history/history_filter_sheet.dart';
+import 'home/inspect_card.dart' show InspectTab;
+import 'home/inspect_request.dart';
 
-/// 기록 (Figma `30:1753`, 필터 시트 `43:1324`, 필터 적용 `43:1854`, T24)
+/// 기록 (Figma `30:1753`, T24. 최종 디자인 `272:10978` 목록, `272:11185` 삭제, `272:10039` 필터 적용,
+/// `272:12166` 조건 없음, `272:11397` 기록 없음, T49)
 ///
-/// - 위쪽 칩(전체/보통/주의/위험)은 등급만 빠르게 거르고, 목록은 오늘/이번 주/이전으로 묶어요.
-/// - 필터 시트에서 기간·카테고리를 고르면 칩 선택이 풀리고 필터 버튼이 켜지며 "총 N건" 목록으로 바뀌어요.
-/// - 행을 누르면 저장된 결과로 결과 화면을 열어요. 왼쪽으로 밀면 지워요 (디자인에 없어서 간단히).
+/// - 위쪽 칩(전체/보통/주의/위험)은 등급만 바꾸고, 목록은 오늘/이번 주/이전으로 묶어요.
+/// - 필터 시트에서 기간·카테고리를 고르면 "적용 중" 줄과 "총 N건" 목록으로 바뀌어요.
+/// - 행을 누르면 저장된 결과로 결과 화면을 열어요. 왼쪽으로 밀면 "삭제" 버튼이 나와요.
 class HistoryScreen extends StatefulWidget {
   HistoryScreen({
     super.key,
@@ -30,10 +33,15 @@ class HistoryScreen extends StatefulWidget {
   final AnalysisHistoryStore store;
   final DateTime Function() now;
 
-  static const emptyTitle = '아직 분석 기록이 없어요';
-  static const emptyBody = '홈에서 약관을 분석하면 여기에 남아요.\n기록은 이 기기에만 저장돼요.';
+  static const emptyTitle = '아직 검사한 앱이 없어요';
+  static const emptyBody = '가입하기 전에 약관을 검사하면 여기에 남아요.\n기록은 이 기기에만 저장돼요.';
+  static const emptyAction = '약관 검사하러 가기';
   static const noMatchTitle = '조건에 맞는 기록이 없어요';
-  static const deleted = '기록을 지웠어요';
+  static const noMatchBody = '조건을 바꾸거나 초기화해 보세요.';
+  static const resetFilter = '필터 초기화';
+  static const deleteLabel = '삭제';
+  static const deleted = '기록을 삭제했어요';
+  static const undo = '되돌리기';
 
   @override
   State<HistoryScreen> createState() => _HistoryScreenState();
@@ -41,6 +49,9 @@ class HistoryScreen extends StatefulWidget {
 
 class _HistoryScreenState extends State<HistoryScreen> {
   HistoryFilter _filter = HistoryFilter.none;
+
+  /// 삭제 버튼이 열린 행 (한 번에 하나만)
+  String? _swipedId;
 
   @override
   void initState() {
@@ -59,12 +70,26 @@ class _HistoryScreenState extends State<HistoryScreen> {
     if (mounted) setState(() {});
   }
 
+  void _setFilter(HistoryFilter filter) => setState(() {
+    _filter = filter;
+    _swipedId = null;
+  });
+
   Future<void> _openFilter() async {
-    final picked = await showHistoryFilterSheet(context, _filter);
-    if (picked != null && mounted) setState(() => _filter = picked);
+    final now = widget.now();
+    final picked = await showHistoryFilterSheet(
+      context,
+      _filter,
+      count: (f) => f.apply(widget.store.records, now).length,
+    );
+    if (picked != null && mounted) _setFilter(picked);
   }
 
   void _open(HistoryRecord record) {
+    if (_swipedId != null) {
+      setState(() => _swipedId = null);
+      return;
+    }
     final result = record.toResult();
     if (result == null) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -84,17 +109,16 @@ class _HistoryScreenState extends State<HistoryScreen> {
   }
 
   void _delete(HistoryRecord record) {
+    setState(() => _swipedId = null);
     widget.store.remove(record.id);
-    ScaffoldMessenger.of(context)
+    final messenger = ScaffoldMessenger.of(context);
+    messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
-          content: const Text(HistoryScreen.deleted),
-          action: SnackBarAction(
-            label: '되돌리기',
-            onPressed: () => widget.store.restore(record),
-          ),
-        ),
+        _deletedToast(() {
+          messenger.hideCurrentSnackBar();
+          widget.store.restore(record);
+        }),
       );
   }
 
@@ -103,9 +127,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
     final store = widget.store;
     if (!store.loaded) return const Center(child: CircularProgressIndicator());
     if (store.records.isEmpty) {
-      return const EmptyMessage(
+      return EmptyMessage(
+        character: RiskLevel.normal,
         title: HistoryScreen.emptyTitle,
         body: HistoryScreen.emptyBody,
+        actionLabel: HistoryScreen.emptyAction,
+        onAction: () => openInspect(context, InspectTab.file),
       );
     }
     final now = widget.now();
@@ -119,13 +146,23 @@ class _HistoryScreenState extends State<HistoryScreen> {
       ),
       children: [
         _chips(),
+        if (_filter.isDetailed) ...[
+          const SizedBox(height: AppSpacing.xl),
+          _AppliedBar(
+            summary: _filter.summary,
+            onReset: () => _setFilter(HistoryFilter.none),
+          ),
+        ],
         const SizedBox(height: AppSpacing.xxl),
         if (records.isEmpty)
-          const Padding(
-            padding: EdgeInsets.only(top: 80),
+          Padding(
+            padding: const EdgeInsets.only(top: 80),
             child: EmptyMessage(
               title: HistoryScreen.noMatchTitle,
-              body: '필터를 바꿔 보세요.',
+              body: HistoryScreen.noMatchBody,
+              actionLabel: HistoryScreen.resetFilter,
+              outlinedAction: true,
+              onAction: () => _setFilter(HistoryFilter.none),
             ),
           )
         else if (_filter.isDetailed)
@@ -154,9 +191,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
             AppFilterChip(
               key: ValueKey('history-chip-${level?.name ?? 'all'}'),
               label: level?.label ?? '전체',
-              selected: !_filter.isDetailed && _filter.level == level,
-              onTap: () =>
-                  setState(() => _filter = HistoryFilter(level: level)),
+              selected: _filter.level == level,
+              // 등급만 바꾸고 시트에서 고른 기간·카테고리는 그대로 둬요.
+              onTap: () => _setFilter(_filter.copyWith(level: () => level)),
             ),
             const SizedBox(width: AppSpacing.s),
           ],
@@ -187,23 +224,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
         const SizedBox(height: AppSpacing.s),
         const Divider(height: 1, thickness: 1, color: AppColors.divider),
         for (final r in records)
-          Dismissible(
+          _SwipeToDelete(
             key: ValueKey('history-${r.id}'),
-            direction: DismissDirection.endToStart,
-            onDismissed: (_) => _delete(r),
-            background: Container(
-              alignment: Alignment.centerRight,
-              padding: const EdgeInsets.only(right: AppSpacing.xxl),
-              color: AppColors.red,
-              child: Text(
-                '지우기',
-                style: AppText.of(
-                  15,
-                  weight: AppText.semiBold,
-                  color: AppColors.surface,
-                ),
-              ),
-            ),
+            id: r.id,
+            open: _swipedId == r.id,
+            onOpenChanged: (open) =>
+                setState(() => _swipedId = open ? r.id : null),
+            onDelete: () => _delete(r),
             child: AppListRow(
               appName: r.displayName,
               level: r.overall,
@@ -218,6 +245,217 @@ class _HistoryScreenState extends State<HistoryScreen> {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// "기록을 삭제했어요 · 되돌리기" 토스트 (Figma `272:11392`)
+SnackBar _deletedToast(VoidCallback onUndo) {
+  return SnackBar(
+    behavior: SnackBarBehavior.floating,
+    backgroundColor: AppColors.textPrimary,
+    elevation: 0,
+    margin: const EdgeInsets.fromLTRB(
+      AppSpacing.screen,
+      0,
+      AppSpacing.screen,
+      AppSpacing.xxl,
+    ),
+    padding: EdgeInsets.zero,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppRadius.m),
+    ),
+    content: Row(
+      children: [
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.screen, 18, 0, 18),
+            child: Text(
+              HistoryScreen.deleted,
+              style: AppText.of(
+                16,
+                weight: AppText.medium,
+                color: AppColors.surface,
+                height: 18 / 16,
+              ),
+            ),
+          ),
+        ),
+        InkWell(
+          onTap: onUndo,
+          borderRadius: BorderRadius.circular(AppRadius.m),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.l,
+              18,
+              AppSpacing.screen,
+              18,
+            ),
+            child: Text(
+              HistoryScreen.undo,
+              style: AppText.of(
+                16,
+                weight: AppText.bold,
+                color: AppColors.main,
+                height: 18 / 16,
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// 필터 시트 조건이 걸려 있을 때 "적용 중 위험 · 3개월 이내 [초기화]" (Figma `272:10039`)
+class _AppliedBar extends StatelessWidget {
+  const _AppliedBar({required this.summary, required this.onReset});
+
+  final String summary;
+  final VoidCallback onReset;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+      child: Container(
+        padding: const EdgeInsets.only(left: 18),
+        decoration: BoxDecoration(
+          color: AppColors.chip,
+          borderRadius: BorderRadius.circular(AppRadius.m),
+        ),
+        child: Row(
+          children: [
+            Text(
+              '적용 중',
+              style: AppText.of(16, weight: AppText.semiBold, height: 1),
+            ),
+            const SizedBox(width: AppSpacing.s),
+            Expanded(
+              child: Text(
+                summary,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.of(
+                  16,
+                  weight: AppText.medium,
+                  color: AppColors.textDesc,
+                  height: 1,
+                ),
+              ),
+            ),
+            InkWell(
+              key: const ValueKey('history-filter-reset'),
+              onTap: onReset,
+              borderRadius: BorderRadius.circular(AppRadius.m),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(AppSpacing.l, 14, 18, 14),
+                child: Text(
+                  '초기화',
+                  style: AppText.of(
+                    16,
+                    weight: AppText.bold,
+                    color: AppColors.main,
+                    height: 1,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 왼쪽으로 밀면 오른쪽에 빨간 "삭제" 버튼이 나와요 (Figma `272:11388`).
+/// 반쯤 넘게 밀면 열린 채로 멈추고, 버튼을 눌러야 지워요.
+class _SwipeToDelete extends StatefulWidget {
+  const _SwipeToDelete({
+    super.key,
+    required this.id,
+    required this.open,
+    required this.onOpenChanged,
+    required this.onDelete,
+    required this.child,
+  });
+
+  final String id;
+  final bool open;
+  final ValueChanged<bool> onOpenChanged;
+  final VoidCallback onDelete;
+  final Widget child;
+
+  static const buttonWidth = 90.0;
+
+  @override
+  State<_SwipeToDelete> createState() => _SwipeToDeleteState();
+}
+
+class _SwipeToDeleteState extends State<_SwipeToDelete> {
+  /// 손가락으로 끄는 중일 때의 위치. null이면 [_SwipeToDelete.open]을 따라가요.
+  double? _drag;
+
+  double get _rest => widget.open ? -_SwipeToDelete.buttonWidth : 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final dx = _drag ?? _rest;
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onHorizontalDragStart: (_) => setState(() => _drag = _rest),
+      onHorizontalDragUpdate: (d) => setState(() {
+        _drag = ((_drag ?? _rest) + d.delta.dx).clamp(
+          -_SwipeToDelete.buttonWidth,
+          0.0,
+        );
+      }),
+      onHorizontalDragEnd: (d) {
+        final open = d.primaryVelocity != null && d.primaryVelocity!.abs() > 300
+            ? d.primaryVelocity! < 0
+            : (_drag ?? _rest) < -_SwipeToDelete.buttonWidth / 2;
+        setState(() => _drag = null);
+        widget.onOpenChanged(open);
+      },
+      child: ClipRect(
+        child: Stack(
+          children: [
+            Positioned(
+              top: 0,
+              right: 0,
+              bottom: 0,
+              width: _SwipeToDelete.buttonWidth,
+              child: Material(
+                color: AppColors.red,
+                child: InkWell(
+                  key: ValueKey('history-delete-${widget.id}'),
+                  onTap: widget.onDelete,
+                  child: Center(
+                    child: Text(
+                      HistoryScreen.deleteLabel,
+                      style: AppText.of(
+                        16,
+                        weight: AppText.semiBold,
+                        color: AppColors.surface,
+                        height: 18 / 16,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            AnimatedContainer(
+              duration: _drag == null
+                  ? const Duration(milliseconds: 180)
+                  : Duration.zero,
+              curve: Curves.easeOut,
+              transform: Matrix4.translationValues(dx, 0, 0),
+              color: AppColors.background,
+              child: widget.child,
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

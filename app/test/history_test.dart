@@ -8,6 +8,8 @@ import 'package:dongjeon/data/history_filter.dart';
 import 'package:dongjeon/screens/analysis/result_screen.dart';
 import 'package:dongjeon/screens/history/history_filter_sheet.dart';
 import 'package:dongjeon/screens/history_screen.dart';
+import 'package:dongjeon/screens/home/inspect_card.dart';
+import 'package:dongjeon/screens/home/inspect_request.dart';
 import 'package:dongjeon/theme/app_theme.dart';
 import 'package:dongjeon/theme/risk_level.dart';
 import 'package:dongjeon/widgets/category_icon.dart';
@@ -271,7 +273,9 @@ void main() {
       );
     });
 
-    testWidgets('필터 시트: 카테고리를 고르고 적용하면 "총 N건" 목록, 칩 선택이 풀려요', (tester) async {
+    testWidgets('필터 시트: 카테고리를 고르고 적용하면 "적용 중" 줄과 "총 N건" 목록 (T49)', (
+      tester,
+    ) async {
       final store = await _storeWith([
         (_variant('쇼핑1', 'shopping', 'caution'), DateTime(2026, 11, 25, 9)),
         (_variant('쇼핑2', 'shopping', 'normal'), DateTime(2026, 11, 2, 9)),
@@ -283,16 +287,61 @@ void main() {
       expect(find.byType(HistoryFilterSheet), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('sheet-category-쇼핑')));
       await tester.tap(find.byKey(const ValueKey('sheet-period-이번달')));
-      await tester.tap(find.text(HistoryFilterSheet.apply));
+      await tester.pump();
+      // 버튼에 맞는 기록 수가 바로 보여요.
+      expect(find.text(HistoryFilterSheet.applyLabel(2)), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('sheet-level-위험')));
+      await tester.pump();
+      expect(find.text(HistoryFilterSheet.applyLabel(0)), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('sheet-level-전체')));
+      await tester.pump();
+      await tester.tap(find.text(HistoryFilterSheet.applyLabel(2)));
       await tester.pumpAndSettle();
       expect(find.text('총 2건'), findsOneWidget);
+      expect(find.text('이번달 · 쇼핑'), findsOneWidget);
       expect(find.text('게임1'), findsNothing);
       expect(find.text('오늘'), findsNothing);
-      // 칩을 누르면 필터 시트 조건은 풀리고 다시 묶음 목록
-      await tester.tap(find.byKey(const ValueKey('history-chip-all')));
+
+      // 등급 칩은 등급만 바꾸고 기간·카테고리는 그대로예요.
+      await tester.tap(find.byKey(const ValueKey('history-chip-caution')));
+      await tester.pumpAndSettle();
+      expect(find.text('주의 · 이번달 · 쇼핑'), findsOneWidget);
+      expect(find.text('총 1건'), findsOneWidget);
+
+      // "초기화"를 누르면 다시 묶음 목록
+      await tester.tap(find.byKey(const ValueKey('history-filter-reset')));
       await tester.pumpAndSettle();
       expect(find.text('게임1'), findsOneWidget);
-      expect(find.text('총 3건'), findsNothing);
+      expect(find.textContaining('총 '), findsNothing);
+    });
+
+    testWidgets('조건에 맞는 기록이 없으면 "필터 초기화" (T49)', (tester) async {
+      final store = await _storeWith([
+        (_variant('쇼핑1', 'shopping', 'normal'), DateTime(2026, 11, 25, 9)),
+      ]);
+      await _pump(tester, store);
+      await tester.tap(find.byKey(const ValueKey('history-chip-danger')));
+      await tester.pumpAndSettle();
+      expect(find.text(HistoryScreen.noMatchTitle), findsOneWidget);
+      await tester.tap(find.text(HistoryScreen.resetFilter));
+      await tester.pumpAndSettle();
+      expect(find.text('쇼핑1'), findsOneWidget);
+    });
+
+    testWidgets('필터 시트의 "초기화"는 시트 안 선택을 처음으로 돌려요 (T49)', (tester) async {
+      final store = await _storeWith([
+        (_variant('쇼핑1', 'shopping', 'normal'), DateTime(2026, 11, 25, 9)),
+        (_variant('게임1', 'game', 'normal'), DateTime(2026, 11, 24, 9)),
+      ]);
+      await _pump(tester, store);
+      await tester.tap(find.bySemanticsLabel('필터'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('sheet-category-게임')));
+      await tester.pump();
+      expect(find.text(HistoryFilterSheet.applyLabel(1)), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('sheet-reset')));
+      await tester.pump();
+      expect(find.text(HistoryFilterSheet.applyLabel(2)), findsOneWidget);
     });
 
     testWidgets('행을 누르면 저장된 결과로 결과 화면을 열어요', (tester) async {
@@ -343,16 +392,39 @@ void main() {
       expect(find.text('이름 넣기'), findsNothing);
     });
 
-    testWidgets('왼쪽으로 밀면 지우고, 되돌리기로 살려요', (tester) async {
+    testWidgets('왼쪽으로 밀면 "삭제" 버튼이 나오고, 누르면 지우고, 되돌리기로 살려요 (T49)', (
+      tester,
+    ) async {
       final store = await _storeWith([(_load('result_ok'), _now)]);
       await _pump(tester, store);
+      final id = store.records.single.id;
       await tester.drag(find.text('OO마켓'), const Offset(-500, 0));
+      await tester.pumpAndSettle();
+      // 밀기만 해서는 지우지 않아요.
+      expect(store.records.length, 1);
+      // 열린 상태에서 행을 누르면 닫혀요 (결과 화면을 열지 않음).
+      await tester.tap(find.text('OO마켓'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ResultScreen), findsNothing);
+      await tester.drag(find.text('OO마켓'), const Offset(-500, 0));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(ValueKey('history-delete-$id')));
       await tester.pumpAndSettle();
       expect(store.records, isEmpty);
       expect(find.text(HistoryScreen.deleted), findsOneWidget);
-      await tester.tap(find.text('되돌리기'));
+      await tester.tap(find.text(HistoryScreen.undo));
       await tester.pumpAndSettle();
       expect(store.records.length, 1);
+    });
+
+    testWidgets('기록이 없으면 "약관 검사하러 가기"로 홈 입력을 열어요 (T49)', (tester) async {
+      final store = await _storeWith([]);
+      await _pump(tester, store);
+      inspectRequests.value = null;
+      await tester.tap(find.text(HistoryScreen.emptyAction));
+      await tester.pump();
+      expect(inspectRequests.value?.tab, InspectTab.file);
+      inspectRequests.value = null;
     });
   });
 }

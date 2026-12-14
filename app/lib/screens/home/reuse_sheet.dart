@@ -5,14 +5,15 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_metrics.dart';
 import '../../theme/app_text.dart';
 import '../../widgets/app_bottom_sheet.dart';
-import '../../widgets/app_primary_button.dart';
-import '../analysis/summary_tab.dart';
+import '../../widgets/app_sheet_button.dart';
+import '../../widgets/category_icon.dart';
+import '../../widgets/level_dot.dart';
 
 /// 이미 분석한 앱일 때 고르는 것 (T37)
 enum ReuseChoice { saved, fresh }
 
 /// "이미 분석한 앱이에요" 시트. 닫으면 null (아무것도 하지 않아요).
-/// 디자인이 없어 공통 시트로 만들었어요 (docs/design-map.md 확인 목록).
+/// 최종 디자인 `278:14380` (T49).
 Future<ReuseChoice?> showReuseSheet(BuildContext context, CatalogApp app) =>
     showAppBottomSheet<ReuseChoice>(
       context,
@@ -25,44 +26,102 @@ class ReuseSheet extends StatelessWidget {
   final CatalogApp app;
 
   static const title = '이미 분석한 앱이에요';
-  static const savedLabel = '저장된 결과 보기';
+  static const savedLabel = '지난 결과 보기';
   static const freshLabel = '새로 분석하기';
 
-  static String body(CatalogApp app) =>
-      '${app.appName} 처리방침은 ${formatAnalyzedDate(app.analyzedAt)}에 분석해 둔 '
-      '결과가 있어요. 기다리지 않고 바로 볼 수 있어요.';
+  static String body(CatalogApp app) {
+    final d = app.analyzedAt;
+    return '${d.year}년 ${d.month}월 ${d.day}일에 분석했어요.\n'
+        '약관은 그 뒤에 바뀌었을 수 있어요.';
+  }
 
-  static const note = '그 뒤로 처리방침이 바뀌었을 수 있어요. 최신 내용이 궁금하면 새로 분석해 보세요.';
+  static const note = '새로 분석하면 기록에 새 결과가 더해지고,\n지난 결과도 그대로 남아요.';
 
   @override
   Widget build(BuildContext context) {
+    final level = app.overall;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(title, style: AppText.of(20, weight: AppText.bold)),
-        const SizedBox(height: AppSpacing.l),
-        Text(body(app), style: AppText.of(15, color: AppColors.textDesc)),
-        const SizedBox(height: AppSpacing.m),
-        Text(note, style: AppText.of(13, color: AppColors.textMuted)),
-        const SizedBox(height: AppSpacing.xxl),
-        AppPrimaryButton(
-          key: const ValueKey('reuse-saved'),
-          label: savedLabel,
-          onPressed: () => Navigator.of(context).pop(ReuseChoice.saved),
-        ),
-        const SizedBox(height: AppSpacing.m),
-        TextButton(
-          key: const ValueKey('reuse-fresh'),
-          onPressed: () => Navigator.of(context).pop(ReuseChoice.fresh),
-          style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-          child: Text(
-            freshLabel,
-            style: AppText.of(
-              16,
-              weight: AppText.semiBold,
-              color: AppColors.textBody,
+        Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(14),
+              child: SizedBox.square(
+                dimension: 54,
+                child: CategoryAppIcon(app.category),
+              ),
             ),
-          ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: AppText.of(20, weight: AppText.bold, height: 1.2),
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  Wrap(
+                    spacing: AppSpacing.l,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        '${app.appName} · ${app.category.label}',
+                        style: AppText.of(
+                          14,
+                          color: AppColors.textBody,
+                          height: 1.2,
+                        ),
+                      ),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          LevelDot(level),
+                          const SizedBox(width: AppSpacing.s),
+                          Text(
+                            level.label,
+                            style: AppText.of(
+                              14,
+                              weight: AppText.semiBold,
+                              color: level.textColor,
+                              height: 1.2,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.l),
+        Text(body(app), style: AppText.of(16)),
+        const SizedBox(height: 18),
+        Text(note, style: AppText.of(14, color: AppColors.textMuted)),
+        const SizedBox(height: AppSpacing.xxl),
+        Row(
+          children: [
+            Expanded(
+              child: AppSheetButton(
+                key: const ValueKey('reuse-saved'),
+                label: savedLabel,
+                primary: false,
+                onPressed: () => Navigator.of(context).pop(ReuseChoice.saved),
+              ),
+            ),
+            const SizedBox(width: AppSpacing.l),
+            Expanded(
+              child: AppSheetButton(
+                key: const ValueKey('reuse-fresh'),
+                label: freshLabel,
+                primary: true,
+                onPressed: () => Navigator.of(context).pop(ReuseChoice.fresh),
+              ),
+            ),
+          ],
         ),
       ],
     );

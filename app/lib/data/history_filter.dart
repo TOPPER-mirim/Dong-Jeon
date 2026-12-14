@@ -22,13 +22,8 @@ enum HistoryPeriod {
   };
 }
 
-/// 필터 시트의 카테고리 (기타는 칩이 없어서 "전체"일 때만 보여요)
-const historyCategories = [
-  AppCategory.sns,
-  AppCategory.shopping,
-  AppCategory.game,
-  AppCategory.study,
-];
+/// 필터 시트·둘러보기의 카테고리 칩 (최종 디자인 `272:10061`부터 "기타"도 있어요, T49)
+const historyCategories = AppCategory.values;
 
 /// 기록 화면의 필터. null은 "전체".
 class HistoryFilter {
@@ -46,6 +41,13 @@ class HistoryFilter {
 
   /// 위쪽 칩(등급)만으로 표현되면 false. 기간·카테고리를 골랐으면 "필터 적용" 화면(총 N건)이에요.
   bool get isDetailed => period != HistoryPeriod.all || category != null;
+
+  /// "적용 중" 줄에 보여줄 조건 (예: "위험 · 3개월 이내"). "전체"인 조건은 빼요.
+  String get summary => [
+    ?level?.label,
+    if (period != HistoryPeriod.all) period.label,
+    ?category?.label,
+  ].join(' · ');
 
   bool matches(HistoryRecord r, DateTime now) =>
       (level == null || r.overall == level) &&

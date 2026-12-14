@@ -31,7 +31,7 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('gnb-history')));
     await tester.pumpAndSettle();
-    expect(find.text('아직 분석 기록이 없어요'), findsOneWidget);
+    expect(find.text('아직 검사한 앱이 없어요'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('gnb-explore')));
     await tester.pumpAndSettle();

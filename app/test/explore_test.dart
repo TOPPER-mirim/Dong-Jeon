@@ -6,6 +6,8 @@ import 'package:dongjeon/data/analysis_history.dart';
 import 'package:dongjeon/data/catalog.dart';
 import 'package:dongjeon/screens/analysis/result_screen.dart';
 import 'package:dongjeon/screens/explore_screen.dart';
+import 'package:dongjeon/screens/home/inspect_card.dart';
+import 'package:dongjeon/screens/home/inspect_request.dart';
 import 'package:dongjeon/screens/main_shell.dart';
 import 'package:dongjeon/theme/app_theme.dart';
 import 'package:dongjeon/widgets/app_gnb.dart';
@@ -110,7 +112,13 @@ void main() {
     expect(find.text('OO마켓'), findsNothing);
     await tester.enterText(find.byType(TextField), '없는앱');
     await tester.pumpAndSettle();
-    expect(find.text('‘없는앱’에 맞는 앱이 없어요'), findsOneWidget);
+    expect(find.text(ExploreScreen.noResultTitle('없는앱')), findsOneWidget);
+    // "이 앱 직접 분석하기"는 홈의 입력 카드를 열어 달라고 해요.
+    inspectRequests.value = null;
+    await tester.tap(find.text(ExploreScreen.inspectLabel));
+    await tester.pump();
+    expect(inspectRequests.value?.tab, InspectTab.file);
+    inspectRequests.value = null;
   });
 
   testWidgets('카테고리 칩으로 걸러요, 처음 카테고리를 정해 들어올 수도 있어요', (tester) async {
